@@ -189,7 +189,7 @@ Sunkumas — per lygius („kai padaro kažkiek, sunkinam“ — tai jau daro ad
 
 1. **A1 + A2** — lygių kilimas ir tėvų zona (mažas darbas, didžiausias efektas iškart).
 2. **C** — esamų įvairinimas (be naujo UI).
-3. **B be naujo UI:** `compare-numbers`, `match-same`, `odd-one-out` (+ sprite kategorijos).
+3. **B be naujo UI:** `compare-numbers`, `match-same`, `odd-one-out`, `missing-in-set` (mini sudoku) — ✅ kodas 2026-11-28; naujas įgūdis `logic` (Formos); apverstas sprite'as (`Item.upsideDown`). Garsai — po `06-phrases.md`.
 4. **B su nauju UI:** `tap-n-objects` (+ galininkas), `ordinal-position` (+ kelintiniai), `size-order`, `shadow-match`, `subitize`.
 5. **Raidės** — po founderio atsakymų į klausimus aukščiau; atskiras dokumentas `06-letters.md`.
 

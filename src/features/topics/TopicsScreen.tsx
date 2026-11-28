@@ -56,6 +56,18 @@ export function TopicsScreen() {
             <span className="text-xl font-extrabold md:text-2xl">{topic.title}</span>
           </Pressable>
         ))}
+        {/* Piešimas — ne užduočių sesija, todėl ne TOPICS kataloge (founderis 2026-11-28) */}
+        <Pressable
+          size="card"
+          tone="topic-draw"
+          className="min-h-36 flex-col gap-3 sm:min-h-48"
+          onClick={() => router.push('/piesti')}
+        >
+          <span className="text-5xl leading-none md:text-6xl" aria-hidden>
+            🎨
+          </span>
+          <span className="text-xl font-extrabold md:text-2xl">Piešti</span>
+        </Pressable>
       </div>
     </main>
   );

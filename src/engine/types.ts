@@ -16,7 +16,8 @@ export type Speech = { text: string; audioKey: string };
 // ─── Ką rodom ─────────────────────────────────────────────────────────────────
 
 export type Item =
-  | { kind: 'sprite'; sprite: SpriteId }
+  /** `upsideDown` — apverstas aukštyn kojom (subtilus skirtumas „Kuris kitoks?“, „Rask tokį patį“). */
+  | { kind: 'sprite'; sprite: SpriteId; upsideDown?: boolean }
   | { kind: 'shape'; shape: ShapeId; color: ColorId }
   | { kind: 'number'; value: number };
 

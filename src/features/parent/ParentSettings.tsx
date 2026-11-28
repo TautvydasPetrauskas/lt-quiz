@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Pressable } from '@/components/Pressable';
 import { SKILLS, TOPICS } from '@/content/catalog';
 import { initialSkillState, MAX_LEVEL, MIN_LEVEL } from '@/engine/difficulty';
+import { generatorsForSkill } from '@/engine/generators';
 import type { Level } from '@/engine/types';
 import { actions, useAppState } from '@/features/progress/store';
 import { cn } from '@/lib/cn';
@@ -55,9 +56,30 @@ export function ParentSettings() {
         </Row>
       </Section>
 
+      <Section title="Kaip veikia lygiai">
+        <ul className="flex list-disc flex-col gap-1 rounded-xl bg-surface py-3 pr-4 pl-8 text-sm">
+          <li>
+            Lygis (1–5) yra <b>kiekvienam įgūdžiui atskiras</b>: pvz. „Skaičiavimas“ gali būti 4, o
+            „Figūros“ — 1.
+          </li>
+          <li>
+            Sesijoje įgūdžiai maišosi, todėl žvaigždutės viršuje keičiasi tarp užduočių — šalia
+            parašyta, kurio įgūdžio tai lygis.
+          </li>
+          <li>
+            <b>Aukštyn:</b> 2 teisingi iš eilės iš pirmo karto. Naujas įgūdis be klaidų (pirmos 6
+            užduotys) kyla iškart per 2 lygius.
+          </li>
+          <li>
+            <b>Žemyn:</b> 2 klaidos iš eilės — vienu lygiu. Vaikui nerodoma, kad „nukrito“.
+          </li>
+          <li>Galite nustatyti lygį patys — žemiau, visiems iš karto arba kiekvienam atskirai.</li>
+        </ul>
+      </Section>
+
       <Section
         title="Progresas"
-        note={`⭐ ${progress.stars} · sesijų: ${progress.sessionsCompleted}. Lygis kyla po 2 teisingų iš eilės (naujas įgūdis be klaidų — per 2 lygius), krenta po 2 klaidų.`}
+        note={`⭐ ${progress.stars} · sesijų: ${progress.sessionsCompleted}`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-4 py-2">
           <div className="min-w-40">
@@ -96,7 +118,18 @@ export function ParentSettings() {
                   className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-4 py-2"
                 >
                   <div className="min-w-40">
-                    <div className="font-bold">{skill.title}</div>
+                    <div className="font-bold">
+                      {skill.title}{' '}
+                      <span className="font-normal text-star">
+                        {'★'.repeat(st.level)}
+                        <span className="text-muted-deep">{'★'.repeat(5 - st.level)}</span>
+                      </span>
+                    </div>
+                    <div className="text-sm text-ink-soft">
+                      {generatorsForSkill(skill.id)
+                        .map((g) => g.title)
+                        .join(' · ')}
+                    </div>
                     <div className="text-sm text-ink-soft">
                       bandymų: {st.totalAttempts}
                       {pct !== null && ` · iš pirmo karto: ${pct} %`}

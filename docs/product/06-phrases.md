@@ -63,6 +63,26 @@ Kodas jau naudoja, bet **garsų negeneruota** (laukia patvirtinimo). Kol nėra g
 | Rūšiuok pagal kategoriją             | Kas kur tinka? Sudėk į krepšelius.                                          |                                                                         |           |
 | Rūšiuok pagal kategoriją — krepšelis | Vaisiai. / Gyvūnai. / Žaislai. / Gamta.                                     | „Gamta“ (grybas, lapas, gėlytė) 5-mečiui gal per abstraktu?             |           |
 
+## 🆕 Naujos frazės (B be naujo UI, 2026-11-28) — garso dar nėra
+
+| Kur                         | Frazė (dabar kode)                                           | Pastaba                                                                | Founderis |
+| --------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------- | --------- |
+| Kuris skaičius didesnis (2) | Kuris skaičius didesnis? / Kuris skaičius mažesnis?          |                                                                        |           |
+| … (3–4 skaičiai)            | Kuris skaičius didžiausias? / Kuris skaičius mažiausias?     |                                                                        |           |
+| Mini sudoku                 | Čia turi būti skaičiai nuo vieno iki keturių. Kurio trūksta? | N = 3–6; ilgoka — gal „Skaičiai nuo vieno iki keturių. Kurio trūksta?“ |           |
+| Rask tokį patį              | Rask tokį patį paveikslėlį.                                  | „paveikslėlį“ — kad nereikėtų derinti giminės (kriaušė/obuolys)        |           |
+| Kuris kitoks                | Kuris paveikslėlis kitoks?                                   | spalva / forma / apverstas                                             |           |
+| Kuris netinka (kategorija)  | Kuris paveikslėlis netinka prie kitų?                        | trys vaisiai + gyvūnas                                                 |           |
+
+## 🆕 Piešimas (2026-11-28) — garso dar nėra
+
+| Kur                   | Frazė                                          | Pastaba                        | Founderis |
+| --------------------- | ---------------------------------------------- | ------------------------------ | --------- |
+| „Piešti“ pasirinkimas | Ką piešim?                                     |                                |           |
+| Piešimo lenta         | Piešk pirštu!                                  |                                |           |
+| Spalvinimas           | Pasirink spalvą ir spausk, ką nuspalvinti.     |                                |           |
+| Paletė                | Rožinė. / Ruda. / Juoda. / Balta. / Trintukas. | kitos 6 spalvos jau įgarsintos |           |
+
 ## Pagyrimai, „bandyk dar“, pabaiga
 
 | Kur             | Dabar                                                     | Siūlau                                                 | Founderis |

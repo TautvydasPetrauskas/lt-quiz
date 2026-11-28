@@ -32,7 +32,9 @@ export function SessionScreen({ topicId }: { topicId: string }) {
         <div className="flex justify-start">{state.phase === 'done' ? null : <HomeButton />}</div>
         <div className="flex flex-col items-center gap-1.5">
           <ProgressDots total={state.plan.length} done={done} />
-          {state.phase === 'done' ? null : <LevelStars level={state.task.level} />}
+          {state.phase === 'done' ? null : (
+            <LevelStars level={state.task.level} skillId={state.task.skillId} />
+          )}
         </div>
         <div className="flex items-center justify-end gap-gutter-sm">
           {state.phase === 'done' ? null : (

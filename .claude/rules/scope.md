@@ -15,6 +15,8 @@
 
 Greitesnis lygių kilimas, nauji užduočių tipai, esamų įvairinimas, tema „Raidės“ — `docs/product/05-task-expansion.md` (eiga D).
 
+**Piešimas** (founderis 2026-11-28: „mažoji nori piešti“): piešimo lenta + spalvinimo knygelė — padaryta. Toliau: sujunk taškus, spalvink pagal skaičių. Eiga — `docs/product/07-kas-toliau.md`.
+
 ## LATER (nedaryti, kol founder nepasakė)
 
 - Login, paskyros, serveris, DB, progreso sinchronizacija tarp įrenginių → MVP.

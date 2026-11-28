@@ -68,6 +68,8 @@ export const SKILLS: Skill[] = [
     title: 'Rūšiavimas',
     order: 3,
   },
+  // „Rask tokį patį“, „Kuris kitoks?“ — vizualinis skyrimas ir logika
+  { id: 'logic', track: 'preschool', topicId: 'formos-desningumai', title: 'Logika', order: 4 },
 ];
 
 export const skillsForTopic = (topicId: string) =>

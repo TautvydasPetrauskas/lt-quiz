@@ -1,4 +1,5 @@
 import { StaggerIn } from '@/components/motion';
+import { SKILLS } from '@/content/catalog';
 import type { Level } from '@/engine/types';
 import { cn } from '@/lib/cn';
 
@@ -6,22 +7,30 @@ import { cn } from '@/lib/cn';
  * Užduoties lygis: ★★★☆☆ (vaikas neskaito — žvaigždutės, ne „3 lygis“).
  * Founderio sprendimas 2026-11-28: lygis rodomas visada (ir kylant, ir krentant).
  * Pasikeitus lygiui — žvaigždutės įšoka iš naujo (key = level).
+ *
+ * Lygis yra **kiekvieno įgūdžio atskiras**, o sesijoje įgūdžiai maišosi — todėl žvaigždutės gali
+ * „šokinėti“ (skaičiavimas ★★★, figūros ★). Mažas įgūdžio pavadinimas šalia — tėvams, kad būtų aišku kodėl.
  */
-export function LevelStars({ level }: { level: Level }) {
+export function LevelStars({ level, skillId }: { level: Level; skillId?: string }) {
+  const skill = SKILLS.find((s) => s.id === skillId)?.title;
+
   return (
     <div
-      key={level}
-      className="flex items-center gap-0.5 text-sm leading-none md:text-base"
-      title={`Lygis ${level} iš 5`}
+      key={`${skillId}-${level}`}
+      className="flex items-center gap-1.5 text-sm leading-none md:text-base"
+      title={`${skill ? `${skill}: ` : ''}lygis ${level} iš 5`}
     >
-      <span className="sr-only">{`Lygis ${level} iš 5`}</span>
-      {([1, 2, 3, 4, 5] as const).map((l, i) => (
-        <StaggerIn key={l} index={i} total={5}>
-          <span aria-hidden className={cn(l <= level ? 'text-star' : 'text-muted-deep')}>
-            ★
-          </span>
-        </StaggerIn>
-      ))}
+      {skill && <span className="text-xs font-bold text-ink-soft md:text-sm">{skill}</span>}
+      <span className="flex items-center gap-0.5">
+        <span className="sr-only">{`Lygis ${level} iš 5`}</span>
+        {([1, 2, 3, 4, 5] as const).map((l, i) => (
+          <StaggerIn key={l} index={i} total={5}>
+            <span aria-hidden className={cn(l <= level ? 'text-star' : 'text-muted-deep')}>
+              ★
+            </span>
+          </StaggerIn>
+        ))}
+      </span>
     </div>
   );
 }

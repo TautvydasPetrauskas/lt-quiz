@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { TOPIC_PHRASES } from '../src/content/catalog';
+import { DRAWING_PHRASES } from '../src/content/drawing';
 import { GENERATORS } from '../src/engine/generators';
 import { audioKeyFor, normalizeSpeechText, UI_PHRASES } from '../src/engine/speech';
 import { trimSilence } from './tts/trim';
@@ -50,9 +51,12 @@ if (Number.isNaN(limit) || limit < 1) {
 
 const phrases = [
   ...new Set(
-    [...UI_PHRASES, ...TOPIC_PHRASES, ...GENERATORS.flatMap((g) => g.phrases())].map(
-      normalizeSpeechText,
-    ),
+    [
+      ...UI_PHRASES,
+      ...TOPIC_PHRASES,
+      ...DRAWING_PHRASES,
+      ...GENERATORS.flatMap((g) => g.phrases()),
+    ].map(normalizeSpeechText),
   ),
 ].toSorted();
 mkdirSync(OUT, { recursive: true });
@@ -69,9 +73,12 @@ const missing = phrases.filter((t) => {
 // kad perklausai būtų įvairių frazių, ne vien aritmetika abėcėlės tvarka.
 function sampleAcrossSources(n: number): string[] {
   const missingSet = new Set(missing);
-  const sources = [UI_PHRASES, TOPIC_PHRASES, ...GENERATORS.map((g) => g.phrases())].map((list) =>
-    [...new Set(list.map(normalizeSpeechText))].filter((t) => missingSet.has(t)),
-  );
+  const sources = [
+    UI_PHRASES,
+    TOPIC_PHRASES,
+    DRAWING_PHRASES,
+    ...GENERATORS.map((g) => g.phrases()),
+  ].map((list) => [...new Set(list.map(normalizeSpeechText))].filter((t) => missingSet.has(t)));
   const out: string[] = [];
   for (let round = 0; out.length < n && sources.some((l) => l.length > round); round++) {
     for (const list of sources) {

@@ -29,7 +29,7 @@ export function ParentGate({ className }: { className?: string }) {
       type="button"
       aria-label="Tėvams: laikykite 3 sekundes"
       className={cn(
-        'relative flex size-14 touch-none items-center justify-center rounded-full text-2xl opacity-50',
+        'flex touch-none items-center gap-2 rounded-full py-1 pr-4 pl-1 text-ink-soft select-none',
         className,
       )}
       onContextMenu={(e) => e.preventDefault()}
@@ -45,23 +45,30 @@ export function ParentGate({ className }: { className?: string }) {
       onPointerCancel={cancel}
       onLostPointerCapture={cancel}
     >
-      <svg viewBox="0 0 56 56" className="absolute inset-0 -rotate-90" aria-hidden>
-        <circle
-          cx="28"
-          cy="28"
-          r="25"
-          fill="none"
-          stroke="var(--color-ink)"
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeDasharray="157"
-          strokeDashoffset={holding ? 0 : 157}
-          style={{
-            transition: holding ? `stroke-dashoffset ${HOLD_MS}ms linear` : 'none',
-          }}
-        />
-      </svg>
-      🔒
+      <span className="relative flex size-14 items-center justify-center text-2xl">
+        <svg viewBox="0 0 56 56" className="absolute inset-0 -rotate-90" aria-hidden>
+          <circle
+            cx="28"
+            cy="28"
+            r="25"
+            fill="none"
+            stroke="var(--color-ink)"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeDasharray="157"
+            strokeDashoffset={holding ? 0 : 157}
+            style={{
+              transition: holding ? `stroke-dashoffset ${HOLD_MS}ms linear` : 'none',
+            }}
+          />
+        </svg>
+        🔒
+      </span>
+      {/* tėvams: kad zoną būtų galima rasti (vaikas neskaito, trumpas paspaudimas nieko nedaro) */}
+      <span className="flex flex-col items-start text-sm leading-tight font-bold" aria-hidden>
+        <span>Tėvams</span>
+        <span className="font-normal">laikyk 3 s</span>
+      </span>
     </button>
   );
 }

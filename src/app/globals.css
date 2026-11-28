@@ -33,6 +33,8 @@
   --color-topic-shapes-deep: #7253d9;
   --color-topic-mix: #3cc47c;
   --color-topic-mix-deep: #23955a;
+  --color-topic-draw: #ffb84d; /* „Piešti“ — ne sesija, atskira kortelė */
+  --color-topic-draw-deep: #e0901a;
 
   /* užduočių figūrų spalvos — src/content/sprites.ts COLORS (vienas šaltinis su engine) */
 

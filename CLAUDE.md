@@ -6,6 +6,7 @@ Pirmoji vartotoja — founderio dukra (4–5 m.). Dabartinis tikslas: **v1 veiki
 ## Prieš bet ką
 
 1. Perskaityk `docs/product/01-requirements-v1.md` — kas įeina į v1 ir kas NE.
+   **Kas padaryta / kas toliau / ko laukiam iš founderio:** `docs/product/07-kas-toliau.md` (atnaujinti po kiekvieno darbo).
 2. Taisyklės: `.claude/rules/*.md` — laikytis visada.
 3. Neaišku → klausk. Nesugalvok reikalavimų. Nekurk failų/archyvų, kurių neprašė.
 

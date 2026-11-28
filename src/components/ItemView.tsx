@@ -12,7 +12,7 @@ import { Sprite } from './Sprite';
 export function ItemView({ item, className }: { item: Item; className?: string }) {
   switch (item.kind) {
     case 'sprite':
-      return <Sprite id={item.sprite} className={className} />;
+      return <Sprite id={item.sprite} className={cn(item.upsideDown && 'rotate-180', className)} />;
     case 'shape':
       return <Shape shape={item.shape} color={item.color} className={className} />;
     case 'number':

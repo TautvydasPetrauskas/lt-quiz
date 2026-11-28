@@ -36,6 +36,7 @@ export const pressable = cva(
         'topic-plusminus': 'bg-topic-plusminus',
         'topic-shapes': 'bg-topic-shapes',
         'topic-mix': 'bg-topic-mix',
+        'topic-draw': 'bg-topic-draw',
       },
       size: {
         /** atsakymo variantas */

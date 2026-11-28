@@ -12,7 +12,7 @@ const fmtItem = (i: Item): string =>
   i.kind === 'number'
     ? String(i.value)
     : i.kind === 'sprite'
-      ? `[${i.sprite}]`
+      ? `[${i.sprite}${i.upsideDown ? '↓' : ''}]`
       : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {

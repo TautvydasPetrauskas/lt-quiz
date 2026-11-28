@@ -16,4 +16,5 @@
 - Failai: `public/sprites/<id>.webp`, 512×512, permatomas fonas, objektas centre ~80 %.
 - Naujas sprite'as → `/new-sprite`. Stiliaus keitimas → naujas `style.id` ir pergeneruoti VISUS.
 - Formos (trikampis, kvadratas…) ir skaičiai **piešiami SVG/šriftu**, ne generuojami — kad būtų tikslūs.
+- Spalvinimo paveikslėliai (`src/content/coloring.ts`) — irgi **SVG kodu**: kiekvienas plotas atskiras elementas (tikslus užpildymas). Stilius: storas `--color-line` kontūras, apvalūs kampai, viewBox 200×200, paprasti stambūs plotai.
 - Kol paveikslėlio nėra — UI rodo emoji/SVG placeholder (`src/components/Sprite.tsx` fallback), kad darbas nestovėtų.

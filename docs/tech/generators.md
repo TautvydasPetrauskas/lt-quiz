@@ -38,6 +38,10 @@ type Generator = {
 | `sort-by-color`    | rūšiavimas        | scatter                    | sortToBins      | 2 spalvos, 4 obj. → 4 spalvos, 9 obj.                       |
 | `sort-by-shape`    | rūšiavimas        | scatter                    | sortToBins      | 2 formos vienos spalvos → 4 formos, spalvos maišosi, □ vs ▭ |
 | `sort-by-category` | rūšiavimas        | scatter (sprite)           | sortToBins      | 2 kategorijos, 4 obj. → 4 kategorijos, 9 obj.               |
+| `compare-numbers`  | daugiau/mažiau    | none                       | choice          | 2 skaičiai iki 5 → 4 artimi skaičiai 10–20                  |
+| `missing-in-set`   | skaičių eilė      | sequence                   | dragToSlot      | 1–3 iš eilės → 1–6 sumaišyti                                |
+| `match-same`       | logika            | group (1)                  | choice          | viskas skiriasi → artimi distraktoriai, apverstas           |
+| `odd-one-out`      | logika            | none                       | choice          | spalva → forma → kategorija → apverstas                     |
 
 ## Kaip rašyti naują
 
