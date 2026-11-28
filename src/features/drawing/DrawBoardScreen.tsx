@@ -6,6 +6,9 @@ import { Pressable } from '@/components/Pressable';
 import {
   BRUSH_SIZES,
   DRAW_BOARD_PHRASE,
+  ERASER_PHRASE,
+  MORE_COLORS_PHRASE,
+  type Paint,
   paintHex,
   RAINBOW_PHRASE,
   RAINBOW_SWATCH,
@@ -18,7 +21,7 @@ import { audio } from '@/lib/audio';
 import { cn } from '@/lib/cn';
 
 import { GalleryButton } from './GalleryButton';
-import { Palette, type Tool } from './Palette';
+import { ColorSheet, Palette, type Tool } from './Palette';
 import {
   type BoardOp,
   downloadPng,
@@ -27,10 +30,15 @@ import {
   type StickerOp,
   type Stroke,
 } from './storage';
+import { UndoIcon } from './UndoIcon';
 
 const INTRO = speak(DRAW_BOARD_PHRASE);
 const SAY_RAINBOW = speak(RAINBOW_PHRASE);
 const SAY_STICKERS = speak(STICKERS_PHRASE);
+const SAY_ERASER = speak(ERASER_PHRASE);
+const SAY_COLORS = speak(MORE_COLORS_PHRASE);
+const ACTIVE = 'scale-110 outline-4 outline-offset-2 outline-line';
+const isPaint = (t: Tool): t is Paint => t !== 'eraser' && t !== 'rainbow' && t !== 'sticker';
 /** Lipduko dydis pagal pasirinktą storį: mažas / vidutinis / didelis. */
 const stickerSize = (brush: number) => 28 + brush * 2.5;
 /** Kad localStorage neišsipūstų: per daug taškų → išsaugom tik paskutinius veiksmus. */
@@ -104,10 +112,23 @@ export function DrawBoardScreen() {
   const [sticker, setSticker] = useState('🐱');
   const [stickerTab, setStickerTab] = useState(0);
   const [stickersOpen, setStickersOpen] = useState(false);
+  const [colorsOpen, setColorsOpen] = useState(false);
   const [size, setSize] = useState<number>(BRUSH_SIZES[1]);
   const [ops, setOps] = useState<BoardOp[]>([]);
   const opsRef = useRef<BoardOp[]>([]);
   const current = useRef<{ id: number; stroke: Stroke } | null>(null);
+  // Įrankio „žymeklis“ ant drobės (kempinė, teptuko dydis, lipdukas) — judinamas tiesiogiai per transform,
+  // be React render'io kiekvienam judesiui (60 fps).
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const moveCursor = (e: React.PointerEvent, visible: boolean) => {
+    const el = cursorRef.current;
+    const r = canvasRef.current?.getBoundingClientRect();
+    if (!el || !r) {
+      return;
+    }
+    el.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px)`;
+    el.style.opacity = visible ? '1' : '0';
+  };
 
   const redraw = useCallback(() => {
     const c = canvasRef.current;
@@ -172,6 +193,7 @@ export function DrawBoardScreen() {
   };
 
   const onDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    moveCursor(e, true);
     if (current.current) {
       return; // jau piešia kitas pirštas
     }
@@ -204,6 +226,8 @@ export function DrawBoardScreen() {
 
   const onMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const cur = current.current;
+    // pelė rodo žymeklį ir be paspaudimo; pirštas — tik liečiant
+    moveCursor(e, e.pointerType === 'mouse' || cur?.id === e.pointerId);
     if (!cur || cur.id !== e.pointerId) {
       return;
     }
@@ -226,6 +250,7 @@ export function DrawBoardScreen() {
   };
 
   const onUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    moveCursor(e, e.pointerType === 'mouse');
     const cur = current.current;
     if (!cur || cur.id !== e.pointerId) {
       return;
@@ -269,13 +294,55 @@ export function DrawBoardScreen() {
 
   const empty = visibleOps(ops).length === 0;
 
+  const rainbowAndStickers = (
+    <>
+      <Pressable
+        size="free"
+        aria-label="Vaivorykštė"
+        aria-pressed={tool === 'rainbow'}
+        className={cn(
+          'size-16 rounded-full',
+          tool === 'rainbow' && 'scale-110 outline-4 outline-offset-2 outline-line',
+        )}
+        style={{ background: RAINBOW_SWATCH }}
+        onClick={() => {
+          setTool('rainbow');
+          setStickersOpen(false);
+          void audio.say(SAY_RAINBOW);
+        }}
+      />
+      <Pressable
+        size="free"
+        aria-label="Lipdukai"
+        aria-pressed={tool === 'sticker'}
+        className={cn(
+          'size-16 rounded-full text-4xl',
+          (tool === 'sticker' || stickersOpen) &&
+            'scale-110 outline-4 outline-offset-2 outline-line',
+        )}
+        onClick={() => {
+          setStickersOpen((o) => !o);
+          void audio.say(SAY_STICKERS);
+        }}
+      >
+        {sticker}
+      </Pressable>
+    </>
+  );
+
   return (
     <main className="flex h-full flex-col gap-3 p-3 md:p-5">
       <header className="flex items-center justify-between gap-2 md:gap-gutter-sm">
         <GalleryButton />
         <div className="flex gap-2 md:gap-gutter-sm">
-          <Pressable size="icon" aria-label="Atšaukti" disabled={!ops.length} onClick={undo}>
-            ↩️
+          <Pressable
+            size="icon"
+            aria-label="Atšaukti"
+            className="disabled:opacity-40"
+            disabled={!ops.length}
+            onClick={undo}
+          >
+            <UndoIcon className="size-8 md:size-9" />
           </Pressable>
           <Pressable size="icon" aria-label="Išvalyti" disabled={empty} onClick={clear}>
             🗑️
@@ -293,12 +360,20 @@ export function DrawBoardScreen() {
         >
           <canvas
             ref={canvasRef}
-            className="absolute inset-0 size-full touch-none"
+            className="absolute inset-0 size-full cursor-none touch-none"
             onPointerDown={onDown}
             onPointerMove={onMove}
             onPointerUp={onUp}
             onPointerCancel={onUp}
+            onPointerLeave={(e) => moveCursor(e, false)}
           />
+          <div
+            ref={cursorRef}
+            className="pointer-events-none absolute top-0 left-0 opacity-0"
+            aria-hidden
+          >
+            <ToolCursor tool={tool} size={size} sticker={sticker} />
+          </div>
           {stickersOpen && (
             // Lipdukų skydelis ant drobės apačios: skirtukai (kategorijos) + lipdukai. Pasirinkus — užsidaro.
             <div className="absolute inset-x-2 bottom-2 flex max-h-[70%] flex-col gap-2 rounded-tile border-chunky border-line bg-paper p-2 md:inset-x-6">
@@ -341,39 +416,9 @@ export function DrawBoardScreen() {
             setTool(t);
             setStickersOpen(false);
           }}
-          className="shrink-0 landscape:w-40 landscape:content-center md:landscape:w-44"
+          className="min-h-0 shrink-0 overflow-y-auto p-1.5 landscape:w-44 landscape:[align-content:safe_center] md:landscape:w-48 compact:hidden"
         >
-          <Pressable
-            size="free"
-            aria-label="Vaivorykštė"
-            aria-pressed={tool === 'rainbow'}
-            className={cn(
-              'size-16 rounded-full',
-              tool === 'rainbow' && 'scale-110 outline-4 outline-offset-2 outline-line',
-            )}
-            style={{ background: RAINBOW_SWATCH }}
-            onClick={() => {
-              setTool('rainbow');
-              setStickersOpen(false);
-              void audio.say(SAY_RAINBOW);
-            }}
-          />
-          <Pressable
-            size="free"
-            aria-label="Lipdukai"
-            aria-pressed={tool === 'sticker'}
-            className={cn(
-              'size-16 rounded-full text-4xl',
-              (tool === 'sticker' || stickersOpen) &&
-                'scale-110 outline-4 outline-offset-2 outline-line',
-            )}
-            onClick={() => {
-              setStickersOpen((o) => !o);
-              void audio.say(SAY_STICKERS);
-            }}
-          >
-            {sticker}
-          </Pressable>
+          {rainbowAndStickers}
           {BRUSH_SIZES.map((s) => (
             <Pressable
               key={s}
@@ -390,7 +435,112 @@ export function DrawBoardScreen() {
             </Pressable>
           ))}
         </Palette>
+
+        {/* Telefonas: viena juosta — spalva (atidaro visas), trintukas, vaivorykštė, lipdukai, storis */}
+        <div className="hidden shrink-0 flex-wrap justify-center gap-2 p-1.5 compact:flex landscape:compact:grid landscape:compact:grid-cols-2 landscape:compact:content-center">
+          <Pressable
+            size="free"
+            aria-label="Spalvos"
+            className={cn('size-16 rounded-full text-3xl', isPaint(tool) && ACTIVE)}
+            style={isPaint(tool) ? { backgroundColor: paintHex(tool) } : undefined}
+            onClick={() => {
+              setColorsOpen(true);
+              setStickersOpen(false);
+              void audio.say(SAY_COLORS);
+            }}
+          >
+            {!isPaint(tool) && <span aria-hidden>🎨</span>}
+          </Pressable>
+          <Pressable
+            size="free"
+            aria-label="Trintukas"
+            aria-pressed={tool === 'eraser'}
+            className={cn('size-16 rounded-full text-3xl', tool === 'eraser' && ACTIVE)}
+            onClick={() => {
+              setTool('eraser');
+              setStickersOpen(false);
+              void audio.say(SAY_ERASER);
+            }}
+          >
+            🧽
+          </Pressable>
+          {rainbowAndStickers}
+          <Pressable
+            size="free"
+            aria-label="Storis"
+            className="size-16 rounded-full"
+            onClick={() =>
+              setSize(
+                BRUSH_SIZES[
+                  (BRUSH_SIZES.indexOf(size as (typeof BRUSH_SIZES)[number]) + 1) %
+                    BRUSH_SIZES.length
+                ]!,
+              )
+            }
+          >
+            <span
+              className="rounded-full bg-ink"
+              style={{ width: size, height: size }}
+              aria-hidden
+            />
+          </Pressable>
+        </div>
+        {colorsOpen && (
+          <ColorSheet
+            withBase
+            tool={tool}
+            onPick={(c) => setTool(c)}
+            onClose={() => setColorsOpen(false)}
+          />
+        )}
       </div>
     </main>
+  );
+}
+
+/**
+ * Kas rankoje — matosi ant drobės: 🧽 + punktyrinis apskritimas (kiek ištrins), teptuko apskritimas spalva ir
+ * storiu, vaivorykštė, arba pats lipdukas (kur atsiras). Centras — žymeklio taškas.
+ */
+function ToolCursor({ tool, size, sticker }: { tool: Tool; size: number; sticker: string }) {
+  if (tool === 'sticker') {
+    const s = stickerSize(size);
+    return (
+      <span
+        className="absolute -translate-1/2 leading-none opacity-70"
+        style={{ fontSize: s, width: s, height: s, textAlign: 'center' }}
+      >
+        {sticker}
+      </span>
+    );
+  }
+  if (tool === 'eraser') {
+    const d = size * 2;
+    return (
+      <>
+        <span
+          className="absolute -translate-1/2 rounded-full border-2 border-dashed border-ink bg-surface/60"
+          style={{ width: d, height: d }}
+        />
+        {/* kempinė šalia (ne ant taško — kad matytųsi, ką trina) */}
+        <span
+          className="absolute text-4xl leading-none"
+          style={{ left: d / 2 - 4, top: d / 2 - 4 }}
+        >
+          🧽
+        </span>
+      </>
+    );
+  }
+  const d = Math.max(size, 10);
+  return (
+    <span
+      className="absolute -translate-1/2 rounded-full border-2 border-ink"
+      style={{
+        width: d + 4,
+        height: d + 4,
+        background: tool === 'rainbow' ? RAINBOW_SWATCH : paintHex(tool),
+      }}
+    />
   );
 }

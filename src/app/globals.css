@@ -1,5 +1,15 @@
 @import 'tailwindcss';
 
+/* Telefonas (siauras stačiai ARBA žemas gulsčiai): piešime rodoma kompaktiška įrankių juosta vietoj visos paletės */
+@custom-variant compact {
+  @media (max-width: 639px) {
+    @slot;
+  }
+  @media (max-height: 519px) {
+    @slot;
+  }
+}
+
 /*
  * VIENINTELIS dizaino tokenų šaltinis. Feature komponentuose — jokių #hex / px reikšmių,
  * tik šios klasės (bg-surface, text-ink, rounded-tile, shadow-press, size-target…).

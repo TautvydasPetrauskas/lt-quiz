@@ -35,12 +35,15 @@ export function ColoringSvg({
   onRegion,
   className,
   svgRef,
+  cursor,
 }: {
   picture: ColoringPicture;
   fills: Fills;
   onRegion?: (regionId: string) => void;
   className?: string;
   svgRef?: React.Ref<SVGSVGElement>;
+  /** CSS cursor (pelei): kempinė trinant, spalvos lašas dažant */
+  cursor?: string;
 }) {
   return (
     <svg
@@ -48,6 +51,7 @@ export function ColoringSvg({
       viewBox="0 0 200 200"
       xmlns="http://www.w3.org/2000/svg"
       className={cn('touch-none select-none', className)}
+      style={cursor ? { cursor } : undefined}
       aria-label={picture.title}
       role="img"
     >
@@ -62,7 +66,7 @@ export function ColoringSvg({
             strokeWidth={STROKE}
             strokeLinejoin="round"
             strokeLinecap="round"
-            className={onRegion ? 'cursor-pointer' : undefined}
+            className={onRegion && !cursor ? 'cursor-pointer' : undefined}
             onPointerDown={
               onRegion
                 ? (e) => {

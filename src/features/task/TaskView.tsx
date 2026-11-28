@@ -1,5 +1,8 @@
 'use client';
 
+import { AudioButton } from '@/components/AudioButton';
+import { actions } from '@/features/progress/store';
+
 import { ChoiceTask } from './interactions/ChoiceTask';
 import { CompareTask } from './interactions/CompareTask';
 import { DragToSlotTask } from './interactions/DragToSlotTask';
@@ -18,7 +21,14 @@ export function TaskView(props: TaskViewProps) {
 
   return (
     <div className="flex flex-1 flex-col items-stretch gap-6 md:gap-8">
-      <p className="text-center text-xl font-bold text-ink-soft md:text-3xl">{task.prompt.text}</p>
+      {/* 🔊 prie pat teksto: vaikas neskaito — paspaudęs išgirsta užduotį (kids-ux.md 1).
+          Užduotims be vaizdo didelis 🔊 yra ekrano centre — antro nerodom. */}
+      <div className="flex items-center justify-center gap-3 md:gap-4">
+        {!(ia.kind === 'choice' && v.kind === 'none') && (
+          <AudioButton speech={task.prompt} beforeSay={() => actions.ensureSoundOn()} />
+        )}
+        <p className="text-xl font-bold text-ink-soft md:text-3xl">{task.prompt.text}</p>
+      </div>
       {ia.kind === 'choice' && v.kind === 'compare' ? (
         <CompareTask {...props} v={v} />
       ) : ia.kind === 'choice' ? (

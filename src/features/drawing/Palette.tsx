@@ -103,40 +103,84 @@ export function Palette({
       {children}
 
       {open && (
-        // Didelis spalvų pasirinkimas per visą ekraną; paspaudus šalia — užsidaro.
-        <div className="fixed inset-0 z-20 flex items-center justify-center p-3">
-          {/* fonas — paspaudus šalia, pasirinkimas užsidaro */}
-          <button
-            type="button"
-            aria-label="Uždaryti"
-            className="absolute inset-0 bg-ink/40"
-            onClick={() => setOpen(false)}
-          />
-          <div
-            aria-label="Daugiau spalvų"
-            className="relative flex max-h-full flex-col gap-2 overflow-y-auto rounded-card border-chunky border-line bg-paper p-3 md:gap-3 md:p-5"
-          >
-            {/* stačiai: eilutė = spalva (šviesi → tamsi); gulsčiai: stulpelis = spalva — kad tilptų be slinkimo */}
-            <div className="grid grid-cols-5 gap-2 md:gap-3 landscape:grid-flow-col landscape:grid-rows-5">
-              {MORE_COLORS.flat().map((hex) => (
-                <Pressable
-                  key={hex}
-                  size="free"
-                  aria-label={hex}
-                  className={cn('size-16 shrink-0 rounded-full', tool === hex && ACTIVE)}
-                  style={{ backgroundColor: hex }}
-                  onClick={() => {
-                    const c = hex as `#${string}`;
-                    setCustom(c);
-                    onTool(c);
-                    setOpen(false);
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+        <ColorSheet
+          tool={tool}
+          onClose={() => setOpen(false)}
+          onPick={(c) => {
+            if (c.startsWith('#')) {
+              setCustom(c as `#${string}`);
+            }
+            onTool(c);
+          }}
+        />
       )}
+    </div>
+  );
+}
+
+/**
+ * Didelis spalvų pasirinkimas per visą ekraną (paspaudus šalia — užsidaro).
+ * `withBase` — viršuje ir pagrindinės spalvos (su balsu): telefono juostoje kitos paletės nėra.
+ * Stačiai: eilutė = spalva (šviesi → tamsi); gulsčiai: stulpelis = spalva — kad tilptų be slinkimo.
+ */
+export function ColorSheet({
+  tool,
+  onPick,
+  onClose,
+  withBase = false,
+}: {
+  tool: Tool;
+  onPick: (p: Paint) => void;
+  onClose: () => void;
+  withBase?: boolean;
+}) {
+  const choose = (p: Paint) => {
+    onPick(p);
+    onClose();
+  };
+
+  return (
+    <div className="fixed inset-0 z-20 flex items-center justify-center p-3">
+      <button
+        type="button"
+        aria-label="Uždaryti"
+        className="absolute inset-0 bg-ink/40"
+        onClick={onClose}
+      />
+      <div
+        aria-label="Spalvos"
+        className="relative flex max-h-full max-w-full flex-col gap-3 overflow-auto rounded-card border-chunky border-line bg-paper p-3 md:p-5"
+      >
+        {withBase && (
+          <div className="grid grid-cols-5 gap-2 md:gap-3 landscape:grid-cols-10">
+            {PALETTE.map((p) => (
+              <Pressable
+                key={p.id}
+                size="free"
+                aria-label={p.label}
+                className={cn('size-16 shrink-0 rounded-full', tool === p.id && ACTIVE)}
+                style={{ backgroundColor: p.hex }}
+                onClick={() => {
+                  void audio.say(SAY[p.id]);
+                  choose(p.id);
+                }}
+              />
+            ))}
+          </div>
+        )}
+        <div className="grid grid-cols-5 gap-2 md:gap-3 landscape:grid-flow-col landscape:grid-rows-5">
+          {MORE_COLORS.flat().map((hex) => (
+            <Pressable
+              key={hex}
+              size="free"
+              aria-label={hex}
+              className={cn('size-16 shrink-0 rounded-full', tool === hex && ACTIVE)}
+              style={{ backgroundColor: hex }}
+              onClick={() => choose(hex as `#${string}`)}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

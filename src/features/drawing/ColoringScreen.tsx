@@ -13,8 +13,10 @@ import { audio } from '@/lib/audio';
 import { useHydrated } from '@/lib/useHydrated';
 
 import { ColoringSvg } from './ColoringSvg';
+import { paintCursor, SPONGE_CURSOR } from './cursors';
 import { GalleryButton } from './GalleryButton';
 import { Palette } from './Palette';
+import { UndoIcon } from './UndoIcon';
 
 type Tool = Paint | 'eraser';
 import { downloadPng, type Fills, loadFills, saveFills } from './storage';
@@ -139,8 +141,14 @@ function Coloring({
           </Pressable>
         </div>
         <div className="flex gap-2 md:gap-gutter-sm">
-          <Pressable size="icon" aria-label="Atšaukti" disabled={!history.length} onClick={undo}>
-            ↩️
+          <Pressable
+            size="icon"
+            aria-label="Atšaukti"
+            className="disabled:opacity-40"
+            disabled={!history.length}
+            onClick={undo}
+          >
+            <UndoIcon className="size-8 md:size-9" />
           </Pressable>
           <Pressable size="icon" aria-label="Išsaugoti paveikslėlį" onClick={save}>
             💾
@@ -156,6 +164,7 @@ function Coloring({
             onRegion={paint}
             svgRef={svgRef}
             className="size-full"
+            cursor={tool === 'eraser' ? SPONGE_CURSOR : paintCursor(tool)}
           />
         </div>
         <Palette tool={tool} onTool={setTool} className="max-w-sm landscape:max-w-60" />

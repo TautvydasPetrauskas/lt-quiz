@@ -1,9 +1,7 @@
 'use client';
 
-import { AudioButton } from '@/components/AudioButton';
 import { HomeButton } from '@/components/HomeButton';
 import { Appear } from '@/components/motion';
-import { actions } from '@/features/progress/store';
 import { TaskView } from '@/features/task/TaskView';
 
 import { LevelStars } from './LevelStars';
@@ -37,9 +35,6 @@ export function SessionScreen({ topicId }: { topicId: string }) {
           )}
         </div>
         <div className="flex items-center justify-end gap-gutter-sm">
-          {state.phase === 'done' ? null : (
-            <AudioButton speech={state.task.prompt} beforeSay={() => actions.ensureSoundOn()} />
-          )}
           <SoundToggle />
         </div>
       </header>

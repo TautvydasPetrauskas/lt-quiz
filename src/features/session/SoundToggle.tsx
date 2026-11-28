@@ -4,9 +4,9 @@ import { Pressable } from '@/components/Pressable';
 import { actions, useAppState } from '@/features/progress/store';
 
 /**
- * 🔊 / 🔇 — įjungia / išjungia visą garsą (balsą ir efektus).
- * Išjungus — ryškus (geltonas) 🔇, kad suaugęs iškart pamatytų, kodėl tylu.
- * Saugiklis: 🔁 „kartoti“ garsą vėl įjungia (store.ensureSoundOn).
+ * 🔔 / 🔕 — įjungia / išjungia visą garsą (balsą ir efektus). Ne 🔊 — tas reiškia „paklausyk užduoties“.
+ * Išjungus — ryškus (geltonas) 🔕, kad suaugęs iškart pamatytų, kodėl tylu.
+ * Saugiklis: 🔊 „paklausyk“ garsą vėl įjungia (store.ensureSoundOn).
  */
 export function SoundToggle() {
   const { settings, loaded } = useAppState();
@@ -21,7 +21,7 @@ export function SoundToggle() {
       aria-pressed={!on}
       onClick={() => actions.setSound(!on)}
     >
-      {on ? '🔊' : '🔇'}
+      {on ? '🔔' : '🔕'}
     </Pressable>
   );
 }
