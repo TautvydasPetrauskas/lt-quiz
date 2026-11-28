@@ -1,4 +1,5 @@
-import type { Skill, Topic } from '@/engine/types';
+import { speak } from '@/engine/speech';
+import type { Skill, Speech, Topic } from '@/engine/types';
 
 /**
  * Temos ir įgūdžiai. Vaikas renkasi TEMĄ (didelė kortelė su paveikslėliu),
@@ -73,3 +74,10 @@ export const skillsForTopic = (topicId: string) =>
   topicId === 'misrus'
     ? SKILLS
     : SKILLS.filter((s) => s.topicId === topicId).toSorted((a, b) => a.order - b.order);
+
+export const getTopic = (topicId: string): Topic | undefined =>
+  TOPICS.find((t) => t.id === topicId);
+
+/** Ką balsas pasako paspaudus temos kortelę. Įtraukta į `audio:gen` (TOPIC_PHRASES). */
+export const topicSpeech = (topic: Topic): Speech => speak(`${topic.title}.`);
+export const TOPIC_PHRASES = TOPICS.map((t) => topicSpeech(t).text);

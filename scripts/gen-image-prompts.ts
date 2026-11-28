@@ -4,8 +4,8 @@
  *
  *   npm run images:prompts
  *
- * Generavimas v1 — rankomis (įklijuoji prompt'ą į pasirinktą įrankį, failą išsaugai public/sprites/<id>.webp)
- * arba vėliau per API (IMAGE_PROVIDER). Kiekvienam sugeneruotam failui į sprites.json įrašyk seed/model/date.
+ * Generavimas — founderis per Codex: prompt'as iš sprites.json → failas public/sprites/<id>.webp.
+ * Šis skriptas API nekviečia ir raktų nereikia. Kiekvienam sugeneruotam failui į sprites.json įrašyk model/date (seed, jei yra).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

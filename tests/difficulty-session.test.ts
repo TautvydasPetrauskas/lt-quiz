@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { TOPICS } from '@/content/catalog';
-import { initialSkillState, updateSkill } from '@/engine/difficulty';
+import { initialSkillState, type SkillState, updateSkill } from '@/engine/difficulty';
 import {
   emptyProgress,
   loadProgress,
@@ -12,13 +12,41 @@ import {
 import { nextTask } from '@/engine/session';
 import type { Task } from '@/engine/types';
 
+const answer = (s: SkillState, results: boolean[]) =>
+  results.reduce((acc, ok) => updateSkill(acc, ok), s);
+
 describe('adaptyvus lygis', () => {
-  it('3 teisingi iš eilės → aukštyn', () => {
-    let s = initialSkillState(1);
-    for (let i = 0; i < 3; i++) {
-      s = updateSkill(s, true);
-    }
+  it('greitas startas: naujas įgūdis be klaidų — po 2 teisingų +2 lygiai', () => {
+    const s = answer(initialSkillState(1), [true, true]);
+    expect(s.level).toBe(3);
+    expect(answer(s, [true, true]).level).toBe(5);
+  });
+  it('greitas startas baigiasi po pirmos klaidos — toliau +1', () => {
+    const s = answer(initialSkillState(1), [false, true, true]);
     expect(s.level).toBe(2);
+  });
+  it('greitas startas baigiasi po 6 bandymų — toliau +1', () => {
+    // jau 6 bandymai (net ir be klaidų) — greitas startas nebegalioja, kyla +1
+    const veteran: SkillState = {
+      ...initialSkillState(2),
+      totalAttempts: 6,
+      totalCorrectFirstTry: 6,
+    };
+    expect(answer(veteran, [true, true]).level).toBe(3);
+  });
+  it('2 teisingi iš eilės → aukštyn; vienas — ne', () => {
+    const veteran: SkillState = {
+      ...initialSkillState(2),
+      totalAttempts: 10,
+      totalCorrectFirstTry: 7,
+    };
+    expect(answer(veteran, [true]).level).toBe(2);
+    expect(answer(veteran, [true, true]).level).toBe(3);
+    expect(answer(veteran, [true, false, true]).level).toBe(2);
+  });
+  it('greitas startas neperšoka max lygio', () => {
+    expect(answer(initialSkillState(4), [true, true]).level).toBe(5);
+    expect(answer(initialSkillState(1), [true, true]).level).toBeLessThanOrEqual(5);
   });
   it('2 klaidos iš eilės → žemyn, bet ne žemiau 1', () => {
     let s = initialSkillState(2);

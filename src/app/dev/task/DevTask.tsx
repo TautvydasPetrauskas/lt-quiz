@@ -1,0 +1,99 @@
+'use client';
+
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useState } from 'react';
+
+import { checkAnswer } from '@/engine/check';
+import { GENERATORS, getGenerator } from '@/engine/generators';
+import type { Level } from '@/engine/types';
+import { TaskView } from '@/features/task/TaskView';
+import { audio } from '@/lib/audio';
+
+/**
+ * Renderių peržiūra be sesijos: generatorius + lygis + seed iš URL.
+ * Atsakymai tikrinami tuo pačiu checkAnswer; klaidų skaitiklis — pagalbai patikrinti.
+ */
+export function DevTask() {
+  const q = useSearchParams();
+  const router = useRouter();
+  const g = getGenerator(q.get('g') ?? GENERATORS[0]!.id);
+  const level = Number(q.get('l') ?? 1) as Level;
+  const seed = Number(q.get('s') ?? 1);
+  const task = g.generate(seed, level);
+  const key = `${task.id}:${level}`;
+  const [state, setState] = useState({ key, mistakes: 0, correct: false });
+  const cur = state.key === key ? state : { key, mistakes: 0, correct: false };
+
+  const go = (p: Record<string, string | number>) => {
+    const next = new URLSearchParams({ g: g.id, l: String(level), s: String(seed) });
+    for (const [k, val] of Object.entries(p)) {
+      next.set(k, String(val));
+    }
+    router.replace(`/dev/task?${next}`);
+  };
+  const miss = () => {
+    audio.sfx('wrong');
+    setState({ ...cur, mistakes: cur.mistakes + 1 });
+  };
+
+  return (
+    <main className="flex min-h-full flex-col gap-4 p-4 md:p-6">
+      <nav className="flex flex-wrap items-center gap-2 text-sm">
+        <select
+          value={g.id}
+          onChange={(e) => go({ g: e.target.value })}
+          className="rounded-lg border border-line bg-surface px-2 py-1"
+        >
+          {GENERATORS.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.id}
+            </option>
+          ))}
+        </select>
+        {g.levels.map((l) => (
+          <button
+            key={l}
+            type="button"
+            onClick={() => go({ l })}
+            className={`rounded-lg border border-line px-3 py-1 ${l === level ? 'bg-primary' : 'bg-surface'}`}
+          >
+            L{l}
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => go({ s: seed + 1 })}
+          className="rounded-lg border border-line bg-surface px-3 py-1"
+        >
+          seed {seed} →
+        </button>
+        <span className="text-ink-soft">
+          klaidų: {cur.mistakes} {cur.correct ? '· ✔ teisingai' : ''}
+        </span>
+      </nav>
+      <TaskView
+        key={key}
+        task={task}
+        phase={cur.correct ? 'correct' : 'task'}
+        hint={cur.mistakes >= 2}
+        wrongTick={cur.mistakes}
+        onAnswer={(a) => {
+          const ok = checkAnswer(task, a).correct;
+          if (ok) {
+            audio.sfx('correct');
+            setState({ ...cur, correct: true });
+          } else {
+            miss();
+          }
+
+          return ok;
+        }}
+        onStep={(ok) => {
+          if (!ok) {
+            miss();
+          }
+        }}
+      />
+    </main>
+  );
+}

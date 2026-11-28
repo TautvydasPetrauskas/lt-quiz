@@ -16,31 +16,46 @@ const escapeXml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /**
- * Azure Neural TTS: lt-LT-OnaNeural (mot.) / lt-LT-LeonasNeural (vyr.).
- * SSML leidžia sulėtinti tempą vaikams (rate -10%) ir pakelti toną.
+ * Azure Neural TTS: lt-LT-LeonasNeural (vyr., pasirinktas 2026-11-28) / lt-LT-OnaNeural (mot.).
+ * Tempas −15 % (vaikams), tonas natūralus — founderis palygino 7 variantus, „Leonas lėčiau“ skambėjo geriausiai.
+ * Nemokamas planas (F0) riboja užklausų greitį → 429 kartojamas su pauze.
  */
+const AZURE_RATE = '-15%';
+const AZURE_PITCH = '0%';
+const MAX_RETRIES = 8;
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 export function azure(): TtsProvider {
   const key = req('AZURE_SPEECH_KEY');
   const region = process.env.AZURE_SPEECH_REGION ?? 'westeurope';
-  const voice = process.env.AZURE_VOICE ?? 'lt-LT-OnaNeural';
+  const voice = process.env.AZURE_VOICE ?? 'lt-LT-LeonasNeural';
   return {
     name: `azure:${voice}`,
     async synthesize(text) {
-      const ssml = `<speak version="1.0" xml:lang="lt-LT"><voice name="${voice}"><prosody rate="-10%" pitch="+5%">${escapeXml(text)}</prosody></voice></speak>`;
-      const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
-        method: 'POST',
-        headers: {
-          'Ocp-Apim-Subscription-Key': key,
-          'Content-Type': 'application/ssml+xml',
-          'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
-          'User-Agent': 'uzduoteles-audio-gen',
-        },
-        body: ssml,
-      });
-      if (!res.ok) {
-        throw new Error(`Azure TTS ${res.status}: ${await res.text()}`);
+      const ssml = `<speak version="1.0" xml:lang="lt-LT"><voice name="${voice}"><prosody rate="${AZURE_RATE}" pitch="${AZURE_PITCH}">${escapeXml(text)}</prosody></voice></speak>`;
+      for (let attempt = 0; ; attempt++) {
+        const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+          method: 'POST',
+          headers: {
+            'Ocp-Apim-Subscription-Key': key,
+            'Content-Type': 'application/ssml+xml',
+            'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+            'User-Agent': 'uzduoteles-audio-gen',
+          },
+          body: ssml,
+        });
+        if ((res.status === 429 || res.status >= 500) && attempt < MAX_RETRIES) {
+          const after = Number(res.headers.get('retry-after'));
+          const waitMs = Number.isFinite(after) && after > 0 ? after * 1000 : 5000 * (attempt + 1);
+          console.log(`  Azure ${res.status} — laukiu ${Math.round(waitMs / 1000)} s`);
+          await sleep(waitMs);
+          continue;
+        }
+        if (!res.ok) {
+          throw new Error(`Azure TTS ${res.status}: ${await res.text()}`);
+        }
+        return new Uint8Array(await res.arrayBuffer());
       }
-      return new Uint8Array(await res.arrayBuffer());
     },
   };
 }

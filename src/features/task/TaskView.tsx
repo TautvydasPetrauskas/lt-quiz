@@ -1,0 +1,40 @@
+'use client';
+
+import { ChoiceTask } from './interactions/ChoiceTask';
+import { CompareTask } from './interactions/CompareTask';
+import { DragToSlotTask } from './interactions/DragToSlotTask';
+import { MultiSelectTask } from './interactions/MultiSelectTask';
+import { SortToBinsTask } from './interactions/SortToBinsTask';
+import type { TaskViewProps } from './types';
+
+/**
+ * Parenka renderį pagal task.interaction.kind (+ visual.kind, kai vaizdas pats yra mygtukai).
+ * Tekstas — papildomai prie balso (vaikas girdi užduotį, kids-ux.md 1); founderio sprendimu — gerai įskaitomas.
+ */
+export function TaskView(props: TaskViewProps) {
+  const { task } = props;
+  const ia = task.interaction;
+  const v = task.visual;
+
+  return (
+    <div className="flex flex-1 flex-col items-stretch gap-6 md:gap-8">
+      <p className="text-center text-xl font-bold text-ink-soft md:text-3xl">{task.prompt.text}</p>
+      {ia.kind === 'choice' && v.kind === 'compare' ? (
+        <CompareTask {...props} v={v} />
+      ) : ia.kind === 'choice' ? (
+        <ChoiceTask {...props} ia={ia} />
+      ) : ia.kind === 'dragToSlot' ? (
+        <DragToSlotTask {...props} ia={ia} />
+      ) : v.kind !== 'scatter' ? (
+        <Unsupported />
+      ) : ia.kind === 'multiSelect' ? (
+        <MultiSelectTask {...props} v={v} />
+      ) : (
+        <SortToBinsTask {...props} v={v} ia={ia} />
+      )}
+    </div>
+  );
+}
+
+/** multiSelect / sortToBins be scatter vaizdo — generatoriaus klaida (dev'ui matosi iškart). */
+const Unsupported = () => <p className="text-center text-ink-soft">Ši užduotis dar nepalaikoma.</p>;

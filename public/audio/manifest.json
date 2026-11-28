@@ -1,0 +1,5408 @@
+{
+  "lt-brptyt": {
+    "text": "Aštuoni atimti aštuoni – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:36.467Z",
+    "trimmed": true
+  },
+  "lt-1w748c": {
+    "text": "Aštuoni atimti du – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:36.979Z",
+    "trimmed": true
+  },
+  "lt-1g8lyev": {
+    "text": "Aštuoni atimti keturi – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:37.644Z",
+    "trimmed": true
+  },
+  "lt-1qa6iet": {
+    "text": "Aštuoni atimti nulis – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:38.164Z",
+    "trimmed": true
+  },
+  "lt-1hxl6ci": {
+    "text": "Aštuoni atimti penki – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:38.707Z",
+    "trimmed": true
+  },
+  "lt-8qrtjf": {
+    "text": "Aštuoni atimti septyni – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:39.314Z",
+    "trimmed": true
+  },
+  "lt-2lhvy6": {
+    "text": "Aštuoni atimti trys – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:39.918Z",
+    "trimmed": true
+  },
+  "lt-1lwab2l": {
+    "text": "Aštuoni atimti vienas – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:40.384Z",
+    "trimmed": true
+  },
+  "lt-y4t5ey": {
+    "text": "Aštuoni atimti šeši – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:40.846Z",
+    "trimmed": true
+  },
+  "lt-z1e8to": {
+    "text": "Aštuoni balionai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:41.352Z",
+    "trimmed": true
+  },
+  "lt-1hy4uin": {
+    "text": "Aštuoni bananai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:41.770Z",
+    "trimmed": true
+  },
+  "lt-onaeyv": {
+    "text": "Aštuoni grybai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:42.232Z",
+    "trimmed": true
+  },
+  "lt-12f4ukz": {
+    "text": "Aštuoni ir aštuoni – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:42.719Z",
+    "trimmed": true
+  },
+  "lt-1n2ad91": {
+    "text": "Aštuoni ir devyni – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:43.185Z",
+    "trimmed": true
+  },
+  "lt-yn3jf": {
+    "text": "Aštuoni ir dešimt – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:43.680Z",
+    "trimmed": true
+  },
+  "lt-qm1gbp": {
+    "text": "Aštuoni ir du – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:44.224Z",
+    "trimmed": true
+  },
+  "lt-1ian0ap": {
+    "text": "Aštuoni ir dvylika – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:44.758Z",
+    "trimmed": true
+  },
+  "lt-ppe6u2": {
+    "text": "Aštuoni ir keturi – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:45.211Z",
+    "trimmed": true
+  },
+  "lt-109f8v4": {
+    "text": "Aštuoni ir nulis – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:45.719Z",
+    "trimmed": true
+  },
+  "lt-wc2pmf": {
+    "text": "Aštuoni ir penki – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:46.168Z",
+    "trimmed": true
+  },
+  "lt-1go00h3": {
+    "text": "Aštuoni ir septyni – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:46.625Z",
+    "trimmed": true
+  },
+  "lt-ip9bwv": {
+    "text": "Aštuoni ir trys – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:47.089Z",
+    "trimmed": true
+  },
+  "lt-o116wp": {
+    "text": "Aštuoni ir vienas – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:47.584Z",
+    "trimmed": true
+  },
+  "lt-rfvv6g": {
+    "text": "Aštuoni ir vienuolika – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:48.037Z",
+    "trimmed": true
+  },
+  "lt-gfn9hi": {
+    "text": "Aštuoni ir šeši – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:48.522Z",
+    "trimmed": true
+  },
+  "lt-h43fb1": {
+    "text": "Aštuoni kamuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:48.896Z",
+    "trimmed": true
+  },
+  "lt-ori9aw": {
+    "text": "Aštuoni katinai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:49.294Z",
+    "trimmed": true
+  },
+  "lt-m0je3y": {
+    "text": "Aštuoni lapai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:49.700Z",
+    "trimmed": true
+  },
+  "lt-xf4c3f": {
+    "text": "Aštuoni obuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:50.174Z",
+    "trimmed": true
+  },
+  "lt-cc0a23": {
+    "text": "Aštuoni šunys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:50.657Z",
+    "trimmed": true
+  },
+  "lt-ejjy5n": {
+    "text": "Aštuoniolika ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:51.091Z",
+    "trimmed": true
+  },
+  "lt-1cou76y": {
+    "text": "Aštuoniolika atimti aštuoni – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:51.586Z",
+    "trimmed": true
+  },
+  "lt-1qbd8kz": {
+    "text": "Aštuoniolika atimti aštuoniolika – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:52.154Z",
+    "trimmed": true
+  },
+  "lt-1r2agxn": {
+    "text": "Aštuoniolika atimti devyni – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:52.716Z",
+    "trimmed": true
+  },
+  "lt-cz2dlu": {
+    "text": "Aštuoniolika atimti dešimt – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:53.185Z",
+    "trimmed": true
+  },
+  "lt-1bwnebs": {
+    "text": "Aštuoniolika atimti du – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:53.648Z",
+    "trimmed": true
+  },
+  "lt-15kr5tb": {
+    "text": "Aštuoniolika atimti dvylika – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:54.095Z",
+    "trimmed": true
+  },
+  "lt-abudk5": {
+    "text": "Aštuoniolika atimti keturi – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:54.591Z",
+    "trimmed": true
+  },
+  "lt-1gh40dn": {
+    "text": "Aštuoniolika atimti keturiolika – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:55.101Z",
+    "trimmed": true
+  },
+  "lt-1wd8snj": {
+    "text": "Aštuoniolika atimti nulis – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:55.581Z",
+    "trimmed": true
+  },
+  "lt-dihxo8": {
+    "text": "Aštuoniolika atimti penki – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:56.074Z",
+    "trimmed": true
+  },
+  "lt-1e8d2gk": {
+    "text": "Aštuoniolika atimti penkiolika – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:56.530Z",
+    "trimmed": true
+  },
+  "lt-k5u1s8": {
+    "text": "Aštuoniolika atimti septyni – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:56.993Z",
+    "trimmed": true
+  },
+  "lt-to8fdf": {
+    "text": "Aštuoniolika atimti septyniolika – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:57.465Z",
+    "trimmed": true
+  },
+  "lt-1ncil0g": {
+    "text": "Aštuoniolika atimti trylika – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:57.937Z",
+    "trimmed": true
+  },
+  "lt-s1ozxe": {
+    "text": "Aštuoniolika atimti trys – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:58.429Z",
+    "trimmed": true
+  },
+  "lt-1nj7laf": {
+    "text": "Aštuoniolika atimti vienas – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:58.983Z",
+    "trimmed": true
+  },
+  "lt-17jqo12": {
+    "text": "Aštuoniolika atimti vienuolika – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:59.493Z",
+    "trimmed": true
+  },
+  "lt-1a0bmgp": {
+    "text": "Aštuoniolika atimti šeši – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:10:59.961Z",
+    "trimmed": true
+  },
+  "lt-10em6zu": {
+    "text": "Aštuoniolika atimti šešiolika – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:00.400Z",
+    "trimmed": true
+  },
+  "lt-42r0kx": {
+    "text": "Aštuoniolika balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:00.795Z",
+    "trimmed": true
+  },
+  "lt-4ct478": {
+    "text": "Aštuoniolika bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:01.298Z",
+    "trimmed": true
+  },
+  "lt-2suwy5": {
+    "text": "Aštuoniolika boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:01.741Z",
+    "trimmed": true
+  },
+  "lt-1l8ssz8": {
+    "text": "Aštuoniolika braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:02.285Z",
+    "trimmed": true
+  },
+  "lt-o0l32g": {
+    "text": "Aštuoniolika grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:02.690Z",
+    "trimmed": true
+  },
+  "lt-12uk46h": {
+    "text": "Aštuoniolika gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:03.174Z",
+    "trimmed": true
+  },
+  "lt-1qj79i": {
+    "text": "Aštuoniolika ir du – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:03.634Z",
+    "trimmed": true
+  },
+  "lt-ulvrco": {
+    "text": "Aštuoniolika ir nulis – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:04.224Z",
+    "trimmed": true
+  },
+  "lt-1algkwb": {
+    "text": "Aštuoniolika ir vienas – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:04.679Z",
+    "trimmed": true
+  },
+  "lt-1g8lko6": {
+    "text": "Aštuoniolika kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:05.090Z",
+    "trimmed": true
+  },
+  "lt-1kg3rml": {
+    "text": "Aštuoniolika katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:05.538Z",
+    "trimmed": true
+  },
+  "lt-1sny0q": {
+    "text": "Aštuoniolika kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:05.962Z",
+    "trimmed": true
+  },
+  "lt-ffzhff": {
+    "text": "Aštuoniolika lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:06.404Z",
+    "trimmed": true
+  },
+  "lt-qo2cem": {
+    "text": "Aštuoniolika mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:06.928Z",
+    "trimmed": true
+  },
+  "lt-wvdih8": {
+    "text": "Aštuoniolika obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:07.316Z",
+    "trimmed": true
+  },
+  "lt-1x1xmfe": {
+    "text": "Aštuoniolika šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:07.784Z",
+    "trimmed": true
+  },
+  "lt-14z8rnw": {
+    "text": "Aštuoniolika žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:08.247Z",
+    "trimmed": true
+  },
+  "lt-1ajllgc": {
+    "text": "Aštuoniolika žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:08.663Z",
+    "trimmed": true
+  },
+  "lt-3q9ke2": {
+    "text": "Aštuonios antys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:09.047Z",
+    "trimmed": true
+  },
+  "lt-1q7wymv": {
+    "text": "Aštuonios boružės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:09.467Z",
+    "trimmed": true
+  },
+  "lt-w40r82": {
+    "text": "Aštuonios braškės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:09.869Z",
+    "trimmed": true
+  },
+  "lt-13yyxou": {
+    "text": "Aštuonios gėlytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:10.253Z",
+    "trimmed": true
+  },
+  "lt-12k8gj0": {
+    "text": "Aštuonios kriaušės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:10.640Z",
+    "trimmed": true
+  },
+  "lt-1m54owo": {
+    "text": "Aštuonios mašinėlės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:11.075Z",
+    "trimmed": true
+  },
+  "lt-x3pqon": {
+    "text": "Aštuonios žuvytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:11.593Z",
+    "trimmed": true
+  },
+  "lt-ll0k87": {
+    "text": "Aštuonios žvaigždutės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:12.135Z",
+    "trimmed": true
+  },
+  "lt-cjmepz": {
+    "text": "Beveik! Pažiūrėk dar kartą.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:12.563Z",
+    "trimmed": true
+  },
+  "lt-1i8y9so": {
+    "text": "Devyni atimti aštuoni – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:13.021Z",
+    "trimmed": true
+  },
+  "lt-jmp4wj": {
+    "text": "Devyni atimti devyni – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:13.489Z",
+    "trimmed": true
+  },
+  "lt-8jeq9k": {
+    "text": "Devyni atimti du – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:13.962Z",
+    "trimmed": true
+  },
+  "lt-1ignpd4": {
+    "text": "Devyni atimti keturi – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:14.453Z",
+    "trimmed": true
+  },
+  "lt-1q8texj": {
+    "text": "Devyni atimti nulis – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:14.924Z",
+    "trimmed": true
+  },
+  "lt-e2ka7g": {
+    "text": "Devyni atimti penki – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:15.315Z",
+    "trimmed": true
+  },
+  "lt-1urdmn6": {
+    "text": "Devyni atimti septyni – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:15.724Z",
+    "trimmed": true
+  },
+  "lt-1vc8zwn": {
+    "text": "Devyni atimti trys – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:16.109Z",
+    "trimmed": true
+  },
+  "lt-1wgbrj4": {
+    "text": "Devyni atimti vienas – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:16.589Z",
+    "trimmed": true
+  },
+  "lt-3i6k2r": {
+    "text": "Devyni atimti šeši – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:17.016Z",
+    "trimmed": true
+  },
+  "lt-18svkg2": {
+    "text": "Devyni balionai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:17.436Z",
+    "trimmed": true
+  },
+  "lt-9zyi6p": {
+    "text": "Devyni bananai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:17.901Z",
+    "trimmed": true
+  },
+  "lt-hbrrtp": {
+    "text": "Devyni grybai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:18.371Z",
+    "trimmed": true
+  },
+  "lt-tvpzet": {
+    "text": "Devyni ir aštuoni – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:18.857Z",
+    "trimmed": true
+  },
+  "lt-1m1qzu": {
+    "text": "Devyni ir devyni – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:19.376Z",
+    "trimmed": true
+  },
+  "lt-1vf26r1": {
+    "text": "Devyni ir dešimt – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:19.917Z",
+    "trimmed": true
+  },
+  "lt-92qhh4": {
+    "text": "Devyni ir du – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:20.380Z",
+    "trimmed": true
+  },
+  "lt-imct34": {
+    "text": "Devyni ir keturi – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:20.842Z",
+    "trimmed": true
+  },
+  "lt-16gejug": {
+    "text": "Devyni ir nulis – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:21.393Z",
+    "trimmed": true
+  },
+  "lt-vvzu1j": {
+    "text": "Devyni ir penki – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:21.875Z",
+    "trimmed": true
+  },
+  "lt-1uhy29m": {
+    "text": "Devyni ir septyni – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:22.375Z",
+    "trimmed": true
+  },
+  "lt-383fwg": {
+    "text": "Devyni ir trys – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:22.814Z",
+    "trimmed": true
+  },
+  "lt-ins91y": {
+    "text": "Devyni ir vienas – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:23.259Z",
+    "trimmed": true
+  },
+  "lt-mmopik": {
+    "text": "Devyni ir vienuolika – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:23.726Z",
+    "trimmed": true
+  },
+  "lt-49rjvt": {
+    "text": "Devyni ir šeši – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:24.223Z",
+    "trimmed": true
+  },
+  "lt-gcjbpv": {
+    "text": "Devyni kamuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:24.609Z",
+    "trimmed": true
+  },
+  "lt-18tvlp2": {
+    "text": "Devyni katinai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:25.021Z",
+    "trimmed": true
+  },
+  "lt-1j09dy4": {
+    "text": "Devyni lapai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:25.405Z",
+    "trimmed": true
+  },
+  "lt-rqkqpl": {
+    "text": "Devyni obuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:25.882Z",
+    "trimmed": true
+  },
+  "lt-14q6apd": {
+    "text": "Devyni šunys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:26.347Z",
+    "trimmed": true
+  },
+  "lt-186cccd": {
+    "text": "Devyniolika ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:26.768Z",
+    "trimmed": true
+  },
+  "lt-15hll7j": {
+    "text": "Devyniolika atimti aštuoni – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:27.400Z",
+    "trimmed": true
+  },
+  "lt-lz99da": {
+    "text": "Devyniolika atimti aštuoniolika – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:27.906Z",
+    "trimmed": true
+  },
+  "lt-j4ning": {
+    "text": "Devyniolika atimti devyni – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:28.409Z",
+    "trimmed": true
+  },
+  "lt-d42qf1": {
+    "text": "Devyniolika atimti devyniolika – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:28.927Z",
+    "trimmed": true
+  },
+  "lt-h3w4ci": {
+    "text": "Devyniolika atimti dešimt – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:29.375Z",
+    "trimmed": true
+  },
+  "lt-1ahlytw": {
+    "text": "Devyniolika atimti du – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:29.873Z",
+    "trimmed": true
+  },
+  "lt-hy8trh": {
+    "text": "Devyniolika atimti dvylika – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:30.373Z",
+    "trimmed": true
+  },
+  "lt-1ds9t6s": {
+    "text": "Devyniolika atimti keturi – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:30.934Z",
+    "trimmed": true
+  },
+  "lt-pl9i98": {
+    "text": "Devyniolika atimti keturiolika – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:31.426Z",
+    "trimmed": true
+  },
+  "lt-y1vnwl": {
+    "text": "Devyniolika atimti nulis – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:31.936Z",
+    "trimmed": true
+  },
+  "lt-1cs8k40": {
+    "text": "Devyniolika atimti penki – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:32.497Z",
+    "trimmed": true
+  },
+  "lt-1az61v2": {
+    "text": "Devyniolika atimti penkiolika – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:33.019Z",
+    "trimmed": true
+  },
+  "lt-1pxhk7d": {
+    "text": "Devyniolika atimti septyni – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:33.493Z",
+    "trimmed": true
+  },
+  "lt-yvqvu": {
+    "text": "Devyniolika atimti septyniolika – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:33.976Z",
+    "trimmed": true
+  },
+  "lt-sd90wd": {
+    "text": "Devyniolika atimti trylika – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:34.522Z",
+    "trimmed": true
+  },
+  "lt-248tx5": {
+    "text": "Devyniolika atimti trys – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:35.024Z",
+    "trimmed": true
+  },
+  "lt-bi3ohs": {
+    "text": "Devyniolika atimti vienas – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:35.473Z",
+    "trimmed": true
+  },
+  "lt-v7qz3b": {
+    "text": "Devyniolika atimti vienuolika – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:35.974Z",
+    "trimmed": true
+  },
+  "lt-1n5994v": {
+    "text": "Devyniolika atimti šeši – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:36.416Z",
+    "trimmed": true
+  },
+  "lt-9depoz": {
+    "text": "Devyniolika atimti šešiolika – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:36.999Z",
+    "trimmed": true
+  },
+  "lt-2efraj": {
+    "text": "Devyniolika balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:37.423Z",
+    "trimmed": true
+  },
+  "lt-159thfe": {
+    "text": "Devyniolika bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:37.878Z",
+    "trimmed": true
+  },
+  "lt-1j7n7yj": {
+    "text": "Devyniolika boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:38.340Z",
+    "trimmed": true
+  },
+  "lt-41y3dq": {
+    "text": "Devyniolika braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:38.743Z",
+    "trimmed": true
+  },
+  "lt-q8ekv6": {
+    "text": "Devyniolika grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:39.205Z",
+    "trimmed": true
+  },
+  "lt-1bt71tj": {
+    "text": "Devyniolika gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:39.678Z",
+    "trimmed": true
+  },
+  "lt-1qm67aw": {
+    "text": "Devyniolika ir nulis – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:40.180Z",
+    "trimmed": true
+  },
+  "lt-1tpjeab": {
+    "text": "Devyniolika ir vienas – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:40.742Z",
+    "trimmed": true
+  },
+  "lt-gsx9e0": {
+    "text": "Devyniolika kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:41.196Z",
+    "trimmed": true
+  },
+  "lt-317pn3": {
+    "text": "Devyniolika katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:41.594Z",
+    "trimmed": true
+  },
+  "lt-5f46m4": {
+    "text": "Devyniolika kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:42.207Z",
+    "trimmed": true
+  },
+  "lt-184csd1": {
+    "text": "Devyniolika lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:42.672Z",
+    "trimmed": true
+  },
+  "lt-43udyc": {
+    "text": "Devyniolika mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:43.299Z",
+    "trimmed": true
+  },
+  "lt-107a8j2": {
+    "text": "Devyniolika obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:43.799Z",
+    "trimmed": true
+  },
+  "lt-nmq9aw": {
+    "text": "Devyniolika šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:44.357Z",
+    "trimmed": true
+  },
+  "lt-1ekg0uy": {
+    "text": "Devyniolika žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:44.859Z",
+    "trimmed": true
+  },
+  "lt-1afen4a": {
+    "text": "Devyniolika žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:45.319Z",
+    "trimmed": true
+  },
+  "lt-s91y0": {
+    "text": "Devynios antys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:45.714Z",
+    "trimmed": true
+  },
+  "lt-1exu3cl": {
+    "text": "Devynios boružės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:46.209Z",
+    "trimmed": true
+  },
+  "lt-eqkw8c": {
+    "text": "Devynios braškės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:46.773Z",
+    "trimmed": true
+  },
+  "lt-8q3sfo": {
+    "text": "Devynios gėlytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:47.243Z",
+    "trimmed": true
+  },
+  "lt-74n5tq": {
+    "text": "Devynios kriaušės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:47.678Z",
+    "trimmed": true
+  },
+  "lt-1tuwdqu": {
+    "text": "Devynios mašinėlės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:48.219Z",
+    "trimmed": true
+  },
+  "lt-1ty54st": {
+    "text": "Devynios žuvytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:48.707Z",
+    "trimmed": true
+  },
+  "lt-14xtzp1": {
+    "text": "Devynios žvaigždutės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:49.195Z",
+    "trimmed": true
+  },
+  "lt-1f5fvqm": {
+    "text": "Dešimt ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:49.596Z",
+    "trimmed": true
+  },
+  "lt-nhscme": {
+    "text": "Dešimt atimti aštuoni – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:50.076Z",
+    "trimmed": true
+  },
+  "lt-3uytrb": {
+    "text": "Dešimt atimti devyni – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:50.535Z",
+    "trimmed": true
+  },
+  "lt-19oyl0j": {
+    "text": "Dešimt atimti dešimt – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:51.046Z",
+    "trimmed": true
+  },
+  "lt-15sj8em": {
+    "text": "Dešimt atimti du – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:51.529Z",
+    "trimmed": true
+  },
+  "lt-3r7zj0": {
+    "text": "Dešimt atimti keturi – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:52.083Z",
+    "trimmed": true
+  },
+  "lt-t9l7cr": {
+    "text": "Dešimt atimti nulis – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:52.581Z",
+    "trimmed": true
+  },
+  "lt-upp2v8": {
+    "text": "Dešimt atimti penki – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:52.973Z",
+    "trimmed": true
+  },
+  "lt-n8o0hs": {
+    "text": "Dešimt atimti septyni – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:53.482Z",
+    "trimmed": true
+  },
+  "lt-19q9yxa": {
+    "text": "Dešimt atimti trys – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:53.977Z",
+    "trimmed": true
+  },
+  "lt-srslwx": {
+    "text": "Dešimt atimti vienas – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:54.448Z",
+    "trimmed": true
+  },
+  "lt-1woyl5k": {
+    "text": "Dešimt atimti šeši – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:54.888Z",
+    "trimmed": true
+  },
+  "lt-a6mhao": {
+    "text": "Dešimt balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:55.287Z",
+    "trimmed": true
+  },
+  "lt-qd1lg7": {
+    "text": "Dešimt bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:55.789Z",
+    "trimmed": true
+  },
+  "lt-vva0o8": {
+    "text": "Dešimt boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:56.310Z",
+    "trimmed": true
+  },
+  "lt-1nvsnph": {
+    "text": "Dešimt braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:56.733Z",
+    "trimmed": true
+  },
+  "lt-9nz18t": {
+    "text": "Dešimt grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:57.120Z",
+    "trimmed": true
+  },
+  "lt-29fzpg": {
+    "text": "Dešimt gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:57.616Z",
+    "trimmed": true
+  },
+  "lt-1mpb82l": {
+    "text": "Dešimt ir aštuoni – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:58.068Z",
+    "trimmed": true
+  },
+  "lt-ht0795": {
+    "text": "Dešimt ir devyni – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:58.559Z",
+    "trimmed": true
+  },
+  "lt-m5qbzy": {
+    "text": "Dešimt ir dešimt – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:59.083Z",
+    "trimmed": true
+  },
+  "lt-tezvpi": {
+    "text": "Dešimt ir du – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:11:59.620Z",
+    "trimmed": true
+  },
+  "lt-jojsej": {
+    "text": "Dešimt ir keturi – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:00.060Z",
+    "trimmed": true
+  },
+  "lt-4rreew": {
+    "text": "Dešimt ir nulis – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:00.554Z",
+    "trimmed": true
+  },
+  "lt-1j3jact": {
+    "text": "Dešimt ir penki – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:01.110Z",
+    "trimmed": true
+  },
+  "lt-pcogjx": {
+    "text": "Dešimt ir septyni – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:01.571Z",
+    "trimmed": true
+  },
+  "lt-cshwkl": {
+    "text": "Dešimt ir trys – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:02.004Z",
+    "trimmed": true
+  },
+  "lt-1u3fham": {
+    "text": "Dešimt ir vienas – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:02.467Z",
+    "trimmed": true
+  },
+  "lt-1khx1ff": {
+    "text": "Dešimt ir šeši – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:02.966Z",
+    "trimmed": true
+  },
+  "lt-1vh40hl": {
+    "text": "Dešimt kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:03.407Z",
+    "trimmed": true
+  },
+  "lt-i028iq": {
+    "text": "Dešimt katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:03.795Z",
+    "trimmed": true
+  },
+  "lt-tjgx2p": {
+    "text": "Dešimt kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:04.220Z",
+    "trimmed": true
+  },
+  "lt-fydo18": {
+    "text": "Dešimt lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:04.612Z",
+    "trimmed": true
+  },
+  "lt-ajo1br": {
+    "text": "Dešimt mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:05.125Z",
+    "trimmed": true
+  },
+  "lt-1bps5t5": {
+    "text": "Dešimt obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:05.541Z",
+    "trimmed": true
+  },
+  "lt-1hkajoh": {
+    "text": "Dešimt šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:06.063Z",
+    "trimmed": true
+  },
+  "lt-kcyq4t": {
+    "text": "Dešimt žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:06.582Z",
+    "trimmed": true
+  },
+  "lt-wx8xsd": {
+    "text": "Dešimt žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:07.022Z",
+    "trimmed": true
+  },
+  "lt-xlu3x7": {
+    "text": "Du atimti du – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:07.466Z",
+    "trimmed": true
+  },
+  "lt-cygy9j": {
+    "text": "Du atimti nulis – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:07.976Z",
+    "trimmed": true
+  },
+  "lt-bspukh": {
+    "text": "Du atimti vienas – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:08.463Z",
+    "trimmed": true
+  },
+  "lt-jgir2m": {
+    "text": "Du balionai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:08.855Z",
+    "trimmed": true
+  },
+  "lt-1rtiinh": {
+    "text": "Du bananai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:09.242Z",
+    "trimmed": true
+  },
+  "lt-cxcwp": {
+    "text": "Du grybai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:09.667Z",
+    "trimmed": true
+  },
+  "lt-1c4p4u5": {
+    "text": "Du ir aštuoni – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:10.136Z",
+    "trimmed": true
+  },
+  "lt-oi2ntq": {
+    "text": "Du ir aštuoniolika – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:10.608Z",
+    "trimmed": true
+  },
+  "lt-d4cymw": {
+    "text": "Du ir devyni – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:11.058Z",
+    "trimmed": true
+  },
+  "lt-fxjzq2": {
+    "text": "Du ir dešimt – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:11.508Z",
+    "trimmed": true
+  },
+  "lt-18zwucp": {
+    "text": "Du ir du – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:11.937Z",
+    "trimmed": true
+  },
+  "lt-1lgd0ag": {
+    "text": "Du ir dvylika – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:12.398Z",
+    "trimmed": true
+  },
+  "lt-15lyxti": {
+    "text": "Du ir keturi – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:12.904Z",
+    "trimmed": true
+  },
+  "lt-um7sos": {
+    "text": "Du ir keturiolika – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:13.431Z",
+    "trimmed": true
+  },
+  "lt-ieag6g": {
+    "text": "Du ir nulis – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:13.841Z",
+    "trimmed": true
+  },
+  "lt-99mf7t": {
+    "text": "Du ir penki – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:14.247Z",
+    "trimmed": true
+  },
+  "lt-1lk92k3": {
+    "text": "Du ir penkiolika – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:14.707Z",
+    "trimmed": true
+  },
+  "lt-1j4j849": {
+    "text": "Du ir septyni – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:15.183Z",
+    "trimmed": true
+  },
+  "lt-1d4uvjh": {
+    "text": "Du ir septyniolika – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:15.675Z",
+    "trimmed": true
+  },
+  "lt-1qes9v9": {
+    "text": "Du ir trylika – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:16.192Z",
+    "trimmed": true
+  },
+  "lt-1fqxn1z": {
+    "text": "Du ir trys – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:16.628Z",
+    "trimmed": true
+  },
+  "lt-1d7ryxw": {
+    "text": "Du ir vienas – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:17.030Z",
+    "trimmed": true
+  },
+  "lt-9ks2ql": {
+    "text": "Du ir vienuolika – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:17.501Z",
+    "trimmed": true
+  },
+  "lt-1a7nhg5": {
+    "text": "Du ir šeši – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:17.983Z",
+    "trimmed": true
+  },
+  "lt-eahc4h": {
+    "text": "Du ir šešiolika – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:18.537Z",
+    "trimmed": true
+  },
+  "lt-5b2efz": {
+    "text": "Du kamuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:18.937Z",
+    "trimmed": true
+  },
+  "lt-1u4485u": {
+    "text": "Du katinai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:19.346Z",
+    "trimmed": true
+  },
+  "lt-1bui60g": {
+    "text": "Du lapai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:19.759Z",
+    "trimmed": true
+  },
+  "lt-17wqyzh": {
+    "text": "Du obuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:20.171Z",
+    "trimmed": true
+  },
+  "lt-seh3x": {
+    "text": "Du šunys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:20.698Z",
+    "trimmed": true
+  },
+  "lt-fboogm": {
+    "text": "Dvi antys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:21.124Z",
+    "trimmed": true
+  },
+  "lt-10dn5ir": {
+    "text": "Dvi boružės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:21.655Z",
+    "trimmed": true
+  },
+  "lt-dpdmty": {
+    "text": "Dvi braškės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:22.060Z",
+    "trimmed": true
+  },
+  "lt-y57ksi": {
+    "text": "Dvi gėlytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:22.471Z",
+    "trimmed": true
+  },
+  "lt-134soeo": {
+    "text": "Dvi kriaušės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:22.876Z",
+    "trimmed": true
+  },
+  "lt-9a2gmk": {
+    "text": "Dvi mašinėlės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:23.339Z",
+    "trimmed": true
+  },
+  "lt-1nvdvf": {
+    "text": "Dvi žuvytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:23.773Z",
+    "trimmed": true
+  },
+  "lt-1w1w2vn": {
+    "text": "Dvi žvaigždutės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:24.237Z",
+    "trimmed": true
+  },
+  "lt-7z1783": {
+    "text": "Dvidešimt ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:24.714Z",
+    "trimmed": true
+  },
+  "lt-3tm8wo": {
+    "text": "Dvidešimt atimti aštuoni – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:25.208Z",
+    "trimmed": true
+  },
+  "lt-1aslzf3": {
+    "text": "Dvidešimt atimti aštuoniolika – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:25.679Z",
+    "trimmed": true
+  },
+  "lt-e4rtg1": {
+    "text": "Dvidešimt atimti devyni – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:26.149Z",
+    "trimmed": true
+  },
+  "lt-3a9r4w": {
+    "text": "Dvidešimt atimti devyniolika – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:26.627Z",
+    "trimmed": true
+  },
+  "lt-giouhd": {
+    "text": "Dvidešimt atimti dešimt – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:27.072Z",
+    "trimmed": true
+  },
+  "lt-1rdxyn": {
+    "text": "Dvidešimt atimti du – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:27.495Z",
+    "trimmed": true
+  },
+  "lt-1qxe7d": {
+    "text": "Dvidešimt atimti dvidešimt – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:27.922Z",
+    "trimmed": true
+  },
+  "lt-1q94aig": {
+    "text": "Dvidešimt atimti dvylika – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:28.383Z",
+    "trimmed": true
+  },
+  "lt-vujf43": {
+    "text": "Dvidešimt atimti keturi – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:28.855Z",
+    "trimmed": true
+  },
+  "lt-1j7q0y5": {
+    "text": "Dvidešimt atimti keturiolika – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:29.449Z",
+    "trimmed": true
+  },
+  "lt-37eoih": {
+    "text": "Dvidešimt atimti nulis – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:29.887Z",
+    "trimmed": true
+  },
+  "lt-g02j0f": {
+    "text": "Dvidešimt atimti penki – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:30.391Z",
+    "trimmed": true
+  },
+  "lt-1wc4m83": {
+    "text": "Dvidešimt atimti penkiolika – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:30.848Z",
+    "trimmed": true
+  },
+  "lt-17aw8an": {
+    "text": "Dvidešimt atimti septyni – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:31.381Z",
+    "trimmed": true
+  },
+  "lt-1nco9oz": {
+    "text": "Dvidešimt atimti septyniolika – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:31.921Z",
+    "trimmed": true
+  },
+  "lt-2h28qb": {
+    "text": "Dvidešimt atimti trylika – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:32.427Z",
+    "trimmed": true
+  },
+  "lt-19xuzif": {
+    "text": "Dvidešimt atimti trys – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:32.890Z",
+    "trimmed": true
+  },
+  "lt-yaiaqo": {
+    "text": "Dvidešimt atimti vienas – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:33.429Z",
+    "trimmed": true
+  },
+  "lt-16eirmx": {
+    "text": "Dvidešimt atimti vienuolika – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:33.986Z",
+    "trimmed": true
+  },
+  "lt-5rdg7z": {
+    "text": "Dvidešimt atimti šeši – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:34.475Z",
+    "trimmed": true
+  },
+  "lt-3iv9th": {
+    "text": "Dvidešimt atimti šešiolika – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:35.032Z",
+    "trimmed": true
+  },
+  "lt-ys00o9": {
+    "text": "Dvidešimt balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:35.486Z",
+    "trimmed": true
+  },
+  "lt-evk7t8": {
+    "text": "Dvidešimt bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:35.910Z",
+    "trimmed": true
+  },
+  "lt-98clkl": {
+    "text": "Dvidešimt boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:36.320Z",
+    "trimmed": true
+  },
+  "lt-7bvcek": {
+    "text": "Dvidešimt braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:36.806Z",
+    "trimmed": true
+  },
+  "lt-gb6ofk": {
+    "text": "Dvidešimt grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:37.232Z",
+    "trimmed": true
+  },
+  "lt-1xn8481": {
+    "text": "Dvidešimt gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:37.693Z",
+    "trimmed": true
+  },
+  "lt-1w7oowo": {
+    "text": "Dvidešimt ir nulis – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:38.225Z",
+    "trimmed": true
+  },
+  "lt-1psk1z2": {
+    "text": "Dvidešimt kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:38.596Z",
+    "trimmed": true
+  },
+  "lt-1211zqt": {
+    "text": "Dvidešimt katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:38.985Z",
+    "trimmed": true
+  },
+  "lt-g6iur6": {
+    "text": "Dvidešimt kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:39.461Z",
+    "trimmed": true
+  },
+  "lt-1ihrqvn": {
+    "text": "Dvidešimt lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:39.905Z",
+    "trimmed": true
+  },
+  "lt-1ccy0dy": {
+    "text": "Dvidešimt mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:40.398Z",
+    "trimmed": true
+  },
+  "lt-wutxdw": {
+    "text": "Dvidešimt obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:40.917Z",
+    "trimmed": true
+  },
+  "lt-1tkv6s5": {
+    "text": "Dvidešimt viena antis!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:41.385Z",
+    "trimmed": true
+  },
+  "lt-myqszj": {
+    "text": "Dvidešimt viena boružė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:41.845Z",
+    "trimmed": true
+  },
+  "lt-1myprn0": {
+    "text": "Dvidešimt viena braškė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:42.347Z",
+    "trimmed": true
+  },
+  "lt-azo5ns": {
+    "text": "Dvidešimt viena gėlytė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:42.841Z",
+    "trimmed": true
+  },
+  "lt-puywi0": {
+    "text": "Dvidešimt viena kriaušė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:43.267Z",
+    "trimmed": true
+  },
+  "lt-udnrrq": {
+    "text": "Dvidešimt viena mašinėlė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:43.734Z",
+    "trimmed": true
+  },
+  "lt-1i14a9n": {
+    "text": "Dvidešimt viena žuvytė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:44.161Z",
+    "trimmed": true
+  },
+  "lt-10ti8gj": {
+    "text": "Dvidešimt viena žvaigždutė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:44.622Z",
+    "trimmed": true
+  },
+  "lt-z7wozy": {
+    "text": "Dvidešimt vienas balionas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:45.089Z",
+    "trimmed": true
+  },
+  "lt-1tkuwrp": {
+    "text": "Dvidešimt vienas bananas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:45.565Z",
+    "trimmed": true
+  },
+  "lt-1ek243x": {
+    "text": "Dvidešimt vienas grybas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:46.039Z",
+    "trimmed": true
+  },
+  "lt-u7wxf0": {
+    "text": "Dvidešimt vienas kamuolys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:46.473Z",
+    "trimmed": true
+  },
+  "lt-etk5oa": {
+    "text": "Dvidešimt vienas katinas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:46.905Z",
+    "trimmed": true
+  },
+  "lt-hep998": {
+    "text": "Dvidešimt vienas lapas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:47.335Z",
+    "trimmed": true
+  },
+  "lt-12i4l4a": {
+    "text": "Dvidešimt vienas obuolys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:47.719Z",
+    "trimmed": true
+  },
+  "lt-1q1uqde": {
+    "text": "Dvidešimt vienas šuo!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:48.215Z",
+    "trimmed": true
+  },
+  "lt-1dz7leq": {
+    "text": "Dvidešimt šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:48.617Z",
+    "trimmed": true
+  },
+  "lt-1eqpuo4": {
+    "text": "Dvidešimt žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:49.038Z",
+    "trimmed": true
+  },
+  "lt-10k5xus": {
+    "text": "Dvidešimt žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:49.554Z",
+    "trimmed": true
+  },
+  "lt-1lhprc2": {
+    "text": "Dvylika ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:49.977Z",
+    "trimmed": true
+  },
+  "lt-11xcql9": {
+    "text": "Dvylika atimti aštuoni – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:50.457Z",
+    "trimmed": true
+  },
+  "lt-xkotmb": {
+    "text": "Dvylika atimti devyni – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:50.912Z",
+    "trimmed": true
+  },
+  "lt-944z5f": {
+    "text": "Dvylika atimti dešimt – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:51.395Z",
+    "trimmed": true
+  },
+  "lt-136a3eh": {
+    "text": "Dvylika atimti du – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:51.898Z",
+    "trimmed": true
+  },
+  "lt-18x5ddf": {
+    "text": "Dvylika atimti dvylika – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:52.428Z",
+    "trimmed": true
+  },
+  "lt-1uql6tx": {
+    "text": "Dvylika atimti keturi – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:52.913Z",
+    "trimmed": true
+  },
+  "lt-1gtjnwf": {
+    "text": "Dvylika atimti nulis – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:53.371Z",
+    "trimmed": true
+  },
+  "lt-cl734r": {
+    "text": "Dvylika atimti penki – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:53.787Z",
+    "trimmed": true
+  },
+  "lt-9c5f7f": {
+    "text": "Dvylika atimti septyni – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:54.251Z",
+    "trimmed": true
+  },
+  "lt-6zprd9": {
+    "text": "Dvylika atimti trys – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:54.901Z",
+    "trimmed": true
+  },
+  "lt-t1yhsz": {
+    "text": "Dvylika atimti vienas – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:55.374Z",
+    "trimmed": true
+  },
+  "lt-8dxlx5": {
+    "text": "Dvylika atimti vienuolika – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:55.901Z",
+    "trimmed": true
+  },
+  "lt-1opsoiy": {
+    "text": "Dvylika atimti šeši – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:56.409Z",
+    "trimmed": true
+  },
+  "lt-bdi3d8": {
+    "text": "Dvylika balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:56.849Z",
+    "trimmed": true
+  },
+  "lt-kzg637": {
+    "text": "Dvylika bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:57.242Z",
+    "trimmed": true
+  },
+  "lt-neaxn8": {
+    "text": "Dvylika boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:57.673Z",
+    "trimmed": true
+  },
+  "lt-11v15h5": {
+    "text": "Dvylika braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:58.106Z",
+    "trimmed": true
+  },
+  "lt-fitphl": {
+    "text": "Dvylika grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:58.587Z",
+    "trimmed": true
+  },
+  "lt-1tnsriw": {
+    "text": "Dvylika gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:59.042Z",
+    "trimmed": true
+  },
+  "lt-k6d5z7": {
+    "text": "Dvylika ir aštuoni – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:59.522Z",
+    "trimmed": true
+  },
+  "lt-1u3tcyo": {
+    "text": "Dvylika ir du – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:12:59.981Z",
+    "trimmed": true
+  },
+  "lt-1gfljod": {
+    "text": "Dvylika ir keturi – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:00.491Z",
+    "trimmed": true
+  },
+  "lt-biirry": {
+    "text": "Dvylika ir nulis – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:00.977Z",
+    "trimmed": true
+  },
+  "lt-93bf3o": {
+    "text": "Dvylika ir penki – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:01.520Z",
+    "trimmed": true
+  },
+  "lt-dvx5ti": {
+    "text": "Dvylika ir septyni – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:01.991Z",
+    "trimmed": true
+  },
+  "lt-1kudh2o": {
+    "text": "Dvylika ir trys – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:02.495Z",
+    "trimmed": true
+  },
+  "lt-vzkd9": {
+    "text": "Dvylika ir vienas – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:02.982Z",
+    "trimmed": true
+  },
+  "lt-yvyt2": {
+    "text": "Dvylika ir šeši – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:03.468Z",
+    "trimmed": true
+  },
+  "lt-r5ahad": {
+    "text": "Dvylika kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:03.847Z",
+    "trimmed": true
+  },
+  "lt-k4juq6": {
+    "text": "Dvylika katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:04.255Z",
+    "trimmed": true
+  },
+  "lt-m7uw8l": {
+    "text": "Dvylika kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:04.654Z",
+    "trimmed": true
+  },
+  "lt-1h6z5cg": {
+    "text": "Dvylika lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:05.143Z",
+    "trimmed": true
+  },
+  "lt-19th3m3": {
+    "text": "Dvylika mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:05.564Z",
+    "trimmed": true
+  },
+  "lt-15m5thp": {
+    "text": "Dvylika obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:06.118Z",
+    "trimmed": true
+  },
+  "lt-841d31": {
+    "text": "Dvylika šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:06.575Z",
+    "trimmed": true
+  },
+  "lt-1pns8cx": {
+    "text": "Dvylika žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:07.015Z",
+    "trimmed": true
+  },
+  "lt-1qfz79l": {
+    "text": "Dvylika žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:07.464Z",
+    "trimmed": true
+  },
+  "lt-146qlsq": {
+    "text": "Formos ir dėsningumai.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:07.926Z",
+    "trimmed": true
+  },
+  "lt-1q4k47v": {
+    "text": "Geltona.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:08.336Z",
+    "trimmed": true
+  },
+  "lt-vv51g0": {
+    "text": "Hmm, ne visai. Bandyk dar.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:08.803Z",
+    "trimmed": true
+  },
+  "lt-2f6hrx": {
+    "text": "Kas bus toliau?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:09.187Z",
+    "trimmed": true
+  },
+  "lt-pt44sm": {
+    "text": "Keturi atimti du – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:09.657Z",
+    "trimmed": true
+  },
+  "lt-eew6v": {
+    "text": "Keturi atimti keturi – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:10.125Z",
+    "trimmed": true
+  },
+  "lt-1gs4de3": {
+    "text": "Keturi atimti nulis – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:10.583Z",
+    "trimmed": true
+  },
+  "lt-dvshng": {
+    "text": "Keturi atimti trys – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:11.052Z",
+    "trimmed": true
+  },
+  "lt-1ou1998": {
+    "text": "Keturi atimti vienas – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:11.519Z",
+    "trimmed": true
+  },
+  "lt-123hxar": {
+    "text": "Keturi balionai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:11.927Z",
+    "trimmed": true
+  },
+  "lt-1h3dgaq": {
+    "text": "Keturi bananai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:12.361Z",
+    "trimmed": true
+  },
+  "lt-16kjl1w": {
+    "text": "Keturi grybai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:12.839Z",
+    "trimmed": true
+  },
+  "lt-1s56pts": {
+    "text": "Keturi ir aštuoni – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:13.273Z",
+    "trimmed": true
+  },
+  "lt-pujn6g": {
+    "text": "Keturi ir devyni – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:13.787Z",
+    "trimmed": true
+  },
+  "lt-1bq3d3n": {
+    "text": "Keturi ir dešimt – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:14.283Z",
+    "trimmed": true
+  },
+  "lt-tlzry6": {
+    "text": "Keturi ir du – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:14.748Z",
+    "trimmed": true
+  },
+  "lt-8ewp3r": {
+    "text": "Keturi ir dvylika – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:15.188Z",
+    "trimmed": true
+  },
+  "lt-2pz4bg": {
+    "text": "Keturi ir keturi – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:15.662Z",
+    "trimmed": true
+  },
+  "lt-1v6bgak": {
+    "text": "Keturi ir keturiolika – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:16.195Z",
+    "trimmed": true
+  },
+  "lt-1a2f22o": {
+    "text": "Keturi ir nulis – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:16.639Z",
+    "trimmed": true
+  },
+  "lt-z9p8bf": {
+    "text": "Keturi ir penki – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:17.037Z",
+    "trimmed": true
+  },
+  "lt-1wcyp3b": {
+    "text": "Keturi ir penkiolika – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:17.534Z",
+    "trimmed": true
+  },
+  "lt-4rlt1k": {
+    "text": "Keturi ir septyni – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:17.954Z",
+    "trimmed": true
+  },
+  "lt-74v1aj": {
+    "text": "Keturi ir trylika – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:18.450Z",
+    "trimmed": true
+  },
+  "lt-10vb5on": {
+    "text": "Keturi ir trys – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:18.837Z",
+    "trimmed": true
+  },
+  "lt-uel49o": {
+    "text": "Keturi ir vienas – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:19.281Z",
+    "trimmed": true
+  },
+  "lt-f016zx": {
+    "text": "Keturi ir vienuolika – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:19.799Z",
+    "trimmed": true
+  },
+  "lt-1a3qg71": {
+    "text": "Keturi ir šeši – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:20.261Z",
+    "trimmed": true
+  },
+  "lt-1etlqe6": {
+    "text": "Keturi ir šešiolika – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:20.701Z",
+    "trimmed": true
+  },
+  "lt-u33t7s": {
+    "text": "Keturi kamuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:21.106Z",
+    "trimmed": true
+  },
+  "lt-tc23rx": {
+    "text": "Keturi katinai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:21.498Z",
+    "trimmed": true
+  },
+  "lt-1p3qfbb": {
+    "text": "Keturi lapai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:21.932Z",
+    "trimmed": true
+  },
+  "lt-73zx80": {
+    "text": "Keturi obuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:22.327Z",
+    "trimmed": true
+  },
+  "lt-b728uy": {
+    "text": "Keturi šunys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:22.700Z",
+    "trimmed": true
+  },
+  "lt-rxbh8": {
+    "text": "Keturiolika ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:23.112Z",
+    "trimmed": true
+  },
+  "lt-p2cc15": {
+    "text": "Keturiolika atimti aštuoni – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:23.545Z",
+    "trimmed": true
+  },
+  "lt-145k4ho": {
+    "text": "Keturiolika atimti devyni – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:23.992Z",
+    "trimmed": true
+  },
+  "lt-6bmdgm": {
+    "text": "Keturiolika atimti dešimt – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:24.533Z",
+    "trimmed": true
+  },
+  "lt-1mordvr": {
+    "text": "Keturiolika atimti du – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:24.977Z",
+    "trimmed": true
+  },
+  "lt-w5so15": {
+    "text": "Keturiolika atimti dvylika – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:25.439Z",
+    "trimmed": true
+  },
+  "lt-1b02tpu": {
+    "text": "Keturiolika atimti keturi – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:25.885Z",
+    "trimmed": true
+  },
+  "lt-j6hjxn": {
+    "text": "Keturiolika atimti keturiolika – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:26.362Z",
+    "trimmed": true
+  },
+  "lt-5rv92b": {
+    "text": "Keturiolika atimti nulis – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:26.807Z",
+    "trimmed": true
+  },
+  "lt-1rftvcs": {
+    "text": "Keturiolika atimti penki – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:27.281Z",
+    "trimmed": true
+  },
+  "lt-1tewgny": {
+    "text": "Keturiolika atimti septyni – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:27.777Z",
+    "trimmed": true
+  },
+  "lt-1wznj46": {
+    "text": "Keturiolika atimti trylika – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:28.251Z",
+    "trimmed": true
+  },
+  "lt-1s0k1kh": {
+    "text": "Keturiolika atimti trys – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:28.697Z",
+    "trimmed": true
+  },
+  "lt-99kpj8": {
+    "text": "Keturiolika atimti vienas – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:29.219Z",
+    "trimmed": true
+  },
+  "lt-gxd777": {
+    "text": "Keturiolika atimti vienuolika – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:29.684Z",
+    "trimmed": true
+  },
+  "lt-ofb31x": {
+    "text": "Keturiolika atimti šeši – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:30.145Z",
+    "trimmed": true
+  },
+  "lt-batwla": {
+    "text": "Keturiolika balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:30.524Z",
+    "trimmed": true
+  },
+  "lt-1qf82op": {
+    "text": "Keturiolika bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:30.925Z",
+    "trimmed": true
+  },
+  "lt-1jrzosy": {
+    "text": "Keturiolika boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:31.372Z",
+    "trimmed": true
+  },
+  "lt-h3cihv": {
+    "text": "Keturiolika braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:31.808Z",
+    "trimmed": true
+  },
+  "lt-xvl9rv": {
+    "text": "Keturiolika grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:32.243Z",
+    "trimmed": true
+  },
+  "lt-9n7rou": {
+    "text": "Keturiolika gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:32.662Z",
+    "trimmed": true
+  },
+  "lt-1pmwy80": {
+    "text": "Keturiolika ir du – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:33.196Z",
+    "trimmed": true
+  },
+  "lt-q5l3f6": {
+    "text": "Keturiolika ir keturi – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:33.714Z",
+    "trimmed": true
+  },
+  "lt-19xm8em": {
+    "text": "Keturiolika ir nulis – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:34.204Z",
+    "trimmed": true
+  },
+  "lt-1s5kq1v": {
+    "text": "Keturiolika ir penki – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:34.657Z",
+    "trimmed": true
+  },
+  "lt-1ezkkxj": {
+    "text": "Keturiolika ir trys – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:35.170Z",
+    "trimmed": true
+  },
+  "lt-qrh6he": {
+    "text": "Keturiolika ir vienas – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:35.672Z",
+    "trimmed": true
+  },
+  "lt-1r7pmvc": {
+    "text": "Keturiolika ir šeši – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:36.156Z",
+    "trimmed": true
+  },
+  "lt-1bu7liv": {
+    "text": "Keturiolika kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:36.532Z",
+    "trimmed": true
+  },
+  "lt-18ljjuo": {
+    "text": "Keturiolika katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:36.939Z",
+    "trimmed": true
+  },
+  "lt-cpyepb": {
+    "text": "Keturiolika kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:37.433Z",
+    "trimmed": true
+  },
+  "lt-5ysjve": {
+    "text": "Keturiolika lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:37.900Z",
+    "trimmed": true
+  },
+  "lt-kwbsah": {
+    "text": "Keturiolika mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:38.362Z",
+    "trimmed": true
+  },
+  "lt-1j1j1gf": {
+    "text": "Keturiolika obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:38.814Z",
+    "trimmed": true
+  },
+  "lt-1porub": {
+    "text": "Keturiolika šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:39.248Z",
+    "trimmed": true
+  },
+  "lt-1cjmuz3": {
+    "text": "Keturiolika žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:39.710Z",
+    "trimmed": true
+  },
+  "lt-7va6rr": {
+    "text": "Keturiolika žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:40.223Z",
+    "trimmed": true
+  },
+  "lt-g3chnn": {
+    "text": "Keturios antys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:40.645Z",
+    "trimmed": true
+  },
+  "lt-1ag4qfm": {
+    "text": "Keturios boružės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:41.084Z",
+    "trimmed": true
+  },
+  "lt-165qvd7": {
+    "text": "Keturios braškės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:41.517Z",
+    "trimmed": true
+  },
+  "lt-b3lqmz": {
+    "text": "Keturios gėlytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:41.970Z",
+    "trimmed": true
+  },
+  "lt-fublfz": {
+    "text": "Keturios kriaušės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:42.408Z",
+    "trimmed": true
+  },
+  "lt-1hu8ynt": {
+    "text": "Keturios mašinėlės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:42.908Z",
+    "trimmed": true
+  },
+  "lt-hcuj2u": {
+    "text": "Keturios žuvytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:43.354Z",
+    "trimmed": true
+  },
+  "lt-1lnnt72": {
+    "text": "Keturios žvaigždutės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:43.951Z",
+    "trimmed": true
+  },
+  "lt-1qnyzf4": {
+    "text": "Kiek ančių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:44.338Z",
+    "trimmed": true
+  },
+  "lt-1n2lj7a": {
+    "text": "Kiek balionų?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:44.726Z",
+    "trimmed": true
+  },
+  "lt-uq96kl": {
+    "text": "Kiek bananų?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:45.080Z",
+    "trimmed": true
+  },
+  "lt-ncm2fy": {
+    "text": "Kiek boružių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:45.518Z",
+    "trimmed": true
+  },
+  "lt-c557pr": {
+    "text": "Kiek braškių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:45.924Z",
+    "trimmed": true
+  },
+  "lt-1rr5d6j": {
+    "text": "Kiek bus kartu?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:46.329Z",
+    "trimmed": true
+  },
+  "lt-rdsl1r": {
+    "text": "Kiek grybų?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:46.661Z",
+    "trimmed": true
+  },
+  "lt-99lukq": {
+    "text": "Kiek gėlyčių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:47.061Z",
+    "trimmed": true
+  },
+  "lt-16a5zs3": {
+    "text": "Kiek kamuolių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:47.455Z",
+    "trimmed": true
+  },
+  "lt-12qcxzo": {
+    "text": "Kiek katinų?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:47.838Z",
+    "trimmed": true
+  },
+  "lt-futlar": {
+    "text": "Kiek kriaušių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:48.216Z",
+    "trimmed": true
+  },
+  "lt-an6w0i": {
+    "text": "Kiek lapų?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:48.632Z",
+    "trimmed": true
+  },
+  "lt-1fy0lz": {
+    "text": "Kiek liko?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:48.995Z",
+    "trimmed": true
+  },
+  "lt-5xrhu5": {
+    "text": "Kiek mašinėlių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:49.428Z",
+    "trimmed": true
+  },
+  "lt-ip15y3": {
+    "text": "Kiek obuolių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:49.792Z",
+    "trimmed": true
+  },
+  "lt-f1632p": {
+    "text": "Kiek reikia atimti?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:50.288Z",
+    "trimmed": true
+  },
+  "lt-w75ino": {
+    "text": "Kiek reikia pridėti?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:50.698Z",
+    "trimmed": true
+  },
+  "lt-70xc7l": {
+    "text": "Kiek trūksta iki aštuonių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:51.167Z",
+    "trimmed": true
+  },
+  "lt-43y989": {
+    "text": "Kiek trūksta iki devynių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:51.586Z",
+    "trimmed": true
+  },
+  "lt-uupc7s": {
+    "text": "Kiek trūksta iki dešimties?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:52.047Z",
+    "trimmed": true
+  },
+  "lt-lv7pz4": {
+    "text": "Kiek trūksta iki dviejų?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:52.522Z",
+    "trimmed": true
+  },
+  "lt-6ai5sc": {
+    "text": "Kiek trūksta iki keturių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:52.949Z",
+    "trimmed": true
+  },
+  "lt-1a0gaat": {
+    "text": "Kiek trūksta iki penkių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:53.388Z",
+    "trimmed": true
+  },
+  "lt-17hq678": {
+    "text": "Kiek trūksta iki septynių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:53.837Z",
+    "trimmed": true
+  },
+  "lt-1w78ehn": {
+    "text": "Kiek trūksta iki trijų?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:54.274Z",
+    "trimmed": true
+  },
+  "lt-16vz15m": {
+    "text": "Kiek trūksta iki šešių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:54.728Z",
+    "trimmed": true
+  },
+  "lt-fl27m3": {
+    "text": "Kiek šunų?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:55.175Z",
+    "trimmed": true
+  },
+  "lt-g29t9z": {
+    "text": "Kiek žuvyčių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:55.628Z",
+    "trimmed": true
+  },
+  "lt-598mi7": {
+    "text": "Kiek žvaigždučių?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:56.072Z",
+    "trimmed": true
+  },
+  "lt-ev9qxq": {
+    "text": "Ko trūksta?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:56.454Z",
+    "trimmed": true
+  },
+  "lt-vkdp4q": {
+    "text": "Kur daugiau?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:56.868Z",
+    "trimmed": true
+  },
+  "lt-1hzs85j": {
+    "text": "Kur mažiau?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:57.242Z",
+    "trimmed": true
+  },
+  "lt-c119uz": {
+    "text": "Kurio skaičiaus trūksta?",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:57.736Z",
+    "trimmed": true
+  },
+  "lt-1j1l4pr": {
+    "text": "Laikas pailsėti. Iki kito karto!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:58.231Z",
+    "trimmed": true
+  },
+  "lt-eok5gn": {
+    "text": "Mėlyna.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:58.627Z",
+    "trimmed": true
+  },
+  "lt-wru4lt": {
+    "text": "Nulis ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:59.053Z",
+    "trimmed": true
+  },
+  "lt-sta8r5": {
+    "text": "Nulis atimti nulis – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:13:59.488Z",
+    "trimmed": true
+  },
+  "lt-82mvtj": {
+    "text": "Nulis balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:00.007Z",
+    "trimmed": true
+  },
+  "lt-1qwly1y": {
+    "text": "Nulis bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:00.524Z",
+    "trimmed": true
+  },
+  "lt-nkrr93": {
+    "text": "Nulis boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:00.947Z",
+    "trimmed": true
+  },
+  "lt-6y4576": {
+    "text": "Nulis braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:01.437Z",
+    "trimmed": true
+  },
+  "lt-1qblov2": {
+    "text": "Nulis grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:01.834Z",
+    "trimmed": true
+  },
+  "lt-1kidaj": {
+    "text": "Nulis gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:02.335Z",
+    "trimmed": true
+  },
+  "lt-17eq9t4": {
+    "text": "Nulis ir aštuoni – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:02.799Z",
+    "trimmed": true
+  },
+  "lt-w4ny5k": {
+    "text": "Nulis ir aštuoniolika – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:03.359Z",
+    "trimmed": true
+  },
+  "lt-a97gd4": {
+    "text": "Nulis ir devyni – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:03.982Z",
+    "trimmed": true
+  },
+  "lt-108fu9s": {
+    "text": "Nulis ir devyniolika – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:04.500Z",
+    "trimmed": true
+  },
+  "lt-wxv49e": {
+    "text": "Nulis ir dešimt – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:04.944Z",
+    "trimmed": true
+  },
+  "lt-kgsfc": {
+    "text": "Nulis ir du – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:05.478Z",
+    "trimmed": true
+  },
+  "lt-yjy9pc": {
+    "text": "Nulis ir dvidešimt – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:05.937Z",
+    "trimmed": true
+  },
+  "lt-5fvnyk": {
+    "text": "Nulis ir dvylika – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:06.444Z",
+    "trimmed": true
+  },
+  "lt-1i42yy": {
+    "text": "Nulis ir keturi – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:06.917Z",
+    "trimmed": true
+  },
+  "lt-16etn7w": {
+    "text": "Nulis ir keturiolika – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:07.467Z",
+    "trimmed": true
+  },
+  "lt-1qkki0w": {
+    "text": "Nulis ir nulis – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:07.864Z",
+    "trimmed": true
+  },
+  "lt-1gvfzz4": {
+    "text": "Nulis ir penki – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:08.254Z",
+    "trimmed": true
+  },
+  "lt-bnvd2g": {
+    "text": "Nulis ir penkiolika – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:08.688Z",
+    "trimmed": true
+  },
+  "lt-1kg83wo": {
+    "text": "Nulis ir septyni – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:09.138Z",
+    "trimmed": true
+  },
+  "lt-16h3osy": {
+    "text": "Nulis ir septyniolika – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:09.656Z",
+    "trimmed": true
+  },
+  "lt-bopfxw": {
+    "text": "Nulis ir trylika – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:10.106Z",
+    "trimmed": true
+  },
+  "lt-f1nc3u": {
+    "text": "Nulis ir trys – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:10.512Z",
+    "trimmed": true
+  },
+  "lt-1b7tf2y": {
+    "text": "Nulis ir vienas – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:10.966Z",
+    "trimmed": true
+  },
+  "lt-vb8oyk": {
+    "text": "Nulis ir vienuolika – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:11.454Z",
+    "trimmed": true
+  },
+  "lt-qwha3u": {
+    "text": "Nulis ir šeši – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:11.883Z",
+    "trimmed": true
+  },
+  "lt-1u7vyf4": {
+    "text": "Nulis ir šešiolika – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:12.367Z",
+    "trimmed": true
+  },
+  "lt-1ty5uv8": {
+    "text": "Nulis kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:12.794Z",
+    "trimmed": true
+  },
+  "lt-1ljxa1n": {
+    "text": "Nulis katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:13.214Z",
+    "trimmed": true
+  },
+  "lt-1nc1jr4": {
+    "text": "Nulis kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:13.658Z",
+    "trimmed": true
+  },
+  "lt-1jfjs09": {
+    "text": "Nulis lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:14.114Z",
+    "trimmed": true
+  },
+  "lt-12r223c": {
+    "text": "Nulis mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:14.585Z",
+    "trimmed": true
+  },
+  "lt-1h60heq": {
+    "text": "Nulis obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:15.066Z",
+    "trimmed": true
+  },
+  "lt-1ojcssk": {
+    "text": "Nulis šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:15.507Z",
+    "trimmed": true
+  },
+  "lt-mn8lvy": {
+    "text": "Nulis žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:15.949Z",
+    "trimmed": true
+  },
+  "lt-grcq7a": {
+    "text": "Nulis žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:16.385Z",
+    "trimmed": true
+  },
+  "lt-4p9l8b": {
+    "text": "Nuostabu!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:16.859Z",
+    "trimmed": true
+  },
+  "lt-c41hi5": {
+    "text": "Oranžinė.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:17.291Z",
+    "trimmed": true
+  },
+  "lt-1jwlfzj": {
+    "text": "Pabandyk dar kartą.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:17.853Z",
+    "trimmed": true
+  },
+  "lt-13948rs": {
+    "text": "Pasirink, ką nori spręsti.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:18.308Z",
+    "trimmed": true
+  },
+  "lt-eyqazu": {
+    "text": "Paspausk, kad išgirstum dar kartą.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:18.801Z",
+    "trimmed": true
+  },
+  "lt-6v2uam": {
+    "text": "Penki atimti du – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:19.250Z",
+    "trimmed": true
+  },
+  "lt-1g0fv4f": {
+    "text": "Penki atimti keturi – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:19.725Z",
+    "trimmed": true
+  },
+  "lt-ab47zh": {
+    "text": "Penki atimti nulis – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:20.247Z",
+    "trimmed": true
+  },
+  "lt-ujyvil": {
+    "text": "Penki atimti penki – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:20.822Z",
+    "trimmed": true
+  },
+  "lt-1uhg3p8": {
+    "text": "Penki atimti trys – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:21.356Z",
+    "trimmed": true
+  },
+  "lt-7ieg43": {
+    "text": "Penki atimti vienas – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:21.875Z",
+    "trimmed": true
+  },
+  "lt-31n98g": {
+    "text": "Penki balionai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:22.270Z",
+    "trimmed": true
+  },
+  "lt-ua1rjn": {
+    "text": "Penki bananai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:22.671Z",
+    "trimmed": true
+  },
+  "lt-138m0a3": {
+    "text": "Penki grybai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:23.103Z",
+    "trimmed": true
+  },
+  "lt-1hsc5bj": {
+    "text": "Penki ir aštuoni – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:23.555Z",
+    "trimmed": true
+  },
+  "lt-1xutbtz": {
+    "text": "Penki ir devyni – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:24.002Z",
+    "trimmed": true
+  },
+  "lt-1mvnxjn": {
+    "text": "Penki ir dešimt – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:24.459Z",
+    "trimmed": true
+  },
+  "lt-1ltgsq9": {
+    "text": "Penki ir du – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:24.888Z",
+    "trimmed": true
+  },
+  "lt-ahmv0i": {
+    "text": "Penki ir dvylika – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:25.354Z",
+    "trimmed": true
+  },
+  "lt-l3r9w1": {
+    "text": "Penki ir keturi – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:25.799Z",
+    "trimmed": true
+  },
+  "lt-1bi7dlx": {
+    "text": "Penki ir keturiolika – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:26.264Z",
+    "trimmed": true
+  },
+  "lt-7y8snc": {
+    "text": "Penki ir nulis – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:26.687Z",
+    "trimmed": true
+  },
+  "lt-84wwf": {
+    "text": "Penki ir penki – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:27.153Z",
+    "trimmed": true
+  },
+  "lt-gsbmus": {
+    "text": "Penki ir penkiolika – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:27.669Z",
+    "trimmed": true
+  },
+  "lt-4y8fio": {
+    "text": "Penki ir septyni – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:28.107Z",
+    "trimmed": true
+  },
+  "lt-hmj5x3": {
+    "text": "Penki ir trylika – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:28.603Z",
+    "trimmed": true
+  },
+  "lt-jz307d": {
+    "text": "Penki ir trys – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:29.209Z",
+    "trimmed": true
+  },
+  "lt-npngf8": {
+    "text": "Penki ir vienas – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:29.687Z",
+    "trimmed": true
+  },
+  "lt-k5ponf": {
+    "text": "Penki ir vienuolika – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:30.119Z",
+    "trimmed": true
+  },
+  "lt-80xh4x": {
+    "text": "Penki ir šeši – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:30.611Z",
+    "trimmed": true
+  },
+  "lt-1v4izw1": {
+    "text": "Penki kamuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:31.005Z",
+    "trimmed": true
+  },
+  "lt-bv8k58": {
+    "text": "Penki katinai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:31.378Z",
+    "trimmed": true
+  },
+  "lt-5xq7ga": {
+    "text": "Penki lapai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:31.789Z",
+    "trimmed": true
+  },
+  "lt-gap4zr": {
+    "text": "Penki obuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:32.241Z",
+    "trimmed": true
+  },
+  "lt-9t4qdb": {
+    "text": "Penki šunys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:32.745Z",
+    "trimmed": true
+  },
+  "lt-12oe9p3": {
+    "text": "Penkiolika ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:33.188Z",
+    "trimmed": true
+  },
+  "lt-1466lmc": {
+    "text": "Penkiolika atimti aštuoni – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:33.677Z",
+    "trimmed": true
+  },
+  "lt-25cz7i": {
+    "text": "Penkiolika atimti devyni – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:34.165Z",
+    "trimmed": true
+  },
+  "lt-pgdhwq": {
+    "text": "Penkiolika atimti dešimt – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:34.689Z",
+    "trimmed": true
+  },
+  "lt-180qzfk": {
+    "text": "Penkiolika atimti du – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:35.153Z",
+    "trimmed": true
+  },
+  "lt-1qq2l4l": {
+    "text": "Penkiolika atimti dvylika – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:35.621Z",
+    "trimmed": true
+  },
+  "lt-1ly6am0": {
+    "text": "Penkiolika atimti keturi – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:36.084Z",
+    "trimmed": true
+  },
+  "lt-evw6cj": {
+    "text": "Penkiolika atimti keturiolika – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:36.604Z",
+    "trimmed": true
+  },
+  "lt-1xuh2gn": {
+    "text": "Penkiolika atimti nulis – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:37.119Z",
+    "trimmed": true
+  },
+  "lt-4so8i": {
+    "text": "Penkiolika atimti penki – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:37.564Z",
+    "trimmed": true
+  },
+  "lt-z71bl7": {
+    "text": "Penkiolika atimti penkiolika – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:38.122Z",
+    "trimmed": true
+  },
+  "lt-1g1me3w": {
+    "text": "Penkiolika atimti septyni – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:38.587Z",
+    "trimmed": true
+  },
+  "lt-16rjmiy": {
+    "text": "Penkiolika atimti trylika – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:39.057Z",
+    "trimmed": true
+  },
+  "lt-1yd3o8v": {
+    "text": "Penkiolika atimti trys – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:39.618Z",
+    "trimmed": true
+  },
+  "lt-fz86v1": {
+    "text": "Penkiolika atimti vienas – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:40.096Z",
+    "trimmed": true
+  },
+  "lt-bg3v9y": {
+    "text": "Penkiolika atimti vienuolika – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:40.568Z",
+    "trimmed": true
+  },
+  "lt-1ylplmc": {
+    "text": "Penkiolika atimti šeši – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:40.973Z",
+    "trimmed": true
+  },
+  "lt-19648g5": {
+    "text": "Penkiolika balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:41.399Z",
+    "trimmed": true
+  },
+  "lt-s5srns": {
+    "text": "Penkiolika bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:41.793Z",
+    "trimmed": true
+  },
+  "lt-179b71t": {
+    "text": "Penkiolika boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:42.339Z",
+    "trimmed": true
+  },
+  "lt-ssyro0": {
+    "text": "Penkiolika braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:42.729Z",
+    "trimmed": true
+  },
+  "lt-pbx1q4": {
+    "text": "Penkiolika grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:43.297Z",
+    "trimmed": true
+  },
+  "lt-p86s5x": {
+    "text": "Penkiolika gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:43.755Z",
+    "trimmed": true
+  },
+  "lt-5vbt5n": {
+    "text": "Penkiolika ir du – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:44.230Z",
+    "trimmed": true
+  },
+  "lt-1pdgzkv": {
+    "text": "Penkiolika ir keturi – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:44.683Z",
+    "trimmed": true
+  },
+  "lt-uwo5pk": {
+    "text": "Penkiolika ir nulis – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:45.149Z",
+    "trimmed": true
+  },
+  "lt-1hbw0p8": {
+    "text": "Penkiolika ir penki – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:45.613Z",
+    "trimmed": true
+  },
+  "lt-179dzqj": {
+    "text": "Penkiolika ir trys – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:46.080Z",
+    "trimmed": true
+  },
+  "lt-16w5oh4": {
+    "text": "Penkiolika ir vienas – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:46.572Z",
+    "trimmed": true
+  },
+  "lt-diar4a": {
+    "text": "Penkiolika kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:47.096Z",
+    "trimmed": true
+  },
+  "lt-mc0vht": {
+    "text": "Penkiolika katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:47.556Z",
+    "trimmed": true
+  },
+  "lt-1xudeom": {
+    "text": "Penkiolika kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:48.004Z",
+    "trimmed": true
+  },
+  "lt-4w4whj": {
+    "text": "Penkiolika lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:48.423Z",
+    "trimmed": true
+  },
+  "lt-1w33yka": {
+    "text": "Penkiolika mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:48.905Z",
+    "trimmed": true
+  },
+  "lt-2qhv20": {
+    "text": "Penkiolika obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:49.366Z",
+    "trimmed": true
+  },
+  "lt-env9zi": {
+    "text": "Penkiolika šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:49.775Z",
+    "trimmed": true
+  },
+  "lt-4vv5qw": {
+    "text": "Penkiolika žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:50.268Z",
+    "trimmed": true
+  },
+  "lt-1o1wdbk": {
+    "text": "Penkiolika žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:50.728Z",
+    "trimmed": true
+  },
+  "lt-15xcaiu": {
+    "text": "Penkios antys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:51.121Z",
+    "trimmed": true
+  },
+  "lt-1jzb1nn": {
+    "text": "Penkios boružės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:51.493Z",
+    "trimmed": true
+  },
+  "lt-yu3z7q": {
+    "text": "Penkios braškės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:51.894Z",
+    "trimmed": true
+  },
+  "lt-i19woi": {
+    "text": "Penkios gėlytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:52.339Z",
+    "trimmed": true
+  },
+  "lt-1tgk5fk": {
+    "text": "Penkios kriaušės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:52.773Z",
+    "trimmed": true
+  },
+  "lt-1j5dhr0": {
+    "text": "Penkios mašinėlės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:53.255Z",
+    "trimmed": true
+  },
+  "lt-qx4qp7": {
+    "text": "Penkios žuvytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:53.746Z",
+    "trimmed": true
+  },
+  "lt-1u1da9v": {
+    "text": "Penkios žvaigždutės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:54.287Z",
+    "trimmed": true
+  },
+  "lt-1ryahgk": {
+    "text": "Puiku!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:54.669Z",
+    "trimmed": true
+  },
+  "lt-ewdi3w": {
+    "text": "Rask skaičių aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:55.092Z",
+    "trimmed": true
+  },
+  "lt-194inu": {
+    "text": "Rask skaičių aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:55.627Z",
+    "trimmed": true
+  },
+  "lt-13nbk5e": {
+    "text": "Rask skaičių devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:56.038Z",
+    "trimmed": true
+  },
+  "lt-syh2lw": {
+    "text": "Rask skaičių devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:56.533Z",
+    "trimmed": true
+  },
+  "lt-1ibl97r": {
+    "text": "Rask skaičių dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:56.955Z",
+    "trimmed": true
+  },
+  "lt-pvs8ie": {
+    "text": "Rask skaičių du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:57.388Z",
+    "trimmed": true
+  },
+  "lt-1maa9eq": {
+    "text": "Rask skaičių dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:57.903Z",
+    "trimmed": true
+  },
+  "lt-uhlekv": {
+    "text": "Rask skaičių dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:58.352Z",
+    "trimmed": true
+  },
+  "lt-4yhc1": {
+    "text": "Rask skaičių keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:58.814Z",
+    "trimmed": true
+  },
+  "lt-1rl6yqd": {
+    "text": "Rask skaičių keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:59.277Z",
+    "trimmed": true
+  },
+  "lt-1nk2lcg": {
+    "text": "Rask skaičių nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:14:59.801Z",
+    "trimmed": true
+  },
+  "lt-1gco14": {
+    "text": "Rask skaičių penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:00.264Z",
+    "trimmed": true
+  },
+  "lt-11uo4e6": {
+    "text": "Rask skaičių penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:00.732Z",
+    "trimmed": true
+  },
+  "lt-1wtua03": {
+    "text": "Rask skaičių septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:01.168Z",
+    "trimmed": true
+  },
+  "lt-1sg6tgj": {
+    "text": "Rask skaičių septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:01.635Z",
+    "trimmed": true
+  },
+  "lt-1q8yunn": {
+    "text": "Rask skaičių trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:02.060Z",
+    "trimmed": true
+  },
+  "lt-xrn97p": {
+    "text": "Rask skaičių trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:02.485Z",
+    "trimmed": true
+  },
+  "lt-nau0tl": {
+    "text": "Rask skaičių vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:02.972Z",
+    "trimmed": true
+  },
+  "lt-thpvrg": {
+    "text": "Rask skaičių vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:03.444Z",
+    "trimmed": true
+  },
+  "lt-18tpusb": {
+    "text": "Rask skaičių šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:03.888Z",
+    "trimmed": true
+  },
+  "lt-2ui40b": {
+    "text": "Rask skaičių šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:04.336Z",
+    "trimmed": true
+  },
+  "lt-al94xl": {
+    "text": "Rask visas širdeles.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:04.764Z",
+    "trimmed": true
+  },
+  "lt-1czd4yl": {
+    "text": "Rask visas žvaigždes.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:05.245Z",
+    "trimmed": true
+  },
+  "lt-esk9rv": {
+    "text": "Rask visus kvadratus.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:05.666Z",
+    "trimmed": true
+  },
+  "lt-1blya37": {
+    "text": "Rask visus skritulius.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:06.216Z",
+    "trimmed": true
+  },
+  "lt-153711": {
+    "text": "Rask visus stačiakampius.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:06.639Z",
+    "trimmed": true
+  },
+  "lt-7egpn7": {
+    "text": "Rask visus trikampius.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:07.097Z",
+    "trimmed": true
+  },
+  "lt-17gr16n": {
+    "text": "Raudona.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:07.530Z",
+    "trimmed": true
+  },
+  "lt-ng6ule": {
+    "text": "Septyni atimti du – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:08.030Z",
+    "trimmed": true
+  },
+  "lt-wa8yxu": {
+    "text": "Septyni atimti keturi – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:08.625Z",
+    "trimmed": true
+  },
+  "lt-1pwqe8f": {
+    "text": "Septyni atimti nulis – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:09.092Z",
+    "trimmed": true
+  },
+  "lt-1o34mki": {
+    "text": "Septyni atimti penki – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:09.562Z",
+    "trimmed": true
+  },
+  "lt-1ivfgzn": {
+    "text": "Septyni atimti septyni – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:10.092Z",
+    "trimmed": true
+  },
+  "lt-1jqj9ka": {
+    "text": "Septyni atimti trys – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:10.618Z",
+    "trimmed": true
+  },
+  "lt-13zfje8": {
+    "text": "Septyni atimti vienas – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:11.070Z",
+    "trimmed": true
+  },
+  "lt-1tf1sr4": {
+    "text": "Septyni atimti šeši – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:11.568Z",
+    "trimmed": true
+  },
+  "lt-1sj8l6l": {
+    "text": "Septyni balionai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:11.998Z",
+    "trimmed": true
+  },
+  "lt-1axq1t4": {
+    "text": "Septyni bananai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:12.411Z",
+    "trimmed": true
+  },
+  "lt-1vjkfke": {
+    "text": "Septyni grybai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:12.818Z",
+    "trimmed": true
+  },
+  "lt-oupdy9": {
+    "text": "Septyni ir aštuoni – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:13.267Z",
+    "trimmed": true
+  },
+  "lt-wntycy": {
+    "text": "Septyni ir devyni – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:13.759Z",
+    "trimmed": true
+  },
+  "lt-1mn843r": {
+    "text": "Septyni ir dešimt – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:14.239Z",
+    "trimmed": true
+  },
+  "lt-10klxjd": {
+    "text": "Septyni ir du – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:14.696Z",
+    "trimmed": true
+  },
+  "lt-15183ey": {
+    "text": "Septyni ir dvylika – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:15.177Z",
+    "trimmed": true
+  },
+  "lt-1i5rpqu": {
+    "text": "Septyni ir keturi – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:15.651Z",
+    "trimmed": true
+  },
+  "lt-18un702": {
+    "text": "Septyni ir nulis – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:16.077Z",
+    "trimmed": true
+  },
+  "lt-20zw66": {
+    "text": "Septyni ir penki – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:16.501Z",
+    "trimmed": true
+  },
+  "lt-1viu2sj": {
+    "text": "Septyni ir septyni – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:16.965Z",
+    "trimmed": true
+  },
+  "lt-1pwetts": {
+    "text": "Septyni ir trylika – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:17.415Z",
+    "trimmed": true
+  },
+  "lt-17ysdbx": {
+    "text": "Septyni ir trys – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:17.903Z",
+    "trimmed": true
+  },
+  "lt-xz19ua": {
+    "text": "Septyni ir vienas – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:18.368Z",
+    "trimmed": true
+  },
+  "lt-nomj2j": {
+    "text": "Septyni ir vienuolika – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:18.882Z",
+    "trimmed": true
+  },
+  "lt-i1jkvv": {
+    "text": "Septyni ir šeši – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:19.331Z",
+    "trimmed": true
+  },
+  "lt-1qvzw2q": {
+    "text": "Septyni kamuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:19.732Z",
+    "trimmed": true
+  },
+  "lt-z6d0wv": {
+    "text": "Septyni katinai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:20.181Z",
+    "trimmed": true
+  },
+  "lt-q89sk1": {
+    "text": "Septyni lapai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:20.589Z",
+    "trimmed": true
+  },
+  "lt-ejb2fm": {
+    "text": "Septyni obuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:21.024Z",
+    "trimmed": true
+  },
+  "lt-ioenks": {
+    "text": "Septyni šunys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:21.506Z",
+    "trimmed": true
+  },
+  "lt-14p3sei": {
+    "text": "Septyniolika ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:21.940Z",
+    "trimmed": true
+  },
+  "lt-mtw0r2": {
+    "text": "Septyniolika atimti aštuoni – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:22.418Z",
+    "trimmed": true
+  },
+  "lt-1r981w6": {
+    "text": "Septyniolika atimti devyni – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:22.926Z",
+    "trimmed": true
+  },
+  "lt-1h6g6rc": {
+    "text": "Septyniolika atimti dešimt – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:23.387Z",
+    "trimmed": true
+  },
+  "lt-zp1qhs": {
+    "text": "Septyniolika atimti du – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:23.868Z",
+    "trimmed": true
+  },
+  "lt-176qerr": {
+    "text": "Septyniolika atimti dvylika – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:24.354Z",
+    "trimmed": true
+  },
+  "lt-16x4na2": {
+    "text": "Septyniolika atimti keturi – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:24.824Z",
+    "trimmed": true
+  },
+  "lt-1pg5jm6": {
+    "text": "Septyniolika atimti keturiolika – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:25.326Z",
+    "trimmed": true
+  },
+  "lt-ow1arv": {
+    "text": "Septyniolika atimti nulis – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:25.792Z",
+    "trimmed": true
+  },
+  "lt-1x1t9wv": {
+    "text": "Septyniolika atimti penki – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:26.253Z",
+    "trimmed": true
+  },
+  "lt-12h6nwg": {
+    "text": "Septyniolika atimti penkiolika – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:26.751Z",
+    "trimmed": true
+  },
+  "lt-1w2j8uq": {
+    "text": "Septyniolika atimti septyni – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:27.233Z",
+    "trimmed": true
+  },
+  "lt-16noi8b": {
+    "text": "Septyniolika atimti septyniolika – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:27.782Z",
+    "trimmed": true
+  },
+  "lt-txmlr4": {
+    "text": "Septyniolika atimti trylika – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:28.336Z",
+    "trimmed": true
+  },
+  "lt-1own4kw": {
+    "text": "Septyniolika atimti trys – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:28.779Z",
+    "trimmed": true
+  },
+  "lt-1m0jmbe": {
+    "text": "Septyniolika atimti vienas – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:29.280Z",
+    "trimmed": true
+  },
+  "lt-q22goz": {
+    "text": "Septyniolika atimti vienuolika – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:29.787Z",
+    "trimmed": true
+  },
+  "lt-9rm7k9": {
+    "text": "Septyniolika atimti šeši – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:30.284Z",
+    "trimmed": true
+  },
+  "lt-bee44o": {
+    "text": "Septyniolika atimti šešiolika – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:30.810Z",
+    "trimmed": true
+  },
+  "lt-vtrsmc": {
+    "text": "Septyniolika balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:31.279Z",
+    "trimmed": true
+  },
+  "lt-9har97": {
+    "text": "Septyniolika bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:31.714Z",
+    "trimmed": true
+  },
+  "lt-18d3r0": {
+    "text": "Septyniolika boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:32.177Z",
+    "trimmed": true
+  },
+  "lt-13nfqnl": {
+    "text": "Septyniolika braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:32.680Z",
+    "trimmed": true
+  },
+  "lt-1vaxomp": {
+    "text": "Septyniolika grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:33.159Z",
+    "trimmed": true
+  },
+  "lt-ufk11s": {
+    "text": "Septyniolika gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:33.725Z",
+    "trimmed": true
+  },
+  "lt-1puw5zt": {
+    "text": "Septyniolika ir du – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:34.237Z",
+    "trimmed": true
+  },
+  "lt-12mib1c": {
+    "text": "Septyniolika ir nulis – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:34.775Z",
+    "trimmed": true
+  },
+  "lt-1uv7o1g": {
+    "text": "Septyniolika ir trys – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:35.270Z",
+    "trimmed": true
+  },
+  "lt-6w4128": {
+    "text": "Septyniolika ir vienas – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:35.748Z",
+    "trimmed": true
+  },
+  "lt-5j7599": {
+    "text": "Septyniolika kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:36.140Z",
+    "trimmed": true
+  },
+  "lt-ixczpi": {
+    "text": "Septyniolika katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:36.535Z",
+    "trimmed": true
+  },
+  "lt-mr2ep9": {
+    "text": "Septyniolika kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:36.968Z",
+    "trimmed": true
+  },
+  "lt-1fh0748": {
+    "text": "Septyniolika lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:37.401Z",
+    "trimmed": true
+  },
+  "lt-facw1f": {
+    "text": "Septyniolika mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:37.866Z",
+    "trimmed": true
+  },
+  "lt-z1mp7p": {
+    "text": "Septyniolika obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:38.351Z",
+    "trimmed": true
+  },
+  "lt-xi76et": {
+    "text": "Septyniolika šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:38.768Z",
+    "trimmed": true
+  },
+  "lt-19b7q6h": {
+    "text": "Septyniolika žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:39.254Z",
+    "trimmed": true
+  },
+  "lt-gdrf9t": {
+    "text": "Septyniolika žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:39.697Z",
+    "trimmed": true
+  },
+  "lt-eue8lp": {
+    "text": "Septynios antys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:40.138Z",
+    "trimmed": true
+  },
+  "lt-16dkchw": {
+    "text": "Septynios boružės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:40.571Z",
+    "trimmed": true
+  },
+  "lt-15bn0gh": {
+    "text": "Septynios braškės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:41.045Z",
+    "trimmed": true
+  },
+  "lt-5xyyut": {
+    "text": "Septynios gėlytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:41.523Z",
+    "trimmed": true
+  },
+  "lt-jck6yt": {
+    "text": "Septynios kriaušės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:41.904Z",
+    "trimmed": true
+  },
+  "lt-1mxqynv": {
+    "text": "Septynios mašinėlės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:42.357Z",
+    "trimmed": true
+  },
+  "lt-c17kk8": {
+    "text": "Septynios žuvytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:42.835Z",
+    "trimmed": true
+  },
+  "lt-oy392o": {
+    "text": "Septynios žvaigždutės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:43.267Z",
+    "trimmed": true
+  },
+  "lt-vt12hl": {
+    "text": "Skaičiai.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:43.634Z",
+    "trimmed": true
+  },
+  "lt-1uklcqr": {
+    "text": "Sudėk į krepšelius pagal spalvą.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:44.119Z",
+    "trimmed": true
+  },
+  "lt-1btksrw": {
+    "text": "Sudėtis ir atimtis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:44.635Z",
+    "trimmed": true
+  },
+  "lt-176ytms": {
+    "text": "Super! Dar vienas rinkinys įveiktas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:45.069Z",
+    "trimmed": true
+  },
+  "lt-ukd21u": {
+    "text": "Taip!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:45.433Z",
+    "trimmed": true
+  },
+  "lt-9npcpn": {
+    "text": "Teisingai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:45.787Z",
+    "trimmed": true
+  },
+  "lt-1a3byri": {
+    "text": "Trylika ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:46.265Z",
+    "trimmed": true
+  },
+  "lt-rp7r54": {
+    "text": "Trylika atimti aštuoni – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:46.701Z",
+    "trimmed": true
+  },
+  "lt-e979zf": {
+    "text": "Trylika atimti devyni – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:47.161Z",
+    "trimmed": true
+  },
+  "lt-1k9ikrc": {
+    "text": "Trylika atimti dešimt – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:47.587Z",
+    "trimmed": true
+  },
+  "lt-1lg1iai": {
+    "text": "Trylika atimti du – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:48.055Z",
+    "trimmed": true
+  },
+  "lt-1rs26w8": {
+    "text": "Trylika atimti dvylika – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:48.506Z",
+    "trimmed": true
+  },
+  "lt-mp90nh": {
+    "text": "Trylika atimti keturi – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:49.017Z",
+    "trimmed": true
+  },
+  "lt-1u3kdsf": {
+    "text": "Trylika atimti nulis – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:49.495Z",
+    "trimmed": true
+  },
+  "lt-n4jo3s": {
+    "text": "Trylika atimti penki – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:49.936Z",
+    "trimmed": true
+  },
+  "lt-1l0svre": {
+    "text": "Trylika atimti septyni – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:50.414Z",
+    "trimmed": true
+  },
+  "lt-1p29xs3": {
+    "text": "Trylika atimti trylika – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:50.835Z",
+    "trimmed": true
+  },
+  "lt-z1scsc": {
+    "text": "Trylika atimti trys – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:51.286Z",
+    "trimmed": true
+  },
+  "lt-1qjcg4m": {
+    "text": "Trylika atimti vienas – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:51.817Z",
+    "trimmed": true
+  },
+  "lt-1caenga": {
+    "text": "Trylika atimti vienuolika – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:52.337Z",
+    "trimmed": true
+  },
+  "lt-19zohnc": {
+    "text": "Trylika atimti šeši – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:52.803Z",
+    "trimmed": true
+  },
+  "lt-1q8qwww": {
+    "text": "Trylika balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:53.232Z",
+    "trimmed": true
+  },
+  "lt-hhgw07": {
+    "text": "Trylika bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:53.659Z",
+    "trimmed": true
+  },
+  "lt-up1l08": {
+    "text": "Trylika boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:54.073Z",
+    "trimmed": true
+  },
+  "lt-2s67p1": {
+    "text": "Trylika braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:54.470Z",
+    "trimmed": true
+  },
+  "lt-1dghifx": {
+    "text": "Trylika grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:54.929Z",
+    "trimmed": true
+  },
+  "lt-oh5u8k": {
+    "text": "Trylika gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:55.361Z",
+    "trimmed": true
+  },
+  "lt-c0pal": {
+    "text": "Trylika ir du – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:55.827Z",
+    "trimmed": true
+  },
+  "lt-cqm9e5": {
+    "text": "Trylika ir keturi – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:56.302Z",
+    "trimmed": true
+  },
+  "lt-1ilile6": {
+    "text": "Trylika ir nulis – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:56.749Z",
+    "trimmed": true
+  },
+  "lt-wpjcw1": {
+    "text": "Trylika ir penki – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:57.229Z",
+    "trimmed": true
+  },
+  "lt-1rcy1rw": {
+    "text": "Trylika ir septyni – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:57.681Z",
+    "trimmed": true
+  },
+  "lt-83lkph": {
+    "text": "Trylika ir trys – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:58.187Z",
+    "trimmed": true
+  },
+  "lt-1qbkz57": {
+    "text": "Trylika ir vienas – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:58.678Z",
+    "trimmed": true
+  },
+  "lt-57sfv8": {
+    "text": "Trylika ir šeši – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:59.149Z",
+    "trimmed": true
+  },
+  "lt-1x60nd5": {
+    "text": "Trylika kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:59.542Z",
+    "trimmed": true
+  },
+  "lt-pwxzn6": {
+    "text": "Trylika katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:15:59.937Z",
+    "trimmed": true
+  },
+  "lt-1ukz5gh": {
+    "text": "Trylika kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:00.475Z",
+    "trimmed": true
+  },
+  "lt-1ququpo": {
+    "text": "Trylika lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:00.954Z",
+    "trimmed": true
+  },
+  "lt-1ru6d5z": {
+    "text": "Trylika mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:01.399Z",
+    "trimmed": true
+  },
+  "lt-6wyau1": {
+    "text": "Trylika obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:01.900Z",
+    "trimmed": true
+  },
+  "lt-bk2241": {
+    "text": "Trylika šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:02.380Z",
+    "trimmed": true
+  },
+  "lt-uyj6l9": {
+    "text": "Trylika žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:02.897Z",
+    "trimmed": true
+  },
+  "lt-1xml199": {
+    "text": "Trylika žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:03.387Z",
+    "trimmed": true
+  },
+  "lt-17k2lgx": {
+    "text": "Trys antys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:03.815Z",
+    "trimmed": true
+  },
+  "lt-1tsqmhx": {
+    "text": "Trys atimti du – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:04.257Z",
+    "trimmed": true
+  },
+  "lt-ku21ej": {
+    "text": "Trys atimti nulis – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:04.723Z",
+    "trimmed": true
+  },
+  "lt-1jty6gf": {
+    "text": "Trys atimti trys – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:05.221Z",
+    "trimmed": true
+  },
+  "lt-zgb8fj": {
+    "text": "Trys atimti vienas – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:05.729Z",
+    "trimmed": true
+  },
+  "lt-1vqgk67": {
+    "text": "Trys balionai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:06.122Z",
+    "trimmed": true
+  },
+  "lt-1gt2ar2": {
+    "text": "Trys bananai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:06.605Z",
+    "trimmed": true
+  },
+  "lt-1vn4iiw": {
+    "text": "Trys boružės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:07.087Z",
+    "trimmed": true
+  },
+  "lt-4oegsd": {
+    "text": "Trys braškės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:07.559Z",
+    "trimmed": true
+  },
+  "lt-1dxsxeo": {
+    "text": "Trys grybai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:07.990Z",
+    "trimmed": true
+  },
+  "lt-168i05d": {
+    "text": "Trys gėlytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:08.431Z",
+    "trimmed": true
+  },
+  "lt-1pblv75": {
+    "text": "Trys ir aštuoni – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:08.922Z",
+    "trimmed": true
+  },
+  "lt-3l6kjs": {
+    "text": "Trys ir devyni – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:09.367Z",
+    "trimmed": true
+  },
+  "lt-2vg205": {
+    "text": "Trys ir dešimt – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:09.843Z",
+    "trimmed": true
+  },
+  "lt-164kizj": {
+    "text": "Trys ir du – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:10.314Z",
+    "trimmed": true
+  },
+  "lt-1m5eol2": {
+    "text": "Trys ir dvylika – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:10.797Z",
+    "trimmed": true
+  },
+  "lt-1qrdi1z": {
+    "text": "Trys ir keturi – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:11.261Z",
+    "trimmed": true
+  },
+  "lt-1vs8ij5": {
+    "text": "Trys ir keturiolika – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:11.783Z",
+    "trimmed": true
+  },
+  "lt-tl91m8": {
+    "text": "Trys ir nulis – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:12.208Z",
+    "trimmed": true
+  },
+  "lt-1hgeaqn": {
+    "text": "Trys ir penki – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:12.733Z",
+    "trimmed": true
+  },
+  "lt-2krzr7": {
+    "text": "Trys ir penkiolika – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:13.215Z",
+    "trimmed": true
+  },
+  "lt-1q6s5qn": {
+    "text": "Trys ir septyni – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:13.727Z",
+    "trimmed": true
+  },
+  "lt-oz406s": {
+    "text": "Trys ir septyniolika – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:14.179Z",
+    "trimmed": true
+  },
+  "lt-wbuq07": {
+    "text": "Trys ir trylika – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:14.714Z",
+    "trimmed": true
+  },
+  "lt-1f88wpf": {
+    "text": "Trys ir trys – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:15.174Z",
+    "trimmed": true
+  },
+  "lt-1fgfk0x": {
+    "text": "Trys ir vienas – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:15.678Z",
+    "trimmed": true
+  },
+  "lt-1e34r7s": {
+    "text": "Trys ir vienuolika – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:16.129Z",
+    "trimmed": true
+  },
+  "lt-1cy6uxo": {
+    "text": "Trys ir šeši – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:16.530Z",
+    "trimmed": true
+  },
+  "lt-1fvttes": {
+    "text": "Trys ir šešiolika – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:17.029Z",
+    "trimmed": true
+  },
+  "lt-1vp2ftw": {
+    "text": "Trys kamuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:17.410Z",
+    "trimmed": true
+  },
+  "lt-quvleh": {
+    "text": "Trys katinai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:17.862Z",
+    "trimmed": true
+  },
+  "lt-q66vsx": {
+    "text": "Trys kriaušės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:18.386Z",
+    "trimmed": true
+  },
+  "lt-1fbfjmz": {
+    "text": "Trys lapai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:18.799Z",
+    "trimmed": true
+  },
+  "lt-cgehfb": {
+    "text": "Trys mašinėlės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:19.252Z",
+    "trimmed": true
+  },
+  "lt-1r1owys": {
+    "text": "Trys obuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:19.631Z",
+    "trimmed": true
+  },
+  "lt-1fswapy": {
+    "text": "Trys šunys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:20.119Z",
+    "trimmed": true
+  },
+  "lt-1kiuwr8": {
+    "text": "Trys žuvytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:20.605Z",
+    "trimmed": true
+  },
+  "lt-1bhbmjo": {
+    "text": "Trys žvaigždutės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:21.145Z",
+    "trimmed": true
+  },
+  "lt-1j3e7g3": {
+    "text": "Valio!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:21.540Z",
+    "trimmed": true
+  },
+  "lt-v5wt2i": {
+    "text": "Valio! Visos užduotėlės įveiktos!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:21.997Z",
+    "trimmed": true
+  },
+  "lt-127spaa": {
+    "text": "Viena antis!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:22.395Z",
+    "trimmed": true
+  },
+  "lt-a47v62": {
+    "text": "Viena boružė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:22.861Z",
+    "trimmed": true
+  },
+  "lt-11aef05": {
+    "text": "Viena braškė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:23.286Z",
+    "trimmed": true
+  },
+  "lt-1nbkhfd": {
+    "text": "Viena gėlytė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:23.715Z",
+    "trimmed": true
+  },
+  "lt-16o8gsn": {
+    "text": "Viena kriaušė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:24.225Z",
+    "trimmed": true
+  },
+  "lt-12cslvf": {
+    "text": "Viena mašinėlė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:24.681Z",
+    "trimmed": true
+  },
+  "lt-1tngl2i": {
+    "text": "Viena žuvytė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:25.137Z",
+    "trimmed": true
+  },
+  "lt-l66rt6": {
+    "text": "Viena žvaigždutė!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:25.575Z",
+    "trimmed": true
+  },
+  "lt-1cdsde3": {
+    "text": "Vienas atimti nulis – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:26.037Z",
+    "trimmed": true
+  },
+  "lt-16jejkj": {
+    "text": "Vienas atimti vienas – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:26.477Z",
+    "trimmed": true
+  },
+  "lt-1bzzmsh": {
+    "text": "Vienas balionas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:26.887Z",
+    "trimmed": true
+  },
+  "lt-xu4rz4": {
+    "text": "Vienas bananas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:27.247Z",
+    "trimmed": true
+  },
+  "lt-1gu7n2m": {
+    "text": "Vienas grybas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:27.618Z",
+    "trimmed": true
+  },
+  "lt-un0p3v": {
+    "text": "Vienas ir aštuoni – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:28.053Z",
+    "trimmed": true
+  },
+  "lt-1b444lj": {
+    "text": "Vienas ir aštuoniolika – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:28.571Z",
+    "trimmed": true
+  },
+  "lt-pna34q": {
+    "text": "Vienas ir devyni – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:29.007Z",
+    "trimmed": true
+  },
+  "lt-dqa865": {
+    "text": "Vienas ir devyniolika – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:29.532Z",
+    "trimmed": true
+  },
+  "lt-53ozsq": {
+    "text": "Vienas ir dešimt – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:29.982Z",
+    "trimmed": true
+  },
+  "lt-93hqyo": {
+    "text": "Vienas ir du – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:30.400Z",
+    "trimmed": true
+  },
+  "lt-zbnsoj": {
+    "text": "Vienas ir dvylika – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:30.857Z",
+    "trimmed": true
+  },
+  "lt-mp0ve4": {
+    "text": "Vienas ir keturi – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:31.353Z",
+    "trimmed": true
+  },
+  "lt-1m5ghzo": {
+    "text": "Vienas ir keturiolika – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:31.806Z",
+    "trimmed": true
+  },
+  "lt-z4l60c": {
+    "text": "Vienas ir nulis – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:32.258Z",
+    "trimmed": true
+  },
+  "lt-1r83wo6": {
+    "text": "Vienas ir penki – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:32.648Z",
+    "trimmed": true
+  },
+  "lt-4o6y5o": {
+    "text": "Vienas ir penkiolika – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:33.127Z",
+    "trimmed": true
+  },
+  "lt-9ztikc": {
+    "text": "Vienas ir septyni – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:33.636Z",
+    "trimmed": true
+  },
+  "lt-1lavzh8": {
+    "text": "Vienas ir septyniolika – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:34.118Z",
+    "trimmed": true
+  },
+  "lt-9rthcp": {
+    "text": "Vienas ir trylika – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:34.600Z",
+    "trimmed": true
+  },
+  "lt-glltlt": {
+    "text": "Vienas ir trys – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:35.012Z",
+    "trimmed": true
+  },
+  "lt-1d7n0da": {
+    "text": "Vienas ir vienas – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:35.445Z",
+    "trimmed": true
+  },
+  "lt-rhc1wa": {
+    "text": "Vienas ir vienuolika – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:35.979Z",
+    "trimmed": true
+  },
+  "lt-j145kx": {
+    "text": "Vienas ir šeši – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:36.448Z",
+    "trimmed": true
+  },
+  "lt-13fd0q3": {
+    "text": "Vienas ir šešiolika – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:36.942Z",
+    "trimmed": true
+  },
+  "lt-d0epdn": {
+    "text": "Vienas kamuolys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:37.336Z",
+    "trimmed": true
+  },
+  "lt-1k842dj": {
+    "text": "Vienas katinas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:37.753Z",
+    "trimmed": true
+  },
+  "lt-5hd85p": {
+    "text": "Vienas lapas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:38.199Z",
+    "trimmed": true
+  },
+  "lt-1jsbxzv": {
+    "text": "Vienas obuolys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:38.595Z",
+    "trimmed": true
+  },
+  "lt-owbbgv": {
+    "text": "Vienas šuo!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:38.965Z",
+    "trimmed": true
+  },
+  "lt-2j334x": {
+    "text": "Vienuolika ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:39.500Z",
+    "trimmed": true
+  },
+  "lt-1eiiaqq": {
+    "text": "Vienuolika atimti aštuoni – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:39.971Z",
+    "trimmed": true
+  },
+  "lt-ffq84h": {
+    "text": "Vienuolika atimti devyni – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:40.427Z",
+    "trimmed": true
+  },
+  "lt-1dxq399": {
+    "text": "Vienuolika atimti dešimt – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:40.878Z",
+    "trimmed": true
+  },
+  "lt-1ji6yop": {
+    "text": "Vienuolika atimti du – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:41.409Z",
+    "trimmed": true
+  },
+  "lt-1mz0tfl": {
+    "text": "Vienuolika atimti keturi – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:41.872Z",
+    "trimmed": true
+  },
+  "lt-169l55n": {
+    "text": "Vienuolika atimti nulis – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:42.334Z",
+    "trimmed": true
+  },
+  "lt-bwossg": {
+    "text": "Vienuolika atimti penki – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:42.795Z",
+    "trimmed": true
+  },
+  "lt-125fvyr": {
+    "text": "Vienuolika atimti septyni – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:43.256Z",
+    "trimmed": true
+  },
+  "lt-12wvzke": {
+    "text": "Vienuolika atimti trys – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:43.711Z",
+    "trimmed": true
+  },
+  "lt-19c46qx": {
+    "text": "Vienuolika atimti vienas – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:44.194Z",
+    "trimmed": true
+  },
+  "lt-h0a7cb": {
+    "text": "Vienuolika atimti vienuolika – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:44.648Z",
+    "trimmed": true
+  },
+  "lt-x26gsw": {
+    "text": "Vienuolika atimti šeši – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:45.132Z",
+    "trimmed": true
+  },
+  "lt-vfhicn": {
+    "text": "Vienuolika balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:45.548Z",
+    "trimmed": true
+  },
+  "lt-1bo0lxy": {
+    "text": "Vienuolika bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:45.995Z",
+    "trimmed": true
+  },
+  "lt-1y67o2v": {
+    "text": "Vienuolika boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:46.431Z",
+    "trimmed": true
+  },
+  "lt-16gf7cy": {
+    "text": "Vienuolika braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:46.861Z",
+    "trimmed": true
+  },
+  "lt-10uhxim": {
+    "text": "Vienuolika grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:47.282Z",
+    "trimmed": true
+  },
+  "lt-tfwhy3": {
+    "text": "Vienuolika gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:47.726Z",
+    "trimmed": true
+  },
+  "lt-1lfz6ps": {
+    "text": "Vienuolika ir aštuoni – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:48.275Z",
+    "trimmed": true
+  },
+  "lt-138vtzk": {
+    "text": "Vienuolika ir devyni – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:48.739Z",
+    "trimmed": true
+  },
+  "lt-1js83i9": {
+    "text": "Vienuolika ir du – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:49.260Z",
+    "trimmed": true
+  },
+  "lt-xo93h": {
+    "text": "Vienuolika ir keturi – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:49.758Z",
+    "trimmed": true
+  },
+  "lt-4r6m30": {
+    "text": "Vienuolika ir nulis – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:50.245Z",
+    "trimmed": true
+  },
+  "lt-qq2sfn": {
+    "text": "Vienuolika ir penki – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:50.723Z",
+    "trimmed": true
+  },
+  "lt-bboso7": {
+    "text": "Vienuolika ir septyni – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:51.251Z",
+    "trimmed": true
+  },
+  "lt-1hf7nc": {
+    "text": "Vienuolika ir trys – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:51.778Z",
+    "trimmed": true
+  },
+  "lt-l178ii": {
+    "text": "Vienuolika ir vienas – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:52.219Z",
+    "trimmed": true
+  },
+  "lt-18u64ey": {
+    "text": "Vienuolika ir šeši – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:52.658Z",
+    "trimmed": true
+  },
+  "lt-11isk0k": {
+    "text": "Vienuolika kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:53.080Z",
+    "trimmed": true
+  },
+  "lt-16kzj8r": {
+    "text": "Vienuolika katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:53.495Z",
+    "trimmed": true
+  },
+  "lt-t4j0og": {
+    "text": "Vienuolika kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:53.926Z",
+    "trimmed": true
+  },
+  "lt-xmlwt5": {
+    "text": "Vienuolika lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:54.300Z",
+    "trimmed": true
+  },
+  "lt-15ojvew": {
+    "text": "Vienuolika mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:54.710Z",
+    "trimmed": true
+  },
+  "lt-11fv382": {
+    "text": "Vienuolika obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:55.105Z",
+    "trimmed": true
+  },
+  "lt-6at384": {
+    "text": "Vienuolika šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:55.494Z",
+    "trimmed": true
+  },
+  "lt-1e8uj6m": {
+    "text": "Vienuolika žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:55.970Z",
+    "trimmed": true
+  },
+  "lt-1efv0l2": {
+    "text": "Vienuolika žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:56.390Z",
+    "trimmed": true
+  },
+  "lt-1msnkog": {
+    "text": "Violetinė.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:56.761Z",
+    "trimmed": true
+  },
+  "lt-1p6ffz8": {
+    "text": "Viskas padaryta! Puikus darbas!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:57.193Z",
+    "trimmed": true
+  },
+  "lt-1x03kej": {
+    "text": "Visko po truputį.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:57.653Z",
+    "trimmed": true
+  },
+  "lt-1hb4a6n": {
+    "text": "Šaunu!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:58.001Z",
+    "trimmed": true
+  },
+  "lt-1yn3oq6": {
+    "text": "Šeši atimti du – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:58.502Z",
+    "trimmed": true
+  },
+  "lt-1hqpolg": {
+    "text": "Šeši atimti keturi – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:58.965Z",
+    "trimmed": true
+  },
+  "lt-d6ti6g": {
+    "text": "Šeši atimti nulis – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:59.430Z",
+    "trimmed": true
+  },
+  "lt-17qd2l6": {
+    "text": "Šeši atimti penki – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:16:59.866Z",
+    "trimmed": true
+  },
+  "lt-97dno7": {
+    "text": "Šeši atimti trys – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:00.339Z",
+    "trimmed": true
+  },
+  "lt-1sehqma": {
+    "text": "Šeši atimti vienas – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:00.828Z",
+    "trimmed": true
+  },
+  "lt-1ir26tw": {
+    "text": "Šeši atimti šeši – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:01.292Z",
+    "trimmed": true
+  },
+  "lt-1a49pcs": {
+    "text": "Šeši balionai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:01.673Z",
+    "trimmed": true
+  },
+  "lt-1h4kjrj": {
+    "text": "Šeši bananai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:02.084Z",
+    "trimmed": true
+  },
+  "lt-1gno4tz": {
+    "text": "Šeši grybai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:02.463Z",
+    "trimmed": true
+  },
+  "lt-duqta5": {
+    "text": "Šeši ir aštuoni – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:02.954Z",
+    "trimmed": true
+  },
+  "lt-nwf3qw": {
+    "text": "Šeši ir devyni – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:03.532Z",
+    "trimmed": true
+  },
+  "lt-3xkg64": {
+    "text": "Šeši ir dešimt – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:04.015Z",
+    "trimmed": true
+  },
+  "lt-6jd45y": {
+    "text": "Šeši ir du – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:04.460Z",
+    "trimmed": true
+  },
+  "lt-36nvxr": {
+    "text": "Šeši ir dvylika – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:04.928Z",
+    "trimmed": true
+  },
+  "lt-1e2cc94": {
+    "text": "Šeši ir keturi – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:05.406Z",
+    "trimmed": true
+  },
+  "lt-1jsba3j": {
+    "text": "Šeši ir keturiolika – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:05.842Z",
+    "trimmed": true
+  },
+  "lt-1obu95r": {
+    "text": "Šeši ir nulis – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:06.272Z",
+    "trimmed": true
+  },
+  "lt-52cm3s": {
+    "text": "Šeši ir penki – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:06.718Z",
+    "trimmed": true
+  },
+  "lt-brvprc": {
+    "text": "Šeši ir septyni – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:07.129Z",
+    "trimmed": true
+  },
+  "lt-5p1oc3": {
+    "text": "Šeši ir trylika – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:07.581Z",
+    "trimmed": true
+  },
+  "lt-1hm6gh": {
+    "text": "Šeši ir trys – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:08.083Z",
+    "trimmed": true
+  },
+  "lt-pnzmi6": {
+    "text": "Šeši ir vienas – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:08.537Z",
+    "trimmed": true
+  },
+  "lt-ngps8n": {
+    "text": "Šeši ir vienuolika – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:09.013Z",
+    "trimmed": true
+  },
+  "lt-1g77yjs": {
+    "text": "Šeši ir šeši – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:09.494Z",
+    "trimmed": true
+  },
+  "lt-1lwt4kt": {
+    "text": "Šeši kamuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:09.906Z",
+    "trimmed": true
+  },
+  "lt-uqxemg": {
+    "text": "Šeši katinai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:10.310Z",
+    "trimmed": true
+  },
+  "lt-1g4e2xq": {
+    "text": "Šeši lapai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:10.730Z",
+    "trimmed": true
+  },
+  "lt-skxt6z": {
+    "text": "Šeši obuoliai!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:11.181Z",
+    "trimmed": true
+  },
+  "lt-9k0haz": {
+    "text": "Šeši šunys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:11.662Z",
+    "trimmed": true
+  },
+  "lt-1noi6d7": {
+    "text": "Šešiolika ančių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:12.192Z",
+    "trimmed": true
+  },
+  "lt-m0u50f": {
+    "text": "Šešiolika atimti aštuoni – aštuoni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:12.667Z",
+    "trimmed": true
+  },
+  "lt-1ddgd84": {
+    "text": "Šešiolika atimti devyni – septyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:13.211Z",
+    "trimmed": true
+  },
+  "lt-1hded2l": {
+    "text": "Šešiolika atimti dešimt – šeši.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:13.681Z",
+    "trimmed": true
+  },
+  "lt-5q8sfy": {
+    "text": "Šešiolika atimti du – keturiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:14.151Z",
+    "trimmed": true
+  },
+  "lt-13blut": {
+    "text": "Šešiolika atimti dvylika – keturi.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:14.657Z",
+    "trimmed": true
+  },
+  "lt-1cq6xnz": {
+    "text": "Šešiolika atimti keturi – dvylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:15.113Z",
+    "trimmed": true
+  },
+  "lt-qe5vk0": {
+    "text": "Šešiolika atimti keturiolika – du.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:15.629Z",
+    "trimmed": true
+  },
+  "lt-vqnj1c": {
+    "text": "Šešiolika atimti nulis – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:16.101Z",
+    "trimmed": true
+  },
+  "lt-1i30dmx": {
+    "text": "Šešiolika atimti penki – vienuolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:16.647Z",
+    "trimmed": true
+  },
+  "lt-1dtqb3c": {
+    "text": "Šešiolika atimti penkiolika – vienas.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:17.120Z",
+    "trimmed": true
+  },
+  "lt-1x06gj2": {
+    "text": "Šešiolika atimti septyni – devyni.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:17.565Z",
+    "trimmed": true
+  },
+  "lt-gx16gt": {
+    "text": "Šešiolika atimti trylika – trys.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:18.001Z",
+    "trimmed": true
+  },
+  "lt-pyoqdb": {
+    "text": "Šešiolika atimti trys – trylika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:18.439Z",
+    "trimmed": true
+  },
+  "lt-1t5jbtm": {
+    "text": "Šešiolika atimti vienas – penkiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:19.007Z",
+    "trimmed": true
+  },
+  "lt-1byfd4p": {
+    "text": "Šešiolika atimti vienuolika – penki.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:19.502Z",
+    "trimmed": true
+  },
+  "lt-1je5sp9": {
+    "text": "Šešiolika atimti šeši – dešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:19.935Z",
+    "trimmed": true
+  },
+  "lt-3r26dw": {
+    "text": "Šešiolika atimti šešiolika – nulis.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:20.384Z",
+    "trimmed": true
+  },
+  "lt-1lqf535": {
+    "text": "Šešiolika balionų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:20.801Z",
+    "trimmed": true
+  },
+  "lt-nqx2no": {
+    "text": "Šešiolika bananų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:21.235Z",
+    "trimmed": true
+  },
+  "lt-1da9wfx": {
+    "text": "Šešiolika boružių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:21.654Z",
+    "trimmed": true
+  },
+  "lt-9yh46c": {
+    "text": "Šešiolika braškių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:22.114Z",
+    "trimmed": true
+  },
+  "lt-gbv7dk": {
+    "text": "Šešiolika grybų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:22.540Z",
+    "trimmed": true
+  },
+  "lt-objuwp": {
+    "text": "Šešiolika gėlyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:23.022Z",
+    "trimmed": true
+  },
+  "lt-mt6zpy": {
+    "text": "Šešiolika ir du – aštuoniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:23.494Z",
+    "trimmed": true
+  },
+  "lt-18ahy2d": {
+    "text": "Šešiolika ir keturi – dvidešimt.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:24.025Z",
+    "trimmed": true
+  },
+  "lt-52ckul": {
+    "text": "Šešiolika ir nulis – šešiolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:24.488Z",
+    "trimmed": true
+  },
+  "lt-f1ga8n": {
+    "text": "Šešiolika ir trys – devyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:24.961Z",
+    "trimmed": true
+  },
+  "lt-ehisky": {
+    "text": "Šešiolika ir vienas – septyniolika.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:25.432Z",
+    "trimmed": true
+  },
+  "lt-14f5n5i": {
+    "text": "Šešiolika kamuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:25.812Z",
+    "trimmed": true
+  },
+  "lt-124dtd9": {
+    "text": "Šešiolika katinų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:26.224Z",
+    "trimmed": true
+  },
+  "lt-1cexm3u": {
+    "text": "Šešiolika kriaušių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:26.633Z",
+    "trimmed": true
+  },
+  "lt-1bmzcsr": {
+    "text": "Šešiolika lapų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:27.058Z",
+    "trimmed": true
+  },
+  "lt-de7d8e": {
+    "text": "Šešiolika mašinėlių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:27.524Z",
+    "trimmed": true
+  },
+  "lt-duj870": {
+    "text": "Šešiolika obuolių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:27.960Z",
+    "trimmed": true
+  },
+  "lt-h5a4m2": {
+    "text": "Šešiolika šunų!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:28.399Z",
+    "trimmed": true
+  },
+  "lt-1jaghcs": {
+    "text": "Šešiolika žuvyčių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:28.837Z",
+    "trimmed": true
+  },
+  "lt-6l04oc": {
+    "text": "Šešiolika žvaigždučių!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:29.328Z",
+    "trimmed": true
+  },
+  "lt-838ccq": {
+    "text": "Šešios antys!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:29.705Z",
+    "trimmed": true
+  },
+  "lt-gwezl3": {
+    "text": "Šešios boružės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:30.178Z",
+    "trimmed": true
+  },
+  "lt-qc34f6": {
+    "text": "Šešios braškės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:30.604Z",
+    "trimmed": true
+  },
+  "lt-1idjnfi": {
+    "text": "Šešios gėlytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:31.049Z",
+    "trimmed": true
+  },
+  "lt-1x8efek": {
+    "text": "Šešios kriaušės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:31.461Z",
+    "trimmed": true
+  },
+  "lt-1ezn1ig": {
+    "text": "Šešios mašinėlės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:31.942Z",
+    "trimmed": true
+  },
+  "lt-9hdw6f": {
+    "text": "Šešios žuvytės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:32.388Z",
+    "trimmed": true
+  },
+  "lt-11arcjb": {
+    "text": "Šešios žvaigždutės!",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:32.850Z",
+    "trimmed": true
+  },
+  "lt-1bhs45f": {
+    "text": "Žalia.",
+    "provider": "azure:lt-LT-LeonasNeural",
+    "generatedAt": "2026-11-28T14:17:33.266Z",
+    "trimmed": true
+  }
+}

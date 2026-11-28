@@ -1,0 +1,213 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+
+import { Pressable } from '@/components/Pressable';
+import { SKILLS, TOPICS } from '@/content/catalog';
+import { initialSkillState, MAX_LEVEL, MIN_LEVEL } from '@/engine/difficulty';
+import type { Level } from '@/engine/types';
+import { actions, useAppState } from '@/features/progress/store';
+import { cn } from '@/lib/cn';
+import { SESSION_LENGTHS } from '@/lib/storage';
+
+const LEVELS = Array.from(
+  { length: MAX_LEVEL - MIN_LEVEL + 1 },
+  (_, i) => (MIN_LEVEL + i) as Level,
+);
+
+/** Tėvų zona — suaugusiems: įprastas tekstas, mažesni valdikliai. Jokių duomenų iš įrenginio. */
+export function ParentSettings() {
+  const router = useRouter();
+  const { progress, settings, loaded } = useAppState();
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  if (!loaded) {
+    return <main className="min-h-full" />;
+  }
+
+  return (
+    <main className="mx-auto flex max-w-3xl flex-col gap-8 p-6 text-base">
+      <header className="flex items-center justify-between">
+        <h1 className="text-3xl font-black">Tėvams</h1>
+        <Pressable size="adult" tapSound={false} onClick={() => router.push('/')}>
+          ← Atgal
+        </Pressable>
+      </header>
+
+      <Section title="Sesija">
+        <Row label="Užduočių sesijoje">
+          {SESSION_LENGTHS.map((n) => (
+            <Choice
+              key={n}
+              active={settings.sessionLength === n}
+              onClick={() => actions.updateSettings({ sessionLength: n })}
+            >
+              {n}
+            </Choice>
+          ))}
+        </Row>
+        <Row label="Balsas">
+          <Toggle value={settings.voice} onChange={(voice) => actions.updateSettings({ voice })} />
+        </Row>
+        <Row label="Garso efektai">
+          <Toggle value={settings.sfx} onChange={(sfx) => actions.updateSettings({ sfx })} />
+        </Row>
+      </Section>
+
+      <Section
+        title="Progresas"
+        note={`⭐ ${progress.stars} · sesijų: ${progress.sessionsCompleted}. Lygis kyla po 2 teisingų iš eilės (naujas įgūdis be klaidų — per 2 lygius), krenta po 2 klaidų.`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-4 py-2">
+          <div className="min-w-40">
+            <div className="font-bold">Visiems įgūdžiams</div>
+            <div className="text-sm text-ink-soft">nustato visų lygį iš karto</div>
+          </div>
+          <div className="flex gap-1">
+            {LEVELS.map((l) => (
+              <Choice
+                key={l}
+                active={SKILLS.every((s) => (progress.skills[s.id]?.level ?? 1) === l)}
+                onClick={() =>
+                  actions.setAllLevels(
+                    SKILLS.map((s) => s.id),
+                    l,
+                  )
+                }
+              >
+                {l}
+              </Choice>
+            ))}
+          </div>
+        </div>
+        {TOPICS.filter((t) => t.id !== 'misrus').map((topic) => (
+          <div key={topic.id} className="flex flex-col gap-2">
+            <h3 className="font-bold text-ink-soft">{topic.title}</h3>
+            {SKILLS.filter((s) => s.topicId === topic.id).map((skill) => {
+              const st = progress.skills[skill.id] ?? initialSkillState();
+              const pct = st.totalAttempts
+                ? Math.round((st.totalCorrectFirstTry / st.totalAttempts) * 100)
+                : null;
+
+              return (
+                <div
+                  key={skill.id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-4 py-2"
+                >
+                  <div className="min-w-40">
+                    <div className="font-bold">{skill.title}</div>
+                    <div className="text-sm text-ink-soft">
+                      bandymų: {st.totalAttempts}
+                      {pct !== null && ` · iš pirmo karto: ${pct} %`}
+                    </div>
+                  </div>
+                  <div className="flex gap-1">
+                    {LEVELS.map((l) => (
+                      <Choice
+                        key={l}
+                        active={st.level === l}
+                        onClick={() => actions.setSkillLevel(skill.id, l)}
+                      >
+                        {l}
+                      </Choice>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </Section>
+
+      <Section title="Išvalyti">
+        {confirmReset ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <span>Ištrinti visą progresą ir žvaigždutes?</span>
+            <Pressable
+              size="adult"
+              tone="primary"
+              tapSound={false}
+              onClick={() => {
+                actions.resetProgress();
+                setConfirmReset(false);
+              }}
+            >
+              Taip, išvalyti
+            </Pressable>
+            <Pressable size="adult" tapSound={false} onClick={() => setConfirmReset(false)}>
+              Ne
+            </Pressable>
+          </div>
+        ) : (
+          <Pressable size="adult" tapSound={false} onClick={() => setConfirmReset(true)}>
+            Išvalyti progresą…
+          </Pressable>
+        )}
+      </Section>
+    </main>
+  );
+}
+
+function Section({
+  title,
+  note,
+  children,
+}: {
+  title: string;
+  note?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-xl font-black">{title}</h2>
+      {note && <p className="text-sm text-ink-soft">{note}</p>}
+      {children}
+    </section>
+  );
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-4 py-2">
+      <span className="font-bold">{label}</span>
+      <div className="flex gap-1">{children}</div>
+    </div>
+  );
+}
+
+function Choice({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <Pressable
+      size="adult"
+      tone={active ? 'primary' : 'surface'}
+      tapSound={false}
+      aria-pressed={active}
+      className={cn('min-w-12', !active && 'shadow-none')}
+      onClick={onClick}
+    >
+      {children}
+    </Pressable>
+  );
+}
+
+function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <>
+      <Choice active={value} onClick={() => onChange(true)}>
+        Įjungta
+      </Choice>
+      <Choice active={!value} onClick={() => onChange(false)}>
+        Išjungta
+      </Choice>
+    </>
+  );
+}

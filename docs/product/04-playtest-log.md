@@ -17,3 +17,19 @@ Kiekvienas žaidimas — įrašas. Stebėti **ką daro**, ne ką sako. Nepadėti
 ---
 
 <!-- įrašai žemiau -->
+
+### 2026-11-28 — dukra, 4–5 m. — localhost (founderio pastebėjimai)
+
+- **Temos / lygiai:** visos temos, beveik vien L1 (lygis kildavo per lėtai)
+- **Kur strigo:** užduotys per lengvos ir per mažai įvairios; „Rask skaičių…“ be garso — nesuprantama
+- **Problemos → prioritetas:**
+  - P0 per lengva → ✅ greitesnis lygių kilimas + „visiems įgūdžiams“ tėvų zonoje (`05-task-expansion.md` A)
+  - P1 nauji tipai ir esamų įvairinimas → `05-task-expansion.md` B–C
+  - P1 „Kiek trūksta iki du?“ → ✅ kilmininkas („iki dviejų“)
+  - P1 užduotys be garso → ✅ 901 frazė sugeneruota (Azure `lt-LT-LeonasNeural`, −15 %)
+
+**Išgryninti vėliau (founderis: „per daug dabar nedarom“):**
+
+- P2 balsas: užduotys gerai, bet **„Valio!“ ir pagyrimai per lėti** — galimas sprendimas: pagyrimams normalus tempas (0 %), užduotims −15 %; arba palyginti ElevenLabs.
+- P2 garso efektai (sintetiniai) — **patinka, palikti**. Kenney CC0 kandidatai buvo atrinkti, bet nereikalingi.
+- P2 kampo 🔊 ikona neaiški. Founderio idėja: atskirai „garsas įjungti/išjungti“ ir „kartoti užduotį“. Rizika: vaikas išjungia garsą ir nebesupranta užduočių (`kids-ux.md` 1, 5). Variantai: (1) tik aiškesnė „kartoti“ ikona; (2) jungiklis tik efektams; (3) jungiklis viskam su ryškia „išjungta“ būsena — nuspręsti vėliau.

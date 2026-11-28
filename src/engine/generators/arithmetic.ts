@@ -1,6 +1,6 @@
 import { SPRITE_IDS, SUBTRACT_FRIENDLY } from '@/content/sprites';
 
-import { capitalize, numberToWords } from '../lt';
+import { capitalize, numberToWords, numberToWordsGen } from '../lt';
 import { createRng } from '../rng';
 import { speak } from '../speech';
 import type { Generator, Item, Level } from '../types';
@@ -34,12 +34,24 @@ const SUB_LEVELS: Record<number, P> = {
 };
 
 const W = (n: number) => numberToWords(n);
-export const addExplain = (a: number, b: number) => `${capitalize(W(a))} ir ${W(b)} – ${W(a + b)}.`;
+const G = (n: number) => numberToWordsGen(n);
+// Founderio sprendimas 2026-11-28 (docs/product/06-phrases.md): „pridėti / atimti“, „Kiek bus iš viso?“,
+// skaičiai pačiame klausime — vaikas girdi, ką skaičiuoja.
+export const addExplain = (a: number, b: number) =>
+  `${capitalize(W(a))} pridėti ${W(b)} – ${W(a + b)}.`;
 export const subExplain = (a: number, b: number) =>
   `${capitalize(W(a))} atimti ${W(b)} – ${W(a - b)}.`;
 
-const ADD_PROMPT = { result: 'Kiek bus kartu?', right: 'Kiek reikia pridėti?' } as const;
-const SUB_PROMPT = { result: 'Kiek liko?', right: 'Kiek reikia atimti?' } as const;
+/** a + b = □ → „Trys pridėti penki. Kiek bus iš viso?“; a + □ = c → „Kiek reikia pridėti prie trijų, kad būtų aštuoni?“ */
+const addPrompt = (hidden: 'result' | 'right', a: number, b: number) =>
+  hidden === 'result'
+    ? `${capitalize(W(a))} pridėti ${W(b)}. Kiek bus iš viso?`
+    : `Kiek reikia pridėti prie ${G(a)}, kad būtų ${W(a + b)}?`;
+/** a − b = □ → „Aštuoni atimti trys. Kiek liks?“; a − □ = c → „Kiek reikia atimti iš aštuonių, kad liktų penki?“ */
+const subPrompt = (hidden: 'result' | 'right', a: number, b: number) =>
+  hidden === 'result'
+    ? `${capitalize(W(a))} atimti ${W(b)}. Kiek liks?`
+    : `Kiek reikia atimti iš ${G(a)}, kad liktų ${W(a - b)}?`;
 
 export const addition: Generator = {
   id: 'addition',
@@ -64,7 +76,7 @@ export const addition: Generator = {
       skillId: 'addition',
       level,
       seed,
-      prompt: speak(ADD_PROMPT[hidden]),
+      prompt: speak(addPrompt(hidden, left, right)),
       visual: { kind: 'equation', left, op: '+', right, result, item, hidden },
       interaction: { kind: 'dragToSlot', options },
       solution: { kind: 'dragToSlot', optionId: correctId },
@@ -72,10 +84,14 @@ export const addition: Generator = {
     };
   },
   phrases() {
-    const out: string[] = Object.values(ADD_PROMPT);
+    const out: string[] = [];
     for (const a of range(0, 20)) {
       for (const b of range(0, 20 - a)) {
         out.push(addExplain(a, b));
+        // generate(): a, b ≥ 1, a + b ≤ 20
+        if (a >= 1 && b >= 1) {
+          out.push(addPrompt('result', a, b), addPrompt('right', a, b));
+        }
       }
     }
     return out;
@@ -105,7 +121,7 @@ export const subtraction: Generator = {
       skillId: 'subtraction',
       level,
       seed,
-      prompt: speak(SUB_PROMPT[hidden]),
+      prompt: speak(subPrompt(hidden, left, right)),
       visual: {
         kind: 'equation',
         left,
@@ -122,10 +138,14 @@ export const subtraction: Generator = {
     };
   },
   phrases() {
-    const out: string[] = Object.values(SUB_PROMPT);
+    const out: string[] = [];
     for (const a of range(0, 20)) {
       for (const b of range(0, a)) {
         out.push(subExplain(a, b));
+        // generate(): a ≥ 2, 1 ≤ b < a
+        if (a >= 2 && b >= 1) {
+          out.push(subPrompt('result', a, b), subPrompt('right', a, b));
+        }
       }
     }
     return out;

@@ -1,0 +1,39 @@
+import { ItemView } from '@/components/ItemView';
+import { Pop } from '@/components/motion';
+import type { Item } from '@/engine/types';
+import { cn } from '@/lib/cn';
+
+/**
+ * Tuščia vieta □ (lygtyje, sekoje, skaičių tiesėje). Užpildoma teisingu atsakymu.
+ * `over` — virš jos tempiamas variantas; `hint` — pagalba po 2 klaidų.
+ */
+export function Slot({
+  filled,
+  over = false,
+  hint = false,
+  className,
+}: {
+  filled?: Item;
+  over?: boolean;
+  hint?: boolean;
+  className?: string;
+}) {
+  return (
+    <Pop active={Boolean(filled)}>
+      <span
+        className={cn(
+          'inline-flex size-target-sm shrink-0 items-center justify-center rounded-tile md:size-target',
+          'border-chunky transition-[background-color,scale] duration-100',
+          filled ? 'border-line bg-correct' : 'border-dashed border-ink-soft bg-surface',
+          !filled && over && 'scale-110 border-solid border-line bg-hint',
+          !filled && hint && 'border-solid border-hint-deep',
+          className,
+        )}
+      >
+        {filled ? (
+          <ItemView item={filled} className="size-12 text-number-sm md:size-16 md:text-number" />
+        ) : null}
+      </span>
+    </Pop>
+  );
+}

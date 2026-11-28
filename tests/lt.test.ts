@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { nounForCount, numberToWords } from '@/engine/lt';
+import { addition, subtraction } from '@/engine/generators/arithmetic';
+import { numberBonds } from '@/engine/generators/number-bonds';
+import { nounForCount, numberToWords, numberToWordsGen } from '@/engine/lt';
 
 const apple = { gender: 'm' as const, nomSg: 'obuolys', nomPl: 'obuoliai', genPl: 'obuolių' };
 
@@ -44,4 +46,46 @@ describe('giminė', () => {
     [11, 'vienuolika'],
     [21, 'dvidešimt viena'],
   ])('mot. g. %i → %s', (n, w) => expect(numberToWords(n, 'f')).toBe(w));
+});
+
+describe('numberToWordsGen (kilmininkas)', () => {
+  it.each([
+    [0, 'nulio'],
+    [1, 'vieno'],
+    [2, 'dviejų'],
+    [3, 'trijų'],
+    [4, 'keturių'],
+    [7, 'septynių'],
+    [10, 'dešimties'],
+    [11, 'vienuolikos'],
+    [12, 'dvylikos'],
+    [19, 'devyniolikos'],
+    [20, 'dvidešimties'],
+  ])('%i → %s', (n, w) => expect(numberToWordsGen(n)).toBe(w));
+
+  it('sudurtinių nepalaiko (abejotina norma)', () => {
+    expect(() => numberToWordsGen(21)).toThrow('nepalaikoma 21');
+  });
+});
+
+describe('„Kiek trūksta iki …?“ — kilmininkas', () => {
+  it('nėra vardininko po „iki“', () => {
+    const prompts = numberBonds.phrases().filter((p) => p.startsWith('Kiek trūksta iki'));
+    expect(prompts).toContain('Kiek trūksta iki dviejų?');
+    expect(prompts).toContain('Kiek trūksta iki dešimties?');
+    expect(prompts.some((p) => / iki (du|trys|keturi|penki|dešimt)\?/.test(p))).toBe(false);
+  });
+});
+
+describe('aritmetikos frazės (founderio formuluotė: pridėti / atimti, iš viso)', () => {
+  it('klausimai su skaičiais, taisyklingi linksniai', () => {
+    const add = addition.phrases();
+    const sub = subtraction.phrases();
+    expect(add).toContain('Trys pridėti penki. Kiek bus iš viso?');
+    expect(add).toContain('Kiek reikia pridėti prie trijų, kad būtų aštuoni?');
+    expect(add).toContain('Trys pridėti penki – aštuoni.');
+    expect(sub).toContain('Aštuoni atimti trys. Kiek liks?');
+    expect(sub).toContain('Kiek reikia atimti iš aštuonių, kad liktų penki?');
+    expect([...add, ...sub].some((p) => /kartu\?|Kiek liko\?| ir .* – /.test(p))).toBe(false);
+  });
 });

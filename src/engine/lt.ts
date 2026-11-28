@@ -106,6 +106,47 @@ export function numberToWords(n: number, gender: 'm' | 'f' = 'm'): string {
   return u === 0 ? (TENS[t] as string) : `${TENS[t]} ${U[u]}`;
 }
 
+/** Kilmininkas, vyr. g.: po „iki“, „be“, „nuo“ … — „Kiek trūksta iki dviejų?“ */
+const UNITS_GEN = [
+  'nulio',
+  'vieno',
+  'dviejų',
+  'trijų',
+  'keturių',
+  'penkių',
+  'šešių',
+  'septynių',
+  'aštuonių',
+  'devynių',
+];
+const TEENS_GEN = [
+  'dešimties',
+  'vienuolikos',
+  'dvylikos',
+  'trylikos',
+  'keturiolikos',
+  'penkiolikos',
+  'šešiolikos',
+  'septyniolikos',
+  'aštuoniolikos',
+  'devyniolikos',
+];
+
+/**
+ * Skaičius žodžiais **kilmininku** (vyr. g.), 0–20: „iki dviejų“, „iki dešimties“, „iki dvidešimties“.
+ * Sudurtinių (21+) kilmininko nėra sąmoningai — abejotina norma, prieš naudojant klausti founderio.
+ */
+export function numberToWordsGen(n: number): string {
+  if (!Number.isInteger(n) || n < 0 || n > 20) {
+    throw new Error(`numberToWordsGen: nepalaikoma ${n} (tik 0–20)`);
+  }
+  if (n === 20) {
+    return 'dvidešimties';
+  }
+
+  return (n < 10 ? UNITS_GEN[n] : TEENS_GEN[n - 10]) as string;
+}
+
 export function capitalize(s: string): string {
   return s.charAt(0).toLocaleUpperCase('lt') + s.slice(1);
 }

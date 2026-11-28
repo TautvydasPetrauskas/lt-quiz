@@ -30,7 +30,7 @@ UI: AudioManager.play(task.prompt.audioKey)
 | Kokybė    | stabili, aiški                                        | gyvesnė, emocingesnė                           |
 | Default   | ✅ v1                                                 | alternatyva, jei Azure skamba per „robotiškai“ |
 
-Vaikams: tempas −10 %, tonas +5 % (SSML `prosody`, `scripts/tts/providers.ts`).
+Vaikams: `lt-LT-LeonasNeural`, tempas −15 %, tonas natūralus (SSML `prosody`, `scripts/tts/providers.ts`). Pasirinkta 2026-11-28 palyginus 7 variantus (Ona/Leonas, skirtingi tempai, daugiakalbiai balsai).
 
 ## Kokybės kontrolė
 

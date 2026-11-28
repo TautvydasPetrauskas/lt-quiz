@@ -10,7 +10,8 @@
 3. **Užduotis**: balsas perskaito užduotį automatiškai; 🔊 kartoja. Vaikas atsako.
    - Teisingai → animacija + garsas + pagyrimas (+ paaiškinimas, jei yra) → automatiškai kita (≤ 1,5 s).
    - Neteisingai → variantas sudreba, „Pabandyk dar kartą“, užduotis lieka.
-   - 2 klaidos → paryškinamas teisingas variantas (pulsuoja), vaikas paspaudžia pats. Lygis tyliai mažėja.
+   - 2 klaidos → paryškinamas teisingas variantas (pulsuoja), vaikas paspaudžia pats. Lygis mažėja.
+   - Lygis rodomas prie užduoties ★★★☆☆ — visada, ir kylant, ir krentant (founderio sprendimas 2026-11-28).
    - Progreso juosta viršuje: 8 taškai (užduotys sesijoje).
 4. **Sesijos pabaiga**: konfeti, „Valio!“, surinktos žvaigždutės skrenda į krepšelį. Mygtukai: „Dar!“ (ta pati tema) ir 🏠.
 5. **Tėvų zona** (laikyti 🔒 3 s): sesijos ilgis (5/8/12), garsas on/off, balsas greitis (jei bus 2 variantai), lygių peržiūra pagal įgūdį, progreso išvalymas.

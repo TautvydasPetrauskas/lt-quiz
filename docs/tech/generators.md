@@ -49,6 +49,8 @@ type Generator = {
 
 ## Idėjos kitiems generatoriams (po playtest'o)
 
+Patvirtinti nauji tipai ir esamų įvairinimas — `docs/product/05-task-expansion.md`. Žemiau — dar nepatvirtintos idėjos.
+
 - Skaičiuok ir parašyk (skaitmenų klaviatūra 0–9 — vaikas „rašo“ skaičių).
 - Daugiau/mažiau su ženklais < > = (L4–5).
 - Laikrodis (pilnos valandos), pinigai (monetos 1, 2 €), ilgesnis/trumpesnis, aukštesnis/žemesnis.

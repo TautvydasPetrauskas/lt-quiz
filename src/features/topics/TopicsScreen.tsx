@@ -1,0 +1,62 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+
+import { HomeButton } from '@/components/HomeButton';
+import { type pressable, Pressable } from '@/components/Pressable';
+import { StarCount } from '@/components/StarCount';
+import { TOPICS } from '@/content/catalog';
+import { speak } from '@/engine/speech';
+import { useAppState } from '@/features/progress/store';
+import { audio } from '@/lib/audio';
+
+import { TopicIcon } from './TopicIcon';
+
+type Tone = NonNullable<Parameters<typeof pressable>[0]>['tone'];
+
+const TONE: Record<string, Tone> = {
+  'topic-numbers': 'topic-numbers',
+  'topic-plus-minus': 'topic-plusminus',
+  'topic-shapes': 'topic-shapes',
+  'topic-mix': 'topic-mix',
+};
+
+const CHOOSE = speak('Pasirink, ką nori spręsti.');
+
+export function TopicsScreen() {
+  const router = useRouter();
+  const { progress, loaded } = useAppState();
+
+  useEffect(() => {
+    if (audio.unlocked) {
+      void audio.say(CHOOSE);
+    }
+  }, []);
+
+  return (
+    <main className="flex min-h-full flex-col gap-gutter-sm p-4 md:gap-gutter md:p-8">
+      <header className="flex items-center justify-between">
+        <StarCount value={loaded ? progress.stars : null} />
+        <HomeButton href="/" />
+      </header>
+
+      <div className="grid flex-1 grid-cols-1 gap-gutter-sm sm:grid-cols-2 md:gap-gutter">
+        {TOPICS.map((topic) => (
+          <Pressable
+            key={topic.id}
+            size="card"
+            tone={TONE[topic.icon] ?? 'surface'}
+            className="min-h-36 flex-col gap-3 sm:min-h-48"
+            // temos pavadinimą pasako sesijos ekranas prieš pirmą užduotį (kad balsai nesusikirstų)
+            onClick={() => router.push(`/sesija/${topic.id}`)}
+          >
+            <TopicIcon icon={topic.icon} />
+            {/* tekstas — tėvams; vaikas atpažįsta iš paveikslėlio ir išgirsta balsu */}
+            <span className="text-xl font-extrabold md:text-2xl">{topic.title}</span>
+          </Pressable>
+        ))}
+      </div>
+    </main>
+  );
+}

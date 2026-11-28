@@ -3,6 +3,8 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
+import { MotionProvider } from '@/components/motion';
+
 export const metadata: Metadata = {
   title: 'Užduotėlės',
   description: 'Matematikos užduotėlės 5–7 m. vaikams',
@@ -21,7 +23,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="lt">
-      <body>{children}</body>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

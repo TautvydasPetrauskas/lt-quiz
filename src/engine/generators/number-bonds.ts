@@ -1,6 +1,6 @@
 import { SPRITE_IDS } from '@/content/sprites';
 
-import { numberToWords } from '../lt';
+import { numberToWordsGen } from '../lt';
 import { createRng } from '../rng';
 import { speak } from '../speech';
 import type { Generator, Item, Level } from '../types';
@@ -18,7 +18,8 @@ const LEVELS: Record<number, { totals: number[]; withSprites: boolean; options: 
   5: { totals: [10], withSprites: false, options: 5 },
 };
 
-const prompt = (total: number) => `Kiek trūksta iki ${numberToWords(total)}?`;
+// po „iki“ — kilmininkas: „iki dviejų“, „iki dešimties“
+const prompt = (total: number) => `Kiek trūksta iki ${numberToWordsGen(total)}?`;
 
 export const numberBonds: Generator = {
   id: ID,

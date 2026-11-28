@@ -1,7 +1,7 @@
 # Užduotėlės — Claude Code instrukcijos
 
 Lietuviškos matematikos užduotėlės **5–7 m. vaikams** (darželis, priešmokyklinė). Web: telefonas, planšetė, kompiuteris.
-Pirmoji vartotoja — founderio dukra (5 m.). Dabartinis tikslas: **v1 veikia localhost, vaikas žaidžia.**
+Pirmoji vartotoja — founderio dukra (4–5 m.). Dabartinis tikslas: **v1 veikia localhost, vaikas žaidžia.**
 
 ## Prieš bet ką
 
