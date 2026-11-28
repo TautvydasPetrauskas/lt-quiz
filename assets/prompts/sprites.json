@@ -1,0 +1,146 @@
+[
+  {
+    "id": "apple",
+    "subject": "a red apple",
+    "prompt": "a red apple. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/apple.webp",
+    "status": "todo"
+  },
+  {
+    "id": "pear",
+    "subject": "a green pear",
+    "prompt": "a green pear. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/pear.webp",
+    "status": "todo"
+  },
+  {
+    "id": "banana",
+    "subject": "a yellow banana",
+    "prompt": "a yellow banana. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/banana.webp",
+    "status": "todo"
+  },
+  {
+    "id": "strawberry",
+    "subject": "a strawberry",
+    "prompt": "a strawberry. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/strawberry.webp",
+    "status": "todo"
+  },
+  {
+    "id": "cat",
+    "subject": "a sitting orange cat",
+    "prompt": "a sitting orange cat. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/cat.webp",
+    "status": "todo"
+  },
+  {
+    "id": "dog",
+    "subject": "a sitting brown puppy",
+    "prompt": "a sitting brown puppy. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/dog.webp",
+    "status": "todo"
+  },
+  {
+    "id": "duck",
+    "subject": "a yellow duckling",
+    "prompt": "a yellow duckling. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/duck.webp",
+    "status": "todo"
+  },
+  {
+    "id": "fish",
+    "subject": "a small blue fish",
+    "prompt": "a small blue fish. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/fish.webp",
+    "status": "todo"
+  },
+  {
+    "id": "ladybug",
+    "subject": "a ladybug",
+    "prompt": "a ladybug. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/ladybug.webp",
+    "status": "todo"
+  },
+  {
+    "id": "ball",
+    "subject": "a colorful beach ball",
+    "prompt": "a colorful beach ball. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/ball.webp",
+    "status": "todo"
+  },
+  {
+    "id": "balloon",
+    "subject": "a red balloon with a string",
+    "prompt": "a red balloon with a string. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/balloon.webp",
+    "status": "todo"
+  },
+  {
+    "id": "car",
+    "subject": "a small blue toy car",
+    "prompt": "a small blue toy car. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/car.webp",
+    "status": "todo"
+  },
+  {
+    "id": "star",
+    "subject": "a yellow star",
+    "prompt": "a yellow star. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/star.webp",
+    "status": "todo"
+  },
+  {
+    "id": "flower",
+    "subject": "a pink daisy flower",
+    "prompt": "a pink daisy flower. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/flower.webp",
+    "status": "todo"
+  },
+  {
+    "id": "mushroom",
+    "subject": "a red fly agaric mushroom with white dots",
+    "prompt": "a red fly agaric mushroom with white dots. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/mushroom.webp",
+    "status": "todo"
+  },
+  {
+    "id": "leaf",
+    "subject": "an orange autumn maple leaf",
+    "prompt": "an orange autumn maple leaf. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/leaf.webp",
+    "status": "todo"
+  }
+]

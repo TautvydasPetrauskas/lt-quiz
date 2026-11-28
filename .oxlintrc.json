@@ -1,0 +1,105 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react", "jsx-a11y", "nextjs", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "ignorePatterns": [".next/**", "public/**", "next-env.d.ts"],
+  "rules": {
+    "no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "eqeqeq": "error",
+    "curly": "error",
+    "prefer-const": "error",
+    "no-var": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-explicit-any": "warn",
+    "typescript/no-floating-promises": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/jsx-boolean-value": "error",
+    "react/self-closing-comp": "error",
+    "unicorn/no-null": "off",
+    "unicorn/prefer-add-event-listener": "off",
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
+    "typescript/no-unsafe-type-assertion": "off",
+    "typescript/consistent-return": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/engine/**", "src/content/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "react",
+                  "react-dom",
+                  "next",
+                  "next/*",
+                  "motion",
+                  "motion/*",
+                  "@/app/*",
+                  "@/features/*",
+                  "@/components/*",
+                  "@/lib/*"
+                ],
+                "message": "engine/content — grynas TS (ADR 0004): jokio React/Next/UI."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/app/**", "src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "motion/react",
+                "message": "Animacijos tik per @/components/motion primityvus (motion.md)."
+              },
+              {
+                "name": "framer-motion",
+                "message": "Naudok @/components/motion."
+              },
+              {
+                "name": "canvas-confetti",
+                "message": "Naudok @/components/motion Confetti."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["scripts/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["tests/**"],
+      "rules": {
+        "vitest/no-conditional-expect": "off"
+      }
+    }
+  ]
+}

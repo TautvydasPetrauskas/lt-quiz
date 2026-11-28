@@ -1,0 +1,18 @@
+{
+  "id": "style-v1",
+  "description": "Vienas stilius VISIEMS paveikslėliams. Keičiant stilių — naujas id (style-v2) ir pergeneruojami visi, kad nebūtų maišymo.",
+  "model": "TBD (užfiksuoti, kuo generuota: modelis + versija)",
+  "size": "1024x1024 → eksportas 512x512 webp",
+  "background": "transparent",
+  "stylePrompt": "Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+  "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+  "rules": [
+    "Vienas objektas per paveikslėlį, centre, užima ~80 % ploto.",
+    "Vienoda kontūro storis ir šviesos kryptis (iš viršaus kairės) visuose.",
+    "Jokio teksto, raidžių, skaičių paveikslėlyje — skaičiai piešiami UI.",
+    "Gyvūnai — draugiški, akys atviros, šypsosi, be dantų.",
+    "Turi būti atpažįstama 64×64 px dydžio (skaičiuojant gali būti 20 objektų ekrane).",
+    "Prieš priimant: palyginti greta su 3 esamais sprite'ais — ar atrodo iš to paties rinkinio."
+  ],
+  "referenceImages": ["public/sprites/apple.webp", "public/sprites/cat.webp", "public/sprites/ball.webp"]
+}

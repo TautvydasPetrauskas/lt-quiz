@@ -1,0 +1,70 @@
+/**
+ * Greita peržiūra terminale: kaip atrodo kiekvieno generatoriaus užduotys kiekviename lygyje.
+ *   npm run preview:tasks            — visi
+ *   npm run preview:tasks addition   — vienas generatorius
+ */
+import { GENERATORS } from '../src/engine/generators';
+import type { Item, Task, Visual } from '../src/engine/types';
+
+const only = process.argv[2];
+
+const fmtItem = (i: Item): string =>
+  i.kind === 'number'
+    ? String(i.value)
+    : i.kind === 'sprite'
+      ? `[${i.sprite}]`
+      : `<${i.color} ${i.shape}>`;
+
+const fmtVisual = (v: Visual): string => {
+  switch (v.kind) {
+    case 'group':
+      return `${v.count} × ${fmtItem(v.item)} (${v.layout})`;
+    case 'equation': {
+      const show = (k: 'left' | 'right' | 'result') => (v.hidden === k ? '□' : String(v[k]));
+      return `${show('left')} ${v.op} ${show('right')} = ${show('result')}${v.item ? `  su ${fmtItem(v.item)}` : ''}`;
+    }
+    case 'compare':
+      return `${v.left.count}×${fmtItem(v.left.item)}  vs  ${v.right.count}×${fmtItem(v.right.item)}`;
+    case 'sequence':
+      return v.items.map((i) => (i ? fmtItem(i) : '□')).join(' ');
+    case 'numberLine':
+      return Array.from({ length: v.to - v.from + 1 }, (_, i) => v.from + i)
+        .map((n) => (n === v.hiddenValue ? '□' : n))
+        .join(' ');
+    case 'scatter':
+      return v.items.map((x) => fmtItem(x.item)).join(' ');
+    case 'none':
+      return '—';
+  }
+};
+
+const fmtAnswer = (t: Task): string => {
+  const s = t.solution;
+  if (s.kind === 'choice' || s.kind === 'dragToSlot') {
+    const opts =
+      t.interaction.kind === 'choice' || t.interaction.kind === 'dragToSlot'
+        ? t.interaction.options
+        : [];
+    return opts
+      .map((o) => (o.id === s.optionId ? `✔${fmtItem(o.item)}` : fmtItem(o.item)))
+      .join('  ');
+  }
+  if (s.kind === 'multiSelect') {
+    return `pažymėti: ${s.ids.join(', ')}`;
+  }
+  return `rūšiuoti: ${Object.entries(s.placement)
+    .map(([k, v]) => `${k}→${v}`)
+    .join(', ')}`;
+};
+
+for (const g of GENERATORS.filter((g) => !only || g.id === only)) {
+  console.log(`\n━━ ${g.title} (${g.id}) ━━`);
+  for (const level of g.levels) {
+    for (const seed of [11, 222, 3333]) {
+      const t = g.generate(seed, level);
+      console.log(
+        `L${level}  🔊 ${t.prompt.text.padEnd(32)} ${fmtVisual(t.visual).padEnd(48)} ${fmtAnswer(t)}`,
+      );
+    }
+  }
+}

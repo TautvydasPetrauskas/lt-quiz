@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.env
+.env.local
+.DS_Store
+*.log
+# Sugeneruoti asset'ai commitinami (public/audio, public/sprites) — kad nereikėtų pergeneruoti.
+# Laikini generavimo failai:
+.cache/
+*.tsbuildinfo
+next-env.d.ts

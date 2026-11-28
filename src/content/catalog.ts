@@ -1,0 +1,75 @@
+import type { Skill, Topic } from '@/engine/types';
+
+/**
+ * Temos ir įgūdžiai. Vaikas renkasi TEMĄ (didelė kortelė su paveikslėliu),
+ * sesija sudaroma iš temos įgūdžių generatorių.
+ *
+ * Track `preschool` — 5–7 m. Vėliau pridedamas `grade6` su `curriculumRef` į BP — engine nesikeičia.
+ */
+export const TOPICS: Topic[] = [
+  { id: 'skaiciai', track: 'preschool', title: 'Skaičiai', icon: 'topic-numbers', order: 1 },
+  {
+    id: 'sudetis-atimtis',
+    track: 'preschool',
+    title: 'Sudėtis ir atimtis',
+    icon: 'topic-plus-minus',
+    order: 2,
+  },
+  {
+    id: 'formos-desningumai',
+    track: 'preschool',
+    title: 'Formos ir dėsningumai',
+    icon: 'topic-shapes',
+    order: 3,
+  },
+  // „Mišrus“ rinkinys — po vieną iš visų įgūdžių pagal esamą lygį
+  { id: 'misrus', track: 'preschool', title: 'Visko po truputį', icon: 'topic-mix', order: 4 },
+];
+
+export const SKILLS: Skill[] = [
+  { id: 'counting', track: 'preschool', topicId: 'skaiciai', title: 'Skaičiavimas', order: 1 },
+  {
+    id: 'number-recognition',
+    track: 'preschool',
+    topicId: 'skaiciai',
+    title: 'Skaičių pažinimas',
+    order: 2,
+  },
+  {
+    id: 'comparing',
+    track: 'preschool',
+    topicId: 'skaiciai',
+    title: 'Daugiau ar mažiau',
+    order: 3,
+  },
+  { id: 'number-order', track: 'preschool', topicId: 'skaiciai', title: 'Skaičių eilė', order: 4 },
+  { id: 'addition', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Sudėtis', order: 1 },
+  { id: 'subtraction', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Atimtis', order: 2 },
+  {
+    id: 'number-bonds',
+    track: 'preschool',
+    topicId: 'sudetis-atimtis',
+    title: 'Kiek trūksta',
+    order: 3,
+  },
+  {
+    id: 'patterns',
+    track: 'preschool',
+    topicId: 'formos-desningumai',
+    title: 'Dėsningumai',
+    order: 1,
+  },
+  { id: 'shapes', track: 'preschool', topicId: 'formos-desningumai', title: 'Figūros', order: 2 },
+  {
+    id: 'sorting',
+    track: 'preschool',
+    topicId: 'formos-desningumai',
+    title: 'Rūšiavimas',
+    order: 3,
+  },
+];
+
+export const skillsForTopic = (topicId: string) =>
+  topicId === 'misrus'
+    ? SKILLS
+    : SKILLS.filter((s) => s.topicId === topicId).toSorted((a, b) => a.order - b.order);

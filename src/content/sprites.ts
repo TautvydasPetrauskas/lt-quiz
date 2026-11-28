@@ -1,0 +1,189 @@
+import type { NounForms } from '@/engine/lt';
+
+/**
+ * Sprite'ai — pavieniai objektai, kuriuos generatoriai kartoja N kartų (skaičiavimui, sudėčiai ir t.t.).
+ * Kiekvienam: LT daiktavardžio formos (TTS ir tekstams) + paveikslėlio prompt'o subjektas.
+ *
+ * Failas: public/sprites/<id>.webp (512×512, permatomas fonas). Prompt'ai: assets/prompts/sprites.json.
+ * Naujas sprite'as → /new-sprite komanda (prideda čia + prompt'ą + sugeneruoja audio frazes).
+ */
+export type SpriteId = keyof typeof SPRITES;
+
+export type Sprite = {
+  id: string;
+  noun: NounForms;
+  /** Anglų kalba — paveikslėlių modeliams tiksliau. */
+  imageSubject: string;
+  /** Kategorija rūšiavimo užduotims. */
+  category: 'vaisiai' | 'gyvūnai' | 'žaislai' | 'gamta' | 'transportas';
+  /** Kad būtų galima sakyti „Kiek raudonų obuolių?“ vėliau — kol kas nenaudojama. */
+  color?: ColorId;
+};
+
+export const SPRITES = {
+  apple: {
+    id: 'apple',
+    noun: { gender: 'm', nomSg: 'obuolys', nomPl: 'obuoliai', genPl: 'obuolių' },
+    imageSubject: 'a red apple',
+    category: 'vaisiai',
+    color: 'red',
+  },
+  pear: {
+    id: 'pear',
+    noun: { gender: 'f', nomSg: 'kriaušė', nomPl: 'kriaušės', genPl: 'kriaušių' },
+    imageSubject: 'a green pear',
+    category: 'vaisiai',
+    color: 'green',
+  },
+  banana: {
+    id: 'banana',
+    noun: { gender: 'm', nomSg: 'bananas', nomPl: 'bananai', genPl: 'bananų' },
+    imageSubject: 'a yellow banana',
+    category: 'vaisiai',
+    color: 'yellow',
+  },
+  strawberry: {
+    id: 'strawberry',
+    noun: { gender: 'f', nomSg: 'braškė', nomPl: 'braškės', genPl: 'braškių' },
+    imageSubject: 'a strawberry',
+    category: 'vaisiai',
+    color: 'red',
+  },
+  cat: {
+    id: 'cat',
+    noun: { gender: 'm', nomSg: 'katinas', nomPl: 'katinai', genPl: 'katinų' },
+    imageSubject: 'a sitting orange cat',
+    category: 'gyvūnai',
+  },
+  dog: {
+    id: 'dog',
+    noun: { gender: 'm', nomSg: 'šuo', nomPl: 'šunys', genPl: 'šunų' },
+    imageSubject: 'a sitting brown puppy',
+    category: 'gyvūnai',
+  },
+  duck: {
+    id: 'duck',
+    noun: { gender: 'f', nomSg: 'antis', nomPl: 'antys', genPl: 'ančių' },
+    imageSubject: 'a yellow duckling',
+    category: 'gyvūnai',
+    color: 'yellow',
+  },
+  fish: {
+    id: 'fish',
+    noun: { gender: 'f', nomSg: 'žuvytė', nomPl: 'žuvytės', genPl: 'žuvyčių' },
+    imageSubject: 'a small blue fish',
+    category: 'gyvūnai',
+    color: 'blue',
+  },
+  ladybug: {
+    id: 'ladybug',
+    noun: { gender: 'f', nomSg: 'boružė', nomPl: 'boružės', genPl: 'boružių' },
+    imageSubject: 'a ladybug',
+    category: 'gyvūnai',
+    color: 'red',
+  },
+  ball: {
+    id: 'ball',
+    noun: { gender: 'm', nomSg: 'kamuolys', nomPl: 'kamuoliai', genPl: 'kamuolių' },
+    imageSubject: 'a colorful beach ball',
+    category: 'žaislai',
+  },
+  balloon: {
+    id: 'balloon',
+    noun: { gender: 'm', nomSg: 'balionas', nomPl: 'balionai', genPl: 'balionų' },
+    imageSubject: 'a red balloon with a string',
+    category: 'žaislai',
+    color: 'red',
+  },
+  car: {
+    id: 'car',
+    noun: { gender: 'f', nomSg: 'mašinėlė', nomPl: 'mašinėlės', genPl: 'mašinėlių' },
+    imageSubject: 'a small blue toy car',
+    category: 'transportas',
+    color: 'blue',
+  },
+  star: {
+    id: 'star',
+    noun: { gender: 'f', nomSg: 'žvaigždutė', nomPl: 'žvaigždutės', genPl: 'žvaigždučių' },
+    imageSubject: 'a yellow star',
+    category: 'gamta',
+    color: 'yellow',
+  },
+  flower: {
+    id: 'flower',
+    noun: { gender: 'f', nomSg: 'gėlytė', nomPl: 'gėlytės', genPl: 'gėlyčių' },
+    imageSubject: 'a pink daisy flower',
+    category: 'gamta',
+  },
+  mushroom: {
+    id: 'mushroom',
+    noun: { gender: 'm', nomSg: 'grybas', nomPl: 'grybai', genPl: 'grybų' },
+    imageSubject: 'a red fly agaric mushroom with white dots',
+    category: 'gamta',
+    color: 'red',
+  },
+  leaf: {
+    id: 'leaf',
+    noun: { gender: 'm', nomSg: 'lapas', nomPl: 'lapai', genPl: 'lapų' },
+    imageSubject: 'an orange autumn maple leaf',
+    category: 'gamta',
+  },
+} as const satisfies Record<string, Sprite>;
+
+export const SPRITE_IDS = Object.keys(SPRITES) as SpriteId[];
+
+/** Sprite'ai, tinkami „išnykti“ atimties animacijoje (nuskrenda, nubėga, suvalgomi…). */
+export const SUBTRACT_FRIENDLY: SpriteId[] = [
+  'balloon',
+  'duck',
+  'ladybug',
+  'fish',
+  'apple',
+  'strawberry',
+  'cat',
+  'dog',
+];
+
+// ─── Spalvos ir formos ────────────────────────────────────────────────────────
+
+export type ColorId = 'red' | 'blue' | 'green' | 'yellow' | 'orange' | 'purple';
+/** `label` — spalvos pavadinimas krepšelio etiketei ir balsui („Raudona.“). */
+export const COLORS: Record<ColorId, { hex: string; label: string }> = {
+  red: { hex: '#E5484D', label: 'raudona' },
+  blue: { hex: '#3E63DD', label: 'mėlyna' },
+  green: { hex: '#30A46C', label: 'žalia' },
+  yellow: { hex: '#F5C518', label: 'geltona' },
+  orange: { hex: '#F76B15', label: 'oranžinė' },
+  purple: { hex: '#8E4EC6', label: 'violetinė' },
+};
+export const COLOR_IDS = Object.keys(COLORS) as ColorId[];
+
+export type ShapeId = 'circle' | 'square' | 'triangle' | 'rectangle' | 'star' | 'heart';
+/** Formos piešiamos SVG kodu (ne paveikslėliai) — tikslios, spalvinamos, animuojamos. */
+export const SHAPES: Record<ShapeId, { noun: NounForms; accusativePl: string }> = {
+  circle: {
+    noun: { gender: 'm', nomSg: 'skritulys', nomPl: 'skrituliai', genPl: 'skritulių' },
+    accusativePl: 'skritulius',
+  },
+  square: {
+    noun: { gender: 'm', nomSg: 'kvadratas', nomPl: 'kvadratai', genPl: 'kvadratų' },
+    accusativePl: 'kvadratus',
+  },
+  triangle: {
+    noun: { gender: 'm', nomSg: 'trikampis', nomPl: 'trikampiai', genPl: 'trikampių' },
+    accusativePl: 'trikampius',
+  },
+  rectangle: {
+    noun: { gender: 'm', nomSg: 'stačiakampis', nomPl: 'stačiakampiai', genPl: 'stačiakampių' },
+    accusativePl: 'stačiakampius',
+  },
+  star: {
+    noun: { gender: 'f', nomSg: 'žvaigždė', nomPl: 'žvaigždės', genPl: 'žvaigždžių' },
+    accusativePl: 'žvaigždes',
+  },
+  heart: {
+    noun: { gender: 'f', nomSg: 'širdelė', nomPl: 'širdelės', genPl: 'širdelių' },
+    accusativePl: 'širdeles',
+  },
+};
+export const SHAPE_IDS = Object.keys(SHAPES) as ShapeId[];

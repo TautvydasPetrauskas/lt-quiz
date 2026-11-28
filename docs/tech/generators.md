@@ -1,0 +1,56 @@
+# Generatoriai
+
+## Kontraktas
+
+```ts
+type Generator = {
+  id: string;
+  skillId: string;
+  title: string;
+  levels: Level[];
+  generate(seed: number, level: Level): Task; // grynas, deterministinis
+  phrases(): string[]; // visos įmanomos frazės → audio
+};
+```
+
+`Task` = `prompt` (Speech) + `visual` (ką rodyti) + `interaction` (kaip atsakyti) + `solution` + `explain?`. Tipai: `src/engine/types.ts`.
+
+## Kodėl generatoriai, o ne klausimų bankas
+
+- Begalė užduočių be rankinio darbo (dukra nori „daug“).
+- Matematika 5–7 m. puikiai parametrizuojama: skaičiai, objektai, figūros.
+- Atsakymas apskaičiuojamas kodu → klaidų nėra (testai tikrina 300 seed'ų × lygiai).
+- Lygis = parametrų lentelė, lengva derinti po playtest'o.
+
+## Esami generatoriai (v1)
+
+| id                 | Įgūdis            | Visual                     | Interaction     | L1 → L5                                                   |
+| ------------------ | ----------------- | -------------------------- | --------------- | --------------------------------------------------------- |
+| `count-objects`    | skaičiavimas      | group                      | choice          | 1–5 eilė → 10–20 išbarstyti                               |
+| `find-number`      | skaičių pažinimas | none                       | choice          | 1–5 iš 3 → 0–20 iš 5                                      |
+| `compare-groups`   | daugiau/mažiau    | compare                    | choice (grupės) | didelis skirtumas, „daugiau“ → skirtingi objektai, iki 20 |
+| `number-neighbors` | skaičių eilė      | numberLine                 | dragToSlot      | vidurys iš 3 → bet kuris iš 5, iki 20                     |
+| `addition`         | sudėtis           | equation                   | dragToSlot      | ≤5 su objektais → ≤20 skaičiais, □ ir antrame dėmenyje    |
+| `subtraction`      | atimtis           | equation (+animateRemoval) | dragToSlot      | ≤5 su objektais → ≤20 skaičiais                           |
+| `number-bonds`     | kiek trūksta      | equation (hidden right)    | dragToSlot      | iki 3–5 → iki 10                                          |
+| `patterns`         | dėsningumai       | sequence                   | dragToSlot      | AB spalvos → ABAC, trūksta viduryje                       |
+| `find-shapes`      | figūros           | scatter                    | multiSelect     | 3 figūros, viena spalva → kvadratas vs stačiakampis       |
+| `sort-by-color`    | rūšiavimas        | scatter                    | sortToBins      | 2 spalvos, 4 obj. → 4 spalvos, 9 obj.                     |
+
+## Kaip rašyti naują
+
+1. `src/engine/generators/<id>.ts` — `LEVELS` lentelė viršuje su komentarais.
+2. Tik `createRng(seed)`; jokių `Math.random`, `Date`.
+3. Tekstai — per `speak()`, skaičiai žodžiais, gramatika pagal `.claude/rules/lt-language.md`.
+4. `phrases()` — sugeneruok VISAS kombinacijas (testas patikrins, kad nieko netrūksta).
+5. Klaidingi variantai — `numberOptions()` (±1, ±2) arba prasmingi distraktoriai.
+6. Registruok `generators/index.ts`; įgūdis — `content/catalog.ts`.
+7. `pnpm test`, `pnpm preview:tasks <id>`.
+
+## Idėjos kitiems generatoriams (po playtest'o)
+
+- Skaičiuok ir parašyk (skaitmenų klaviatūra 0–9 — vaikas „rašo“ skaičių).
+- Daugiau/mažiau su ženklais < > = (L4–5).
+- Laikrodis (pilnos valandos), pinigai (monetos 1, 2 €), ilgesnis/trumpesnis, aukštesnis/žemesnis.
+- Tekstiniai uždaviniai balsu („Turėjai 3 saldainius, gavai dar 2…“).
+- Lyginiai/nelyginiai, dvejetais skaičiavimas.

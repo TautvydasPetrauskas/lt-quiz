@@ -1,0 +1,137 @@
+import type { ColorId, ShapeId, SpriteId } from '@/content/sprites';
+
+/**
+ * Pagrindinis kontraktas tarp engine ir UI.
+ *
+ * Generatorius → Task (grynas duomenų objektas, serializuojamas JSON).
+ * UI renderina Task pagal `visual` (KĄ rodyti) ir `interaction` (KAIP atsakyti).
+ * Atsakymas tikrinamas `checkAnswer(task, answer)` — UI niekada nelygina pats.
+ */
+
+// ─── Tekstas + balsas ─────────────────────────────────────────────────────────
+
+/** Viskas, ką vaikas girdi. `audioKey` → public/audio/<audioKey>.mp3 (sugeneruota iš anksto). */
+export type Speech = { text: string; audioKey: string };
+
+// ─── Ką rodom ─────────────────────────────────────────────────────────────────
+
+export type Item =
+  | { kind: 'sprite'; sprite: SpriteId }
+  | { kind: 'shape'; shape: ShapeId; color: ColorId }
+  | { kind: 'number'; value: number };
+
+export type Visual =
+  /** N vienodų objektų grupė (skaičiavimas). layout padeda UI: eilė / „kauliukas“ / išbarstyta. */
+  | { kind: 'group'; item: Item; count: number; layout: 'row' | 'dice' | 'scatter' }
+  /** a ○ b = ? su objektais arba skaičiais. `hidden` — kurią vietą reikia užpildyti. */
+  | {
+      kind: 'equation';
+      left: number;
+      op: '+' | '-';
+      right: number;
+      result: number;
+      item?: Item;
+      hidden: 'left' | 'right' | 'result';
+      /** Atimtyje: animuojamas „išnykimas“ (balionai nuskrenda). */
+      animateRemoval?: boolean;
+    }
+  /** Dvi grupės palyginimui. */
+  | {
+      kind: 'compare';
+      left: { item: Item; count: number };
+      right: { item: Item; count: number };
+      showNumbers: boolean;
+    }
+  /** Seka su tuščia vieta. null = tuščia vieta. */
+  | { kind: 'sequence'; items: (Item | null)[] }
+  /** Skaičių tiesė su paslėptu skaičiumi (kaimynai). */
+  | { kind: 'numberLine'; from: number; to: number; hiddenValue: number }
+  /** Išmėtyti įvairūs objektai (rasti / rūšiuoti). */
+  | { kind: 'scatter'; items: { id: string; item: Item }[] }
+  /** Tik užduoties tekstas/balsas, be papildomo vaizdo (pvz. „Rask skaičių 7“). */
+  | { kind: 'none' };
+
+// ─── Kaip atsakom ─────────────────────────────────────────────────────────────
+
+export type Option = { id: string; item: Item };
+
+export type Interaction =
+  /** Paspausk vieną teisingą. */
+  | { kind: 'choice'; options: Option[] }
+  /** Pažymėk visus teisingus (iš `visual.scatter`). */
+  | { kind: 'multiSelect'; targetIds: string[] }
+  /** Įtempk vieną variantą į tuščią vietą. */
+  | { kind: 'dragToSlot'; options: Option[] }
+  /** Surūšiuok objektus į dėžes. */
+  | { kind: 'sortToBins'; bins: { id: string; label: Speech; item?: Item }[] };
+
+export type Answer =
+  | { kind: 'choice'; optionId: string }
+  | { kind: 'multiSelect'; selectedIds: string[] }
+  | { kind: 'dragToSlot'; optionId: string }
+  | { kind: 'sortToBins'; placement: Record<string, string> }; // itemId → binId
+
+export type Solution =
+  | { kind: 'choice'; optionId: string }
+  | { kind: 'multiSelect'; ids: string[] }
+  | { kind: 'dragToSlot'; optionId: string }
+  | { kind: 'sortToBins'; placement: Record<string, string> };
+
+// ─── Užduotis ─────────────────────────────────────────────────────────────────
+
+export type Level = 1 | 2 | 3 | 4 | 5;
+
+export type Task = {
+  /** `${generatorId}:${seed}` — užduotį galima atkurti. */
+  id: string;
+  generatorId: string;
+  skillId: string;
+  level: Level;
+  seed: number;
+  prompt: Speech;
+  visual: Visual;
+  interaction: Interaction;
+  solution: Solution;
+  /** Po teisingo atsakymo pasakoma (pvz. „Trys ir du – penki!“). Neprivaloma. */
+  explain?: Speech;
+};
+
+export type CheckResult = { correct: boolean; /** daliniam multiSelect / sort */ partial?: number };
+
+// ─── Generatorius ─────────────────────────────────────────────────────────────
+
+export type Generator = {
+  id: string;
+  skillId: string;
+  title: string; // tėvams / dev'ui, LT
+  /** Lygiai, kuriuos generatorius palaiko. */
+  levels: Level[];
+  generate(seed: number, level: Level): Task;
+  /**
+   * VISOS frazės, kurias generatorius gali pasakyti (visuose lygiuose).
+   * Naudojama `audio:gen` — garsai sugeneruojami iš anksto, runtime TTS nereikia.
+   * Testas tikrina, kad kiekvienas sugeneruotas Task'o tekstas yra šiame sąraše.
+   */
+  phrases(): string[];
+};
+
+// ─── Įgūdžiai / temos ─────────────────────────────────────────────────────────
+
+/**
+ * Track leidžia vėliau pridėti mokyklos programą (pvz. „6 klasė pagal BP“) be architektūros keitimo.
+ * v1 turi tik `preschool`.
+ */
+export type TrackId = 'preschool' | 'grade1' | 'grade6';
+
+export type Skill = {
+  id: string;
+  track: TrackId;
+  topicId: string;
+  title: string;
+  /** Rekomenduojama tvarka temoje. */
+  order: number;
+  /** Ateičiai: susiejimas su BP (mokyklos programoms). */
+  curriculumRef?: { source: string; version: string; code?: string; url?: string };
+};
+
+export type Topic = { id: string; track: TrackId; title: string; icon: string; order: number };

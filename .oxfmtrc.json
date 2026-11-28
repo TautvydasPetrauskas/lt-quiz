@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "semi": true,
+  "singleQuote": true,
+  "jsxSingleQuote": false,
+  "trailingComma": "all",
+  "tabWidth": 2,
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "endOfLine": "lf",
+  "sortImports": {},
+  "sortTailwindcss": { "stylesheet": "./src/app/globals.css", "functions": ["cn", "cva"] },
+  "ignorePatterns": [
+    "public/**",
+    "assets/prompts/**",
+    "pnpm-lock.yaml",
+    ".next/**",
+    "next-env.d.ts"
+  ]
+}

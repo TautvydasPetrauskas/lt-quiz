@@ -1,0 +1,86 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+import type { SpriteId } from '@/content/sprites';
+import { cn } from '@/lib/cn';
+
+/**
+ * Vienintelis būdas rodyti objekto paveikslėlį.
+ * public/sprites/<id>.webp; kol failo nėra — emoji placeholder (assets.md), kad UI darbas nelauktų.
+ * Dydį nustato tėvas per className (pvz. `size-16`) — paveikslėlis užpildo dėžutę.
+ */
+const PLACEHOLDER: Record<SpriteId, string> = {
+  apple: '🍎',
+  pear: '🍐',
+  banana: '🍌',
+  strawberry: '🍓',
+  cat: '🐱',
+  dog: '🐶',
+  duck: '🐤',
+  fish: '🐟',
+  ladybug: '🐞',
+  ball: '⚽',
+  balloon: '🎈',
+  car: '🚗',
+  star: '⭐',
+  flower: '🌸',
+  mushroom: '🍄',
+  leaf: '🍁',
+};
+
+/** Kurių failų nėra — kad 404 nekartotume kiekvienam objektui (20 obuolių = 1 užklausa). */
+const missing = new Set<SpriteId>();
+
+export const spriteSrc = (id: SpriteId) => `/sprites/${id}.webp`;
+export const isSpriteMissing = (id: SpriteId) => missing.has(id);
+export const markSpriteMissing = (id: SpriteId) => missing.add(id);
+
+type Props = { id: SpriteId; className?: string };
+
+export function Sprite({ id, className }: Props) {
+  const [failed, setFailed] = useState(() => missing.has(id));
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  const fail = () => {
+    missing.add(id);
+    setFailed(true);
+  };
+
+  // SSR: 404 gali įvykti dar prieš hidrataciją — tada onError nesuveikia. Patikrinam po mount.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete && img.naturalWidth === 0) {
+      missing.add(id);
+      setFailed(true);
+    }
+  }, [id]);
+
+  if (failed) {
+    return (
+      <span
+        aria-hidden
+        className={cn(
+          '[container-type:size] inline-flex size-16 items-center justify-center leading-none',
+          className,
+        )}
+      >
+        {/* emoji ~80 % dėžutės — kaip sugeneruotų paveikslėlių objektas */}
+        <span className="text-[80cqmin]">{PLACEHOLDER[id]}</span>
+      </span>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- statiniai webp, next/image čia nereikalingas
+    <img
+      src={spriteSrc(id)}
+      alt=""
+      draggable={false}
+      decoding="async"
+      className={cn('size-16 object-contain', className)}
+      ref={imgRef}
+      onError={fail}
+    />
+  );
+}

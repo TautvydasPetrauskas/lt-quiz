@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+/*
+ * VIENINTELIS dizaino tokenų šaltinis. Feature komponentuose — jokių #hex / px reikšmių,
+ * tik šios klasės (bg-surface, text-ink, rounded-tile, shadow-press, size-target…).
+ * Stilius dera su paveikslėliais (assets/prompts/style.json): apvalu, storas tamsus kontūras,
+ * ryškios šiltos spalvos.
+ */
+@theme {
+  /* ── Spalvos ─────────────────────────────────────────── */
+  --color-paper: #fff8ec; /* fonas: šiltas, ne grynai baltas */
+  --color-surface: #ffffff; /* kortelės, variantai */
+  --color-ink: #2b2540; /* tekstas, skaičiai, kontūrai (kontrastas su paper > 12:1) */
+  --color-ink-soft: #6b6480;
+  --color-line: #2b2540;
+
+  --color-primary: #ff8a3d; /* „Žaisti“, pagrindiniai veiksmai */
+  --color-primary-deep: #d9631a;
+  --color-correct: #3cc47c;
+  --color-correct-deep: #23955a;
+  --color-hint: #ffd23f; /* pagalba po 2 klaidų */
+  --color-hint-deep: #e0aa00;
+  --color-muted: #e9e3d6; /* po klaidos — pilkšvas variantas */
+  --color-muted-deep: #c9c0ad;
+  --color-star: #ffc83d;
+
+  /* temų kortelės */
+  --color-topic-numbers: #5cb8ff;
+  --color-topic-numbers-deep: #2f8fd9;
+  --color-topic-plusminus: #ff7aa8;
+  --color-topic-plusminus-deep: #d94d80;
+  --color-topic-shapes: #9b7bff;
+  --color-topic-shapes-deep: #7253d9;
+  --color-topic-mix: #3cc47c;
+  --color-topic-mix-deep: #23955a;
+
+  /* užduočių figūrų spalvos — src/content/sprites.ts COLORS (vienas šaltinis su engine) */
+
+  /* ── Tipografija ─────────────────────────────────────── */
+  --font-sans: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+  --text-number: 3.5rem; /* skaičius variante (planšetė) */
+  --text-number--line-height: 1;
+  --text-number-sm: 2.5rem; /* skaičius variante (telefonas) */
+  --text-number-sm--line-height: 1;
+
+  /* ── Dydžiai (kids-ux.md) ───────────────────────────── */
+  --spacing-target: 6rem; /* atsakymo variantas planšetėje ≥ 96 px */
+  --spacing-target-sm: 4.5rem; /* telefone ≥ 72 px */
+  --spacing-icon-btn: 4rem; /* 🔊 🏠 — 64 px */
+  --spacing-icon-btn-sm: 3.5rem;
+  --spacing-gutter: 1.5rem; /* tarpai tarp taikinių ≥ 24 px */
+  --spacing-gutter-sm: 1rem;
+
+  /* ── Formos ─────────────────────────────────────────── */
+  --radius-tile: 1.5rem;
+  --radius-card: 2rem;
+  --border-width-chunky: 3px;
+
+  /* „Spaudžiamas“ 3D šešėlis: kieta apačia, kuri dingsta paspaudus */
+  --shadow-press: 0 6px 0 0 var(--color-line);
+  --shadow-press-sm: 0 3px 0 0 var(--color-line);
+  --shadow-lift: 0 12px 24px -6px rgb(43 37 64 / 0.35);
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    /* vaikas nieko netyčia nepažymi, nepriartina, nepaslenka */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    overscroll-behavior: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}

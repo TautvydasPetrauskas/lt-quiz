@@ -1,0 +1,93 @@
+import { initialSkillState, updateSkill, type SkillState } from './difficulty';
+import type { Level } from './types';
+
+/**
+ * Progresas v1 — tik įrenginyje (localStorage). Jokie duomenys neišeina iš įrenginio.
+ * Struktūra versijuota (`v`), kad vėliau migruotume į serverį (tėvo paskyra) be duomenų praradimo.
+ *
+ * Storage abstrahuotas — testuose naudojamas memory, naršyklėje localStorage, vėliau — API.
+ */
+export type ProgressV1 = {
+  v: 1;
+  profileName?: string; // tik vardas/slapyvardis ekrane, ne asmens duomenys
+  skills: Record<string, SkillState>;
+  stars: number; // surinktos žvaigždutės (motyvacija, ne valiuta)
+  sessionsCompleted: number;
+  createdAt: string;
+};
+
+export interface KeyValueStore {
+  get(key: string): string | null;
+  set(key: string, value: string): void;
+  remove(key: string): void;
+}
+
+export const memoryStore = (): KeyValueStore => {
+  const m = new Map<string, string>();
+  return {
+    get: (k) => m.get(k) ?? null,
+    set: (k, v) => void m.set(k, v),
+    remove: (k) => void m.delete(k),
+  };
+};
+
+/** Naršyklėje. Apsaugota nuo Safari private mode / išjungtos saugyklos — tada veikia be išsaugojimo. */
+export const browserStore = (): KeyValueStore => {
+  const safe = <T>(fn: () => T, fallback: T): T => {
+    try {
+      return fn();
+    } catch {
+      return fallback;
+    }
+  };
+  return {
+    get: (k) => safe(() => window.localStorage.getItem(k), null),
+    set: (k, v) => safe(() => window.localStorage.setItem(k, v), undefined),
+    remove: (k) => safe(() => window.localStorage.removeItem(k), undefined),
+  };
+};
+
+const KEY = 'uzduoteles:progress';
+
+export function emptyProgress(now = new Date()): ProgressV1 {
+  return { v: 1, skills: {}, stars: 0, sessionsCompleted: 0, createdAt: now.toISOString() };
+}
+
+export function loadProgress(store: KeyValueStore): ProgressV1 {
+  const raw = store.get(KEY);
+  if (!raw) {
+    return emptyProgress();
+  }
+  try {
+    const data = JSON.parse(raw) as ProgressV1;
+    return data?.v === 1 ? data : emptyProgress();
+  } catch {
+    return emptyProgress();
+  }
+}
+
+export function saveProgress(store: KeyValueStore, p: ProgressV1): void {
+  store.set(KEY, JSON.stringify(p));
+}
+
+export function recordAttempt(
+  p: ProgressV1,
+  skillId: string,
+  firstTry: boolean,
+  maxLevel?: Level,
+): ProgressV1 {
+  const prev = p.skills[skillId] ?? initialSkillState();
+  return {
+    ...p,
+    skills: { ...p.skills, [skillId]: updateSkill(prev, firstTry, maxLevel) },
+    stars: p.stars + (firstTry ? 1 : 0),
+  };
+}
+
+export function recordSessionDone(p: ProgressV1): ProgressV1 {
+  return { ...p, sessionsCompleted: p.sessionsCompleted + 1 };
+}
+
+export function resetProgress(store: KeyValueStore): void {
+  store.remove(KEY);
+}
