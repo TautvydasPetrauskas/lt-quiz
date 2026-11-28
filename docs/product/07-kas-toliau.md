@@ -34,7 +34,7 @@ sesijoje nerodyti visai, palikti tik tėvų zonoje. **Founderio sprendimas.**
 | 1   | Lygių kilimas greitesnis + „visiems įgūdžiams“                                              | ✅                          | `05-task-expansion.md` A           |
 | 2   | Esamų užduočių įvairinimas (7 generatoriai)                                                 | ✅                          | `05-task-expansion.md` C           |
 | 3   | Nauji tipai be naujo UI: kuris skaičius didesnis, mini sudoku, rask tokį patį, kuris kitoks | ✅                          | `05-task-expansion.md` D3          |
-| 4   | Piešimas: lenta + spalvinimo knygelė (15 pav.)                                              | ✅                          | šis failas, 4 skyrius              |
+| 4   | Piešimas: lenta + spalvinimo knygelė (51 pav.)                                              | ✅                          | šis failas, 4 skyrius              |
 | 5   | **Frazių patvirtinimas → garsai** (sudėtis/atimtis ir visi nauji tipai dabar BE garso)      | ⏳ laukia founderio         | `06-phrases.md`                    |
 | 6   | Playtest su dukra (ypač: piešimas, „kuris kitoks“, mini sudoku)                             | ⏳                          | `/playtest` → `04-playtest-log.md` |
 | 7   | Nauji tipai su nauju UI: paspausk N obuolių, kelintas eilėje, dydžių rikiavimas, šešėliai   | toliau                      | `05-task-expansion.md` B           |
@@ -75,10 +75,15 @@ Prieš R1 reikia founderio atsakymų (`05-task-expansion.md` „Raidės“):
 - **Piešimo lenta** — 10 spalvų (balsas pasako spalvą), 🌈 vaivorykštės pieštukas, 3 storiai, trintukas,
   **lipdukai** (6 kategorijos × 18, dydis pagal storį), ↩️ atšaukti (ir lipdukus), 🗑️ išvalyti (irgi atšaukiamas),
   💾 išsaugoti PNG. Piešinys išlieka išėjus (localStorage).
-- **Spalvinimo knygelė** — 15 paveikslėlių, piešti SVG kodu (`src/content/coloring.ts`): namas, obuolys, žuvytė,
-  gėlytė, mašinėlė, drugelis, raketa, katinas, medis, ledai, gimtadienio tortas, sniego senis, laivelis, boružė, vaivorykštė.
+- **Spalvinimo knygelė** — **51 paveikslėlis**, piešti SVG kodu (`src/content/coloring.ts`, `coloring-more.ts`):
+  gyvūnai (katinas, zuikis, pelytė, šuniukas, paukštelis, pelėda, vėžlys, sraigė, varlytė, bitutė, paršiukas, banginis,
+  dinozauras, žuvytė, drugelis, boružė), maistas (obuolys, kriaušė, arbūzas, pica, keksiukas, saldainis, morka,
+  ledinukas, ledai, tortas), transportas (mašinėlė, autobusas, traukinukas, lėktuvas, oro balionas, laivelis,
+  garlaivis, raketa), šventės ir kita (eglutė, dovana, margutis, balionai, sniego senis, saulutė, saulėgrąža, gėlytė,
+  grybas, skėtis, pilis, robotas, kamuolys, debesėlis, vaivorykštė, namas, medis).
   Paspaudi plotą — nusidažo; spalva neišbėga. ◀ ▶ tarp paveikslėlių, ↩️ atšaukti, 💾. Nuspalvinus viską — konfeti.
-  Spalvos išsaugomos, miniatiūros rodo, kas jau nuspalvinta.
+- **„← ▦“** (kairėje viršuje) — atgal į visus piešinėlius (ne 🏠 — founderis nerado, kaip grįžti).
+- **🎨 Daugiau spalvų** — 50 spalvų (kiekviena nuo šviesios iki tamsios + odos, pilkos); pasirinkta lieka burbule.
 
 **Idėjos toliau (kuo daugiau įvairovės — founderis):**
 

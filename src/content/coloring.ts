@@ -7,43 +7,12 @@
  * `bg: true` — fonas (dangus / vanduo): galima spalvinti, bet „baigta“ jo nereikalauja.
  * `details` — nespalvinamos linijos ir taškai (akys, ūsai), nepriima paspaudimų.
  */
-export type SvgShape =
-  | { tag: 'path'; d: string }
-  | { tag: 'circle'; cx: number; cy: number; r: number }
-  | { tag: 'ellipse'; cx: number; cy: number; rx: number; ry: number }
-  | { tag: 'rect'; x: number; y: number; width: number; height: number; rx?: number }
-  | { tag: 'polygon'; points: string };
+import { band, BG, type ColoringPicture, ground } from './coloring-kit';
+import { MORE_PICTURES } from './coloring-more';
 
-export type Region = SvgShape & { id: string; bg?: boolean };
-/** `fill: true` — užpildytas rašalo spalva (akys); kitaip tik linija. */
-export type Detail = SvgShape & { fill?: boolean };
+export type { ColoringPicture, Detail, Region, SvgShape } from './coloring-kit';
 
-export type ColoringPicture = {
-  id: string;
-  /** LT pavadinimas (tėvams / ateičiai balsui). */
-  title: string;
-  regions: Region[];
-  details?: Detail[];
-};
-
-const BG: Region = { id: 'bg', bg: true, tag: 'rect', x: 0, y: 0, width: 200, height: 200 };
-const ground = (y = 178): Region => ({
-  id: 'ground',
-  tag: 'rect',
-  x: -4,
-  y,
-  width: 208,
-  height: 200 - y + 4,
-});
-
-/** Vaivorykštės juosta: pusžiedis tarp spindulių R ir r, centras (100, cy). */
-const band = (id: string, R: number, r: number, cy = 150): Region => ({
-  id,
-  tag: 'path',
-  d: `M${100 - R} ${cy} A ${R} ${R} 0 0 1 ${100 + R} ${cy} L ${100 + r} ${cy} A ${r} ${r} 0 0 0 ${100 - r} ${cy} Z`,
-});
-
-export const COLORING_PICTURES: ColoringPicture[] = [
+const BASE_PICTURES: ColoringPicture[] = [
   {
     id: 'house',
     title: 'Namas',
@@ -398,5 +367,7 @@ export const COLORING_PICTURES: ColoringPicture[] = [
     ],
   },
 ];
+
+export const COLORING_PICTURES: ColoringPicture[] = [...BASE_PICTURES, ...MORE_PICTURES];
 
 export const getPicture = (id: string) => COLORING_PICTURES.find((p) => p.id === id);

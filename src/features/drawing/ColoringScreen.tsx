@@ -3,20 +3,20 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-import { HomeButton } from '@/components/HomeButton';
 import { Confetti } from '@/components/motion';
 import { Pressable } from '@/components/Pressable';
 import { COLORING_PICTURES, getPicture } from '@/content/coloring';
 import { COLORING_PHRASE } from '@/content/drawing';
-import type { PaintId } from '@/content/drawing';
+import type { Paint } from '@/content/drawing';
 import { speak } from '@/engine/speech';
 import { audio } from '@/lib/audio';
 import { useHydrated } from '@/lib/useHydrated';
 
 import { ColoringSvg } from './ColoringSvg';
+import { GalleryButton } from './GalleryButton';
 import { Palette } from './Palette';
 
-type Tool = PaintId | 'eraser';
+type Tool = Paint | 'eraser';
 import { downloadPng, type Fills, loadFills, saveFills } from './storage';
 
 const INTRO = speak(COLORING_PHRASE);
@@ -48,6 +48,8 @@ function Coloring({
   const router = useRouter();
   const picture = getPicture(pictureId);
   const [fills, setFills] = useState<Fills>(() => loadFills(pictureId));
+  // greiti paspaudimai iš eilės (ar keli pirštai) — visada nuo naujausios būsenos
+  const fillsRef = useRef(fills);
   const [history, setHistory] = useState<Fills[]>([]);
   const [celebrate, setCelebrate] = useState(0);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -69,6 +71,7 @@ function Coloring({
   };
 
   const paint = (regionId: string) => {
+    const fills = fillsRef.current;
     const next: Fills = { ...fills };
     if (tool === 'eraser') {
       delete next[regionId];
@@ -79,6 +82,7 @@ function Coloring({
       return;
     }
     setHistory((h) => [...h.slice(-50), fills]);
+    fillsRef.current = next;
     setFills(next);
     saveFills(picture.id, next);
     // Šventimas — kai nuspalvinti visi plotai (fono nereikia); tik tuo momentu, ne kas paspaudimą
@@ -94,6 +98,7 @@ function Coloring({
     const prev = history.at(-1);
     if (prev) {
       setHistory((h) => h.slice(0, -1));
+      fillsRef.current = prev;
       setFills(prev);
       saveFills(picture.id, prev);
     }
@@ -123,9 +128,9 @@ function Coloring({
 
   return (
     <main className="flex h-full flex-col gap-3 p-3 md:p-5">
-      <header className="flex items-center justify-between gap-gutter-sm">
-        <HomeButton href="/piesti" />
-        <div className="flex gap-gutter-sm">
+      <header className="flex items-center justify-between gap-2 md:gap-gutter-sm">
+        <GalleryButton />
+        <div className="flex gap-2 md:gap-gutter-sm">
           <Pressable size="icon" aria-label="Ankstesnis paveikslėlis" onClick={() => go(-1)}>
             ◀
           </Pressable>
@@ -133,7 +138,7 @@ function Coloring({
             ▶
           </Pressable>
         </div>
-        <div className="flex gap-gutter-sm">
+        <div className="flex gap-2 md:gap-gutter-sm">
           <Pressable size="icon" aria-label="Atšaukti" disabled={!history.length} onClick={undo}>
             ↩️
           </Pressable>

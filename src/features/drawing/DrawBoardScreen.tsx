@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { HomeButton } from '@/components/HomeButton';
 import { Pressable } from '@/components/Pressable';
 import {
   BRUSH_SIZES,
@@ -18,6 +17,7 @@ import { speak } from '@/engine/speech';
 import { audio } from '@/lib/audio';
 import { cn } from '@/lib/cn';
 
+import { GalleryButton } from './GalleryButton';
 import { Palette, type Tool } from './Palette';
 import {
   type BoardOp,
@@ -271,9 +271,9 @@ export function DrawBoardScreen() {
 
   return (
     <main className="flex h-full flex-col gap-3 p-3 md:p-5">
-      <header className="flex items-center justify-between gap-gutter-sm">
-        <HomeButton href="/piesti" />
-        <div className="flex gap-gutter-sm">
+      <header className="flex items-center justify-between gap-2 md:gap-gutter-sm">
+        <GalleryButton />
+        <div className="flex gap-2 md:gap-gutter-sm">
           <Pressable size="icon" aria-label="Atšaukti" disabled={!ops.length} onClick={undo}>
             ↩️
           </Pressable>

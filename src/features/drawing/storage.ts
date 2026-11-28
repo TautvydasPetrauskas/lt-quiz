@@ -1,4 +1,4 @@
-import type { PaintId } from '@/content/drawing';
+import type { Paint } from '@/content/drawing';
 import { store } from '@/lib/storage';
 
 /**
@@ -8,7 +8,7 @@ import { store } from '@/lib/storage';
 
 export type Stroke = {
   /** null — trintukas, 'rainbow' — vaivorykštės pieštukas */
-  color: PaintId | 'rainbow' | null;
+  color: Paint | 'rainbow' | null;
   size: number;
   /** [x0, y0, x1, y1, …] CSS px nuo drobės kampo */
   pts: number[];
@@ -33,7 +33,7 @@ function read<T>(key: string, fallback: T): T {
 export const loadBoard = (): BoardOp[] => read<BoardOp[]>(BOARD_KEY, []);
 export const saveBoard = (ops: BoardOp[]) => store.set(BOARD_KEY, JSON.stringify(ops));
 
-export type Fills = Record<string, PaintId>;
+export type Fills = Record<string, Paint>;
 export const loadFills = (id: string): Fills => read<Fills>(coloringKey(id), {});
 export const saveFills = (id: string, fills: Fills) =>
   store.set(coloringKey(id), JSON.stringify(fills));
