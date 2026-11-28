@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { checkAnswer } from '@/engine/check';
 import { GENERATORS, getGenerator } from '@/engine/generators';
 import type { Level } from '@/engine/types';
+import { SessionHeader } from '@/features/session/SessionHeader';
 import { TaskView } from '@/features/task/TaskView';
 import { audio } from '@/lib/audio';
 
@@ -19,6 +20,8 @@ export function DevTask() {
   const g = getGenerator(q.get('g') ?? GENERATORS[0]!.id);
   const level = Number(q.get('l') ?? 1) as Level;
   const seed = Number(q.get('s') ?? 1);
+  // embed=1 — be dev meniu, su tikra sesijos juosta (Playwright išdėstymo testams)
+  const embed = q.get('embed') === '1';
   const task = g.generate(seed, level);
   const key = `${task.id}:${level}`;
   const [state, setState] = useState({ key, mistakes: 0, correct: false });
@@ -37,8 +40,12 @@ export function DevTask() {
   };
 
   return (
-    <main className="flex min-h-full flex-col gap-4 p-4 md:p-6">
-      <nav className="flex flex-wrap items-center gap-2 text-sm">
+    <main
+      className="flex min-h-full flex-col gap-4 p-4 md:p-6 short:gap-1 short:p-2"
+      data-testid="task-screen"
+    >
+      {embed && <SessionHeader total={8} done={3} level={level} skillId={task.skillId} />}
+      <nav hidden={embed} className="flex flex-wrap items-center gap-2 text-sm">
         <select
           value={g.id}
           onChange={(e) => go({ g: e.target.value })}

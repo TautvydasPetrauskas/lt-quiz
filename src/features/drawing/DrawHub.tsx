@@ -8,6 +8,7 @@ import { Pressable } from '@/components/Pressable';
 import { COLORING_PICTURES } from '@/content/coloring';
 import { DRAW_HUB_PHRASE } from '@/content/drawing';
 import { speak } from '@/engine/speech';
+import { SoundToggle } from '@/features/session/SoundToggle';
 import { audio } from '@/lib/audio';
 import { useHydrated } from '@/lib/useHydrated';
 
@@ -33,7 +34,8 @@ export function DrawHub() {
 
   return (
     <main className="flex min-h-full flex-col gap-gutter-sm p-4 md:gap-gutter md:p-8">
-      <header className="flex items-center justify-end">
+      <header className="flex items-center justify-end gap-gutter-sm">
+        <SoundToggle />
         <HomeButton />
       </header>
       <div className="grid grid-cols-2 gap-gutter-sm sm:grid-cols-3 md:gap-gutter lg:grid-cols-4">

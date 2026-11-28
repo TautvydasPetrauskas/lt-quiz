@@ -20,28 +20,33 @@ export function TaskView(props: TaskViewProps) {
   const v = task.visual;
 
   return (
-    <div className="flex flex-1 flex-col items-stretch gap-6 md:gap-8">
+    <div className="flex min-h-0 flex-1 flex-col items-stretch gap-6 md:gap-8 short:gap-2">
       {/* 🔊 prie pat teksto: vaikas neskaito — paspaudęs išgirsta užduotį (kids-ux.md 1).
           Užduotims be vaizdo didelis 🔊 yra ekrano centre — antro nerodom. */}
-      <div className="flex items-center justify-center gap-3 md:gap-4">
+      <div className="flex items-center justify-center gap-3 md:gap-4 short:gap-2">
         {!(ia.kind === 'choice' && v.kind === 'none') && (
           <AudioButton speech={task.prompt} beforeSay={() => actions.ensureSoundOn()} />
         )}
-        <p className="text-xl font-bold text-ink-soft md:text-3xl">{task.prompt.text}</p>
+        <p className="text-xl font-bold text-ink-soft md:text-3xl short:text-base">
+          {task.prompt.text}
+        </p>
       </div>
-      {ia.kind === 'choice' && v.kind === 'compare' ? (
-        <CompareTask {...props} v={v} />
-      ) : ia.kind === 'choice' ? (
-        <ChoiceTask {...props} ia={ia} />
-      ) : ia.kind === 'dragToSlot' ? (
-        <DragToSlotTask {...props} ia={ia} />
-      ) : v.kind !== 'scatter' ? (
-        <Unsupported />
-      ) : ia.kind === 'multiSelect' ? (
-        <MultiSelectTask {...props} v={v} />
-      ) : (
-        <SortToBinsTask {...props} v={v} ia={ia} />
-      )}
+      {/* žemame ekrane (telefonas gulsčiai) — vaizdas kairėje, variantai dešinėje */}
+      <div className="flex min-h-0 flex-1 flex-col gap-6 md:gap-8 short:flex-row short:items-center short:gap-4">
+        {ia.kind === 'choice' && v.kind === 'compare' ? (
+          <CompareTask {...props} v={v} />
+        ) : ia.kind === 'choice' ? (
+          <ChoiceTask {...props} ia={ia} />
+        ) : ia.kind === 'dragToSlot' ? (
+          <DragToSlotTask {...props} ia={ia} />
+        ) : v.kind !== 'scatter' ? (
+          <Unsupported />
+        ) : ia.kind === 'multiSelect' ? (
+          <MultiSelectTask {...props} v={v} />
+        ) : (
+          <SortToBinsTask {...props} v={v} ia={ia} />
+        )}
+      </div>
     </div>
   );
 }

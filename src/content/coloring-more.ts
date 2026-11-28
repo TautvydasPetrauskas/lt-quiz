@@ -1,4 +1,4 @@
-import { BG, type ColoringPicture, ground, petals, rays, wedge } from './coloring-kit';
+import { BG, cloud, type ColoringPicture, ground, petals, rays, wedge } from './coloring-kit';
 
 /**
  * Daugiau spalvinimo paveikslėlių (founderis 2026-11-28: „reikia žymiai daugiau“).
@@ -473,9 +473,8 @@ export const MORE_PICTURES: ColoringPicture[] = [
     title: 'Lėktuvas',
     regions: [
       BG,
-      { id: 'cloud-1', tag: 'circle', cx: 40, cy: 160, r: 16 },
-      { id: 'cloud-2', tag: 'circle', cx: 62, cy: 152, r: 20 },
-      { id: 'cloud-3', tag: 'circle', cx: 160, cy: 40, r: 14 },
+      cloud('cloud-1', 56, 166, 34),
+      cloud('cloud-2', 156, 40, 26),
       { id: 'tail', tag: 'polygon', points: '34,96 22,52 54,90' },
       { id: 'wing-back', tag: 'polygon', points: '96,92 130,50 146,52 120,94' },
       {
@@ -496,8 +495,8 @@ export const MORE_PICTURES: ColoringPicture[] = [
     title: 'Oro balionas',
     regions: [
       BG,
-      { id: 'cloud-1', tag: 'circle', cx: 28, cy: 150, r: 16 },
-      { id: 'cloud-2', tag: 'circle', cx: 172, cy: 60, r: 14 },
+      cloud('cloud-1', 30, 150, 24),
+      cloud('cloud-2', 172, 58, 22),
       { id: 'basket', tag: 'rect', x: 80, y: 156, width: 40, height: 30, rx: 4 },
       {
         id: 'balloon',
@@ -694,11 +693,28 @@ export const MORE_PICTURES: ColoringPicture[] = [
         tag: 'path',
         d: 'M96 96 L 104 96 L 104 166 Q 104 186 86 186 Q 70 186 70 170 L 78 170 Q 78 178 86 178 Q 96 178 96 166 Z',
       },
-      wedge('seg-1', 100, 100, 76, 270, 306),
-      wedge('seg-2', 100, 100, 76, 306, 342),
-      wedge('seg-3', 100, 100, 76, 342, 378),
-      wedge('seg-4', 100, 100, 76, 18, 54),
-      wedge('seg-5', 100, 100, 76, 54, 90),
+      // stogelis: 5 dalys nuo viršūnės (100,24) iki banguoto krašto; kraštinės — su apvaliu šonu
+      {
+        id: 'panel-1',
+        tag: 'path',
+        d: 'M24 100 A 76 76 0 0 1 100 24 L 54.4 100 A 15.2 11 0 0 1 24 100 Z',
+      },
+      { id: 'panel-2', tag: 'path', d: 'M54.4 100 L 100 24 L 84.8 100 A 15.2 11 0 0 1 54.4 100 Z' },
+      {
+        id: 'panel-3',
+        tag: 'path',
+        d: 'M84.8 100 L 100 24 L 115.2 100 A 15.2 11 0 0 1 84.8 100 Z',
+      },
+      {
+        id: 'panel-4',
+        tag: 'path',
+        d: 'M115.2 100 L 100 24 L 145.6 100 A 15.2 11 0 0 1 115.2 100 Z',
+      },
+      {
+        id: 'panel-5',
+        tag: 'path',
+        d: 'M145.6 100 L 100 24 A 76 76 0 0 1 176 100 A 15.2 11 0 0 1 145.6 100 Z',
+      },
       { id: 'tip', tag: 'circle', cx: 100, cy: 22, r: 5 },
     ],
   },

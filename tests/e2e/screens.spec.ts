@@ -1,0 +1,61 @@
+import { expect, test } from '@playwright/test';
+
+import { TOPICS } from '../../src/content/catalog';
+import { COLORING_PICTURES } from '../../src/content/coloring';
+import { expectGoodLayout, ready } from './layout';
+
+/** Visi ekranai × visi įrenginiai (projektai playwright.config.ts). */
+
+test('pradžia', async ({ page }) => {
+  await ready(page, '/');
+  await expect(page.getByRole('button', { name: /Žaisti/ })).toBeVisible();
+  await expectGoodLayout(page, { fit: true, targets: false });
+});
+
+test('temos', async ({ page }) => {
+  await ready(page, '/temos');
+  await expect(page.getByRole('button', { name: /Piešti/ })).toBeVisible();
+  await expectGoodLayout(page);
+});
+
+test('tėvų zona', async ({ page }) => {
+  await ready(page, '/tevams');
+  await expect(page.getByRole('heading', { name: 'Tėvams' })).toBeVisible();
+  await expectGoodLayout(page, { targets: false });
+});
+
+for (const topic of TOPICS) {
+  test(`sesija: ${topic.title}`, async ({ page }) => {
+    await ready(page, `/sesija/${topic.id}`);
+    await expect(page.getByRole('button', { name: 'Paklausyk užduoties' }).first()).toBeVisible();
+    await expectGoodLayout(page, { fit: true });
+  });
+}
+
+test('piešti: pasirinkimas', async ({ page }) => {
+  await ready(page, '/piesti');
+  await expect(page.getByRole('button', { name: 'Piešimo lenta' })).toBeVisible();
+  await expectGoodLayout(page);
+});
+
+test('piešimo lenta', async ({ page }) => {
+  await ready(page, '/piesti/lenta');
+  await expect(page.locator('canvas')).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+  // drobė turi būti didelė — bent pusė ekrano ploto
+  const box = (await page.locator('canvas').boundingBox())!;
+  const vp = page.viewportSize()!;
+  expect((box.width * box.height) / (vp.width * vp.height)).toBeGreaterThan(0.4);
+});
+
+for (const pic of [COLORING_PICTURES[0]!, COLORING_PICTURES.at(-1)!]) {
+  test(`spalvinimas: ${pic.title}`, async ({ page }) => {
+    await ready(page, `/piesti/${pic.id}`);
+    await expect(page.getByRole('img', { name: pic.title })).toBeVisible();
+    await expectGoodLayout(page, { fit: true });
+    // paveikslėlis didelis — trumpesnioji kraštinė ≥ 45 % trumpesniosios ekrano kraštinės
+    const box = (await page.getByRole('img', { name: pic.title }).boundingBox())!;
+    const vp = page.viewportSize()!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThan(Math.min(vp.width, vp.height) * 0.45);
+  });
+}

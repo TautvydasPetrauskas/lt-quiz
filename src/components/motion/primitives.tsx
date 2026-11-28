@@ -3,6 +3,8 @@
 import { motion, useAnimate, useReducedMotion } from 'motion/react';
 import { type ReactNode, useEffect } from 'react';
 
+import { cn } from '@/lib/cn';
+
 import { duration, spring, staggerDelay } from './tokens';
 
 /**
@@ -94,19 +96,45 @@ export function StaggerIn({
   );
 }
 
-/** Atimtis: objektas pakyla ir išblunka, lieka 20 % „kontūras“. */
-export function FlyAway({ delay = 0, children, className }: Wrap & { delay?: number }) {
+/**
+ * Atimtis: atimamas objektas **lieka vietoje**, pablykšta ir perbraukiamas raudonu ✕ — kaip darželio
+ * pratybose. (Founderis 2026-11-28: „nuskrendantys“ objektai — vaikas nesupranta, kad buvo 3 − 2.)
+ * prefers-reduced-motion — iškart galutinė būsena.
+ */
+export function CrossOut({ delay = 0, children, className }: Wrap & { delay?: number }) {
   const reduce = useReducedMotion();
+  const t = {
+    duration: reduce ? 0 : duration.flyAway,
+    ease: 'easeOut' as const,
+    delay: reduce ? 0 : delay,
+  };
 
   return (
-    <motion.span
-      className={className ?? 'inline-flex'}
-      initial={{ y: 0, opacity: 1 }}
-      animate={{ y: reduce ? 0 : '-60%', opacity: 0.2 }}
-      transition={{ duration: duration.flyAway, ease: 'easeOut', delay }}
-    >
-      {children}
-    </motion.span>
+    <span className={cn('relative inline-flex', className)}>
+      <motion.span
+        className="inline-flex"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: 0.35 }}
+        transition={t}
+      >
+        {children}
+      </motion.span>
+      <motion.svg
+        viewBox="0 0 40 40"
+        className="pointer-events-none absolute inset-0 size-full"
+        aria-hidden
+        initial={{ opacity: 0, scale: 1.4 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={t}
+      >
+        <path
+          d="M8 8 L32 32 M32 8 L8 32"
+          stroke="var(--color-wrong-mark)"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+      </motion.svg>
+    </span>
   );
 }
 

@@ -19,10 +19,8 @@ const Sign = ({ children }: { children: ReactNode }) => (
  * kad lygtis netrūktų į dvi eilutes planšetėje.
  */
 function equationItemSize(v: Eq): string {
-  const shown =
-    (v.hidden === 'left' ? 0 : v.left) +
-    (v.hidden === 'result' ? 0 : v.result) +
-    (v.hidden === 'right' || v.op === '-' ? 0 : v.right);
+  // paveikslėlių eilutėje: kairė grupė (+ dešinė sudėtyje)
+  const shown = v.left + (v.op === '+' ? v.right : 0);
   if (shown <= 6) {
     return 'size-12 md:size-20';
   }
@@ -34,8 +32,11 @@ function equationItemSize(v: Eq): string {
 }
 
 /**
- * a ○ b = □. Su objektais (žemi lygiai) — grupės; be jų — skaičiai.
- * Atimtyje su objektais: kairėje visa grupė, iš kurios `right` paskutinių „išnykę“; dešinėje — skaičius.
+ * a ○ b = □. Su objektais (žemi lygiai): **viršuje paveikslėliai**, **apačioje skaičiais** „3 − 2 = □“
+ * (founderis 2026-11-28: vaikas nesuprato, kad grupė su perbrauktais yra „3 − 2“).
+ *  - atimtis: viena grupė, `right` paskutinių perbraukta ✕;
+ *  - sudėtis: dvi grupės su „+“; teisingai — susijungia (Merge).
+ * Be objektų — tik skaičių eilutė.
  */
 export function Equation({
   v,
@@ -50,38 +51,46 @@ export function Equation({
   const merging = celebrate && v.op === '+' && Boolean(v.item) && v.hidden === 'result';
   const size = equationItemSize(v);
 
-  const part = (k: 'left' | 'right' | 'result') => {
-    if (v.hidden === k) {
-      return slot;
-    }
-    const n = v[k];
-    if (!v.item || (v.op === '-' && k === 'right')) {
-      return <NumberTile value={n} className="text-number-sm md:text-number" />;
-    }
+  const num = (k: 'left' | 'right' | 'result') =>
+    v.hidden === k ? slot : <NumberTile value={v[k]} className="text-number-sm md:text-number" />;
 
-    return (
-      <ItemGroup
-        item={v.item}
-        count={n}
-        size={size}
-        faded={v.op === '-' && k === 'left' && v.animateRemoval ? v.right : 0}
-      />
-    );
-  };
+  const numbers = (
+    <div className="flex flex-wrap items-center justify-center gap-gutter-sm md:gap-gutter">
+      {num('left')}
+      <Sign>{v.op === '+' ? '+' : '−'}</Sign>
+      {num('right')}
+      <Sign>=</Sign>
+      {num('result')}
+    </div>
+  );
+
+  if (!v.item) {
+    return numbers;
+  }
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-gutter-sm md:gap-gutter">
-      <Merge active={merging} toward={1}>
-        {part('left')}
-      </Merge>
-      <Fade hidden={merging}>
-        <Sign>{v.op === '+' ? '+' : '−'}</Sign>
-      </Fade>
-      <Merge active={merging} toward={-1}>
-        {part('right')}
-      </Merge>
-      <Sign>=</Sign>
-      {part('result')}
+    <div className="flex flex-col items-center gap-4 md:gap-6 short:gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-gutter-sm md:gap-gutter">
+        <Merge active={merging} toward={1}>
+          <ItemGroup
+            item={v.item}
+            count={v.left}
+            size={size}
+            faded={v.op === '-' && v.animateRemoval ? v.right : 0}
+          />
+        </Merge>
+        {v.op === '+' ? (
+          <>
+            <Fade hidden={merging}>
+              <Sign>+</Sign>
+            </Fade>
+            <Merge active={merging} toward={-1}>
+              <ItemGroup item={v.item} count={v.right} size={size} />
+            </Merge>
+          </>
+        ) : null}
+      </div>
+      {numbers}
     </div>
   );
 }

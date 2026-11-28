@@ -27,7 +27,7 @@ sesijoje nerodyti visai, palikti tik tėvų zonoje. **Founderio sprendimas.**
 
 ---
 
-## 🔥 KITA UŽDUOTIS: Mobile sustiprinti + automatiniai testai
+## ✅ Mobile sustiprinti + automatiniai testai (padaryta 2026-11-28)
 
 **Founderis 2026-11-28:** „pereik mobile — dabar tikra nesąmonė; kitą užduotį užrašyk: mobile sustiprinti! testai plius!“
 
@@ -35,7 +35,12 @@ Kodėl: telefone (ypač gulsčiai) mygtukai grūdosi, paletės užlipdavo ant ju
 (piešimo lenta: kompaktiška juosta `compact:` variantas `globals.css`), bet **visi ekranai telefone nebuvo sistemingai peržiūrėti**,
 o tikrinta tik rankomis (headless Chrome nuotraukos).
 
-**Ką daryti:**
+**Padaryta:** Playwright 1.65, 7 įrenginiai, ~245 testai (visi ekranai, visi užduočių tipai L1/L5, sąveika, nuotraukų etalonai).
+Testai rado ir pataisyta: telefone gulsčiai užduotys netilpo (dabar vaizdas kairėje, variantai dešinėje — `short:`),
+`md:` planšetės dydžiai nebetaikomi žemiems ekranams, pradžios ekranas telefone platesnis už ekraną, „Kur daugiau“
+netilpo į iPad stačiai, rūšiavimo krepšeliai per aukšti iPhone SE, dev „N“ ženkliukas uždengdavo mygtukus.
+
+**Pradinis planas (archyvui):**
 
 1. **Playwright E2E** (stack.md jau numato) — `tests/e2e/`, `pnpm test:e2e`:
    - įrenginiai: iPhone SE (375×667), iPhone 14 (390×844) **stačiai ir gulsčiai**, iPad (1024×768 ir 768×1024), Mac (1440×900);
@@ -61,7 +66,7 @@ o tikrinta tik rankomis (headless Chrome nuotraukos).
 | 2   | Esamų užduočių įvairinimas (7 generatoriai)                                                    | ✅                          | `05-task-expansion.md` C           |
 | 3   | Nauji tipai be naujo UI: kuris skaičius didesnis, mini sudoku, rask tokį patį, kuris kitoks    | ✅                          | `05-task-expansion.md` D3          |
 | 4   | Piešimas: lenta + spalvinimo knygelė (51 pav.)                                                 | ✅                          | šis failas, 4 skyrius              |
-| 4b  | **🔥 Mobile sustiprinti + Playwright testai** (žr. viršuje)                                    | ⏳ KITA                     | šis failas                         |
+| 4b  | **Mobile sustiprinti + Playwright testai**                                                     | ✅ `pnpm test:e2e`          | `testing.md`                       |
 | 5   | **Frazių patvirtinimas → garsai** (sudėtis/atimtis ir visi nauji tipai dabar BE garso)         | ⏳ laukia founderio         | `06-phrases.md`                    |
 | 6   | Playtest su dukra (ypač: piešimas, „kuris kitoks“, mini sudoku)                                | ⏳                          | `/playtest` → `04-playtest-log.md` |
 | 7   | Nauji tipai su nauju UI: paspausk N obuolių, kelintas eilėje, dydžių rikiavimas, šešėliai      | toliau                      | `05-task-expansion.md` B           |

@@ -49,6 +49,7 @@ export function OptionTile({
             size={size}
             disabled={disabled}
             onClick={onClick}
+            data-option-state={state}
             className={cn(
               size === 'free' && 'p-2',
               state === 'selected' && '-translate-y-2 shadow-lift',
@@ -62,7 +63,7 @@ export function OptionTile({
                   ? 'text-number-sm md:text-number'
                   : size === 'target'
                     ? 'size-14 md:size-20'
-                    : 'size-12 md:size-16',
+                    : 'size-12 md:size-16 short:size-10',
                 state === 'wrong' && 'opacity-60',
                 itemClassName,
               )}

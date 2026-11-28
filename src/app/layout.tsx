@@ -1,8 +1,10 @@
-import '@fontsource-variable/nunito';
-import './globals.css';
 import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/nunito';
+
+import './globals.css';
 import type { ReactNode } from 'react';
 
+import { HydrationMark } from '@/components/HydrationMark';
 import { MotionProvider } from '@/components/motion';
 
 export const metadata: Metadata = {
@@ -25,6 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="lt">
       <body>
         <MotionProvider>{children}</MotionProvider>
+        <HydrationMark />
       </body>
     </html>
   );

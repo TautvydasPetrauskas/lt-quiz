@@ -1,5 +1,13 @@
 @import 'tailwindcss';
 
+/*
+ * `md:` = planšetės dydis: plotis ≥ 768 px IR aukštis ≥ 520 px. Kitaip telefonas gulsčiai (844×390) gaudavo
+ * planšetės dydžio objektus ir užduotis netilpdavo (Playwright testai 2026-11-28).
+ */
+@custom-variant md (@media (width >= 48rem) and (height >= 32.5rem));
+/* Žemas ekranas (telefonas gulsčiai): užduotis — vaizdas kairėje, variantai dešinėje */
+@custom-variant short (@media (height < 32.5rem));
+
 /* Telefonas (siauras stačiai ARBA žemas gulsčiai): piešime rodoma kompaktiška įrankių juosta vietoj visos paletės */
 @custom-variant compact {
   @media (max-width: 639px) {
@@ -33,6 +41,7 @@
   --color-muted: #e9e3d6; /* po klaidos — pilkšvas variantas */
   --color-muted-deep: #c9c0ad;
   --color-star: #ffc83d;
+  --color-wrong-mark: #e5484d; /* atimties ✕ (perbrauktas objektas) */
 
   /* temų kortelės */
   --color-topic-numbers: #5cb8ff;

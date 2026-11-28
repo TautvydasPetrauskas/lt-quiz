@@ -47,7 +47,7 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
           <VisualView task={task} celebrate={phase === 'correct'} />
         )}
       </div>
-      <div className="flex flex-wrap justify-center gap-gutter-sm pb-2 md:gap-gutter">
+      <div className="flex flex-wrap content-center justify-center gap-gutter-sm pb-2 md:gap-gutter short:max-w-[45%] short:pb-0">
         {ia.options.map((o) => (
           <OptionTile
             key={o.id}

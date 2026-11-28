@@ -108,7 +108,7 @@ export function SortToBinsTask({ task, v, ia, phase, hint, onAnswer, onStep }: P
           }
         />
       </div>
-      <div className="flex flex-wrap justify-center gap-gutter-sm pb-2 md:gap-gutter">
+      <div className="flex flex-wrap content-center justify-center gap-2 pb-2 sm:gap-gutter-sm md:gap-gutter short:max-w-[45%] short:pb-0">
         {ia.bins.map((bin) => (
           <BinView
             key={bin.id}
@@ -151,7 +151,7 @@ function BinView({
         tone={isOver ? 'primary' : hint ? 'hint' : 'surface'}
         disabled={disabled}
         onClick={onClick}
-        className="min-h-32 w-36 flex-col justify-start gap-2 md:min-h-40 md:w-48"
+        className="min-h-24 w-[4.75rem] flex-col justify-start gap-1 p-1 sm:min-h-32 sm:w-36 sm:gap-2 sm:p-4 md:min-h-40 md:w-48 short:min-h-24 short:w-28 short:p-2"
       >
         {bin.item ? <ItemView item={bin.item} className="size-10 md:size-12" /> : null}
         <span className="flex flex-wrap justify-center gap-1">

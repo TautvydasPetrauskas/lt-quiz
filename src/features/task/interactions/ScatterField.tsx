@@ -31,8 +31,8 @@ export function ScatterField({
   return (
     <div
       className={cn(
-        'grid place-items-center gap-gutter-sm md:gap-gutter',
-        '[grid-template-columns:repeat(var(--cols),auto)] md:[grid-template-columns:repeat(var(--cols-md),auto)]',
+        'grid place-items-center gap-gutter-sm md:gap-gutter short:gap-2',
+        '[grid-template-columns:repeat(var(--cols),auto)] md:[grid-template-columns:repeat(var(--cols-md),auto)] short:[grid-template-columns:repeat(var(--cols-md),auto)]',
       )}
       style={{ '--cols': narrow.cols, '--cols-md': wide.cols } as CSSProperties}
     >
@@ -47,7 +47,7 @@ export function ScatterField({
             total={items.length}
             className={cn(
               'inline-flex',
-              '[grid-column:var(--c)] [grid-row:var(--r)] md:[grid-column:var(--c-md)] md:[grid-row:var(--r-md)]',
+              '[grid-column:var(--c)] [grid-row:var(--r)] md:[grid-column:var(--c-md)] md:[grid-row:var(--r-md)] short:[grid-column:var(--c-md)] short:[grid-row:var(--r-md)]',
             )}
             style={
               {

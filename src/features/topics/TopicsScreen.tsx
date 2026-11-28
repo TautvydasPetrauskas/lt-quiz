@@ -9,6 +9,7 @@ import { StarCount } from '@/components/StarCount';
 import { TOPICS } from '@/content/catalog';
 import { speak } from '@/engine/speech';
 import { useAppState } from '@/features/progress/store';
+import { SoundToggle } from '@/features/session/SoundToggle';
 import { audio } from '@/lib/audio';
 
 import { TopicIcon } from './TopicIcon';
@@ -38,7 +39,10 @@ export function TopicsScreen() {
     <main className="flex min-h-full flex-col gap-gutter-sm p-4 md:gap-gutter md:p-8">
       <header className="flex items-center justify-between">
         <StarCount value={loaded ? progress.stars : null} />
-        <HomeButton href="/" />
+        <div className="flex items-center gap-gutter-sm">
+          <SoundToggle />
+          <HomeButton href="/" />
+        </div>
       </header>
 
       <div className="grid flex-1 grid-cols-1 gap-gutter-sm sm:grid-cols-2 md:gap-gutter">

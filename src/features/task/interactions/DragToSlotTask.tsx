@@ -72,7 +72,7 @@ export function DragToSlotTask({ task, ia, phase, hint, onAnswer }: Props) {
       <div className="flex flex-1 items-center justify-center">
         <VisualView task={task} celebrate={done} slot={<DropSlot filled={filled} hint={hint} />} />
       </div>
-      <div className="flex flex-wrap justify-center gap-gutter-sm pb-2 md:gap-gutter">
+      <div className="flex flex-wrap content-center justify-center gap-gutter-sm pb-2 md:gap-gutter short:max-w-[45%] short:pb-0">
         {ia.options.map((o) => (
           <Draggable key={o.id} id={o.id} disabled={done}>
             <OptionTile

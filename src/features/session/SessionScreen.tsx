@@ -1,13 +1,10 @@
 'use client';
 
-import { HomeButton } from '@/components/HomeButton';
 import { Appear } from '@/components/motion';
 import { TaskView } from '@/features/task/TaskView';
 
-import { LevelStars } from './LevelStars';
-import { ProgressDots } from './ProgressDots';
 import { SessionDone } from './SessionDone';
-import { SoundToggle } from './SoundToggle';
+import { SessionHeader } from './SessionHeader';
 import { useSession } from './useSession';
 
 export function SessionScreen({ topicId }: { topicId: string }) {
@@ -22,22 +19,15 @@ export function SessionScreen({ topicId }: { topicId: string }) {
   return (
     // „teisingai“ būsenoje paspaudus bet kur — kita užduotis iškart (motion.md: niekada neblokuoti)
     <main
-      className="flex min-h-full flex-col gap-4 p-4 md:p-6"
+      className="flex min-h-full flex-col gap-4 p-4 md:p-6 short:gap-1 short:p-2"
       onPointerDown={state.phase === 'correct' ? skip : undefined}
     >
-      {/* 3 lygios kolonos — taškai visada centre, nors dešinėje du mygtukai */}
-      <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-        <div className="flex justify-start">{state.phase === 'done' ? null : <HomeButton />}</div>
-        <div className="flex flex-col items-center gap-1.5">
-          <ProgressDots total={state.plan.length} done={done} />
-          {state.phase === 'done' ? null : (
-            <LevelStars level={state.task.level} skillId={state.task.skillId} />
-          )}
-        </div>
-        <div className="flex items-center justify-end gap-gutter-sm">
-          <SoundToggle />
-        </div>
-      </header>
+      <SessionHeader
+        total={state.plan.length}
+        done={done}
+        level={state.phase === 'done' ? undefined : state.task.level}
+        skillId={state.phase === 'done' ? undefined : state.task.skillId}
+      />
 
       {state.phase === 'done' ? (
         <SessionDone stars={state.stars} onAgain={restart} />

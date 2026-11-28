@@ -8,7 +8,6 @@ import { Pressable } from '@/components/Pressable';
 import type { Visual } from '@/engine/types';
 import { cn } from '@/lib/cn';
 
-import { itemSize } from '../layout';
 import type { TaskViewProps } from '../types';
 import { ItemGroup } from '../visuals/ItemGroup';
 import { useWrongIds } from './useWrongIds';
@@ -21,7 +20,14 @@ export function CompareTask({ task, v, phase, hint, onAnswer }: Props) {
   const [chosen, setChosen] = useState<string | null>(null);
   const sol = task.solution;
   const correctId = sol.kind === 'choice' ? sol.optionId : null;
-  const size = itemSize(Math.max(v.left.count, v.right.count));
+  // dvi grupės greta — vienu dydžiu mažiau nei viena grupė (iPad stačiai 2×10 netilpo į plotį)
+  const max = Math.max(v.left.count, v.right.count);
+  const size =
+    max > 10
+      ? 'size-8 md:size-10 lg:size-11'
+      : max > 5
+        ? 'size-10 md:size-12 lg:size-14'
+        : 'size-12 md:size-16 lg:size-24';
 
   const side = (id: 'left' | 'right') => {
     const g = v[id];
@@ -42,7 +48,7 @@ export function CompareTask({ task, v, phase, hint, onAnswer }: Props) {
               size="card"
               tone={tone}
               disabled={phase !== 'task'}
-              className="min-h-40 flex-1 flex-col gap-4 md:min-h-64"
+              className="min-h-40 flex-1 flex-col gap-4 md:min-h-64 short:min-h-0 short:gap-1 short:p-2"
               onClick={() => {
                 setChosen(id);
                 if (!onAnswer({ kind: 'choice', optionId: id })) {

@@ -49,6 +49,7 @@ export function ColoringSvg({
     <svg
       ref={svgRef}
       viewBox="0 0 200 200"
+      overflow="hidden"
       xmlns="http://www.w3.org/2000/svg"
       className={cn('touch-none select-none', className)}
       style={cursor ? { cursor } : undefined}
@@ -61,6 +62,7 @@ export function ColoringSvg({
           <Shape
             key={r.id}
             s={r}
+            data-region={r.id}
             fill={fill ? paintHex(fill) : 'var(--color-surface)'}
             stroke={r.bg ? 'none' : 'var(--color-line)'}
             strokeWidth={STROKE}

@@ -7,7 +7,11 @@
  * `bg: true` — fonas (dangus / vanduo): galima spalvinti, bet „baigta“ jo nereikalauja.
  * `details` — nespalvinamos linijos ir taškai (akys, ūsai), nepriima paspaudimų.
  */
-import { band, BG, type ColoringPicture, ground } from './coloring-kit';
+import { band, BG, cloud, type ColoringPicture, ground, sun } from './coloring-kit';
+
+const HOUSE_SUN = sun(32, 32, 15);
+const BOAT_SUN = sun(164, 34, 16);
+const RAINBOW_SUN = sun(170, 30, 14);
 import { MORE_PICTURES } from './coloring-more';
 
 export type { ColoringPicture, Detail, Region, SvgShape } from './coloring-kit';
@@ -19,7 +23,7 @@ const BASE_PICTURES: ColoringPicture[] = [
     regions: [
       BG,
       ground(),
-      { id: 'sun', tag: 'circle', cx: 32, cy: 32, r: 16 },
+      ...HOUSE_SUN.regions,
       { id: 'chimney', tag: 'rect', x: 128, y: 46, width: 18, height: 40 },
       { id: 'walls', tag: 'rect', x: 45, y: 95, width: 110, height: 85 },
       { id: 'roof', tag: 'polygon', points: '33,98 100,40 167,98' },
@@ -30,7 +34,8 @@ const BASE_PICTURES: ColoringPicture[] = [
     details: [
       { tag: 'path', d: 'M68 110 V134 M56 122 H80' },
       { tag: 'path', d: 'M132 110 V134 M120 122 H144' },
-      { tag: 'circle', cx: 107, cy: 156, r: 2.5, fill: true },
+      { tag: 'circle', cx: 105, cy: 156, r: 2.5, fill: true },
+      ...HOUSE_SUN.details,
     ],
   },
   {
@@ -306,7 +311,7 @@ const BASE_PICTURES: ColoringPicture[] = [
     title: 'Laivelis',
     regions: [
       BG,
-      { id: 'sun', tag: 'circle', cx: 166, cy: 34, r: 18 },
+      ...BOAT_SUN.regions,
       {
         id: 'water',
         tag: 'path',
@@ -321,6 +326,7 @@ const BASE_PICTURES: ColoringPicture[] = [
       { id: 'window-2', tag: 'circle', cx: 100, cy: 144, r: 6 },
       { id: 'window-3', tag: 'circle', cx: 122, cy: 144, r: 6 },
     ],
+    details: BOAT_SUN.details,
   },
   {
     id: 'ladybug',
@@ -352,19 +358,16 @@ const BASE_PICTURES: ColoringPicture[] = [
     regions: [
       BG,
       ground(166),
-      { id: 'sun', tag: 'circle', cx: 170, cy: 32, r: 16 },
+      ...RAINBOW_SUN.regions,
       band('band-1', 92, 80),
       band('band-2', 80, 68),
       band('band-3', 68, 56),
       band('band-4', 56, 44),
       band('band-5', 44, 32),
-      { id: 'cloud-l1', tag: 'circle', cx: 22, cy: 152, r: 18 },
-      { id: 'cloud-l2', tag: 'circle', cx: 44, cy: 144, r: 20 },
-      { id: 'cloud-l3', tag: 'circle', cx: 64, cy: 154, r: 15 },
-      { id: 'cloud-r1', tag: 'circle', cx: 178, cy: 152, r: 18 },
-      { id: 'cloud-r2', tag: 'circle', cx: 156, cy: 144, r: 20 },
-      { id: 'cloud-r3', tag: 'circle', cx: 136, cy: 154, r: 15 },
+      cloud('cloud-l', 40, 150, 36),
+      cloud('cloud-r', 160, 150, 36),
     ],
+    details: RAINBOW_SUN.details,
   },
 ];
 

@@ -34,7 +34,7 @@ export function AudioButton({
       size={big ? 'hero' : 'free'}
       tone="primary"
       className={cn(
-        big ? 'p-4 md:p-6' : 'size-16 shrink-0 rounded-full md:size-20',
+        big ? 'p-4 md:p-6 short:p-2' : 'size-16 shrink-0 rounded-full md:size-20 short:size-14',
         speaking && 'motion-safe:animate-[pulse-soft_0.8s_ease-in-out_infinite]',
         className,
       )}
@@ -46,7 +46,9 @@ export function AudioButton({
         void audio.say(speech).finally(() => setSpeaking(false));
       }}
     >
-      <SpeakerIcon className={big ? 'size-20 md:size-24' : 'size-10 md:size-12'} />
+      <SpeakerIcon
+        className={big ? 'size-20 md:size-24 short:size-12' : 'size-10 md:size-12 short:size-8'}
+      />
     </Pressable>
   );
 }

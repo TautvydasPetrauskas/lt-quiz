@@ -108,3 +108,50 @@ export const rays = (
       points: `${ax},${ay} ${tx},${ty} ${bx},${by}`,
     } satisfies Region;
   });
+
+/**
+ * Gražesnė saulė (founderis: „saulytė visai negraži“): diskas + 8 smailūs spinduliai su tarpeliu +
+ * linksmas veidukas (užmerktos akytės, šypsena). Spinduliai — atskiri plotai (galima spalvinti).
+ */
+export function sun(
+  cx: number,
+  cy: number,
+  r: number,
+  prefix = 'sun',
+): { regions: Region[]; details: Detail[] } {
+  const e = r * 0.36;
+  return {
+    regions: [
+      ...rays(`${prefix}-ray`, 8, cx, cy, r + 3, r * 1.8, 13),
+      { id: prefix, tag: 'circle', cx, cy, r },
+    ],
+    details: [
+      // akytės — „^ ^“ lankeliai (linksmos, užmerktos)
+      {
+        tag: 'path',
+        d: `M${r1(cx - e - 3)} ${r1(cy - 2)} Q ${r1(cx - e)} ${r1(cy - 6)} ${r1(cx - e + 3)} ${r1(cy - 2)}`,
+      },
+      {
+        tag: 'path',
+        d: `M${r1(cx + e - 3)} ${r1(cy - 2)} Q ${r1(cx + e)} ${r1(cy - 6)} ${r1(cx + e + 3)} ${r1(cy - 2)}`,
+      },
+      {
+        tag: 'path',
+        d: `M${r1(cx - r * 0.4)} ${r1(cy + r * 0.25)} Q ${cx} ${r1(cy + r * 0.65)} ${r1(cx + r * 0.4)} ${r1(cy + r * 0.25)}`,
+      },
+    ],
+  };
+}
+
+/** Debesėlis — viena forma su kauburėliais viršuje ir plokščiu dugnu (ne atskiri apskritimai-burbulai). */
+export function cloud(id: string, cx: number, cy: number, s: number): Region {
+  const p = (dx: number, dy: number) => `${r1(cx + dx * s)} ${r1(cy + dy * s)}`;
+  const a = (r: number) => `${r1(r * s)} ${r1(r * s)}`;
+  return {
+    id,
+    tag: 'path',
+    d:
+      `M${p(-1, 0.4)} A ${a(0.36)} 0 0 1 ${p(-0.62, -0.08)} A ${a(0.42)} 0 0 1 ${p(-0.05, -0.42)} ` +
+      `A ${a(0.46)} 0 0 1 ${p(0.66, -0.12)} A ${a(0.34)} 0 0 1 ${p(1, 0.4)} Z`,
+  };
+}

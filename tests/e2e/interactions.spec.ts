@@ -1,0 +1,126 @@
+import { expect, test } from '@playwright/test';
+
+import { ready } from './layout';
+
+/** Sąveika: tai, ką vaikas daro pirštu / pele. */
+
+test('užduotis: neteisingas → sudreba, teisingas → žalias', async ({ page }) => {
+  await ready(page, '/dev/task?embed=1&g=find-number&l=1&s=1');
+  const options = page.locator('[data-option-state]');
+  const n = await options.count();
+  expect(n).toBeGreaterThanOrEqual(3);
+  // spaudžiam iš eilės, kol vienas tampa teisingas
+  for (let i = 0; i < n; i++) {
+    await options.nth(i).click();
+    if ((await page.locator('[data-option-state="correct"]').count()) > 0) {
+      break;
+    }
+  }
+  await expect(page.locator('[data-option-state="correct"]')).toHaveCount(1);
+});
+
+test('užduotis: po 2 klaidų — paryškinamas teisingas', async ({ page }) => {
+  await ready(page, '/dev/task?embed=1&g=compare-numbers&l=5&s=3');
+  const options = page.locator('[data-option-state]');
+  // spaudžiam visus, kol 2 klaidos (teisingo nespaudžiam — jei pataikom, testas vis tiek ok)
+  let wrong = 0;
+  for (let i = 0; i < (await options.count()) && wrong < 2; i++) {
+    await options.nth(i).click();
+    if ((await page.locator('[data-option-state="correct"]').count()) > 0) {
+      return; // pataikėm iš karto — pagalbos nereikia
+    }
+    wrong = await page.locator('[data-option-state="wrong"]').count();
+  }
+  await expect(page.locator('[data-option-state="hint"]')).toHaveCount(1);
+});
+
+test('sesija: kortelė → užduotis su garsiakalbiu, 🏠 grąžina', async ({ page }) => {
+  await ready(page, '/temos');
+  await page.getByRole('button', { name: /Skaičiai/ }).click();
+  await expect(page).toHaveURL(/\/sesija\/skaiciai/);
+  await expect(page.getByRole('button', { name: 'Paklausyk užduoties' }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Į pradžią' }).click();
+  await expect(page).toHaveURL(/\/temos/);
+});
+
+test('tėvų vartai: trumpas paspaudimas nieko, laikymas 3 s → tėvų zona', async ({ page }) => {
+  await ready(page, '/');
+  const gate = page.getByRole('button', { name: /Tėvams/ });
+  await gate.click();
+  await expect(page).toHaveURL(/\/$/);
+  const box = (await gate.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(3300);
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\/tevams/);
+});
+
+test('lenta: piešiu → atšaukti → tuščia; spalvų langas atsidaro ir užsidaro', async ({ page }) => {
+  await ready(page, '/piesti/lenta');
+  const undo = page.getByRole('button', { name: 'Atšaukti' });
+  await expect(undo).toBeDisabled();
+  const box = (await page.locator('canvas').boundingBox())!;
+  await page.mouse.move(box.x + 40, box.y + 40);
+  await page.mouse.down();
+  for (let i = 1; i <= 10; i++) {
+    await page.mouse.move(box.x + 40 + i * 15, box.y + 40 + i * 8);
+  }
+  await page.mouse.up();
+  await expect(undo).toBeEnabled();
+  // kažkas nupiešta: drobėje yra nepermatomų taškų
+  const painted = await page.locator('canvas').evaluate((c: HTMLCanvasElement) => {
+    const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 3; i < d.length; i += 4) {
+      n += d[i]! > 0 ? 1 : 0;
+    }
+    return n;
+  });
+  expect(painted).toBeGreaterThan(100);
+  await undo.click();
+  await expect(undo).toBeDisabled();
+
+  // spalvos: telefone — „Spalvos“ juostoje; didesniame — „Daugiau spalvų“ paletėje
+  const open = page
+    .getByRole('button', { name: /^(Spalvos|Daugiau spalvų)$/ })
+    .filter({ visible: true })
+    .first();
+  await open.click();
+  await expect(page.getByRole('button', { name: '#9BE08A' })).toBeVisible();
+  await page.getByRole('button', { name: '#9BE08A' }).click();
+  await expect(page.getByRole('button', { name: '#9BE08A' })).toHaveCount(0);
+});
+
+test('lenta: lipdukas padedamas ir atšaukiamas', async ({ page }) => {
+  await ready(page, '/piesti/lenta');
+  await page.getByRole('button', { name: 'Lipdukai' }).filter({ visible: true }).first().click();
+  await page.getByRole('button', { name: '😎' }).click();
+  const box = (await page.locator('canvas').boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.getByRole('button', { name: 'Atšaukti' })).toBeEnabled();
+});
+
+test('spalvinimas: paspaudus plotą nusidažo, atšaukti grąžina; ← ▦ veda į visus', async ({
+  page,
+}) => {
+  await ready(page, '/piesti/house');
+  const walls = page.locator('[data-region="walls"]');
+  const before = await walls.getAttribute('fill');
+  // spaudžiam sienos tašką, kurio neuždengia durys / langai (kairė apačia)
+  const b = (await walls.boundingBox())!;
+  await page.mouse.click(b.x + b.width * 0.08, b.y + b.height * 0.9);
+  await expect(walls).not.toHaveAttribute('fill', before!);
+  await page.getByRole('button', { name: 'Atšaukti' }).click();
+  await expect(walls).toHaveAttribute('fill', before!);
+  await page.getByRole('button', { name: 'Visi piešinėliai' }).click();
+  await expect(page).toHaveURL(/\/piesti$/);
+});
+
+test('spalvinimas: ◀ ▶ pereina tarp paveikslėlių', async ({ page }) => {
+  await ready(page, '/piesti/house');
+  await page.getByRole('button', { name: 'Kitas paveikslėlis' }).click();
+  await expect(page).not.toHaveURL(/\/piesti\/house$/);
+  await page.getByRole('button', { name: 'Ankstesnis paveikslėlis' }).click();
+  await expect(page).toHaveURL(/\/piesti\/house$/);
+});

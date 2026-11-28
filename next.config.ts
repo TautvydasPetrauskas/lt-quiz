@@ -5,6 +5,8 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // „N“ ženkliukas kampe uždengdavo telefono įrankių juostą (ir trukdė Playwright paspaudimams)
+  devIndicators: false,
   agentRules: false, // next dev nekuria AGENTS.md (taisyklės — CLAUDE.md)
   // iPad tame pačiame Wi-Fi: next dev -H 0.0.0.0 → http://<mac-ip>:3000
   allowedDevOrigins: ['192.168.*.*', '10.*.*.*', '172.16.*.*', '*.local'],

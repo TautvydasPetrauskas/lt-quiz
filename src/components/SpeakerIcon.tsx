@@ -2,7 +2,16 @@
  * Garsiakalbis su bangomis — „paklausyk užduoties“. Savas SVG (ne emoji): storas kontūras kaip visur,
  * bangos aiškiai rodo „skamba“. `waves` — kiek bangų (animacijai, kol kalba).
  */
-export function SpeakerIcon({ className, waves = 2 }: { className?: string; waves?: 0 | 1 | 2 }) {
+export function SpeakerIcon({
+  className,
+  waves = 2,
+  muted = false,
+}: {
+  className?: string;
+  waves?: 0 | 1 | 2;
+  /** išjungtas garsas — vietoj bangų ✕ */
+  muted?: boolean;
+}) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden>
       <path
@@ -12,7 +21,16 @@ export function SpeakerIcon({ className, waves = 2 }: { className?: string; wave
         strokeWidth="3.5"
         strokeLinejoin="round"
       />
-      {waves >= 1 && (
+      {muted && (
+        <path
+          d="M32 17 L 44 31 M44 17 L 32 31"
+          fill="none"
+          stroke="var(--color-line)"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+      )}
+      {!muted && waves >= 1 && (
         <path
           d="M32 17 Q 38 24 32 31"
           fill="none"
@@ -21,7 +39,7 @@ export function SpeakerIcon({ className, waves = 2 }: { className?: string; wave
           strokeLinecap="round"
         />
       )}
-      {waves >= 2 && (
+      {!muted && waves >= 2 && (
         <path
           d="M37 11 Q 47 24 37 37"
           fill="none"

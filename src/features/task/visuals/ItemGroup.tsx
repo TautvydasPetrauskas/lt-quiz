@@ -1,5 +1,5 @@
 import { ItemView } from '@/components/ItemView';
-import { CountUp, FlyAway, StaggerIn } from '@/components/motion';
+import { CountUp, CrossOut, StaggerIn } from '@/components/motion';
 import type { Item } from '@/engine/types';
 
 import { dicePips, diceSplit, itemSize, rows, scatterLayout } from '../layout';
@@ -8,7 +8,7 @@ type Props = {
   item: Item;
   count: number;
   layout?: 'row' | 'dice' | 'scatter';
-  /** kiek paskutinių objektų „išnyksta“ (atimtis) — nuskrenda, lieka blankus kontūras */
+  /** kiek paskutinių objektų atimama — lieka vietoje, perbraukiami ✕ */
   faded?: number;
   /** dydžio klasė; numatyta — pagal kiekį */
   size?: string;
@@ -18,7 +18,7 @@ type Props = {
   countUp?: boolean;
 };
 
-/** Išnykstantys objektai nuskrenda, kai visi jau atsirado. */
+/** Atimami objektai perbraukiami, kai visi jau atsirado. */
 const FLY_DELAY = 0.7;
 
 /** N vienodų objektų: eilėmis po 5, kauliuku arba išbarstyti. */
@@ -39,7 +39,7 @@ export function ItemGroup({
     return (
       <StaggerIn key={i} index={i} total={count}>
         {i >= firstFaded ? (
-          <FlyAway delay={FLY_DELAY + (i - firstFaded) * 0.15}>{view}</FlyAway>
+          <CrossOut delay={FLY_DELAY + (i - firstFaded) * 0.15}>{view}</CrossOut>
         ) : (
           <CountUp active={countUp} index={i} total={count}>
             {view}

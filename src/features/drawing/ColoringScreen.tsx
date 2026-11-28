@@ -73,23 +73,23 @@ function Coloring({
   };
 
   const paint = (regionId: string) => {
-    const fills = fillsRef.current;
-    const next: Fills = { ...fills };
+    const cur = fillsRef.current;
+    const next: Fills = { ...cur };
     if (tool === 'eraser') {
       delete next[regionId];
     } else {
       next[regionId] = tool;
     }
-    if (next[regionId] === fills[regionId]) {
+    if (next[regionId] === cur[regionId]) {
       return;
     }
-    setHistory((h) => [...h.slice(-50), fills]);
+    setHistory((h) => [...h.slice(-50), cur]);
     fillsRef.current = next;
     setFills(next);
     saveFills(picture.id, next);
     // Šventimas — kai nuspalvinti visi plotai (fono nereikia); tik tuo momentu, ne kas paspaudimą
     const done = (f: Fills) => picture.regions.every((r) => r.bg || f[r.id]);
-    if (done(next) && !done(fills)) {
+    if (done(next) && !done(cur)) {
       audio.sfx('fanfare');
       void audio.say(DONE);
       setCelebrate((c) => c + 1);

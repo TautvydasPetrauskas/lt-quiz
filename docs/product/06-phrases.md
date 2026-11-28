@@ -9,6 +9,12 @@ Principai (iš `.claude/rules/lt-language.md` + founderio pastabos):
 - Trumpai, šnekamai, kaip suaugęs šalia sėdintis žmogus. Be „užduotėlių“ ir „rinkinių“.
 - `?` klausimams, `!` pagyrimams — TTS intonacija priklauso nuo ženklo.
 
+## ⚠️ Founderio pastaba (2026-11-28): balsas praleidžia „lygu“
+
+„Trys atimti du – vienas“: TTS brūkšnį „–“ skaito kaip pauzę, todėl girdisi „trys atimti du vienas“ — vaikui neaišku.
+**Siūlau** paaiškinimuose rašyti žodį: „Trys atimti du **lygu** vienas.“ / „Trys pridėti du **lygu** penki.“
+(kitur, kur brūkšnys — taip pat peržiūrėti). Daroma kartu su visų frazių perdarymu — garsų dar negeneruojam.
+
 ## ❓ Pirmas sprendimas: kaip sakom aritmetiką
 
 **✅ Sprendimas (2026-11-28): variantas C — „pridėti / atimti“, „Kiek bus iš viso?“, „Kiek liks?“.** Kodas pakeistas (`arithmetic.ts`, testai `tests/lt.test.ts`), garsai — dar ne:
