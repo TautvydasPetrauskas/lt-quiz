@@ -25,10 +25,11 @@ const ADD_LEVELS: Record<number, P> = {
   5: { maxResult: 20, withSprites: false, options: 4, hidden: ['result', 'right'] },
 };
 
+// Atimtis be paveikslėlių jau nuo L3 (playtest 2026-11-28: su objektais per lengva — tiesiog suskaičiuoja likusius).
 const SUB_LEVELS: Record<number, P> = {
   1: { maxResult: 5, withSprites: true, options: 3, hidden: ['result'] },
   2: { maxResult: 10, withSprites: true, options: 3, hidden: ['result'] },
-  3: { maxResult: 10, withSprites: true, options: 4, hidden: ['result'] },
+  3: { maxResult: 10, withSprites: false, options: 4, hidden: ['result'] },
   4: { maxResult: 10, withSprites: false, options: 4, hidden: ['result', 'right'] },
   5: { maxResult: 20, withSprites: false, options: 4, hidden: ['result', 'right'] },
 };

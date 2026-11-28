@@ -147,6 +147,29 @@ export function numberToWordsGen(n: number): string {
   return (n < 10 ? UNITS_GEN[n] : TEENS_GEN[n - 10]) as string;
 }
 
+/** Galininkas, vyr. g.: po „prieš“ — „Koks skaičius eina prieš penkis?“ Dešimt–dvidešimt nekaitomi. */
+const UNITS_ACC = [
+  'nulį',
+  'vieną',
+  'du',
+  'tris',
+  'keturis',
+  'penkis',
+  'šešis',
+  'septynis',
+  'aštuonis',
+  'devynis',
+];
+
+/** Skaičius žodžiais **galininku** (vyr. g.), 0–20. Sudurtinių nėra — kaip ir `numberToWordsGen`. */
+export function numberToWordsAcc(n: number): string {
+  if (!Number.isInteger(n) || n < 0 || n > 20) {
+    throw new Error(`numberToWordsAcc: nepalaikoma ${n} (tik 0–20)`);
+  }
+
+  return n < 10 ? (UNITS_ACC[n] as string) : numberToWords(n);
+}
+
 export function capitalize(s: string): string {
   return s.charAt(0).toLocaleUpperCase('lt') + s.slice(1);
 }

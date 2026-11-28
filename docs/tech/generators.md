@@ -24,18 +24,20 @@ type Generator = {
 
 ## Esami generatoriai (v1)
 
-| id                 | Įgūdis            | Visual                     | Interaction     | L1 → L5                                                   |
-| ------------------ | ----------------- | -------------------------- | --------------- | --------------------------------------------------------- |
-| `count-objects`    | skaičiavimas      | group                      | choice          | 1–5 eilė → 10–20 išbarstyti                               |
-| `find-number`      | skaičių pažinimas | none                       | choice          | 1–5 iš 3 → 0–20 iš 5                                      |
-| `compare-groups`   | daugiau/mažiau    | compare                    | choice (grupės) | didelis skirtumas, „daugiau“ → skirtingi objektai, iki 20 |
-| `number-neighbors` | skaičių eilė      | numberLine                 | dragToSlot      | vidurys iš 3 → bet kuris iš 5, iki 20                     |
-| `addition`         | sudėtis           | equation                   | dragToSlot      | ≤5 su objektais → ≤20 skaičiais, □ ir antrame dėmenyje    |
-| `subtraction`      | atimtis           | equation (+animateRemoval) | dragToSlot      | ≤5 su objektais → ≤20 skaičiais                           |
-| `number-bonds`     | kiek trūksta      | equation (hidden right)    | dragToSlot      | iki 3–5 → iki 10                                          |
-| `patterns`         | dėsningumai       | sequence                   | dragToSlot      | AB spalvos → ABAC, trūksta viduryje                       |
-| `find-shapes`      | figūros           | scatter                    | multiSelect     | 3 figūros, viena spalva → kvadratas vs stačiakampis       |
-| `sort-by-color`    | rūšiavimas        | scatter                    | sortToBins      | 2 spalvos, 4 obj. → 4 spalvos, 9 obj.                     |
+| id                 | Įgūdis            | Visual                     | Interaction     | L1 → L5                                                     |
+| ------------------ | ----------------- | -------------------------- | --------------- | ----------------------------------------------------------- |
+| `count-objects`    | skaičiavimas      | group                      | choice          | 1–5 eilė → 10–20 išbarstyti                                 |
+| `find-number`      | skaičių pažinimas | none                       | choice          | 1–5 iš 3 → 0–20 iš 5                                        |
+| `compare-groups`   | daugiau/mažiau    | compare                    | choice (grupės) | didelis skirtumas, „daugiau“ → skirtingi objektai, iki 20   |
+| `number-neighbors` | skaičių eilė      | numberLine                 | dragToSlot      | vidurys iš 3 → bet kuris iš 5, iki 20                       |
+| `addition`         | sudėtis           | equation                   | dragToSlot      | ≤5 su objektais → ≤20 skaičiais, □ ir antrame dėmenyje      |
+| `subtraction`      | atimtis           | equation (+animateRemoval) | dragToSlot      | ≤5 su objektais → ≤20 skaičiais                             |
+| `number-bonds`     | kiek trūksta      | equation (hidden right)    | dragToSlot      | iki 3–5 → iki 10                                            |
+| `patterns`         | dėsningumai       | sequence                   | dragToSlot      | AB spalvos → ABAC, trūksta viduryje                         |
+| `find-shapes`      | figūros           | scatter                    | multiSelect     | 3 figūros, viena spalva → kvadratas vs stačiakampis         |
+| `sort-by-color`    | rūšiavimas        | scatter                    | sortToBins      | 2 spalvos, 4 obj. → 4 spalvos, 9 obj.                       |
+| `sort-by-shape`    | rūšiavimas        | scatter                    | sortToBins      | 2 formos vienos spalvos → 4 formos, spalvos maišosi, □ vs ▭ |
+| `sort-by-category` | rūšiavimas        | scatter (sprite)           | sortToBins      | 2 kategorijos, 4 obj. → 4 kategorijos, 9 obj.               |
 
 ## Kaip rašyti naują
 

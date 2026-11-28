@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { COLORS, SHAPES, SPRITE_IDS, SPRITES } from '@/content/sprites';
 import { checkAnswer } from '@/engine/check';
 import { GENERATORS } from '@/engine/generators';
 import { audioKeyFor } from '@/engine/speech';
@@ -85,22 +86,34 @@ describe('matematinis teisingumas', () => {
     }
   });
 
-  it('skaičiavimas: teisingas variantas = objektų skaičius', () => {
+  it('skaičiavimas: teisingas variantas = klausiamų objektų skaičius (ir tarp kitokių)', () => {
     const gen = GENERATORS.find((g) => g.id === 'count-objects')!;
     for (const level of gen.levels) {
       for (const seed of SEEDS) {
         const t = gen.generate(seed, level);
-        if (
-          t.visual.kind !== 'group' ||
-          t.interaction.kind !== 'choice' ||
-          t.solution.kind !== 'choice'
-        ) {
+        if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
           throw new Error();
         }
+        let expected: number;
+        if (t.visual.kind === 'group') {
+          expected = t.visual.count;
+        } else if (t.visual.kind === 'scatter') {
+          // klausiamas objektas — iš „Kiek <kilm. dgs.>?“
+          const asked = SPRITE_IDS.find(
+            (id) => t.prompt.text === `Kiek ${SPRITES[id].noun.genPl}?`,
+          );
+          expect(asked).toBeDefined();
+          const sprites = t.visual.items.map((x) =>
+            x.item.kind === 'sprite' ? x.item.sprite : '',
+          );
+          expected = sprites.filter((s) => s === asked).length;
+          expect(new Set(sprites).size, 'mišrioje bent dvi rūšys').toBeGreaterThan(1);
+          expect(sprites.length).toBeLessThanOrEqual(20);
+        } else {
+          throw new Error('netikėtas vaizdas');
+        }
         const optionId = t.solution.optionId;
-        expect(numValue(t.interaction.options.find((o) => o.id === optionId)!.item)).toBe(
-          t.visual.count,
-        );
+        expect(numValue(t.interaction.options.find((o) => o.id === optionId)!.item)).toBe(expected);
       }
     }
   });
@@ -114,6 +127,45 @@ describe('matematinis teisingumas', () => {
           throw new Error();
         }
         expect(t.visual.left.count).not.toBe(t.visual.right.count);
+      }
+    }
+  });
+
+  it('palyginimas: skirtumas lygio ribose (L1 ne „5 prieš 1“)', () => {
+    const gen = GENERATORS.find((g) => g.id === 'compare-groups')!;
+    for (const seed of SEEDS) {
+      const t = gen.generate(seed, 1);
+      if (t.visual.kind !== 'compare') {
+        throw new Error();
+      }
+      const d = Math.abs(t.visual.left.count - t.visual.right.count);
+      expect(d).toBeGreaterThanOrEqual(2);
+      expect(d).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it('rask figūras: pažymėti lygiai tie, kurie atitinka visas savybes iš užduoties', () => {
+    const gen = GENERATORS.find((g) => g.id === 'find-shapes')!;
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.visual.kind !== 'scatter' || t.solution.kind !== 'multiSelect') {
+          throw new Error();
+        }
+        const want = t.visual.items.filter(({ item }) => {
+          if (item.kind !== 'shape') {
+            return false;
+          }
+          const s = SHAPES[item.shape];
+          const g = s.noun.gender;
+          return (
+            t.prompt.text.endsWith(` ${s.accusativePl}.`) &&
+            (t.prompt.text.split(' ').length === 3 ||
+              t.prompt.text.includes(` ${COLORS[item.color].accPl[g]} `))
+          );
+        });
+        expect(t.solution.ids.toSorted()).toEqual(want.map((x) => x.id).toSorted());
+        expect(t.solution.ids.length).toBeGreaterThan(0);
       }
     }
   });

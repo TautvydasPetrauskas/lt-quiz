@@ -6,7 +6,7 @@ import { findNumber } from './find-number';
 import { numberNeighbors } from './neighbors';
 import { numberBonds } from './number-bonds';
 import { patterns } from './patterns';
-import { findShapes, sortByColor } from './shapes';
+import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 
 /**
  * Registras. Naujas generatorius = naujas failas + eilutė čia + įgūdis content/catalog.ts.
@@ -23,6 +23,8 @@ export const GENERATORS: Generator[] = [
   patterns,
   findShapes,
   sortByColor,
+  sortByShape,
+  sortByCategory,
 ];
 
 const byId = new Map(GENERATORS.map((g) => [g.id, g]));

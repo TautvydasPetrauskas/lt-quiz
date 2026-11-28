@@ -49,6 +49,20 @@ Lentelėje žemiau „plius/minus“ eilutės — **nebegalioja** (pakeista paga
 | Rūšiavimas                             | Sudėk į krepšelius pagal spalvą. | Sudėk kiekvieną figūrą į tos pačios spalvos krepšelį.                                   |           |
 | Rūšiavimas — krepšelio spalva          | Raudona.                         | (palikti)                                                                               |           |
 
+## 🆕 Naujos frazės (C — esamų įvairinimas, 2026-11-28) — garso dar nėra
+
+Kodas jau naudoja, bet **garsų negeneruota** (laukia patvirtinimo). Kol nėra garso — vaikas jų negirdės.
+
+| Kur                                  | Frazė (dabar kode)                                                          | Pastaba                                                                 | Founderis |
+| ------------------------------------ | --------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------- |
+| Rask figūras L4–5 (dvi savybės)      | Rask visus raudonus trikampius. / Rask visas mėlynas širdeles.              | 36 frazės (6 formos × 6 spalvos); būdvardis derinamas su gimine         |           |
+| Kaimynai: „po“ (kilmininkas)         | Koks skaičius eina po penkių?                                               | 0–19; „po penkių“ gali skambėti kaip laikas — gal „Kas eina po penkių?“ |           |
+| Kaimynai: „prieš“ (galininkas)       | Koks skaičius eina prieš penkis?                                            | 1–20                                                                    |           |
+| Rūšiuok pagal formą                  | Sudėk į krepšelius pagal formą.                                             |                                                                         |           |
+| Rūšiuok pagal formą — krepšelis      | Skritulys. / Kvadratas. / Trikampis. / Stačiakampis. / Žvaigždė. / Širdelė. |                                                                         |           |
+| Rūšiuok pagal kategoriją             | Kas kur tinka? Sudėk į krepšelius.                                          |                                                                         |           |
+| Rūšiuok pagal kategoriją — krepšelis | Vaisiai. / Gyvūnai. / Žaislai. / Gamta.                                     | „Gamta“ (grybas, lapas, gėlytė) 5-mečiui gal per abstraktu?             |           |
+
 ## Pagyrimai, „bandyk dar“, pabaiga
 
 | Kur             | Dabar                                                     | Siūlau                                                 | Founderis |

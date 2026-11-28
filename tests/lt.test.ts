@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { COLORS } from '@/content/sprites';
 import { addition, subtraction } from '@/engine/generators/arithmetic';
 import { numberBonds } from '@/engine/generators/number-bonds';
-import { nounForCount, numberToWords, numberToWordsGen } from '@/engine/lt';
+import { nounForCount, numberToWords, numberToWordsAcc, numberToWordsGen } from '@/engine/lt';
 
 const apple = { gender: 'm' as const, nomSg: 'obuolys', nomPl: 'obuoliai', genPl: 'obuolių' };
 
@@ -66,6 +67,36 @@ describe('numberToWordsGen (kilmininkas)', () => {
   it('sudurtinių nepalaiko (abejotina norma)', () => {
     expect(() => numberToWordsGen(21)).toThrow('nepalaikoma 21');
   });
+});
+
+describe('numberToWordsAcc (galininkas)', () => {
+  it.each([
+    [0, 'nulį'],
+    [1, 'vieną'],
+    [2, 'du'],
+    [3, 'tris'],
+    [4, 'keturis'],
+    [9, 'devynis'],
+    [10, 'dešimt'],
+    [12, 'dvylika'],
+    [20, 'dvidešimt'],
+  ])('%i → %s', (n, w) => expect(numberToWordsAcc(n)).toBe(w));
+
+  it('sudurtinių nepalaiko', () => {
+    expect(() => numberToWordsAcc(21)).toThrow('nepalaikoma 21');
+  });
+});
+
+describe('spalvų galininkas dgs. derinamas su gimine', () => {
+  it.each([
+    ['red', 'm', 'raudonus'],
+    ['red', 'f', 'raudonas'],
+    ['green', 'm', 'žalius'],
+    ['green', 'f', 'žalias'],
+    ['orange', 'm', 'oranžinius'],
+    ['orange', 'f', 'oranžines'],
+    ['purple', 'f', 'violetines'],
+  ] as const)('%s + %s → %s', (c, g, w) => expect(COLORS[c].accPl[g]).toBe(w));
 });
 
 describe('„Kiek trūksta iki …?“ — kilmininkas', () => {

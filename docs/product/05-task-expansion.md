@@ -127,17 +127,17 @@ Dukra šias pratybas sprendžia pati — geras ženklas, kokio sunkumo ir kokių
 - Piešimas / vedžiojimas (02, 06c) — atskira didelė sąveika; atidedama.
 - Pratybose raidės — **didžiosios**, su Š, Ž, Č, Ė, Ū — patvirtina prielaidą raidžių skyriuje.
 
-## C. Esamų generatorių įvairinimas
+## C. Esamų generatorių įvairinimas — ✅ kodas padarytas 2026-11-28 (naujų frazių garsai — po `06-phrases.md` patvirtinimo)
 
-| Generatorius       | Kas pridedama                                                                                         |
-| ------------------ | ----------------------------------------------------------------------------------------------------- |
-| `patterns`         | daugiau šablonų: ABC, AAB, ABB, AABB; keičiasi ir forma, ir spalva; L5 — trūksta 2 vietų              |
-| `find-shapes`      | dviejų požymių paieška: „Rask visus raudonus trikampius“ (L4–5); daugiau objektų                      |
-| `sort-by-color`    | rūšiavimas **pagal formą** ir **pagal kategoriją** (vaisiai / gyvūnai) — tas pats UI, kiti krepšeliai |
-| `count-objects`    | L3+: išmaišyti skirtingi objektai, skaičiuoti tik vieną rūšį („Kiek obuolių?“ tarp kriaušių)          |
-| `number-neighbors` | „kas eina **prieš**“ / „**po**“ (ne tik tuščia vieta); atgalinė eilė (5, 4, □, 2)                     |
-| `subtraction`      | skaičiai be objektų jau nuo L3 (dabar tik L4+)                                                        |
-| `compare-groups`   | L1 iš karto su mažesniu skirtumu (dabar per lengva: 5 prieš 1)                                        |
+| Generatorius       | Kas pridedama                                                                                                | Būsena                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `patterns`         | L1 3 variantai; AABC, ABCD; sekos ir su paveikslėliais (🍎🍐); „Ko trūksta?“ nuo L4                          | ✅; **L5 „trūksta 2 vietų“ — ne**: reikia dviejų □ UI |
+| `find-shapes`      | daugiau objektų; L4–5 dvi savybės „Rask visus raudonus trikampius“ + artimi distraktoriai                    | ✅                                                    |
+| `sort-by-color`    | nauji generatoriai tam pačiam įgūdžiui: `sort-by-shape` (L3+ spalva klaidina, L5 □ vs ▭), `sort-by-category` | ✅                                                    |
+| `count-objects`    | L3+: tarp objektų įmaišyti kitokie, skaičiuoti tik klausiamus; L5 — iš tos pačios kategorijos                | ✅ (UI: `VisualView` rodo nespaudžiamą `scatter`)     |
+| `number-neighbors` | „Koks skaičius eina po …?“, „… prieš …?“, seka atgal (5, 4, □, 2) — nuo L2–3                                 | ✅                                                    |
+| `subtraction`      | skaičiai be objektų nuo L3                                                                                   | ✅                                                    |
+| `compare-groups`   | skirtumas ribojamas ir iš viršaus: L1 2–3 (ne „5 prieš 1“), L3–4 1–2                                         | ✅                                                    |
 
 Kiekvienam — lygių lentelės pakeitimas viršuje su komentaru „kodėl“, `pnpm preview:tasks <id>` peržiūra.
 

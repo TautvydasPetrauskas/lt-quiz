@@ -147,14 +147,20 @@ export const SUBTRACT_FRIENDLY: SpriteId[] = [
 // ─── Spalvos ir formos ────────────────────────────────────────────────────────
 
 export type ColorId = 'red' | 'blue' | 'green' | 'yellow' | 'orange' | 'purple';
-/** `label` — spalvos pavadinimas krepšelio etiketei ir balsui („Raudona.“). */
-export const COLORS: Record<ColorId, { hex: string; label: string }> = {
-  red: { hex: '#E5484D', label: 'raudona' },
-  blue: { hex: '#3E63DD', label: 'mėlyna' },
-  green: { hex: '#30A46C', label: 'žalia' },
-  yellow: { hex: '#F5C518', label: 'geltona' },
-  orange: { hex: '#F76B15', label: 'oranžinė' },
-  purple: { hex: '#8E4EC6', label: 'violetinė' },
+/**
+ * `label` — spalvos pavadinimas krepšelio etiketei ir balsui („Raudona.“).
+ * `accPl` — galininkas dgs. pagal giminę: „Rask visus **raudonus** trikampius“ / „visas **raudonas** širdeles“.
+ */
+export const COLORS: Record<
+  ColorId,
+  { hex: string; label: string; accPl: { m: string; f: string } }
+> = {
+  red: { hex: '#E5484D', label: 'raudona', accPl: { m: 'raudonus', f: 'raudonas' } },
+  blue: { hex: '#3E63DD', label: 'mėlyna', accPl: { m: 'mėlynus', f: 'mėlynas' } },
+  green: { hex: '#30A46C', label: 'žalia', accPl: { m: 'žalius', f: 'žalias' } },
+  yellow: { hex: '#F5C518', label: 'geltona', accPl: { m: 'geltonus', f: 'geltonas' } },
+  orange: { hex: '#F76B15', label: 'oranžinė', accPl: { m: 'oranžinius', f: 'oranžines' } },
+  purple: { hex: '#8E4EC6', label: 'violetinė', accPl: { m: 'violetinius', f: 'violetines' } },
 };
 export const COLOR_IDS = Object.keys(COLORS) as ColorId[];
 
