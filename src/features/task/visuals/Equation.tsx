@@ -19,8 +19,8 @@ const Sign = ({ children }: { children: ReactNode }) => (
  * kad lygtis netrūktų į dvi eilutes planšetėje.
  */
 function equationItemSize(v: Eq): string {
-  // paveikslėlių eilutėje: kairė grupė + dešinė (sudėtyje) arba rezultatas („kiek trūksta“)
-  const shown = v.left + (v.hidden === 'right' ? v.result : v.op === '+' ? v.right : 0);
+  // paveikslėlių eilutėje: kairė grupė + dešinė arba rezultatas („kiek trūksta“)
+  const shown = v.left + (v.hidden === 'right' ? v.result : v.right);
   if (shown <= 6) {
     return 'size-12 md:size-20';
   }
@@ -34,8 +34,9 @@ function equationItemSize(v: Eq): string {
 /**
  * a ○ b = □. **Arba paveikslėliai, arba skaičiai — ne abu** (founderis 2026-11-29: „jei skaičiai — tai skaičiai,
  * jei vaisiai — tai vaisiai“; anksčiau po paveikslėliais buvo dar ir skaičių eilutė):
- *  - su objektais: „🍎 + 🍎🍎 = □“; atimtis — viena grupė, `right` paskutinių perbraukta ✕, „= □“;
- *    sudėtyje teisingai — grupės susijungia (Merge);
+ *  - su objektais sudėtis ir atimtis atrodo VIENODAI (founderis 2026-11-29): „🍎 + 🍎🍎 = □“, „🍓🍓 − 🍓 = □“.
+ *    Teisingai: sudėtyje grupės susijungia (Merge); atimtyje „− 🍓“ išnyksta, o kairėje tiek pat
+ *    paskutinių perbraukiama ✕ ir lieka vietoje (motion.md) — matosi, kiek liko;
  *  - „kiek trūksta“ su objektais: „🌸 + □ = 🌸🌸🌸🌸🌸“;
  *  - be objektų — tik skaičių eilutė „3 − 2 = □“.
  */
@@ -50,6 +51,7 @@ export function Equation({
   celebrate?: boolean;
 }) {
   const merging = celebrate && v.op === '+' && Boolean(v.item) && v.hidden === 'result';
+  const removing = celebrate && v.op === '-' && Boolean(v.item) && v.hidden === 'result';
   const size = equationItemSize(v);
 
   const num = (k: 'left' | 'right' | 'result') =>
@@ -90,7 +92,8 @@ export function Equation({
             item={v.item}
             count={v.left}
             size={size}
-            faded={v.op === '-' && v.animateRemoval ? v.right : 0}
+            faded={removing ? v.right : 0}
+            crossDelay={0}
           />
         </Merge>
         {v.op === '+' ? (
@@ -102,7 +105,16 @@ export function Equation({
               <ItemGroup item={v.item} count={v.right} size={size} />
             </Merge>
           </>
-        ) : null}
+        ) : (
+          <>
+            <Fade hidden={removing}>
+              <Sign>−</Sign>
+            </Fade>
+            <Fade hidden={removing}>
+              <ItemGroup item={v.item} count={v.right} size={size} />
+            </Fade>
+          </>
+        )}
         {/* „= □“ kartu — telefone nesiskiria į dvi eilutes */}
         <span className="inline-flex items-center gap-gutter-sm md:gap-gutter">
           <Sign>=</Sign>

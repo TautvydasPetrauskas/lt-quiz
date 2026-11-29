@@ -1,7 +1,8 @@
 'use client';
 
-import { Appear } from '@/components/motion';
-import { TOPIC_GENERATORS } from '@/content/catalog';
+import { Appear, Pop } from '@/components/motion';
+import { Pressable } from '@/components/Pressable';
+import { useAppState } from '@/features/progress/store';
 import { TaskView } from '@/features/task/TaskView';
 
 import { SessionDone } from './SessionDone';
@@ -10,6 +11,7 @@ import { useSession } from './useSession';
 
 export function SessionScreen({ topicId }: { topicId: string }) {
   const { state, hint, answer, step, skip, restart } = useSession(topicId);
+  const manual = useAppState().settings.advance === 'button';
 
   if (!state) {
     return <main className="min-h-full" />;
@@ -18,10 +20,11 @@ export function SessionScreen({ topicId }: { topicId: string }) {
   const done = state.index + (state.phase === 'task' ? 0 : 1);
 
   return (
-    // „teisingai“ būsenoje paspaudus bet kur — kita užduotis iškart (motion.md: niekada neblokuoti)
+    // „teisingai“ būsenoje paspaudus bet kur — kita užduotis iškart (motion.md: niekada neblokuoti).
+    // Režimas „mygtukas ▶“ (tėvų zona) — tik ▶, kad atsitiktinis paspaudimas nenuneštų paveikslėlio.
     <main
       className="flex min-h-full flex-col gap-4 p-4 md:p-6 short:gap-1 short:p-2"
-      onPointerDown={state.phase === 'correct' ? skip : undefined}
+      onPointerDown={state.phase === 'correct' && !manual ? skip : undefined}
     >
       <SessionHeader
         total={state.plan.length}
@@ -31,11 +34,7 @@ export function SessionScreen({ topicId }: { topicId: string }) {
       />
 
       {state.phase === 'done' ? (
-        <SessionDone
-          stars={state.stars}
-          onAgain={restart}
-          backHref={TOPIC_GENERATORS[topicId] ? '/naujos' : '/temos'}
-        />
+        <SessionDone stars={state.stars} onAgain={restart} />
       ) : (
         <Appear key={state.task.id + state.index} className="flex flex-1 flex-col">
           <TaskView
@@ -48,6 +47,16 @@ export function SessionScreen({ topicId }: { topicId: string }) {
           />
         </Appear>
       )}
+
+      {manual && state.phase === 'correct' ? (
+        <div className="fixed right-4 bottom-4 md:right-8 md:bottom-8">
+          <Pop active>
+            <Pressable size="hero" tone="primary" aria-label="Toliau" onClick={skip}>
+              ▶
+            </Pressable>
+          </Pop>
+        </div>
+      ) : null}
     </main>
   );
 }

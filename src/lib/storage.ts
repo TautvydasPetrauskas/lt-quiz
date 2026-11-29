@@ -8,7 +8,20 @@ export const store: KeyValueStore = typeof window === 'undefined' ? memoryStore(
 export const SESSION_LENGTHS = [5, 8, 12] as const;
 export type SessionLength = (typeof SESSION_LENGTHS)[number];
 
-export type SettingsV1 = { v: 1; sessionLength: SessionLength; sfx: boolean; voice: boolean };
+/**
+ * Kas po teisingo atsakymo: pereiti automatiškai po N sekundžių arba laukti mygtuko ▶
+ * (founderis 2026-11-29: sujungtas paveikslėlis „labai trumpam pasirodo“). Numatyta — automatiškai po 2 s.
+ */
+export const ADVANCE_OPTIONS = [1, 2, 3, 'button'] as const;
+export type Advance = (typeof ADVANCE_OPTIONS)[number];
+
+export type SettingsV1 = {
+  v: 1;
+  sessionLength: SessionLength;
+  sfx: boolean;
+  voice: boolean;
+  advance: Advance;
+};
 
 const SETTINGS_KEY = 'uzduoteles:settings';
 
@@ -17,6 +30,7 @@ export const defaultSettings = (): SettingsV1 => ({
   sessionLength: 8,
   sfx: true,
   voice: true,
+  advance: 2,
 });
 
 export function loadSettings(): SettingsV1 {

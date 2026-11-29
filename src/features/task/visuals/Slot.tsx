@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
 
 /**
  * Tuščia vieta □ (lygtyje, sekoje, skaičių tiesėje). Užpildoma teisingu atsakymu.
- * `over` — virš jos tempiamas variantas; `hint` — pagalba po 2 klaidų.
+ * `over` — virš jos tempiamas variantas; `hint` — pagalba po 3 klaidų.
  */
 export function Slot({
   filled,

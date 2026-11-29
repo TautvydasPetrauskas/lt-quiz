@@ -84,7 +84,7 @@ export const SKILLS: Skill[] = [
 
 /**
  * Naujos užduotys — KIEKVIENAS tipas atskira kortelė (founderis 2026-11-29: „turi būti sujunk taškus ir pan,
- * atskirai kortelės“, ne vėl „visko po truputį“). Pasiekiama per 🆕 kortelę temose → `/naujos`.
+ * atskirai kortelės“, ne vėl „visko po truputį“) — tiesiai temų ekrane, ne už 🆕 kortelės.
  * Sesija = tik to tipo užduotys. Lygis skaičiuojamas pagal generatoriaus įgūdį. Ikona — `emoji:<simbolis>`.
  */
 export const NEW_TOPICS: (Topic & { generatorId: string })[] = [

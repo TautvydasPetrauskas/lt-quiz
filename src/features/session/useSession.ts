@@ -15,14 +15,16 @@ import { preloadTask } from '@/lib/preload';
 /**
  * Sesijos eiga (architecture.md → „Sesijos eiga“):
  *   užduotis → atsakymas → checkAnswer → teisingai: pagyrimas, progresas, kita užduotis
- *                                      → klaida: „bandyk dar“, po 2 klaidų — pagalba
+ *                                      → klaida: „bandyk dar“, po 3 klaidų — pagalba, kuri dingsta po teisingo žingsnio
  *   po `length` užduočių → pabaiga.
  * Kita užduotis generuojama tik po atsakymo — kad lygis reaguotų iškart.
  */
 
-export const HINT_AFTER_MISTAKES = 2;
-/** Mažiausiai tiek rodom „teisingai“ būseną (pop animacija), net jei balso nėra. */
-const CORRECT_MIN_MS = 900;
+/**
+ * Pagalba (paryškinamas teisingas) — po 3 klaidų; po teisingo žingsnio dingsta ir vėl rodoma tik po
+ * dar 3 klaidų (founderis 2026-11-29: „neįdomu, kai viską parodys“ — anksčiau po 2 klaidų likdavo iki galo).
+ */
+export const HINT_AFTER_MISTAKES = 3;
 /**
  * Saugiklis, jei garsas „pakibtų“ (pvz. nedekoduojamas failas). Įprastai laukiam, kol balsas
  * pasakys pagyrimą + paaiškinimą iki galo — anksčiau 3,5 s riba nukirsdavo paaiškinimą.
@@ -39,6 +41,8 @@ export type SessionState = {
   phase: Phase;
   /** klaidų skaičius šioje užduotyje */
   mistakes: number;
+  /** klaidos nuo paskutinio teisingo žingsnio — pagalbai */
+  misses: number;
   /** žvaigždutės šioje sesijoje (teisingai iš pirmo karto) */
   stars: number;
   /** keičiasi kiekvieną kartą, kai vaikas suklysta — renderiai „sudreba“ */
@@ -68,6 +72,7 @@ function newSession(topicId: string): SessionState {
     task: makeTask(plan, 0, []),
     phase: 'task',
     mistakes: 0,
+    misses: 0,
     stars: 0,
     wrongTick: 0,
   };
@@ -126,7 +131,7 @@ export function useSession(topicId: string) {
     }
     const task = makeTask(cur.plan, index, history.current);
     history.current.push(task);
-    commit({ ...cur, index, task, phase: 'task', mistakes: 0 });
+    commit({ ...cur, index, task, phase: 'task', mistakes: 0, misses: 0 });
     void preloadTask(task, 400).then(() => {
       if (ref.current?.task === task) {
         void audio.say(task.prompt);
@@ -141,12 +146,13 @@ export function useSession(topicId: string) {
       return;
     }
     const mistakes = cur.mistakes + 1;
-    commit({ ...cur, mistakes, wrongTick: cur.wrongTick + 1 });
+    const misses = cur.misses + 1;
+    commit({ ...cur, mistakes, misses, wrongTick: cur.wrongTick + 1 });
     audio.sfx('wrong');
     // 2-a klaida: pagalba — užduotis perskaitoma dar kartą, renderis paryškina teisingą
     void audio.sayAll([
       say(TRY_AGAIN),
-      mistakes === HINT_AFTER_MISTAKES ? cur.task.prompt : undefined,
+      misses === HINT_AFTER_MISTAKES ? cur.task.prompt : undefined,
     ]);
   }, [commit]);
 
@@ -182,10 +188,14 @@ export function useSession(topicId: string) {
         }
       };
       skipCorrect.current = proceed;
-      void Promise.race([
-        Promise.all([audio.sayAll([say(PRAISE), next.task.explain]), wait(CORRECT_MIN_MS)]),
-        wait(CORRECT_MAX_MS),
-      ]).then(proceed);
+      const praise = audio.sayAll([say(PRAISE), next.task.explain]);
+      // tėvų nustatymas: automatiškai po N s (bet ne anksčiau, nei balsas baigia) arba laukiam ▶
+      const { advance } = getAppState().settings;
+      if (advance !== 'button') {
+        void Promise.race([Promise.all([praise, wait(advance * 1000)]), wait(CORRECT_MAX_MS)]).then(
+          proceed,
+        );
+      }
 
       return true;
     },
@@ -197,17 +207,24 @@ export function useSession(topicId: string) {
     (correct: boolean) => {
       if (!correct) {
         mistake();
+
+        return;
+      }
+      // teisingas žingsnis — pagalba dingsta, kol vėl prisikaups klaidų
+      const cur = ref.current;
+      if (cur && cur.phase === 'task' && cur.misses > 0) {
+        commit({ ...cur, misses: 0 });
       }
     },
-    [mistake],
+    [mistake, commit],
   );
 
   return {
     state,
-    hint: (state?.mistakes ?? 0) >= HINT_AFTER_MISTAKES,
+    hint: (state?.misses ?? 0) >= HINT_AFTER_MISTAKES,
     answer,
     step,
-    /** „teisingai“ būsenoje — paspaudus bet kur, pereinam iškart */
+    /** „teisingai“ būsenoje — pereinam iškart (paspaudus ekraną arba ▶) */
     skip: useCallback(() => skipCorrect.current?.(), []),
     restart: start,
   };

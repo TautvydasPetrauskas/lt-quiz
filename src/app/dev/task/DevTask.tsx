@@ -7,6 +7,7 @@ import { checkAnswer } from '@/engine/check';
 import { GENERATORS, getGenerator } from '@/engine/generators';
 import type { Level } from '@/engine/types';
 import { SessionHeader } from '@/features/session/SessionHeader';
+import { HINT_AFTER_MISTAKES } from '@/features/session/useSession';
 import { TaskView } from '@/features/task/TaskView';
 import { audio } from '@/lib/audio';
 
@@ -24,8 +25,9 @@ export function DevTask() {
   const embed = q.get('embed') === '1';
   const task = g.generate(seed, level);
   const key = `${task.id}:${level}`;
-  const [state, setState] = useState({ key, mistakes: 0, correct: false });
-  const cur = state.key === key ? state : { key, mistakes: 0, correct: false };
+  const fresh = { key, mistakes: 0, misses: 0, correct: false };
+  const [state, setState] = useState(fresh);
+  const cur = state.key === key ? state : fresh;
 
   const go = (p: Record<string, string | number>) => {
     const next = new URLSearchParams({ g: g.id, l: String(level), s: String(seed) });
@@ -36,7 +38,7 @@ export function DevTask() {
   };
   const miss = () => {
     audio.sfx('wrong');
-    setState({ ...cur, mistakes: cur.mistakes + 1 });
+    setState({ ...cur, mistakes: cur.mistakes + 1, misses: cur.misses + 1 });
   };
 
   return (
@@ -82,7 +84,7 @@ export function DevTask() {
         key={key}
         task={task}
         phase={cur.correct ? 'correct' : 'task'}
-        hint={cur.mistakes >= 2}
+        hint={cur.misses >= HINT_AFTER_MISTAKES}
         wrongTick={cur.mistakes}
         onAnswer={(a) => {
           const ok = checkAnswer(task, a).correct;
@@ -98,6 +100,9 @@ export function DevTask() {
         onStep={(ok) => {
           if (!ok) {
             miss();
+          } else if (cur.misses > 0) {
+            // kaip sesijoje: teisingas žingsnis — pagalba dingsta iki kitų 3 klaidų
+            setState({ ...cur, misses: 0 });
           }
         }}
       />

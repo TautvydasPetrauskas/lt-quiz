@@ -36,7 +36,7 @@
   --color-primary-deep: #d9631a;
   --color-correct: #3cc47c;
   --color-correct-deep: #23955a;
-  --color-hint: #ffd23f; /* pagalba po 2 klaidų */
+  --color-hint: #ffd23f; /* pagalba po 3 klaidų */
   --color-hint-deep: #e0aa00;
   --color-muted: #e9e3d6; /* po klaidos — pilkšvas variantas */
   --color-muted-deep: #c9c0ad;

@@ -21,7 +21,7 @@ type Props = TaskViewProps & {
 /**
  * „Paspausk keturis obuolius.“ Paspaudus objektas pakyla (pažymėtas), paspaudus dar kartą — nuimamas.
  * Ne tos rūšies — sudreba (žingsnio klaida). ✓ — atsakymas; per mažai / per daug → „bandyk dar“,
- * pažymėjimai lieka, vaikas taiso. Pagalba po 2 klaidų — pulsuoja tiek tinkamų, kiek reikia.
+ * pažymėjimai lieka, vaikas taiso. Pagalba po 3 klaidų — pulsuoja tiek tinkamų, kiek reikia.
  */
 export function SelectCountTask({ task, v, ia, phase, hint, onAnswer, onStep }: Props) {
   const [picked, setPicked] = useState<string[]>([]);

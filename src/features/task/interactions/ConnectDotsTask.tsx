@@ -19,7 +19,7 @@ const pos = (v: number) => 8 + v * 0.84;
 /**
  * Sujunk taškus: skaičiai — dideli apvalūs mygtukai. Teisingas kitas → linija nusitęsia iki jo,
  * taškas tampa žalias. Ne tas → sudreba. Sujungus visus — užsidaro ir nusidažo (paveikslėlis).
- * Pagalba po 2 klaidų — pulsuoja kitas taškas.
+ * Pagalba po 3 klaidų — pulsuoja kitas taškas.
  */
 export function ConnectDotsTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
   const [done, setDone] = useState<string[]>([]);

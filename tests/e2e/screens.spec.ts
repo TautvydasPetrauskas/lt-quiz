@@ -15,6 +15,7 @@ test('pradžia', async ({ page }) => {
 test('temos', async ({ page }) => {
   await ready(page, '/temos');
   await expect(page.getByRole('button', { name: /Piešti/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Sujunk taškus/ })).toBeVisible();
   await expectGoodLayout(page);
 });
 
@@ -31,12 +32,6 @@ for (const topic of TOPICS) {
     await expectGoodLayout(page, { fit: true });
   });
 }
-
-test('naujos užduotys: kortelės', async ({ page }) => {
-  await ready(page, '/naujos');
-  await expect(page.getByRole('button', { name: /Sujunk taškus/ })).toBeVisible();
-  await expectGoodLayout(page);
-});
 
 for (const topic of NEW_TOPICS) {
   test(`sesija: ${topic.title}`, async ({ page }) => {

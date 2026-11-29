@@ -20,18 +20,24 @@ test('užduotis: neteisingas → sudreba, teisingas → žalias', async ({ page 
   await expect(page.locator('[data-option-state="correct"]')).toHaveCount(1);
 });
 
-test('užduotis: po 2 klaidų — paryškinamas teisingas', async ({ page }) => {
+test('užduotis: po 3 klaidų — paryškinamas teisingas', async ({ page }) => {
   await ready(page, '/dev/task?embed=1&g=compare-numbers&l=5&s=3');
   const options = page.locator('[data-option-state]');
-  // spaudžiam visus, kol 2 klaidos (teisingo nespaudžiam — jei pataikom, testas vis tiek ok)
-  let wrong = 0;
-  for (let i = 0; i < (await options.count()) && wrong < 2; i++) {
+  // randam vieną klaidingą variantą ir spaudžiam jį: po 2 klaidų pagalbos dar nėra, po 3 — yra
+  let wrongOption = null;
+  for (let i = 0; i < (await options.count()); i++) {
     await options.nth(i).click();
     if ((await page.locator('[data-option-state="correct"]').count()) > 0) {
       return; // pataikėm iš karto — pagalbos nereikia
     }
-    wrong = await page.locator('[data-option-state="wrong"]').count();
+    if ((await options.nth(i).getAttribute('data-option-state')) === 'wrong') {
+      wrongOption = options.nth(i);
+      break;
+    }
   }
+  await wrongOption!.click();
+  await expect(page.locator('[data-option-state="hint"]')).toHaveCount(0);
+  await wrongOption!.click();
   await expect(page.locator('[data-option-state="hint"]')).toHaveCount(1);
 });
 

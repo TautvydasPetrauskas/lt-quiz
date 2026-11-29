@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 import { HomeButton } from '@/components/HomeButton';
 import { type pressable, Pressable } from '@/components/Pressable';
 import { StarCount } from '@/components/StarCount';
-import { TOPICS } from '@/content/catalog';
+import { NEW_TOPICS, TOPICS } from '@/content/catalog';
 import { speak } from '@/engine/speech';
 import { useAppState } from '@/features/progress/store';
 import { SoundToggle } from '@/features/session/SoundToggle';
@@ -45,44 +45,44 @@ export function TopicsScreen() {
         </div>
       </header>
 
-      <div className="grid flex-1 grid-cols-1 gap-gutter-sm sm:grid-cols-2 md:gap-gutter">
-        {/* 🆕 — naujos užduotys, kiekviena atskira kortelė (founderis 2026-11-29) */}
-        <Pressable
-          size="card"
-          tone="hint"
-          className="min-h-36 flex-col gap-3 sm:min-h-48"
-          onClick={() => router.push('/naujos')}
-        >
-          <span className="text-5xl leading-none md:text-6xl" aria-hidden>
-            🆕
-          </span>
-          <span className="text-xl font-extrabold md:text-2xl">Naujos užduotys</span>
-        </Pressable>
+      <div className="grid flex-1 grid-cols-2 gap-gutter-sm md:grid-cols-3 md:gap-gutter">
         {TOPICS.map((topic) => (
           <Pressable
             key={topic.id}
             size="card"
             tone={TONE[topic.icon] ?? 'surface'}
-            className="min-h-36 flex-col gap-3 sm:min-h-48"
+            className="min-h-32 flex-col gap-2 text-center md:min-h-44"
             // temos pavadinimą pasako sesijos ekranas prieš pirmą užduotį (kad balsai nesusikirstų)
             onClick={() => router.push(`/sesija/${topic.id}`)}
           >
             <TopicIcon icon={topic.icon} />
             {/* tekstas — tėvams; vaikas atpažįsta iš paveikslėlio ir išgirsta balsu */}
-            <span className="text-xl font-extrabold md:text-2xl">{topic.title}</span>
+            <span className="text-base font-extrabold sm:text-xl md:text-2xl">{topic.title}</span>
+          </Pressable>
+        ))}
+        {/* Naujos užduotys — kiekvienas tipas atskira kortelė čia pat (founderis 2026-11-29) */}
+        {NEW_TOPICS.map((topic) => (
+          <Pressable
+            key={topic.id}
+            size="card"
+            className="min-h-32 flex-col gap-2 text-center md:min-h-44"
+            onClick={() => router.push(`/sesija/${topic.id}`)}
+          >
+            <TopicIcon icon={topic.icon} />
+            <span className="text-base font-extrabold sm:text-xl md:text-2xl">{topic.title}</span>
           </Pressable>
         ))}
         {/* Piešimas — ne užduočių sesija, todėl ne TOPICS kataloge (founderis 2026-11-28) */}
         <Pressable
           size="card"
           tone="topic-draw"
-          className="min-h-36 flex-col gap-3 sm:min-h-48"
+          className="min-h-32 flex-col gap-2 text-center md:min-h-44"
           onClick={() => router.push('/piesti')}
         >
           <span className="text-5xl leading-none md:text-6xl" aria-hidden>
             🎨
           </span>
-          <span className="text-xl font-extrabold md:text-2xl">Piešti</span>
+          <span className="text-base font-extrabold sm:text-xl md:text-2xl">Piešti</span>
         </Pressable>
       </div>
     </main>

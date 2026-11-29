@@ -5,7 +5,7 @@ export type TaskViewProps = {
   task: Task;
   /** 'correct' — atsakyta teisingai, rodomas šventimas, įvestis nebepriimama */
   phase: 'task' | 'correct';
-  /** po 2 klaidų — paryškinti teisingą variantą */
+  /** po 3 klaidų — paryškinti teisingą variantą */
   hint: boolean;
   /** didėja po kiekvienos klaidos (klaidingo varianto „sudrebėjimui“) */
   wrongTick: number;

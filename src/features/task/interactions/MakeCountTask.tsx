@@ -17,7 +17,7 @@ type Props = TaskViewProps & { ia: Extract<Interaction, { kind: 'makeCount' }> }
 /**
  * Namelis su skaičiumi ant stogo (pratybų 04b). Langeliai namelyje — paspaudi tuščią, atsiranda objektas;
  * paspaudi pilną — dingsta. ✓ — atsakymas; ne tiek → sudreba ✓, objektai lieka, vaikas taiso.
- * Pagalba po 2 klaidų — paryškinama tiek langelių, koks skaičius ant stogo.
+ * Pagalba po 3 klaidų — paryškinama tiek langelių, koks skaičius ant stogo.
  */
 export function MakeCountTask({ ia, phase, hint, onAnswer }: Props) {
   const [filled, setFilled] = useState<ReadonlySet<number>>(() => new Set());

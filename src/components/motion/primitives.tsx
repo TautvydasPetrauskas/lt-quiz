@@ -58,7 +58,7 @@ export function Pop({ active, children, className }: Wrap & { active: boolean })
   );
 }
 
-/** Pagalba po 2 klaidų: švelniai pulsuoja, kol `active`. */
+/** Pagalba po 3 klaidų: švelniai pulsuoja, kol `active`. */
 export function Pulse({ active: wanted, children, className }: Wrap & { active: boolean }) {
   const reduce = useReducedMotion();
   const active = wanted && !reduce;

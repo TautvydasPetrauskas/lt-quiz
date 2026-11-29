@@ -6,15 +6,7 @@ import { Confetti, Pop, StaggerIn } from '@/components/motion';
 import { Pressable } from '@/components/Pressable';
 
 /** Sesijos pabaiga: konfeti, „Valio!“, žvaigždutės po vieną, „Dar!“ ir 🏠. Niekas neblokuoja mygtukų. */
-export function SessionDone({
-  stars,
-  onAgain,
-  backHref = '/temos',
-}: {
-  stars: number;
-  onAgain: () => void;
-  backHref?: string;
-}) {
+export function SessionDone({ stars, onAgain }: { stars: number; onAgain: () => void }) {
   const router = useRouter();
 
   return (
@@ -37,7 +29,7 @@ export function SessionDone({
         <Pressable size="hero" tone="primary" onClick={onAgain} aria-label="Dar kartą">
           🔁 Dar!
         </Pressable>
-        <Pressable size="hero" onClick={() => router.push(backHref)} aria-label="Į temas">
+        <Pressable size="hero" onClick={() => router.push('/temos')} aria-label="Į temas">
           🏠
         </Pressable>
       </div>

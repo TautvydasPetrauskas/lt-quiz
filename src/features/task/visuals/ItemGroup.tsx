@@ -10,6 +10,8 @@ type Props = {
   layout?: 'row' | 'dice' | 'scatter';
   /** kiek paskutinių objektų atimama — lieka vietoje, perbraukiami ✕ */
   faded?: number;
+  /** po kiek sekundžių pradedama perbraukti (numatyta — kai visi objektai atsirado) */
+  crossDelay?: number;
   /** dydžio klasė; numatyta — pagal kiekį */
   size?: string;
   /** stabilus išbarstymo raktas (task.id) */
@@ -27,6 +29,7 @@ export function ItemGroup({
   count,
   layout = 'row',
   faded = 0,
+  crossDelay = FLY_DELAY,
   size,
   layoutKey = '',
   countUp = false,
@@ -39,7 +42,7 @@ export function ItemGroup({
     return (
       <StaggerIn key={i} index={i} total={count}>
         {i >= firstFaded ? (
-          <CrossOut delay={FLY_DELAY + (i - firstFaded) * 0.15}>{view}</CrossOut>
+          <CrossOut delay={crossDelay + (i - firstFaded) * 0.15}>{view}</CrossOut>
         ) : (
           <CountUp active={countUp} index={i} total={count}>
             {view}

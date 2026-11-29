@@ -16,7 +16,7 @@ type Props = TaskViewProps & { ia: Extract<Interaction, { kind: 'gridPath' }> };
  * Skaičių labirintas: 🐜 eina per langelius su reikiamu skaičiumi iki 🧺.
  * Gretimas su tinkamu skaičiumi → nusidažo, skruzdėlytė peršoka. Ne tas → sudreba.
  * Paspaudus jau eitą langelį — kelias sutrumpėja iki jo (grįžti iš aklavietės, be baudos).
- * Pagalba po 2 klaidų — pulsuoja kitas teisingo kelio langelis.
+ * Pagalba po 3 klaidų — pulsuoja kitas teisingo kelio langelis.
  */
 export function GridPathTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
   const [path, setPath] = useState<number[]>([]);

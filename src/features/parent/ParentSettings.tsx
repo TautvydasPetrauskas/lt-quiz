@@ -11,7 +11,7 @@ import { generatorsForSkill } from '@/engine/generators';
 import type { Level } from '@/engine/types';
 import { actions, useAppState } from '@/features/progress/store';
 import { cn } from '@/lib/cn';
-import { SESSION_LENGTHS } from '@/lib/storage';
+import { ADVANCE_OPTIONS, SESSION_LENGTHS } from '@/lib/storage';
 
 const LEVELS = Array.from(
   { length: MAX_LEVEL - MIN_LEVEL + 1 },
@@ -46,6 +46,17 @@ export function ParentSettings() {
               onClick={() => actions.updateSettings({ sessionLength: n })}
             >
               {n}
+            </Choice>
+          ))}
+        </Row>
+        <Row label="Po teisingo atsakymo">
+          {ADVANCE_OPTIONS.map((a) => (
+            <Choice
+              key={a}
+              active={settings.advance === a}
+              onClick={() => actions.updateSettings({ advance: a })}
+            >
+              {a === 'button' ? 'Mygtukas ▶' : `Po ${a} s`}
             </Choice>
           ))}
         </Row>

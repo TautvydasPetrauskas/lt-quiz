@@ -14,7 +14,7 @@ type Props = TaskViewProps & { ia: Extract<Interaction, { kind: 'orderSlots' }> 
 
 /**
  * Surikiuok: viršuje tuščios vietos □□□, apačioje objektai. Spaudi kitą teisingą — jis nukeliauja
- * į kitą tuščią vietą (kairėje pirmoji). Ne tas — sudreba. Pagalba po 2 klaidų — pulsuoja kitas teisingas.
+ * į kitą tuščią vietą (kairėje pirmoji). Ne tas — sudreba. Pagalba po 3 klaidų — pulsuoja kitas teisingas.
  * Tik paspaudimai (be tempimo) — 5-mečiui patikimiau (kids-ux.md 7).
  */
 export function OrderSlotsTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
