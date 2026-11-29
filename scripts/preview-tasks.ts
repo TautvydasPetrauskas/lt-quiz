@@ -65,11 +65,33 @@ const fmtAnswer = (t: Task): string => {
     const opts = t.interaction.kind === 'orderSlots' ? t.interaction.options : [];
     return `tvarka: ${s.ids.map((id) => fmtItem(opts.find((o) => o.id === id)!.item)).join(' → ')}`;
   }
+  if (s.kind === 'path' && t.interaction.kind === 'gridPath') {
+    const g = t.interaction;
+    const rows = Array.from({ length: g.rows }, (_, r) =>
+      g.cells
+        .slice(r * g.cols, (r + 1) * g.cols)
+        .map((v, c) => {
+          const i = r * g.cols + c;
+          return i === g.start
+            ? '🐜'
+            : i === g.goal
+              ? '🧺'
+              : s.cells.includes(i)
+                ? `[${v}]`
+                : ` ${v} `;
+        })
+        .join(''),
+    );
+    return `\n      ${rows.join('\n      ')}`;
+  }
   if (s.kind === 'makeCount') {
     return `įdėti ${s.count}`;
   }
   if (s.kind === 'selectCount') {
     return `pažymėti ${s.count} iš ${s.validIds.length} tinkamų`;
+  }
+  if (s.kind !== 'sortToBins') {
+    return s.kind;
   }
   return `rūšiuoti: ${Object.entries(s.placement)
     .map(([k, v]) => `${k}→${v}`)

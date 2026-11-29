@@ -82,14 +82,43 @@ export const SKILLS: Skill[] = [
   { id: 'sizes', track: 'preschool', topicId: 'formos-desningumai', title: 'Dydžiai', order: 5 },
 ];
 
+/**
+ * Naujos užduotys — KIEKVIENAS tipas atskira kortelė (founderis 2026-11-29: „turi būti sujunk taškus ir pan,
+ * atskirai kortelės“, ne vėl „visko po truputį“). Pasiekiama per 🆕 kortelę temose → `/naujos`.
+ * Sesija = tik to tipo užduotys. Lygis skaičiuojamas pagal generatoriaus įgūdį. Ikona — `emoji:<simbolis>`.
+ */
+export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
+  ['sujunk-taskus', 'connect-dots', 'Sujunk taškus', '✏️'],
+  ['labirintas', 'number-maze', 'Skaičių labirintas', '🧭'],
+  ['paspausk-tiek', 'tap-n-objects', 'Paspausk tiek, kiek reikia', '👆'],
+  ['idek-tiek', 'make-count', 'Įdėk tiek, kiek ant stogo', '🏠'],
+  ['kelintas', 'ordinal-position', 'Kelintas eilėje?', '🚩'],
+  ['pagal-dydi', 'size-order', 'Surikiuok pagal dydį', '📏'],
+  ['seselis', 'shadow-match', 'Kieno šešėlis?', '👤'],
+  ['uzdaviniai', 'word-problems', 'Uždaviniai', '🚗'],
+  ['kiek-bus', 'tap-result', 'Kiek bus?', '➕'],
+].map(([id, generatorId, title, emoji], i) => ({
+  id: id!,
+  generatorId: generatorId!,
+  track: 'preschool',
+  title: title!,
+  icon: `emoji:${emoji}`,
+  order: i,
+}));
+
+/** Temos, sudarytos ne iš įgūdžių, o iš konkrečių užduočių tipų (generatorId). */
+export const TOPIC_GENERATORS: Record<string, string[]> = Object.fromEntries(
+  NEW_TOPICS.map((t) => [t.id, [t.generatorId]]),
+);
+
 export const skillsForTopic = (topicId: string) =>
   topicId === 'misrus'
     ? SKILLS
     : SKILLS.filter((s) => s.topicId === topicId).toSorted((a, b) => a.order - b.order);
 
 export const getTopic = (topicId: string): Topic | undefined =>
-  TOPICS.find((t) => t.id === topicId);
+  TOPICS.find((t) => t.id === topicId) ?? NEW_TOPICS.find((t) => t.id === topicId);
 
 /** Ką balsas pasako paspaudus temos kortelę. Įtraukta į `audio:gen` (TOPIC_PHRASES). */
 export const topicSpeech = (topic: Topic): Speech => speak(`${topic.title}.`);
-export const TOPIC_PHRASES = TOPICS.map((t) => topicSpeech(t).text);
+export const TOPIC_PHRASES = [...TOPICS, ...NEW_TOPICS].map((t) => topicSpeech(t).text);

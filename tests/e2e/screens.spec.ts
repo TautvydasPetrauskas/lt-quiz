@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { TOPICS } from '../../src/content/catalog';
+import { NEW_TOPICS, TOPICS } from '../../src/content/catalog';
 import { COLORING_PICTURES } from '../../src/content/coloring';
 import { expectGoodLayout, ready } from './layout';
 
@@ -25,6 +25,20 @@ test('tėvų zona', async ({ page }) => {
 });
 
 for (const topic of TOPICS) {
+  test(`sesija: ${topic.title}`, async ({ page }) => {
+    await ready(page, `/sesija/${topic.id}`);
+    await expect(page.getByRole('button', { name: 'Paklausyk užduoties' }).first()).toBeVisible();
+    await expectGoodLayout(page, { fit: true });
+  });
+}
+
+test('naujos užduotys: kortelės', async ({ page }) => {
+  await ready(page, '/naujos');
+  await expect(page.getByRole('button', { name: /Sujunk taškus/ })).toBeVisible();
+  await expectGoodLayout(page);
+});
+
+for (const topic of NEW_TOPICS) {
   test(`sesija: ${topic.title}`, async ({ page }) => {
     await ready(page, `/sesija/${topic.id}`);
     await expect(page.getByRole('button', { name: 'Paklausyk užduoties' }).first()).toBeVisible();

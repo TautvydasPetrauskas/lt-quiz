@@ -97,7 +97,21 @@ export type Interaction =
    * „Įdėk tiek, koks skaičius ant stogo“: vaikas deda `item` į namelį (paspaudimu), paspaudęs įdėtą — išima,
    * tada ✓. `roof` — skaičius ant stogo, `max` — kiek vietų namelyje.
    */
-  | { kind: 'makeCount'; item: Item; roof: number; max: number };
+  | { kind: 'makeCount'; item: Item; roof: number; max: number }
+  /**
+   * Labirintas: tinklelis `rows`×`cols`, langeliai eilutėmis. `cells[i]` — skaičius langelyje,
+   * `null` — startas (🐜, `start`) ir tikslas (🧺, `goal`). Vaikas spaudžia **gretimus** langelius su
+   * skaičiumi `target` nuo starto iki tikslo; paspaudus jau eitą — kelias sutrumpėja (grįžti iš aklavietės).
+   */
+  | {
+      kind: 'gridPath';
+      rows: number;
+      cols: number;
+      cells: (number | null)[];
+      start: number;
+      goal: number;
+      target: number;
+    };
 
 export type Answer =
   | { kind: 'choice'; optionId: string }
@@ -106,7 +120,9 @@ export type Answer =
   | { kind: 'sortToBins'; placement: Record<string, string> } // itemId → binId
   | { kind: 'selectCount'; selectedIds: string[] }
   | { kind: 'order'; ids: string[] }
-  | { kind: 'makeCount'; count: number };
+  | { kind: 'makeCount'; count: number }
+  /** labirintas: paspaustų langelių indeksai nuo starto (be starto ir tikslo) */
+  | { kind: 'path'; cells: number[] };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -117,7 +133,9 @@ export type Solution =
   | { kind: 'selectCount'; validIds: string[]; count: number }
   /** connectDots / orderSlots: teisinga spaudimo tvarka */
   | { kind: 'order'; ids: string[] }
-  | { kind: 'makeCount'; count: number };
+  | { kind: 'makeCount'; count: number }
+  /** vienas teisingas kelias (pagalbai); priimamas bet kuris taisyklingas kelias */
+  | { kind: 'path'; cells: number[] };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

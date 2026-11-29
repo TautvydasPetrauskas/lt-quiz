@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -103,7 +104,7 @@ export function ParentSettings() {
             ))}
           </div>
         </div>
-        {TOPICS.filter((t) => t.id !== 'misrus').map((topic) => (
+        {TOPICS.filter((t) => SKILLS.some((s) => s.topicId === t.id)).map((topic) => (
           <div key={topic.id} className="flex flex-col gap-2">
             <h3 className="font-bold text-ink-soft">{topic.title}</h3>
             {SKILLS.filter((s) => s.topicId === topic.id).map((skill) => {
@@ -152,6 +153,20 @@ export function ParentSettings() {
           </div>
         ))}
       </Section>
+
+      {process.env.NODE_ENV !== 'production' && (
+        <Section
+          title="Visos užduotys"
+          note="Peržiūra: kiekvienas užduoties tipas bet kuriuo lygiu (🆕 — naujos). Progreso nekeičia."
+        >
+          <Link
+            href="/dev"
+            className="self-start rounded-xl border-chunky border-line bg-surface px-4 py-3 font-bold shadow-press-sm"
+          >
+            Atidaryti sąrašą →
+          </Link>
+        </Section>
+      )}
 
       <Section title="Išvalyti">
         {confirmReset ? (

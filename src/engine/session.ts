@@ -1,7 +1,7 @@
-import { skillsForTopic } from '@/content/catalog';
+import { skillsForTopic, TOPIC_GENERATORS } from '@/content/catalog';
 
 import { initialSkillState, type SkillState } from './difficulty';
-import { generatorsForSkill } from './generators';
+import { generatorsForSkill, getGenerator } from './generators';
 import { createRng } from './rng';
 import type { Level, Task } from './types';
 
@@ -29,12 +29,14 @@ export function nextTask(
   played: Record<string, number> = {},
 ): Task {
   const rng = createRng(plan.seed + index * 7919);
-  const skills = skillsForTopic(plan.topicId);
-  if (skills.length === 0) {
-    throw new Error(`Tema be įgūdžių: ${plan.topicId}`);
+  const listed = TOPIC_GENERATORS[plan.topicId];
+  const all = listed
+    ? listed.map(getGenerator)
+    : skillsForTopic(plan.topicId).flatMap((s) => generatorsForSkill(s.id));
+  if (all.length === 0) {
+    throw new Error(`Tema be užduočių: ${plan.topicId}`);
   }
 
-  const all = skills.flatMap((s) => generatorsForSkill(s.id));
   const last = history.at(-1)?.generatorId;
   const candidates = all.length > 1 ? all.filter((g) => g.id !== last) : all;
   const shown = (id: string) => history.filter((t) => t.generatorId === id).length;

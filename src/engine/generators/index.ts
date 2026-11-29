@@ -10,6 +10,7 @@ import { makeCount } from './make-count';
 import { missingInSet } from './missing-in-set';
 import { numberNeighbors } from './neighbors';
 import { numberBonds } from './number-bonds';
+import { numberMaze } from './number-maze';
 import { ordinalPosition } from './ordinal-position';
 import { patterns } from './patterns';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
@@ -26,6 +27,7 @@ export const GENERATORS: Generator[] = [
   tapNObjects,
   makeCount,
   findNumber,
+  numberMaze,
   compareGroups,
   compareNumbers,
   numberNeighbors,

@@ -7,6 +7,7 @@ import { ChoiceTask } from './interactions/ChoiceTask';
 import { CompareTask } from './interactions/CompareTask';
 import { ConnectDotsTask } from './interactions/ConnectDotsTask';
 import { DragToSlotTask } from './interactions/DragToSlotTask';
+import { GridPathTask } from './interactions/GridPathTask';
 import { MakeCountTask } from './interactions/MakeCountTask';
 import { MultiSelectTask } from './interactions/MultiSelectTask';
 import { OrderSlotsTask } from './interactions/OrderSlotsTask';
@@ -49,6 +50,8 @@ export function TaskView(props: TaskViewProps) {
           <OrderSlotsTask {...props} ia={ia} />
         ) : ia.kind === 'makeCount' ? (
           <MakeCountTask {...props} ia={ia} />
+        ) : ia.kind === 'gridPath' ? (
+          <GridPathTask {...props} ia={ia} />
         ) : v.kind !== 'scatter' ? (
           <Unsupported />
         ) : ia.kind === 'multiSelect' ? (

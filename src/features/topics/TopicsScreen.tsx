@@ -46,6 +46,18 @@ export function TopicsScreen() {
       </header>
 
       <div className="grid flex-1 grid-cols-1 gap-gutter-sm sm:grid-cols-2 md:gap-gutter">
+        {/* 🆕 — naujos užduotys, kiekviena atskira kortelė (founderis 2026-11-29) */}
+        <Pressable
+          size="card"
+          tone="hint"
+          className="min-h-36 flex-col gap-3 sm:min-h-48"
+          onClick={() => router.push('/naujos')}
+        >
+          <span className="text-5xl leading-none md:text-6xl" aria-hidden>
+            🆕
+          </span>
+          <span className="text-xl font-extrabold md:text-2xl">Naujos užduotys</span>
+        </Pressable>
         {TOPICS.map((topic) => (
           <Pressable
             key={topic.id}

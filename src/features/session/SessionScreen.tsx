@@ -1,6 +1,7 @@
 'use client';
 
 import { Appear } from '@/components/motion';
+import { TOPIC_GENERATORS } from '@/content/catalog';
 import { TaskView } from '@/features/task/TaskView';
 
 import { SessionDone } from './SessionDone';
@@ -30,7 +31,11 @@ export function SessionScreen({ topicId }: { topicId: string }) {
       />
 
       {state.phase === 'done' ? (
-        <SessionDone stars={state.stars} onAgain={restart} />
+        <SessionDone
+          stars={state.stars}
+          onAgain={restart}
+          backHref={TOPIC_GENERATORS[topicId] ? '/naujos' : '/temos'}
+        />
       ) : (
         <Appear key={state.task.id + state.index} className="flex flex-1 flex-col">
           <TaskView

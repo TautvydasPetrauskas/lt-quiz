@@ -7,12 +7,13 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ## 1. Kas jau yra (ir kur tai rasti)
 
-| Kas                        | Kur app'e                                                      | Pastaba                                                                         |
-| -------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 4 užduočių temos           | Žaisti → kortelės                                              | 28 užduočių tipai, 13 įgūdžių, 5 lygiai                                         |
-| 🎨 Piešti                  | Žaisti → oranžinė kortelė „Piešti“                             | piešimo lenta + 15 spalvinimo paveikslėlių (◀ ▶, ↶, 💾, trintukas)              |
-| **Tėvų zona (nustatymai)** | pradžios ekrane, apačioje dešinėje: **🔒 Tėvams — laikyk 3 s** | sesijos ilgis, balsas, garsai, lygiai, progreso išvalymas, „kaip veikia lygiai“ |
-| Dev peržiūra               | `/dev/task`                                                    | bet kuri užduotis bet kuriuo lygiu                                              |
+| Kas                        | Kur app'e                                                      | Pastaba                                                                           |
+| -------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 4 užduočių temos           | Žaisti → kortelės                                              | 29 užduočių tipai, 13 įgūdžių, 5 lygiai                                           |
+| **🆕 Naujos užduotys**     | Žaisti → geltona kortelė 🆕 → **atskira kortelė kiekvienam**   | 9 naujų tipų; sesija tik iš to tipo (founderis 2026-11-29: ne „visko po truputį“) |
+| 🎨 Piešti                  | Žaisti → oranžinė kortelė „Piešti“                             | piešimo lenta + 15 spalvinimo paveikslėlių (◀ ▶, ↶, 💾, trintukas)                |
+| **Tėvų zona (nustatymai)** | pradžios ekrane, apačioje dešinėje: **🔒 Tėvams — laikyk 3 s** | sesijos ilgis, balsas, garsai, lygiai, progreso išvalymas, „kaip veikia lygiai“   |
+| Dev peržiūra               | `/dev/task`                                                    | bet kuri užduotis bet kuriuo lygiu                                                |
 
 ### Lygiai — kaip veikia (trumpai)
 
@@ -85,7 +86,7 @@ ar 🚩 pakanka suprasti, iš kurios pusės skaičiuoti eilę.
 | 6   | Playtest su dukra (ypač: piešimas, „kuris kitoks“, mini sudoku)                                | ⏳                          | `/playtest` → `04-playtest-log.md` |
 | 7   | Nauji tipai su nauju UI: paspausk N obuolių, kelintas eilėje, kuris didžiausias, šešėliai      | ✅ 2026-11-29               | žemiau „Nauji tipai“               |
 | 7b  | Sujunk taškus, surikiuok pagal dydį (□□□), įdėk tiek kiek ant stogo                            | ✅ 2026-11-29               | žemiau „Nauji tipai“               |
-| 7c  | Toliau: spalvink pagal skaičių, raidžių/skaičių labirintas, `subitize` (laukia atsakymo)       | toliau                      | `05-task-expansion.md` B           |
+| 7c  | Skaičių labirintas ✅ · toliau: spalvink pagal skaičių, `subitize` (laukia atsakymo)           | dalinai                     | `05-task-expansion.md` B           |
 | 8   | Piešimas + matematika: ~~sujunk taškus 1→N~~ ✅, **spalvink pagal skaičių**                    | toliau (po playtest'o)      | 4 skyrius                          |
 | 9   | **Raidės ir skaitymas** (nauja tema)                                                           | laukia atsakymų (3 skyrius) | 3 skyrius                          |
 | 9b  | **Ką dar išmokti:** kūno dalys, jausmai, erdvė, priešingybės, metų laikai, atminties kortelės… | idėjos, laukia founderio    | `08-ka-ismokti.md`                 |

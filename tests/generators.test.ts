@@ -27,6 +27,8 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'order', ids: s.ids };
     case 'makeCount':
       return { kind: 'makeCount', count: s.count };
+    case 'path':
+      return { kind: 'path', cells: s.cells };
   }
 };
 
@@ -431,6 +433,40 @@ describe('sujunk taškus ir įdėk tiek', () => {
         expect(checkAnswer(t, { kind: 'makeCount', count: t.interaction.roof + 1 }).correct).toBe(
           false,
         );
+      }
+    }
+  });
+});
+
+describe('skaičių labirintas', () => {
+  it('kelias taisyklingas, be trumpinimų; kitur reikiamo skaičiaus nėra (išskyrus L5 aklavietes)', () => {
+    const gen = GENERATORS.find((g) => g.id === 'number-maze')!;
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'gridPath' || t.solution.kind !== 'path') {
+          throw new Error();
+        }
+        const g = t.interaction;
+        const path = t.solution.cells;
+        const targets = g.cells.flatMap((v, i) => (v === g.target ? [i] : []));
+        const extra = targets.filter((i) => !path.includes(i));
+        expect(extra.length).toBeLessThanOrEqual(level === 5 ? 2 : 0);
+        // trumpinimų nėra: du kelio langeliai liečiasi tik jei eina iš eilės
+        const adj = (a: number, b: number) =>
+          (Math.abs(a - b) === 1 && Math.floor(a / g.cols) === Math.floor(b / g.cols)) ||
+          Math.abs(a - b) === g.cols;
+        path.forEach((a, i) =>
+          path.forEach((b, j) => {
+            if (Math.abs(i - j) > 1) {
+              expect(adj(a, b)).toBe(false);
+            }
+          }),
+        );
+        // pertrauktas kelias atmetamas
+        expect(checkAnswer(t, { kind: 'path', cells: path.slice(1) }).correct).toBe(false);
+        expect(g.cols).toBeLessThanOrEqual(5);
+        expect(g.rows).toBeLessThanOrEqual(4);
       }
     }
   });

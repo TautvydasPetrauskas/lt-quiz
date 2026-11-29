@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation';
 
-import { getTopic, TOPICS } from '@/content/catalog';
+import { getTopic, NEW_TOPICS, TOPICS } from '@/content/catalog';
 import { SessionScreen } from '@/features/session/SessionScreen';
 
 export function generateStaticParams() {
-  return TOPICS.map((t) => ({ topicId: t.id }));
+  return [...TOPICS, ...NEW_TOPICS].map((t) => ({ topicId: t.id }));
 }
 
 export const dynamicParams = false;

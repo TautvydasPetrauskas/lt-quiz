@@ -6,6 +6,8 @@ import { defineConfig, devices } from '@playwright/test';
  * Paleidimas: `pnpm test:e2e` (naudoja jau veikiantį `pnpm dev`, jei yra; kitaip paleidžia pats).
  * Nuotraukų etalonai: `pnpm test:e2e:update` → `tests/e2e/__screenshots__/` (commitinami).
  */
+// E2E_URL=http://127.0.0.1:3000 pnpm test:e2e — kai localhost:3000 (IPv6) užimtas kito projekto
+const baseURL = process.env.E2E_URL ?? 'http://localhost:3000';
 const touch = { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } as const;
 
 export default defineConfig({
@@ -18,7 +20,7 @@ export default defineConfig({
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' } },
   snapshotPathTemplate: '{testDir}/__screenshots__/{projectName}/{arg}{ext}',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL,
     // animacijos išjungtos — stabilūs išdėstymai ir nuotraukos (prefers-reduced-motion palaikomas app'e)
     reducedMotion: 'reduce',
     screenshot: 'only-on-failure',
@@ -58,7 +60,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'pnpm dev',
-    url: 'http://localhost:3000',
+    url: baseURL,
     reuseExistingServer: true,
     timeout: 120_000,
   },

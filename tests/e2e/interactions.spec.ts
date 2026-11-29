@@ -212,3 +212,29 @@ test('namelis: įdedi per mažai → ✓ nepriima; pridedi — priima', async ({
   await page.getByTestId('select-done').click();
   await expect(page.getByTestId('select-done')).toBeDisabled();
 });
+
+test('labirintas: ne tas skaičius sudreba, keliu — iki pintinės; grįžti galima', async ({
+  page,
+}) => {
+  const t = getGenerator('number-maze').generate(2, 3);
+  if (t.interaction.kind !== 'gridPath' || t.solution.kind !== 'path') {
+    throw new Error('netikėta užduotis');
+  }
+  const g = t.interaction;
+  const path = t.solution.cells;
+  await ready(page, '/dev/task?embed=1&g=number-maze&l=3&s=2');
+  const cell = (i: number) => page.locator(`[data-cell="${i}"]`);
+  const wrongCell = g.cells.findIndex((v) => v !== null && v !== g.target);
+  await cell(wrongCell).click();
+  await expect(cell(wrongCell)).toHaveAttribute('data-option-state', 'wrong');
+  await cell(path[0]!).click();
+  await cell(path[1]!).click();
+  // grįžtam į pirmą — antras nebe kelyje
+  await cell(path[0]!).click();
+  await expect(cell(path[1]!)).not.toHaveAttribute('data-option-state', 'correct');
+  for (const i of path.slice(1)) {
+    await cell(i).click();
+  }
+  await expect(page.locator('[data-cell][data-option-state="correct"]')).toHaveCount(path.length);
+  await expect(cell(path[0]!)).toBeDisabled();
+});

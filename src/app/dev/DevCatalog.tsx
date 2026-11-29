@@ -3,11 +3,25 @@
 import { useState } from 'react';
 
 import { ItemView } from '@/components/ItemView';
+import { SKILLS } from '@/content/catalog';
 import { COLOR_IDS, SHAPE_IDS, SPRITE_IDS } from '@/content/sprites';
+import { GENERATORS } from '@/engine/generators';
 import { PRAISE, speak, TRY_AGAIN } from '@/engine/speech';
 import { audio, type SfxName } from '@/lib/audio';
 
 const SFX: SfxName[] = ['tap', 'correct', 'wrong', 'fanfare'];
+/** Pažymėti 🆕 sąraše — nauji tipai (2026-11-29). */
+const NEW_IDS = new Set([
+  'tap-n-objects',
+  'make-count',
+  'ordinal-position',
+  'connect-dots',
+  'size-order',
+  'shadow-match',
+  'word-problems',
+  'tap-result',
+  'number-maze',
+]);
 
 export function DevCatalog() {
   const [unlocked, setUnlocked] = useState(false);
@@ -47,6 +61,33 @@ export function DevCatalog() {
             balsas: {t}
           </button>
         ))}
+      </section>
+
+      {/* Visos užduotys — paspaudus atsidaro tas tipas tuo lygiu (founderiui: „naujų nematau“) */}
+      <section>
+        <h2 className="mb-3 text-xl font-bold">Užduotys ({GENERATORS.length})</h2>
+        <ul className="flex flex-col gap-2">
+          {GENERATORS.map((g) => (
+            <li key={g.id} className="flex flex-wrap items-center gap-2">
+              <span className="min-w-64 font-bold">
+                {NEW_IDS.has(g.id) ? '🆕 ' : ''}
+                {g.title}
+              </span>
+              <span className="min-w-36 text-sm text-ink-soft">
+                {SKILLS.find((s) => s.id === g.skillId)?.title}
+              </span>
+              {g.levels.map((l) => (
+                <a
+                  key={l}
+                  href={`/dev/task?g=${g.id}&l=${l}`}
+                  className="rounded-tile border-chunky border-line bg-surface px-3 py-1 font-bold shadow-press-sm"
+                >
+                  L{l}
+                </a>
+              ))}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section>

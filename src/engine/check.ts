@@ -44,6 +44,21 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
     }
     case 'makeCount':
       return { correct: answer.kind === 'makeCount' && answer.count === sol.count };
+    case 'path': {
+      if (answer.kind !== 'path' || task.interaction.kind !== 'gridPath') {
+        return { correct: false };
+      }
+      const g = task.interaction;
+      let head = g.start;
+      for (const c of answer.cells) {
+        if (!isPathStepOk(task, head, c)) {
+          return { correct: false };
+        }
+        head = c;
+      }
+      const unique = new Set(answer.cells).size === answer.cells.length;
+      return { correct: unique && answer.cells.length > 0 && adjacent(g.cols, head, g.goal) };
+    }
     case 'selectCount': {
       if (answer.kind !== 'selectCount') {
         return { correct: false };
@@ -84,4 +99,26 @@ export function isStepCorrect(
     return sol.placement[step.itemId] === step.binId;
   }
   return false;
+}
+
+const adjacent = (cols: number, a: number, b: number) =>
+  (Math.abs(a - b) === 1 && Math.floor(a / cols) === Math.floor(b / cols)) ||
+  Math.abs(a - b) === cols;
+
+/**
+ * Labirinto žingsnis: langelis gretimas dabartinei kelio galvai (ne įstrižai) ir jame — reikiamas skaičius.
+ * UI naudoja kiekvienam paspaudimui; tikslas (🧺) pasiekiamas, kai galva šalia jo.
+ */
+export function isPathStepOk(task: Task, head: number, cell: number): boolean {
+  const g = task.interaction;
+  if (g.kind !== 'gridPath') {
+    return false;
+  }
+  return adjacent(g.cols, head, cell) && g.cells[cell] === g.target;
+}
+
+/** Ar kelio galva jau šalia tikslo (labirintas baigtas). */
+export function isPathDone(task: Task, head: number): boolean {
+  const g = task.interaction;
+  return g.kind === 'gridPath' && head !== g.start && adjacent(g.cols, head, g.goal);
 }

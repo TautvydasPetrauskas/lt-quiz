@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { TOPICS } from '@/content/catalog';
+import { NEW_TOPICS, TOPICS } from '@/content/catalog';
 import { initialSkillState, type SkillState, updateSkill } from '@/engine/difficulty';
 import {
   emptyProgress,
@@ -107,6 +107,15 @@ describe('sesijos įvairovė (founderis 2026-11-29: „naujų nematau“)', () =
     }
     return hist.map((t) => t.generatorId);
   };
+
+  it.each(NEW_TOPICS.map((t) => [t.id, t.generatorId]))(
+    'naujos užduotys: kortelė %s — tik %s',
+    (topicId, generatorId) => {
+      for (let seed = 1; seed < 20; seed++) {
+        expect(run(topicId, seed).every((id) => id === generatorId)).toBe(true);
+      }
+    },
+  );
 
   it('kai tipų ≥ 8 — sesijoje visi skirtingi', () => {
     for (let seed = 1; seed < 50; seed++) {

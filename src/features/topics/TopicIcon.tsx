@@ -3,6 +3,13 @@ import { Shape } from '@/components/Shape';
 
 /** Temų ikonos — piešiamos tais pačiais elementais kaip užduotys (skaičiai šriftu, figūros SVG). */
 export function TopicIcon({ icon }: { icon: string }) {
+  if (icon.startsWith('emoji:')) {
+    return (
+      <span className="text-5xl leading-none md:text-6xl" aria-hidden>
+        {icon.slice('emoji:'.length)}
+      </span>
+    );
+  }
   switch (icon) {
     case 'topic-numbers':
       return (
