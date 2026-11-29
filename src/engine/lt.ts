@@ -188,6 +188,21 @@ const UNITS_ACC_F = [
 ];
 
 /**
+ * Skaičius be daiktavardžio **galininku** pagal giminę, 1–20: „Gavai dar du / dvi“, „Atidavei vieną“.
+ * 10–20 nekaitomi („dešimt“, „dvylika“).
+ */
+export function numberToWordsAccG(n: number, gender: 'm' | 'f'): string {
+  if (gender === 'm' || n >= 10) {
+    return numberToWordsAcc(n);
+  }
+  if (!Number.isInteger(n) || n < 0) {
+    throw new Error(`numberToWordsAccG: nepalaikoma ${n}`);
+  }
+
+  return UNITS_ACC_F[n] as string;
+}
+
+/**
  * „N daiktų“ **galininku** su derinimu pagal giminę, 1–20: „vieną obuolį“, „dvi kriaušes“,
  * „keturis obuolius“, „keturias braškes“, „dešimt obuolių“ (10–20 — dgs. kilmininkas, kaip vardininke).
  */

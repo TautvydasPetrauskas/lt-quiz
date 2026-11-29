@@ -51,7 +51,8 @@ const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** Kita užduotis — pagal DABARTINĮ progresą (ką tik atnaujintą). */
 function makeTask(plan: SessionPlan, index: number, history: Task[]): Task {
-  return nextTask(plan, index, getAppState().progress.skills, history);
+  const { skills, played } = getAppState().progress;
+  return nextTask(plan, index, skills, history, played);
 }
 
 function newSession(topicId: string): SessionState {
@@ -162,7 +163,7 @@ export function useSession(topicId: string) {
         return false;
       }
       const firstTry = cur.mistakes === 0;
-      actions.recordAttempt(cur.task.skillId, firstTry);
+      actions.recordAttempt(cur.task.skillId, firstTry, undefined, cur.task.generatorId);
       const next: SessionState = {
         ...cur,
         phase: 'correct',

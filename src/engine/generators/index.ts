@@ -15,6 +15,7 @@ import { patterns } from './patterns';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
 import { tapNObjects } from './tap-n-objects';
+import { tapResult, wordProblems } from './word-problems';
 
 /**
  * Registras. Naujas generatorius = naujas failas + eilutė čia + įgūdis content/catalog.ts.
@@ -34,6 +35,8 @@ export const GENERATORS: Generator[] = [
   addition,
   subtraction,
   numberBonds,
+  wordProblems,
+  tapResult,
   patterns,
   findShapes,
   sortByColor,

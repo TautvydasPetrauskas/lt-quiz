@@ -14,6 +14,8 @@ export type ProgressV1 = {
   stars: number; // surinktos žvaigždutės (motyvacija, ne valiuta)
   sessionsCompleted: number;
   createdAt: string;
+  /** Kiek kartų išspręstas kiekvienas užduoties tipas (generatorId) — sesija pirmiausia duoda mažiausiai matytus. */
+  played?: Record<string, number>;
 };
 
 export interface KeyValueStore {
@@ -75,10 +77,15 @@ export function recordAttempt(
   skillId: string,
   firstTry: boolean,
   maxLevel?: Level,
+  generatorId?: string,
 ): ProgressV1 {
   const prev = p.skills[skillId] ?? initialSkillState();
+  const played = generatorId
+    ? { ...p.played, [generatorId]: (p.played?.[generatorId] ?? 0) + 1 }
+    : p.played;
   return {
     ...p,
+    ...(played ? { played } : {}),
     skills: { ...p.skills, [skillId]: updateSkill(prev, firstTry, maxLevel) },
     stars: p.stars + (firstTry ? 1 : 0),
   };

@@ -53,6 +53,14 @@ export const SKILLS: Skill[] = [
     title: 'Kiek trūksta',
     order: 3,
   },
+  // „Turėjai tris obuolius. Gavai dar du.“ — sudėtis / atimtis gyvenimiška kalba
+  {
+    id: 'word-problems',
+    track: 'preschool',
+    topicId: 'sudetis-atimtis',
+    title: 'Uždaviniai',
+    order: 4,
+  },
   {
     id: 'patterns',
     track: 'preschool',

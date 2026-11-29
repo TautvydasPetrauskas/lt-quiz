@@ -165,3 +165,18 @@ describe('ordinal (kelintiniai)', () => {
     [7, 'f', 'septinta'],
   ] as const)('%i %s → %s', (n, g, w) => expect(ordinal(n, g)).toBe(w));
 });
+
+describe('uždaviniai balsu ir „paspausk tiek, kiek bus“', () => {
+  it('galininkas pagal giminę', async () => {
+    const { tapResult, wordProblems } = await import('@/engine/generators/word-problems');
+    const wp = wordProblems.phrases();
+    expect(wp).toContain('Turėjai tris obuolius. Gavai dar du. Kiek dabar turi?');
+    expect(wp).toContain('Turėjai tris kriaušes. Gavai dar dvi. Kiek dabar turi?');
+    expect(wp).toContain('Turėjai vieną kriaušę. Gavai dar vieną. Kiek dabar turi?');
+    expect(wp).toContain('Turėjai penkias braškes. Atidavei draugui dvi. Kiek liko?');
+    expect(wp).toContain('Turėjai dvylika obuolių. Atidavei draugui tris. Kiek liko?');
+    const tr = tapResult.phrases();
+    expect(tr).toContain('Prie dviejų pridėk tris. Paspausk tiek, kiek bus.');
+    expect(tr).toContain('Iš septynių atimk tris. Paspausk tiek, kiek liks.');
+  });
+});

@@ -69,9 +69,9 @@ export function useAppState(): State {
 export const getAppState = getSnapshot;
 
 export const actions = {
-  recordAttempt(skillId: string, firstTry: boolean, maxLevel?: Level) {
+  recordAttempt(skillId: string, firstTry: boolean, maxLevel?: Level, generatorId?: string) {
     ensureLoaded();
-    set({ progress: recordAttempt(state.progress, skillId, firstTry, maxLevel) });
+    set({ progress: recordAttempt(state.progress, skillId, firstTry, maxLevel, generatorId) });
   },
   recordSessionDone() {
     ensureLoaded();

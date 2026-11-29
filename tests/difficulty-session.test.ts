@@ -98,3 +98,39 @@ describe('progresas', () => {
     expect(loadProgress(store).v).toBe(1);
   });
 });
+
+describe('sesijos įvairovė (founderis 2026-11-29: „naujų nematau“)', () => {
+  const run = (topicId: string, seed: number, played: Record<string, number> = {}) => {
+    const hist: Task[] = [];
+    for (let i = 0; i < 8; i++) {
+      hist.push(nextTask({ topicId, length: 8, seed }, i, {}, hist, played));
+    }
+    return hist.map((t) => t.generatorId);
+  };
+
+  it('kai tipų ≥ 8 — sesijoje visi skirtingi', () => {
+    for (let seed = 1; seed < 50; seed++) {
+      const ids = run('skaiciai', seed);
+      expect(new Set(ids).size).toBe(ids.length);
+    }
+  });
+
+  it('niekada nespręsti tipai pirmi', () => {
+    const played = { 'find-number': 9, 'count-objects': 9, 'compare-groups': 9 };
+    for (let seed = 1; seed < 50; seed++) {
+      // 10 tipų, 3 jau žaisti → pirmos 7 — visos dar nematytos
+      expect(
+        run('skaiciai', seed, played)
+          .slice(0, 7)
+          .some((id) => id in played),
+      ).toBe(false);
+    }
+  });
+
+  it('tas pats tipas ne du kartus iš eilės (ir mažoje temoje)', () => {
+    for (let seed = 1; seed < 50; seed++) {
+      const ids = run('sudetis-atimtis', seed);
+      expect(ids.every((id, i) => i === 0 || id !== ids[i - 1])).toBe(true);
+    }
+  });
+});
