@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { DOT_PICTURES, minDotDistance } from '@/content/dots';
 import { COLORS, SHAPES, SPRITE_IDS, SPRITES } from '@/content/sprites';
 import { checkAnswer } from '@/engine/check';
 import { GENERATORS } from '@/engine/generators';
@@ -22,6 +23,10 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'sortToBins', placement: s.placement };
     case 'selectCount':
       return { kind: 'selectCount', selectedIds: s.validIds.slice(0, s.count) };
+    case 'order':
+      return { kind: 'order', ids: s.ids };
+    case 'makeCount':
+      return { kind: 'makeCount', count: s.count };
   }
 };
 
@@ -293,12 +298,20 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
     }
   };
 
-  it('size-order: teisingas — didžiausias / mažiausias, dydžiai skirtingi', () => {
+  it('size-order: teisingas — didžiausias / mažiausias (arba surikiuota), dydžiai skirtingi', () => {
     each('size-order', (t) => {
+      const scale = (i: Item) => (i.kind === 'sprite' ? (i.scale ?? 1) : NaN);
+      if (t.interaction.kind === 'orderSlots' && t.solution.kind === 'order') {
+        const opts = t.interaction.options;
+        const seq = t.solution.ids.map((id) => scale(opts.find((o) => o.id === id)!.item));
+        const up = t.prompt.text.includes('nuo mažiausi');
+        expect(seq).toEqual(seq.toSorted((a, b) => (up ? a - b : b - a)));
+        expect(new Set(seq).size).toBe(opts.length);
+        return;
+      }
       if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
         throw new Error();
       }
-      const scale = (i: Item) => (i.kind === 'sprite' ? (i.scale ?? 1) : NaN);
       const scales = t.interaction.options.map((o) => scale(o.item));
       expect(new Set(scales).size).toBe(scales.length);
       const optionId = t.solution.optionId;
@@ -373,5 +386,52 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
       );
       expect(new Set(sprites).size).toBe(sprites.length);
     });
+  });
+});
+
+describe('sujunk taškus ir įdėk tiek', () => {
+  it('connect-dots: skaičiai iš eilės, ≤ 20, taškai toli vienas nuo kito, tvarka pagal skaičių', () => {
+    const gen = GENERATORS.find((g) => g.id === 'connect-dots')!;
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'connectDots' || t.solution.kind !== 'order') {
+          throw new Error();
+        }
+        const dots = t.interaction.dots;
+        const byId = new Map(dots.map((d) => [d.id, d]));
+        const labels = t.solution.ids.map((id) => byId.get(id)!.label);
+        expect(labels).toEqual(labels.map((_, i) => labels[0]! + i));
+        expect(labels.at(-1)).toBeLessThanOrEqual(20);
+        expect(minDotDistance(dots.map((d) => [d.x, d.y]))).toBeGreaterThanOrEqual(28);
+        // neteisinga tvarka atmetama
+        const swapped = [...t.solution.ids].reverse();
+        expect(checkAnswer(t, { kind: 'order', ids: swapped }).correct).toBe(false);
+      }
+    }
+  });
+
+  it('visi taškų paveikslėliai: ≥ 28 tarp taškų, koordinatės 0–100', () => {
+    for (const p of DOT_PICTURES) {
+      expect({ id: p.id, d: minDotDistance(p.points) >= 28 }).toEqual({ id: p.id, d: true });
+      expect(p.points.flat().every((v) => v >= 0 && v <= 100)).toBe(true);
+    }
+  });
+
+  it('make-count: atsakymas = skaičius ant stogo, telpa namelyje', () => {
+    const gen = GENERATORS.find((g) => g.id === 'make-count')!;
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'makeCount' || t.solution.kind !== 'makeCount') {
+          throw new Error();
+        }
+        expect(t.solution.count).toBe(t.interaction.roof);
+        expect(t.interaction.roof).toBeLessThanOrEqual(t.interaction.max);
+        expect(checkAnswer(t, { kind: 'makeCount', count: t.interaction.roof + 1 }).correct).toBe(
+          false,
+        );
+      }
+    }
   });
 });

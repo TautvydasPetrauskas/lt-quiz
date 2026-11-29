@@ -2,9 +2,11 @@ import type { Generator } from '../types';
 import { addition, subtraction } from './arithmetic';
 import { compareGroups } from './compare-groups';
 import { compareNumbers } from './compare-numbers';
+import { connectDots } from './connect-dots';
 import { countObjects } from './count-objects';
 import { findNumber } from './find-number';
 import { matchSame, oddOneOut } from './logic';
+import { makeCount } from './make-count';
 import { missingInSet } from './missing-in-set';
 import { numberNeighbors } from './neighbors';
 import { numberBonds } from './number-bonds';
@@ -21,12 +23,14 @@ import { tapNObjects } from './tap-n-objects';
 export const GENERATORS: Generator[] = [
   countObjects,
   tapNObjects,
+  makeCount,
   findNumber,
   compareGroups,
   compareNumbers,
   numberNeighbors,
   missingInSet,
   ordinalPosition,
+  connectDots,
   addition,
   subtraction,
   numberBonds,

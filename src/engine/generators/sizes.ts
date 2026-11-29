@@ -12,21 +12,32 @@ const SIZE_ID = 'size-order';
 /**
  * Tas pats objektas keliais dydžiais (`Item.scale`), klausiama didžiausio / mažiausio.
  * Tas pats daiktavardis → aiški giminė: „Kuris obuolys didžiausias?“, „Kuri kriaušė mažiausia?“.
- *  L1 2 dydžiai, skirtumas dvigubas („didesnis / mažesnis“) · L2 3, aiškus skirtumas
- *  L3 3, artimesni · L4 4 artimi · L5 5, skiriasi ~10 %.
- * Surikiuoti nuo mažiausio (`orderSlots`) — vėliau, kai bus nauja sąveika.
+ *  L1 2 dydžiai, skirtumas dvigubas („didesnis / mažesnis“) · L2 3, aiškus skirtumas · L3 4 artimesni
+ *  L4 **surikiuok** 3 nuo mažiausio iki didžiausio (`orderSlots`) · L5 surikiuok 4, kartais nuo didžiausio.
  */
-const SIZE_LEVELS: Record<number, { scales: number[] }> = {
-  1: { scales: [0.5, 1] },
-  2: { scales: [0.45, 0.7, 1] },
-  3: { scales: [0.65, 0.82, 1] },
-  4: { scales: [0.55, 0.7, 0.85, 1] },
-  5: { scales: [0.6, 0.7, 0.8, 0.9, 1] },
+const SIZE_LEVELS: Record<number, { scales: number[]; order: boolean }> = {
+  1: { scales: [0.5, 1], order: false },
+  2: { scales: [0.45, 0.7, 1], order: false },
+  3: { scales: [0.6, 0.75, 0.88, 1], order: false },
+  // L4–5: surikiuoti (□□□ viršuje, spaudžiama iš eilės); L5 — ir atvirkščiai, nuo didžiausio
+  4: { scales: [0.45, 0.72, 1], order: true },
+  5: { scales: [0.5, 0.67, 0.84, 1], order: true },
 };
 type SizeAsk = keyof typeof SIZE_WORDS;
 const sizePrompt = (id: SpriteId, ask: SizeAsk) => {
   const n = SPRITES[id].noun;
   return `${n.gender === 'f' ? 'Kuri' : 'Kuris'} ${n.nomSg} ${SIZE_WORDS[ask][n.gender]}?`;
+};
+
+/** „Sudėk obuolius nuo mažiausio iki didžiausio.“ / „Sudėk kriaušes nuo mažiausios iki didžiausios.“ */
+const SUPER_GEN = {
+  small: { m: 'mažiausio', f: 'mažiausios' },
+  big: { m: 'didžiausio', f: 'didžiausios' },
+} as const;
+const orderPrompt = (id: SpriteId, fromSmall: boolean) => {
+  const n = SPRITES[id].noun;
+  const [a, b] = fromSmall ? (['small', 'big'] as const) : (['big', 'small'] as const);
+  return `Sudėk ${n.accPl} nuo ${SUPER_GEN[a][n.gender]} iki ${SUPER_GEN[b][n.gender]}.`;
 };
 
 export const sizeOrder: Generator = {
@@ -38,6 +49,27 @@ export const sizeOrder: Generator = {
     const rng = createRng(seed);
     const p = levelParams(SIZE_LEVELS, level, SIZE_ID);
     const id = rng.pick(SPRITE_IDS);
+    if (p.order) {
+      const fromSmall = level === 4 || rng.next() < 0.6;
+      const options: Option[] = rng
+        .shuffle(p.scales)
+        .map((scale, i) => ({ id: `s${i}`, item: { kind: 'sprite', sprite: id, scale } }));
+      const scaleOf = (o: Option) => (o.item.kind === 'sprite' ? (o.item.scale ?? 1) : 0);
+      const sorted = options.toSorted((a, b) =>
+        fromSmall ? scaleOf(a) - scaleOf(b) : scaleOf(b) - scaleOf(a),
+      );
+      return {
+        id: `${SIZE_ID}:${seed}`,
+        generatorId: SIZE_ID,
+        skillId: this.skillId,
+        level,
+        seed,
+        prompt: speak(orderPrompt(id, fromSmall)),
+        visual: { kind: 'none' },
+        interaction: { kind: 'orderSlots', options },
+        solution: { kind: 'order', ids: sorted.map((o) => o.id) },
+      };
+    }
     const big = rng.next() < 0.5;
     const ask: SizeAsk =
       p.scales.length === 2 ? (big ? 'bigger' : 'smaller') : big ? 'biggest' : 'smallest';
@@ -62,7 +94,11 @@ export const sizeOrder: Generator = {
   },
   phrases() {
     const asks = Object.keys(SIZE_WORDS) as SizeAsk[];
-    return SPRITE_IDS.flatMap((id) => asks.map((a) => sizePrompt(id, a)));
+    return SPRITE_IDS.flatMap((id) => [
+      ...asks.map((a) => sizePrompt(id, a)),
+      orderPrompt(id, true),
+      orderPrompt(id, false),
+    ]);
   },
 };
 

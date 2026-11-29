@@ -12,11 +12,14 @@ export function Slot({
   over = false,
   hint = false,
   className,
+  itemClassName,
 }: {
   filled?: Item;
   over?: boolean;
   hint?: boolean;
   className?: string;
+  /** užpildyto objekto dydis (numatytas — skaičiui / mažam paveikslėliui) */
+  itemClassName?: string;
 }) {
   return (
     <Pop active={Boolean(filled)}>
@@ -31,7 +34,10 @@ export function Slot({
         )}
       >
         {filled ? (
-          <ItemView item={filled} className="size-12 text-number-sm md:size-16 md:text-number" />
+          <ItemView
+            item={filled}
+            className={cn('size-12 text-number-sm md:size-16 md:text-number', itemClassName)}
+          />
         ) : null}
       </span>
     </Pop>

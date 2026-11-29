@@ -24,28 +24,30 @@ type Generator = {
 
 ## Esami generatoriai (v1)
 
-| id                 | Įgūdis            | Visual                     | Interaction     | L1 → L5                                                     |
-| ------------------ | ----------------- | -------------------------- | --------------- | ----------------------------------------------------------- |
-| `count-objects`    | skaičiavimas      | group                      | choice          | 1–5 eilė → 10–20 išbarstyti                                 |
-| `find-number`      | skaičių pažinimas | none                       | choice          | 1–5 iš 3 → 0–20 iš 5                                        |
-| `compare-groups`   | daugiau/mažiau    | compare                    | choice (grupės) | didelis skirtumas, „daugiau“ → skirtingi objektai, iki 20   |
-| `number-neighbors` | skaičių eilė      | numberLine                 | dragToSlot      | vidurys iš 3 → bet kuris iš 5, iki 20                       |
-| `addition`         | sudėtis           | equation                   | dragToSlot      | ≤5 su objektais → ≤20 skaičiais, □ ir antrame dėmenyje      |
-| `subtraction`      | atimtis           | equation (+animateRemoval) | dragToSlot      | ≤5 su objektais → ≤20 skaičiais                             |
-| `number-bonds`     | kiek trūksta      | equation (hidden right)    | dragToSlot      | iki 3–5 → iki 10                                            |
-| `patterns`         | dėsningumai       | sequence                   | dragToSlot      | AB spalvos → ABAC, trūksta viduryje                         |
-| `find-shapes`      | figūros           | scatter                    | multiSelect     | 3 figūros, viena spalva → kvadratas vs stačiakampis         |
-| `sort-by-color`    | rūšiavimas        | scatter                    | sortToBins      | 2 spalvos, 4 obj. → 4 spalvos, 9 obj.                       |
-| `sort-by-shape`    | rūšiavimas        | scatter                    | sortToBins      | 2 formos vienos spalvos → 4 formos, spalvos maišosi, □ vs ▭ |
-| `sort-by-category` | rūšiavimas        | scatter (sprite)           | sortToBins      | 2 kategorijos, 4 obj. → 4 kategorijos, 9 obj.               |
-| `compare-numbers`  | daugiau/mažiau    | none                       | choice          | 2 skaičiai iki 5 → 4 artimi skaičiai 10–20                  |
-| `missing-in-set`   | skaičių eilė      | sequence                   | dragToSlot      | 1–3 iš eilės → 1–6 sumaišyti                                |
-| `match-same`       | logika            | group (1)                  | choice          | viskas skiriasi → artimi distraktoriai, apverstas           |
-| `odd-one-out`      | logika            | none                       | choice          | spalva → forma → kategorija → apverstas                     |
-| `tap-n-objects`    | skaičiavimas      | scatter                    | selectCount (✓) | 1–3 iš 5 vienodų → 5–9 tarp tos pačios kategorijos          |
-| `ordinal-position` | skaičių eilė      | none                       | choice (queue)  | 3 obj., pirmas/antras → 5 obj., paskutinis/priešpaskutinis  |
-| `size-order`       | dydžiai           | none                       | choice (scale)  | 2 dydžiai ×2 → 5 dydžiai, skirtumas ~10 %                   |
-| `shadow-match`     | logika            | group (silhouette)         | choice          | 3 skirtingų kategorijų → 5 tos pačios kategorijos           |
+| id                 | Įgūdis            | Visual                     | Interaction         | L1 → L5                                                     |
+| ------------------ | ----------------- | -------------------------- | ------------------- | ----------------------------------------------------------- |
+| `count-objects`    | skaičiavimas      | group                      | choice              | 1–5 eilė → 10–20 išbarstyti                                 |
+| `find-number`      | skaičių pažinimas | none                       | choice              | 1–5 iš 3 → 0–20 iš 5                                        |
+| `compare-groups`   | daugiau/mažiau    | compare                    | choice (grupės)     | didelis skirtumas, „daugiau“ → skirtingi objektai, iki 20   |
+| `number-neighbors` | skaičių eilė      | numberLine                 | dragToSlot          | vidurys iš 3 → bet kuris iš 5, iki 20                       |
+| `addition`         | sudėtis           | equation                   | dragToSlot          | ≤5 su objektais → ≤20 skaičiais, □ ir antrame dėmenyje      |
+| `subtraction`      | atimtis           | equation (+animateRemoval) | dragToSlot          | ≤5 su objektais → ≤20 skaičiais                             |
+| `number-bonds`     | kiek trūksta      | equation (hidden right)    | dragToSlot          | iki 3–5 → iki 10                                            |
+| `patterns`         | dėsningumai       | sequence                   | dragToSlot          | AB spalvos → ABAC, trūksta viduryje                         |
+| `find-shapes`      | figūros           | scatter                    | multiSelect         | 3 figūros, viena spalva → kvadratas vs stačiakampis         |
+| `sort-by-color`    | rūšiavimas        | scatter                    | sortToBins          | 2 spalvos, 4 obj. → 4 spalvos, 9 obj.                       |
+| `sort-by-shape`    | rūšiavimas        | scatter                    | sortToBins          | 2 formos vienos spalvos → 4 formos, spalvos maišosi, □ vs ▭ |
+| `sort-by-category` | rūšiavimas        | scatter (sprite)           | sortToBins          | 2 kategorijos, 4 obj. → 4 kategorijos, 9 obj.               |
+| `compare-numbers`  | daugiau/mažiau    | none                       | choice              | 2 skaičiai iki 5 → 4 artimi skaičiai 10–20                  |
+| `missing-in-set`   | skaičių eilė      | sequence                   | dragToSlot          | 1–3 iš eilės → 1–6 sumaišyti                                |
+| `match-same`       | logika            | group (1)                  | choice              | viskas skiriasi → artimi distraktoriai, apverstas           |
+| `odd-one-out`      | logika            | none                       | choice              | spalva → forma → kategorija → apverstas                     |
+| `tap-n-objects`    | skaičiavimas      | scatter                    | selectCount (✓)     | 1–3 iš 5 vienodų → 5–9 tarp tos pačios kategorijos          |
+| `ordinal-position` | skaičių eilė      | none                       | choice (queue)      | 3 obj., pirmas/antras → 5 obj., paskutinis/priešpaskutinis  |
+| `size-order`       | dydžiai           | none                       | choice / orderSlots | 2 dydžiai ×2 → L4–5 surikiuok 3–4 (□□□)                     |
+| `connect-dots`     | skaičių eilė      | none                       | connectDots         | 4–5 taškai nuo 1 → 9–12 taškų nuo 2–9 (≤ 20)                |
+| `make-count`       | skaičiavimas      | none                       | makeCount (✓)       | 1–3 į 5 vietas → 8–12 į 12 vietų                            |
+| `shadow-match`     | logika            | group (silhouette)         | choice              | 3 skirtingų kategorijų → 5 tos pačios kategorijos           |
 
 ## Kaip rašyti naują
 

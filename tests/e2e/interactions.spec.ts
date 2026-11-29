@@ -155,3 +155,60 @@ test('paspausk N: per daug → ✓ nepriima; nuimi vieną → ✓ teisinga', asy
   await done.click();
   await expect(page.locator('[data-option-state="correct"]')).toHaveCount(count);
 });
+
+test('sujunk taškus: ne tas sudreba, iš eilės — visi žali', async ({ page }) => {
+  const t = getGenerator('connect-dots').generate(3, 5);
+  if (t.interaction.kind !== 'connectDots') {
+    throw new Error('netikėta užduotis');
+  }
+  const labels = t.interaction.dots.map((d) => d.label).toSorted((a, b) => a - b);
+  await ready(page, '/dev/task?embed=1&g=connect-dots&l=5&s=3');
+  const dot = (n: number) => page.locator(`[data-dot="${n}"]`);
+  await dot(labels[1]!).click();
+  await expect(dot(labels[1]!)).toHaveAttribute('data-option-state', 'wrong');
+  for (const n of labels) {
+    await dot(n).click();
+  }
+  await expect(page.locator('[data-dot][data-option-state="correct"]')).toHaveCount(labels.length);
+});
+
+test('surikiuok: teisinga tvarka užpildo □□□', async ({ page }) => {
+  const t = getGenerator('size-order').generate(1, 4);
+  if (t.interaction.kind !== 'orderSlots' || t.solution.kind !== 'order') {
+    throw new Error('netikėta užduotis');
+  }
+  const ids = t.interaction.options.map((o) => o.id);
+  await ready(page, '/dev/task?embed=1&g=size-order&l=4&s=1');
+  const tiles = page.locator('[data-option-state]');
+  // pirmas ne tas
+  const wrongId = t.solution.ids[1]!;
+  await tiles.nth(ids.indexOf(wrongId)).click();
+  await expect(tiles.nth(ids.indexOf(wrongId))).toHaveAttribute('data-option-state', 'wrong');
+  for (const id of t.solution.ids) {
+    await page.locator('[data-option-state]:visible').nth(0).waitFor();
+    await tiles.nth(ids.indexOf(id)).click();
+  }
+  await expect(page.locator('[data-option-state]:visible')).toHaveCount(0);
+});
+
+test('namelis: įdedi per mažai → ✓ nepriima; pridedi — priima', async ({ page }) => {
+  const t = getGenerator('make-count').generate(2, 2);
+  if (t.interaction.kind !== 'makeCount') {
+    throw new Error('netikėta užduotis');
+  }
+  const roof = t.interaction.roof;
+  await ready(page, '/dev/task?embed=1&g=make-count&l=2&s=2');
+  const cells = page.getByTestId('house').locator('[data-option-state]');
+  for (let i = 0; i < roof - 1; i++) {
+    await cells.nth(i).click();
+  }
+  await page.getByTestId('select-done').click();
+  await expect(cells.nth(0)).toHaveAttribute('data-option-state', 'selected');
+  await cells.nth(roof - 1).click();
+  // paspaudus pilną — išimama, ir vėl įdedama
+  await cells.nth(0).click();
+  await expect(cells.nth(0)).toHaveAttribute('data-option-state', 'idle');
+  await cells.nth(0).click();
+  await page.getByTestId('select-done').click();
+  await expect(page.getByTestId('select-done')).toBeDisabled();
+});

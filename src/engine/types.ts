@@ -81,14 +81,32 @@ export type Interaction =
    * Pažymėk lygiai `count` objektų (bet kuriuos tinkamus iš `visual.scatter`) ir paspausk ✓.
    * „Paspausk keturis obuolius.“ — vaikas skaičiuoja pats; auto-pabaigos nėra, kitaip užtektų spaudinėti.
    */
-  | { kind: 'selectCount'; count: number };
+  | { kind: 'selectCount'; count: number }
+  /**
+   * Sujunk taškus: spausk skaičius iš eilės, linija piešiasi; sujungus visus — paveikslėlis nusidažo `fill`.
+   * Koordinatės 0–100 (kvadratas). Atsakymas — `order` (taškų id tvarka).
+   */
+  | {
+      kind: 'connectDots';
+      dots: { id: string; x: number; y: number; label: number }[];
+      fill: ColorId;
+    }
+  /** Surikiuok: spausk variantus teisinga tvarka — kiekvienas nukeliauja į kitą □ viršuje. */
+  | { kind: 'orderSlots'; options: Option[] }
+  /**
+   * „Įdėk tiek, koks skaičius ant stogo“: vaikas deda `item` į namelį (paspaudimu), paspaudęs įdėtą — išima,
+   * tada ✓. `roof` — skaičius ant stogo, `max` — kiek vietų namelyje.
+   */
+  | { kind: 'makeCount'; item: Item; roof: number; max: number };
 
 export type Answer =
   | { kind: 'choice'; optionId: string }
   | { kind: 'multiSelect'; selectedIds: string[] }
   | { kind: 'dragToSlot'; optionId: string }
   | { kind: 'sortToBins'; placement: Record<string, string> } // itemId → binId
-  | { kind: 'selectCount'; selectedIds: string[] };
+  | { kind: 'selectCount'; selectedIds: string[] }
+  | { kind: 'order'; ids: string[] }
+  | { kind: 'makeCount'; count: number };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -96,7 +114,10 @@ export type Solution =
   | { kind: 'dragToSlot'; optionId: string }
   | { kind: 'sortToBins'; placement: Record<string, string> }
   /** `validIds` — kuriuos galima žymėti (tinkamos rūšies); teisinga, kai pažymėta lygiai `count` iš jų. */
-  | { kind: 'selectCount'; validIds: string[]; count: number };
+  | { kind: 'selectCount'; validIds: string[]; count: number }
+  /** connectDots / orderSlots: teisinga spaudimo tvarka */
+  | { kind: 'order'; ids: string[] }
+  | { kind: 'makeCount'; count: number };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

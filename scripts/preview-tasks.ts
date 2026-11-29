@@ -52,6 +52,22 @@ const fmtAnswer = (t: Task): string => {
   if (s.kind === 'multiSelect') {
     return `pažymėti: ${s.ids.join(', ')}`;
   }
+  if (s.kind === 'order') {
+    if (t.interaction.kind === 'connectDots') {
+      const dots = t.interaction.dots;
+      return `taškai: ${s.ids
+        .map((id) => {
+          const d = dots.find((x) => x.id === id)!;
+          return `${d.label}(${d.x},${d.y})`;
+        })
+        .join(' → ')}`;
+    }
+    const opts = t.interaction.kind === 'orderSlots' ? t.interaction.options : [];
+    return `tvarka: ${s.ids.map((id) => fmtItem(opts.find((o) => o.id === id)!.item)).join(' → ')}`;
+  }
+  if (s.kind === 'makeCount') {
+    return `įdėti ${s.count}`;
+  }
   if (s.kind === 'selectCount') {
     return `pažymėti ${s.count} iš ${s.validIds.length} tinkamų`;
   }

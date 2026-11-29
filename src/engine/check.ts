@@ -32,6 +32,18 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
       const ok = keys.filter((k) => answer.placement[k] === sol.placement[k]).length;
       return { correct: ok === keys.length, partial: keys.length ? ok / keys.length : 1 };
     }
+    case 'order': {
+      if (answer.kind !== 'order') {
+        return { correct: false };
+      }
+      const ok = sol.ids.filter((id, i) => answer.ids[i] === id).length;
+      return {
+        correct: ok === sol.ids.length && answer.ids.length === sol.ids.length,
+        partial: ok / sol.ids.length,
+      };
+    }
+    case 'makeCount':
+      return { correct: answer.kind === 'makeCount' && answer.count === sol.count };
     case 'selectCount': {
       if (answer.kind !== 'selectCount') {
         return { correct: false };
@@ -48,10 +60,20 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
 
 /**
  * Ar vienas veiksmas (paspaudimas / įtempimas) teisingas — UI naudoja momentiniam grįžtamajam ryšiui
- * multiSelect, selectCount ir sortToBins užduotyse (vaikas sužino iškart, ne pabaigoje).
+ * multiSelect, selectCount, order (sujunk taškus, surikiuok) ir sortToBins užduotyse (vaikas sužino iškart, ne pabaigoje).
  */
-export function isStepCorrect(task: Task, step: { itemId: string; binId?: string }): boolean {
+export function isStepCorrect(
+  task: Task,
+  step: {
+    itemId: string;
+    binId?: string;
+    /** order: kelintas paspaudimas (nuo 0) */ index?: number;
+  },
+): boolean {
   const sol = task.solution;
+  if (sol.kind === 'order') {
+    return step.index !== undefined && sol.ids[step.index] === step.itemId;
+  }
   if (sol.kind === 'multiSelect') {
     return sol.ids.includes(step.itemId);
   }

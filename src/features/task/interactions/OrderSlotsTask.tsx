@@ -1,0 +1,87 @@
+'use client';
+
+import { useState } from 'react';
+
+import { isStepCorrect } from '@/engine/check';
+import type { Interaction } from '@/engine/types';
+
+import type { TaskViewProps } from '../types';
+import { Slot } from '../visuals/Slot';
+import { OptionTile, type TileState } from './OptionTile';
+import { useWrongIds } from './useWrongIds';
+
+type Props = TaskViewProps & { ia: Extract<Interaction, { kind: 'orderSlots' }> };
+
+/**
+ * Surikiuok: viršuje tuščios vietos □□□, apačioje objektai. Spaudi kitą teisingą — jis nukeliauja
+ * į kitą tuščią vietą (kairėje pirmoji). Ne tas — sudreba. Pagalba po 2 klaidų — pulsuoja kitas teisingas.
+ * Tik paspaudimai (be tempimo) — 5-mečiui patikimiau (kids-ux.md 7).
+ */
+export function OrderSlotsTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
+  const [placed, setPlaced] = useState<string[]>([]);
+  const [wrong, addWrong] = useWrongIds();
+  const sol = task.solution;
+  const order = sol.kind === 'order' ? sol.ids : [];
+  const nextId = order[placed.length];
+  const byId = new Map(ia.options.map((o) => [o.id, o]));
+
+  const tap = (id: string) => {
+    if (placed.includes(id)) {
+      return;
+    }
+    const ok = isStepCorrect(task, { itemId: id, index: placed.length });
+    onStep(ok);
+    if (!ok) {
+      addWrong(id);
+      return;
+    }
+    const next = [...placed, id];
+    setPlaced(next);
+    if (next.length === order.length) {
+      onAnswer({ kind: 'order', ids: next });
+    }
+  };
+
+  const stateOf = (id: string): TileState =>
+    hint && id === nextId ? 'hint' : wrong.has(id) ? 'wrong' : 'idle';
+  const big = 'size-16 md:size-24 short:size-12';
+
+  return (
+    <>
+      <div className="flex flex-1 items-center justify-center gap-gutter-sm md:gap-gutter">
+        {order.map((_, i) => {
+          const o = placed[i] ? byId.get(placed[i]) : undefined;
+          return (
+            <Slot
+              key={i}
+              filled={o?.item}
+              hint={hint && i === placed.length}
+              className="md:size-36"
+              itemClassName={big}
+            />
+          );
+        })}
+      </div>
+      <div className="flex flex-wrap content-center justify-center gap-gutter-sm pb-2 md:gap-gutter short:pb-0">
+        {ia.options.map((o) =>
+          placed.includes(o.id) ? (
+            // vieta lieka — kiti objektai nepašoka
+            <span key={o.id} className="invisible" aria-hidden>
+              <OptionTile item={o.item} itemClassName={big} />
+            </span>
+          ) : (
+            <OptionTile
+              key={o.id}
+              item={o.item}
+              state={stateOf(o.id)}
+              shake={wrong.get(o.id) ?? 0}
+              disabled={phase !== 'task'}
+              onClick={() => tap(o.id)}
+              itemClassName={big}
+            />
+          ),
+        )}
+      </div>
+    </>
+  );
+}

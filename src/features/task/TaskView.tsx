@@ -5,8 +5,11 @@ import { actions } from '@/features/progress/store';
 
 import { ChoiceTask } from './interactions/ChoiceTask';
 import { CompareTask } from './interactions/CompareTask';
+import { ConnectDotsTask } from './interactions/ConnectDotsTask';
 import { DragToSlotTask } from './interactions/DragToSlotTask';
+import { MakeCountTask } from './interactions/MakeCountTask';
 import { MultiSelectTask } from './interactions/MultiSelectTask';
+import { OrderSlotsTask } from './interactions/OrderSlotsTask';
 import { SelectCountTask } from './interactions/SelectCountTask';
 import { SortToBinsTask } from './interactions/SortToBinsTask';
 import type { TaskViewProps } from './types';
@@ -40,6 +43,12 @@ export function TaskView(props: TaskViewProps) {
           <ChoiceTask {...props} ia={ia} />
         ) : ia.kind === 'dragToSlot' ? (
           <DragToSlotTask {...props} ia={ia} />
+        ) : ia.kind === 'connectDots' ? (
+          <ConnectDotsTask {...props} ia={ia} />
+        ) : ia.kind === 'orderSlots' ? (
+          <OrderSlotsTask {...props} ia={ia} />
+        ) : ia.kind === 'makeCount' ? (
+          <MakeCountTask {...props} ia={ia} />
         ) : v.kind !== 'scatter' ? (
           <Unsupported />
         ) : ia.kind === 'multiSelect' ? (

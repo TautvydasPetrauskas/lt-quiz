@@ -9,7 +9,7 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 | Kas                        | Kur app'e                                                      | Pastaba                                                                         |
 | -------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 4 užduočių temos           | Žaisti → kortelės                                              | 24 užduočių tipai, 12 įgūdžių, 5 lygiai                                         |
+| 4 užduočių temos           | Žaisti → kortelės                                              | 26 užduočių tipai, 12 įgūdžių, 5 lygiai                                         |
 | 🎨 Piešti                  | Žaisti → oranžinė kortelė „Piešti“                             | piešimo lenta + 15 spalvinimo paveikslėlių (◀ ▶, ↶, 💾, trintukas)              |
 | **Tėvų zona (nustatymai)** | pradžios ekrane, apačioje dešinėje: **🔒 Tėvams — laikyk 3 s** | sesijos ilgis, balsas, garsai, lygiai, progreso išvalymas, „kaip veikia lygiai“ |
 | Dev peržiūra               | `/dev/task`                                                    | bet kuri užduotis bet kuriuo lygiu                                              |
@@ -69,7 +69,7 @@ netilpo į iPad stačiai, rūšiavimo krepšeliai per aukšti iPhone SE, dev „
 | **Kuris obuolys didžiausias?** | Formos → **Dydžiai** (naujas) | tas pats objektas 2–5 dydžiais; L5 skiriasi ~10 %                                       |
 | **Kieno čia šešėlis?**         | Formos → Logika               | juodas siluetas + 3–5 spalvoti variantai; L4–5 panašūs (vaisiai tarp vaisių)            |
 
-**Patikrinti playtest'e:** ar mažoji supranta **✓** mygtuką (be jo užtektų spaudinėti, kol baigsis — todėl jis yra);
+**Patikrinti playtest'e:** ar „Sujunk taškus“ patinka ir ar ne per sunku (L5 nuo ne vieno); ar mažoji supranta **✓** mygtuką (be jo užtektų spaudinėti, kol baigsis — todėl jis yra);
 ar 🚩 pakanka suprasti, iš kurios pusės skaičiuoti eilę.
 
 ## 2. Eiga — ką darom toliau (eilės tvarka)
@@ -84,8 +84,9 @@ ar 🚩 pakanka suprasti, iš kurios pusės skaičiuoti eilę.
 | 5   | **Frazių patvirtinimas** (garsai — tik kai produktas galutinis, founderis 2026-11-29)          | ⏳ laukia founderio         | `06-phrases.md`                    |
 | 6   | Playtest su dukra (ypač: piešimas, „kuris kitoks“, mini sudoku)                                | ⏳                          | `/playtest` → `04-playtest-log.md` |
 | 7   | Nauji tipai su nauju UI: paspausk N obuolių, kelintas eilėje, kuris didžiausias, šešėliai      | ✅ 2026-11-29               | žemiau „Nauji tipai“               |
-| 7b  | Toliau: surikiuok pagal dydį (□□□), `make-n`, sujunk taškus, `subitize` (laukia atsakymo)      | toliau                      | `05-task-expansion.md` B           |
-| 8   | Piešimas + matematika: **sujunk taškus 1→N**, **spalvink pagal skaičių**                       | toliau (po playtest'o)      | 4 skyrius                          |
+| 7b  | Sujunk taškus, surikiuok pagal dydį (□□□), įdėk tiek kiek ant stogo                            | ✅ 2026-11-29               | žemiau „Nauji tipai“               |
+| 7c  | Toliau: spalvink pagal skaičių, raidžių/skaičių labirintas, `subitize` (laukia atsakymo)       | toliau                      | `05-task-expansion.md` B           |
+| 8   | Piešimas + matematika: ~~sujunk taškus 1→N~~ ✅, **spalvink pagal skaičių**                    | toliau (po playtest'o)      | 4 skyrius                          |
 | 9   | **Raidės ir skaitymas** (nauja tema)                                                           | laukia atsakymų (3 skyrius) | 3 skyrius                          |
 | 9b  | **Ką dar išmokti:** kūno dalys, jausmai, erdvė, priešingybės, metų laikai, atminties kortelės… | idėjos, laukia founderio    | `08-ka-ismokti.md`                 |
 | 10  | Pasauliai (🐱 Gyvūnai / 🦕 Dinozaurai) — vaikas renkasi objektus                               | po raidžių                  | `05-task-expansion.md` E           |
