@@ -10,6 +10,7 @@ import {
   numberToWordsAcc,
   numberToWordsGen,
   ordinal,
+  ordinalLocative,
 } from '@/engine/lt';
 
 const apple = { gender: 'm' as const, nomSg: 'obuolys', nomPl: 'obuoliai', genPl: 'obuolių' };
@@ -164,6 +165,14 @@ describe('ordinal (kelintiniai)', () => {
     [4, 'm', 'ketvirtas'],
     [7, 'f', 'septinta'],
   ] as const)('%i %s → %s', (n, g, w) => expect(ordinal(n, g)).toBe(w));
+
+  it.each([
+    [1, 'pirmame'],
+    [2, 'antrame'],
+    [3, 'trečiame'],
+    [4, 'ketvirtame'],
+    [5, 'penktame'],
+  ] as const)('vietininkas %i → %s (vagonėlyje)', (n, w) => expect(ordinalLocative(n)).toBe(w));
 });
 
 describe('uždaviniai balsu ir „paspausk tiek, kiek bus“', () => {

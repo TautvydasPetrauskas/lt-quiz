@@ -300,31 +300,39 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
     }
   };
 
-  it('size-order: teisingas — didžiausias / mažiausias (arba surikiuota), dydžiai skirtingi', () => {
+  it('size-order (Kam kuris tinka?): daiktas tokio pat dydžio kaip klausiamas meškiukas', () => {
     each('size-order', (t) => {
-      const scale = (i: Item) => (i.kind === 'sprite' ? (i.scale ?? 1) : NaN);
-      if (t.interaction.kind === 'orderSlots' && t.solution.kind === 'order') {
-        const opts = t.interaction.options;
-        const seq = t.solution.ids.map((id) => scale(opts.find((o) => o.id === id)!.item));
-        const up = t.prompt.text.includes('nuo mažiausi');
-        expect(seq).toEqual(seq.toSorted((a, b) => (up ? a - b : b - a)));
-        expect(new Set(seq).size).toBe(opts.length);
-        return;
-      }
-      if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+      const scale = (i: Item | null) => (i?.kind === 'sprite' ? (i.scale ?? 1) : NaN);
+      if (
+        t.interaction.kind !== 'choice' ||
+        t.solution.kind !== 'choice' ||
+        t.visual.kind !== 'sequence'
+      ) {
         throw new Error();
       }
+      const bears = t.visual.items.map(scale);
+      // meškiukai — nuo mažiausio iki didžiausio, tiek pat kiek daiktų, visi dydžiai skirtingi
+      expect(bears).toEqual(bears.toSorted((a, b) => a - b));
       const scales = t.interaction.options.map((o) => scale(o.item));
+      expect(scales.toSorted((a, b) => a - b)).toEqual(bears);
       expect(new Set(scales).size).toBe(scales.length);
       const optionId = t.solution.optionId;
       const chosen = scale(t.interaction.options.find((o) => o.id === optionId)!.item);
-      const big = /didesn|didžiausi/.test(t.prompt.text);
-      expect(chosen).toBe(big ? Math.max(...scales) : Math.min(...scales));
+      const want = t.prompt.text.includes('mažasis')
+        ? bears[0]
+        : t.prompt.text.includes('didysis')
+          ? bears.at(-1)
+          : bears[1];
+      expect(chosen).toBe(want);
     });
   });
 
-  it('tap-n-objects: tinkamų yra daugiau nei N, kitokių pažymėti negalima', () => {
-    each('tap-n-objects', (t) => {
+  it('make-count: L1–3 namelis, L4–5 „paspausk N“ — tinkamų daugiau nei N, kitokių pažymėti negalima', () => {
+    each('make-count', (t) => {
+      expect(t.interaction.kind).toBe(t.level <= 3 ? 'makeCount' : 'selectCount');
+      if (t.level <= 3) {
+        return;
+      }
       if (t.solution.kind !== 'selectCount' || t.visual.kind !== 'scatter') {
         throw new Error();
       }
@@ -342,22 +350,24 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
     });
   });
 
-  it('ordinal-position: teisingas variantas stovi klausiamoje vietoje', () => {
+  it('ordinal-position: teisingas vagonėlis stovi klausiamoje vietoje nuo garvežio', () => {
     const POS: Record<string, (n: number) => number> = {
-      pirmas: () => 0,
-      antras: () => 1,
-      trečias: () => 2,
-      ketvirtas: () => 3,
-      penktas: () => 4,
-      paskutinis: (n) => n - 1,
-      priešpaskutinis: (n) => n - 2,
+      pirmame: () => 0,
+      antrame: () => 1,
+      trečiame: () => 2,
+      ketvirtame: () => 3,
+      penktame: () => 4,
+      paskutiniame: (n) => n - 1,
+      priešpaskutiniame: (n) => n - 2,
     };
+    const sides = new Set<string>();
     each('ordinal-position', (t) => {
       if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
         throw new Error();
       }
-      const word = t.prompt.text.replace('Kas eilėje ', '').replace('?', '');
+      const word = t.prompt.text.replace('Kas važiuoja ', '').replace(' vagonėlyje?', '');
       const n = t.interaction.options.length;
+      // options[0] — prie garvežio (nepriklauso nuo to, kurioje pusėje garvežys)
       const index = t.interaction.options.findIndex(
         (o) => o.id === (t.solution as { optionId: string }).optionId,
       );
@@ -366,27 +376,44 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
         o.item.kind === 'sprite' ? o.item.sprite : '',
       );
       expect(new Set(sprites).size).toBe(n);
+      if (t.level <= 2) {
+        expect(t.interaction.engineSide).toBe('left');
+      }
+      sides.add(t.interaction.engineSide ?? 'left');
     });
+    // founderis: „kartais iš vienos, kartais iš kitos pusės“
+    expect(sides).toEqual(new Set(['left', 'right']));
   });
 
-  it('shadow-match: šešėlis yra tarp variantų, variantai skirtingi', () => {
+  it('shadow-match: vienas variantas tiksliai atitinka (forma IR kryptis), variantai skirtingi', () => {
     each('shadow-match', (t) => {
       if (
         t.visual.kind !== 'group' ||
-        t.visual.item.kind !== 'sprite' ||
         t.interaction.kind !== 'choice' ||
         t.solution.kind !== 'choice'
       ) {
         throw new Error();
       }
-      const target = t.visual.item.sprite;
+      // be šešėlio žymės — turi sutapti viskas: objektas, veidrodis, aukštyn kojom
+      const bare = (i: Item) =>
+        i.kind === 'sprite'
+          ? `${i.sprite}|${i.mirrored ? 'm' : ''}|${i.upsideDown ? 'u' : ''}`
+          : JSON.stringify(i);
       const optionId = t.solution.optionId;
-      const chosen = t.interaction.options.find((o) => o.id === optionId)!.item;
-      expect(chosen).toEqual({ kind: 'sprite', sprite: target });
-      const sprites = t.interaction.options.map((o) =>
-        o.item.kind === 'sprite' ? o.item.sprite : '',
-      );
-      expect(new Set(sprites).size).toBe(sprites.length);
+      const opts = t.interaction.options;
+      const top = t.visual.item;
+      const chosen = opts.find((o) => o.id === optionId)!.item;
+      expect(bare(chosen)).toBe(bare(top));
+      const keys = opts.map((o) => bare(o.item));
+      expect(new Set(keys).size).toBe(keys.length);
+      // tik vienas atitinka
+      expect(keys.filter((k) => k === bare(top))).toHaveLength(1);
+      // šešėlis — arba viršuje, arba variantuose (atvirkščiai), ne abiejose
+      const shadowTop = top.kind === 'sprite' && Boolean(top.silhouette);
+      for (const o of opts) {
+        expect(o.item.kind === 'sprite' && Boolean(o.item.silhouette)).toBe(!shadowTop);
+      }
+      expect(shadowTop).toBe(t.level !== 3 && t.level !== 5);
     });
   });
 });
@@ -420,9 +447,9 @@ describe('sujunk taškus ir įdėk tiek', () => {
     }
   });
 
-  it('make-count: atsakymas = skaičius ant stogo, telpa namelyje', () => {
+  it('make-count L1–3: atsakymas = skaičius ant stogo, telpa namelyje', () => {
     const gen = GENERATORS.find((g) => g.id === 'make-count')!;
-    for (const level of gen.levels) {
+    for (const level of gen.levels.filter((l) => l <= 3)) {
       for (const seed of SEEDS) {
         const t = gen.generate(seed, level);
         if (t.interaction.kind !== 'makeCount' || t.solution.kind !== 'makeCount') {
@@ -468,6 +495,27 @@ describe('skaičių labirintas', () => {
         expect(g.cols).toBeLessThanOrEqual(5);
         expect(g.rows).toBeLessThanOrEqual(4);
       }
+    }
+  });
+
+  it('labirintai įvairūs: skirtingi keliai ir 🐜/🧺 vietos (founderis 2026-11-29: „visi vienodi“)', () => {
+    const gen = GENERATORS.find((g) => g.id === 'number-maze')!;
+    for (const level of gen.levels) {
+      const mazes = new Map<string, number>();
+      const ends = new Set<string>();
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'gridPath' || t.solution.kind !== 'path') {
+          throw new Error();
+        }
+        const key = `${t.interaction.start}:${t.solution.cells.join(',')}`;
+        mazes.set(key, (mazes.get(key) ?? 0) + 1);
+        ends.add(`${t.interaction.start}->${t.interaction.goal}`);
+      }
+      // nė vienas labirintas nepasikartoja dažniau nei ~7 % kartų
+      expect(Math.max(...mazes.values())).toBeLessThanOrEqual(SEEDS.length * 0.07);
+      expect(mazes.size).toBeGreaterThanOrEqual(SEEDS.length * (level === 1 ? 0.2 : 0.4));
+      expect(ends.size).toBeGreaterThanOrEqual(10);
     }
   });
 });

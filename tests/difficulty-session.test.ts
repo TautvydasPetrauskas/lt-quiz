@@ -117,6 +117,26 @@ describe('sesijos įvairovė (founderis 2026-11-29: „naujų nematau“)', () =
     },
   );
 
+  it('tas pats klausimas nesikartoja iš eilės, kol yra kitų (kortelė „Kelintas eilėje?“)', () => {
+    for (const level of [1, 3, 5] as const) {
+      const skills = { 'number-order': { ...initialSkillState(), level } };
+      for (let seed = 1; seed < 40; seed++) {
+        const hist: Task[] = [];
+        for (let i = 0; i < 8; i++) {
+          hist.push(nextTask({ topicId: 'kelintas', length: 8, seed }, i, skills, hist));
+        }
+        const prompts = hist.map((t) => t.prompt.text);
+        for (let i = 1; i < prompts.length; i++) {
+          expect(prompts[i]).not.toBe(prompts[i - 1]);
+        }
+        // 5 lygyje 5 skirtingi klausimai — pirmi penki visi skirtingi
+        if (level === 5) {
+          expect(new Set(prompts.slice(0, 5)).size).toBe(5);
+        }
+      }
+    }
+  });
+
   it('kai tipų ≥ 8 — sesijoje visi skirtingi', () => {
     for (let seed = 1; seed < 50; seed++) {
       const ids = run('skaiciai', seed);

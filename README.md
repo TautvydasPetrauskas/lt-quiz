@@ -3,7 +3,7 @@
 Lietuviškos matematikos užduotėlės **5–7 m. vaikams**. Viskas įgarsinta (vaikas neskaito), užduotys generuojamos be galo, sunkumas prisitaiko prie vaiko.
 Veikia naršyklėje: telefone, planšetėje, kompiuteryje. **v1 — tik localhost**, jokių duomenų iš įrenginio.
 
-**Statusas (2026-11-29):** veikia. 4 temos ir 9 naujų užduočių kortelės, 29 užduočių tipai, 5 lygiai, piešimo lenta, 51 spalvinimo paveikslėlis, tėvų zona.
+**Statusas (2026-11-29):** veikia. 4 temos ir 9 naujų užduočių kortelės, 24 užduočių tipai, 5 lygiai, piešimo lenta, 51 spalvinimo paveikslėlis, tėvų zona.
 **Ką darom toliau:** [`docs/product/07-kas-toliau.md`](docs/product/07-kas-toliau.md).
 
 ---
@@ -93,19 +93,20 @@ pnpm dev                 # http://localhost:3000 (jei užimta — Next pasirenka
 
 ### Dokumentai — `docs/`
 
-| Failas                                                                | Apie ką                                                                         |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [`product/07-kas-toliau.md`](docs/product/07-kas-toliau.md)           | **Pagrindinis planas:** kas padaryta, kas toliau, ko laukiam iš founderio       |
-| [`product/09-uzduociu-planas.md`](docs/product/09-uzduociu-planas.md) | **Naujos užduotys pagal amžių** (iš gyvenimo, sunkesnės, Synthesis palyginimas) |
-| [`product/10-paveiksleliai.md`](docs/product/10-paveiksleliai.md)     | **Kokių paveikslėlių reikia** + prompt'as kiekvienam                            |
-| `product/00-vision.md` … `03-competitors.md`                          | Vizija, v1 reikalavimai, roadmap, konkurentai                                   |
-| `product/04-playtest-log.md`                                          | Playtest'ų su vaiku užrašai (`/playtest`)                                       |
-| `product/05-task-expansion.md`                                        | Ankstesnis plėtros planas (lygiai, raidės, pasauliai)                           |
-| `product/06-phrases.md`                                               | Frazės, laukiančios patvirtinimo (prieš garsų generavimą)                       |
-| `product/08-ka-ismokti.md`                                            | Idėjų bankas ne tik matematikai (gamta, kalba, jausmai…)                        |
-| `product/examples/`                                                   | Founderio pratybų nuotraukos                                                    |
-| `design/`                                                             | UX vaikams, ekranai, animacijos, iliustracijų stilius                           |
-| `tech/`                                                               | Architektūra, generatoriai, garsų gamyba, ADR (sprendimai)                      |
+| Failas                                                                  | Apie ką                                                                         |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [`product/07-kas-toliau.md`](docs/product/07-kas-toliau.md)             | **Pagrindinis planas:** kas padaryta, kas toliau, ko laukiam iš founderio       |
+| [`product/09-uzduociu-planas.md`](docs/product/09-uzduociu-planas.md)   | **Naujos užduotys pagal amžių** (iš gyvenimo, sunkesnės, Synthesis palyginimas) |
+| [`product/10-paveiksleliai.md`](docs/product/10-paveiksleliai.md)       | **Kokių paveikslėlių reikia** + prompt'as kiekvienam                            |
+| [`product/11-uzduociu-sarasas.md`](docs/product/11-uzduociu-sarasas.md) | **Visos esamos užduotys** su pavyzdžiais 1/3/5 lygiais — peržiūrai              |
+| `product/00-vision.md` … `03-competitors.md`                            | Vizija, v1 reikalavimai, roadmap, konkurentai                                   |
+| `product/04-playtest-log.md`                                            | Playtest'ų su vaiku užrašai (`/playtest`)                                       |
+| `product/05-task-expansion.md`                                          | Ankstesnis plėtros planas (lygiai, raidės, pasauliai)                           |
+| `product/06-phrases.md`                                                 | Frazės, laukiančios patvirtinimo (prieš garsų generavimą)                       |
+| `product/08-ka-ismokti.md`                                              | Idėjų bankas ne tik matematikai (gamta, kalba, jausmai…)                        |
+| `product/examples/`                                                     | Founderio pratybų nuotraukos                                                    |
+| `design/`                                                               | UX vaikams, ekranai, animacijos, iliustracijų stilius                           |
+| `tech/`                                                                 | Architektūra, generatoriai, garsų gamyba, ADR (sprendimai)                      |
 
 ### Taisyklės ir Claude Code — `.claude/`
 

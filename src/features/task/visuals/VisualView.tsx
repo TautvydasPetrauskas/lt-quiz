@@ -35,7 +35,9 @@ export function VisualView({
           count={v.count}
           layout={v.layout}
           layoutKey={task.id}
-          countUp={celebrate}
+          // skaičiukai (1, 2, 3…) — tik skaičiavimui; šešėlis / „Rask tokį patį“ — vienas paveikslėlis, ne kiekis
+          // (founderis 2026-11-29: „kam tas skaičiukas?“)
+          countUp={celebrate && task.skillId === 'counting'}
         />
       );
     case 'equation':

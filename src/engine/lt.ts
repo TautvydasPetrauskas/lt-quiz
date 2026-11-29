@@ -244,6 +244,11 @@ export function ordinal(n: number, gender: 'm' | 'f' = 'm'): string {
   return stem + (gender === 'f' ? 'a' : 'as');
 }
 
+/** Kelintinis vietininku, vyr. g.: 1 → „pirmame“, 3 → „trečiame“ (… vagonėlyje). */
+export function ordinalLocative(n: number): string {
+  return ordinal(n, 'm').replace(/as$/, 'ame');
+}
+
 /** Aukščiausiasis laipsnis / lyginamasis pagal giminę: didžiausias/didžiausia, didesnis/didesnė. */
 export const SIZE_WORDS = {
   bigger: { m: 'didesnis', f: 'didesnė' },

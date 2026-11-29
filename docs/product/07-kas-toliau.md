@@ -9,7 +9,7 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 | Kas                        | Kur app'e                                                            | Pastaba                                                                         |
 | -------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 4 užduočių temos           | Žaisti → kortelės                                                    | 29 užduočių tipai, 13 įgūdžių, 5 lygiai                                         |
+| 4 užduočių temos           | Žaisti → kortelės                                                    | 24 užduočių tipai, 13 įgūdžių, 5 lygiai                                         |
 | **Naujos užduotys**        | Žaisti → **atskira kortelė kiekvienam** (Sujunk taškus, Labirintas…) | 9 naujų tipų; sesija tik iš to tipo (founderis 2026-11-29)                      |
 | 🎨 Piešti                  | Žaisti → oranžinė kortelė „Piešti“                                   | piešimo lenta + 15 spalvinimo paveikslėlių (◀ ▶, ↶, 💾, trintukas)              |
 | **Tėvų zona (nustatymai)** | pradžios ekrane, apačioje dešinėje: **🔒 Tėvams — laikyk 3 s**       | sesijos ilgis, balsas, garsai, lygiai, progreso išvalymas, „kaip veikia lygiai“ |
@@ -63,15 +63,15 @@ netilpo į iPad stačiai, rūšiavimo krepšeliai per aukšti iPhone SE, dev „
 
 **Founderis 2026-11-29:** „geriau naujos užduotys“ (garsų kol kas nedarom).
 
-| Užduotis                       | Kur (tema → įgūdis)           | Kaip atrodo                                                                             |
-| ------------------------------ | ----------------------------- | --------------------------------------------------------------------------------------- |
-| **Paspausk keturis obuolius**  | Skaičiai → Skaičiavimas       | spaudi objektus (pakyla), paspaudus dar kartą — nuimi, tada **✓**. L4–5 tarp jų kitokie |
-| **Kas eilėje trečias?**        | Skaičiai → Skaičių eilė       | 5 objektai eilėje, 🚩 rodo pradžią; L4–5 „paskutinis“, „priešpaskutinis“                |
-| **Kuris obuolys didžiausias?** | Formos → **Dydžiai** (naujas) | tas pats objektas 2–5 dydžiais; L5 skiriasi ~10 %                                       |
-| **Kieno čia šešėlis?**         | Formos → Logika               | juodas siluetas + 3–5 spalvoti variantai; L4–5 panašūs (vaisiai tarp vaisių)            |
+| Užduotis                              | Kur (tema → įgūdis)     | Kaip atrodo                                                                                                   |
+| ------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Įdėk tiek, kiek reikia**            | Skaičiai → Skaičiavimas | L1–3 namelis su skaičiumi ant stogo; L4–5 „Paspausk aštuonis grybus“ tarp kitų (sujungta 2026-11-29)          |
+| **Kas važiuoja trečiame vagonėlyje?** | Skaičiai → Skaičių eilė | traukinukas, skaičiuojama nuo garvežio; nuo L3 garvežys ir dešinėje; L4–5 „paskutiniame“, „priešpaskutiniame“ |
+| **Kam kuris tinka? (Trys meškiukai)** | Formos → Dydžiai        | meškiukai nuo mažo iki didelio; kurioje lovytėje / ant kurios kėdutės / iš kurio dubenėlio (2026-11-29)       |
+| **Kieno čia šešėlis?**                | Formos → Logika         | L1–2 šešėlis + daiktai; L3 atvirkščiai; L4–5 svarbi kryptis (veidrodis, aukštyn kojom)                        |
 
 **Patikrinti playtest'e:** ar „Sujunk taškus“ patinka ir ar ne per sunku (L5 nuo ne vieno); ar mažoji supranta **✓** mygtuką (be jo užtektų spaudinėti, kol baigsis — todėl jis yra);
-ar 🚩 pakanka suprasti, iš kurios pusės skaičiuoti eilę.
+ar traukinukas aiškus, kai garvežys dešinėje.
 
 ## ✅ Founderio pataisymai (2026-11-29 vakaras)
 

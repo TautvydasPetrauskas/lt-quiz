@@ -47,7 +47,35 @@ export function nextTask(
 
   const state = skillStates[gen.skillId] ?? initialSkillState();
   const level = clampToSupported(state.level, gen.levels);
-  return gen.generate(rng.int(1, 2 ** 31 - 1), level);
+  return pickVaried(
+    history,
+    (seed) => gen.generate(seed, level),
+    () => rng.int(1, 2 ** 31 - 1),
+  );
+}
+
+/** Kiek variantų išbandyti, ieškant nesikartojančio klausimo (generavimas pigus). */
+const VARIETY_TRIES = 40;
+
+/**
+ * Tas pats klausimas neturi kartotis (founderis 2026-11-29: „tris kartus iš eilės — kas važiuoja paskutiniame“;
+ * kortelėse, kur visa sesija — vienas tipas, atsitiktinumas kartojasi dažnai).
+ * Iš kelių seed'ų renkamas tas, kurio klausimo sesijoje dar nebuvo; jei visi buvo — bent ne toks pat kaip ką tik.
+ */
+function pickVaried(history: Task[], make: (seed: number) => Task, nextSeed: () => number): Task {
+  const lastPrompt = history.at(-1)?.prompt.text;
+  const score = (t: Task) =>
+    (t.prompt.text === lastPrompt ? 100 : 0) +
+    history.filter((h) => h.prompt.text === t.prompt.text).length;
+  let best = make(nextSeed());
+  for (let i = 1; i < VARIETY_TRIES && score(best) > 0; i++) {
+    const next = make(nextSeed());
+    if (score(next) < score(best)) {
+      best = next;
+    }
+  }
+
+  return best;
 }
 
 function clampToSupported(level: Level, supported: Level[]): Level {

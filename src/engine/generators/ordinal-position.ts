@@ -1,6 +1,6 @@
 import { SPRITE_IDS, SPRITES } from '@/content/sprites';
 
-import { capitalize, ordinal } from '../lt';
+import { capitalize, ordinalLocative } from '../lt';
 import { createRng } from '../rng';
 import { speak } from '../speech';
 import type { Generator, Level, Option } from '../types';
@@ -9,36 +9,30 @@ import { levelParams } from './helpers';
 const ID = 'ordinal-position';
 
 /**
- * Eilė objektų (🚩 kairėje — eilės pradžia). „Kas eilėje trečias?“ — objektai patys yra mygtukai.
- * Visi objektai skirtingi, kad paspaudimas būtų vienareikšmis.
- *  L1 3 objektai, pirmas–antras · L2 4, pirmas–trečias · L3 5, bet kuris
- *  L4 5, + „paskutinis“ · L5 5, + „priešpaskutinis“.
- * Daugiau nei 5 netelpa telefone stačiai (5 × 56 px + 🚩 ≈ 340 px).
+ * Traukinukas: garvežys ir 3–5 vagonėliai, kiekviename — vis kitas objektas (paspaudimas vienareikšmis).
+ * „Kas važiuoja trečiame vagonėlyje?“ — skaičiuojama nuo garvežio. Founderis 2026-11-29: 🚩 ir parduotuvė
+ * buvo neaiškūs; traukinys — „kartais iš vienos, kartais iš kitos pusės“.
+ *  L1 3 vagonėliai, pirmas–antras, garvežys kairėje · L2 4, pirmas–trečias, kairėje
+ *  L3 5, bet kuris, garvežys kairėje ARBA dešinėje · L4 + „paskutinis“ · L5 + „priešpaskutinis“.
+ * Daugiau nei 5 netelpa telefone stačiai (5 × 56 px + garvežys).
  *
- * Klausiama „Kas …?“ + vyr. g. kelintinis: eilėje maišosi giminės (obuolys, kriaušė),
- * „kas“ derinamas su vyr. g. — „Kas pirmas?“. Po teisingo: „Trečia — kriaušė!“ (pagal daiktavardį).
+ * Vietininkas vyr. g. (vagonėlis): „pirmame“, „paskutiniame“. Po teisingo: „Trečiame — kriaušė!“
  */
 type Ask = number | 'last' | 'penultimate';
-const LEVELS: Record<number, { count: number; asks: Ask[] }> = {
-  1: { count: 3, asks: [1, 2] },
-  2: { count: 4, asks: [1, 2, 3] },
-  3: { count: 5, asks: [1, 2, 3, 4, 5] },
-  4: { count: 5, asks: [2, 3, 4, 5, 'last'] },
-  5: { count: 5, asks: [3, 4, 5, 'last', 'penultimate'] },
+const LEVELS: Record<number, { count: number; asks: Ask[]; bothSides: boolean }> = {
+  1: { count: 3, asks: [1, 2], bothSides: false },
+  2: { count: 4, asks: [1, 2, 3], bothSides: false },
+  3: { count: 5, asks: [1, 2, 3, 4, 5], bothSides: true },
+  4: { count: 5, asks: [2, 3, 4, 5, 'last'], bothSides: true },
+  5: { count: 5, asks: [3, 4, 5, 'last', 'penultimate'], bothSides: true },
 };
 const MAX = 5;
 
-const word = (a: Ask, g: 'm' | 'f') =>
-  a === 'last'
-    ? g === 'f'
-      ? 'paskutinė'
-      : 'paskutinis'
-    : a === 'penultimate'
-      ? g === 'f'
-        ? 'priešpaskutinė'
-        : 'priešpaskutinis'
-      : ordinal(a, g);
-const prompt = (a: Ask) => `Kas eilėje ${word(a, 'm')}?`;
+/** Vietininkas, vyr. g.: pirmame, trečiame, paskutiniame… */
+const where = (a: Ask) =>
+  a === 'last' ? 'paskutiniame' : a === 'penultimate' ? 'priešpaskutiniame' : ordinalLocative(a);
+const prompt = (a: Ask) => `Kas važiuoja ${where(a)} vagonėlyje?`;
+const explain = (a: Ask, noun: string) => `${capitalize(where(a))} – ${noun}!`;
 const ASKS: Ask[] = [...Array.from({ length: MAX }, (_, i) => i + 1), 'last', 'penultimate'];
 
 export const ordinalPosition: Generator = {
@@ -51,6 +45,7 @@ export const ordinalPosition: Generator = {
     const p = levelParams(LEVELS, level, ID);
     const row = rng.sample(SPRITE_IDS, p.count);
     const ask = rng.pick(p.asks);
+    const engineSide = p.bothSides && rng.int(0, 1) === 1 ? 'right' : 'left';
     const index = ask === 'last' ? p.count - 1 : ask === 'penultimate' ? p.count - 2 : ask - 1;
     const options: Option[] = row.map((id, i) => ({
       id: `p${i}`,
@@ -66,18 +61,15 @@ export const ordinalPosition: Generator = {
       seed,
       prompt: speak(prompt(ask)),
       visual: { kind: 'none' },
-      interaction: { kind: 'choice', options, layout: 'queue' },
+      interaction: { kind: 'choice', options, layout: 'train', engineSide },
       solution: { kind: 'choice', optionId: `p${index}` },
-      explain: speak(`${capitalize(word(ask, noun.gender))} – ${noun.nomSg}!`),
+      explain: speak(explain(ask, noun.nomSg)),
     };
   },
   phrases() {
     return ASKS.flatMap((a) => [
       prompt(a),
-      ...SPRITE_IDS.map((id) => {
-        const noun = SPRITES[id].noun;
-        return `${capitalize(word(a, noun.gender))} – ${noun.nomSg}!`;
-      }),
+      ...SPRITE_IDS.map((id) => explain(a, SPRITES[id].noun.nomSg)),
     ]);
   },
 };

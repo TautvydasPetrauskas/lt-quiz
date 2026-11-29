@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { AudioButton } from '@/components/AudioButton';
+import { TrainEngine } from '@/components/TrainEngine';
 import type { Interaction } from '@/engine/types';
 import { actions } from '@/features/progress/store';
 import { cn } from '@/lib/cn';
@@ -39,27 +40,41 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
     }
   };
 
-  if (ia.layout === 'queue') {
-    // Eilė yra pats vaizdas — ekrano centre. Viena eilutė (tvarka svarbi), 🚩 virš pirmojo.
+  if (ia.layout === 'train') {
+    // Traukinukas: garvežys + vagonėliai, skaičiuojama nuo garvežio (founderis 2026-11-29).
+    // options[0] — prie garvežio; garvežys dešinėje → visa eilė apverčiama.
+    const right = ia.engineSide === 'right';
     return (
-      <div className="flex flex-1 flex-nowrap items-center justify-center gap-2 md:gap-gutter-sm">
-        {ia.options.map((o, i) => (
-          <div key={o.id} className="flex flex-col items-center gap-1">
-            <span aria-hidden className={cn('text-3xl md:text-5xl', i > 0 && 'invisible')}>
-              🚩
-            </span>
-            <OptionTile
-              item={o.item}
-              size="free"
-              state={stateOf(o.id)}
-              shake={wrong.get(o.id) ?? 0}
-              disabled={phase !== 'task'}
-              onClick={() => pick(o.id)}
-              className="p-2"
-              itemClassName="size-10 md:size-24 short:size-14"
-            />
-          </div>
-        ))}
+      <div className="flex flex-1 items-center justify-center">
+        <div className={cn('flex flex-nowrap items-end', right && 'flex-row-reverse')}>
+          <TrainEngine
+            facing={right ? 'right' : 'left'}
+            className="h-14 w-10 md:h-28 md:w-24 short:h-20 short:w-16"
+          />
+          {ia.options.map((o) => (
+            <div key={o.id} className={cn('flex items-end', right && 'flex-row-reverse')}>
+              {/* sukabinimas */}
+              <span aria-hidden className="mb-3 h-1.5 w-0.5 shrink-0 bg-line md:mb-6 md:w-3" />
+              <div className="flex flex-col items-center">
+                <OptionTile
+                  item={o.item}
+                  size="free"
+                  state={stateOf(o.id)}
+                  shake={wrong.get(o.id) ?? 0}
+                  disabled={phase !== 'task'}
+                  onClick={() => pick(o.id)}
+                  className="p-1.5 md:p-2"
+                  itemClassName="size-10 md:size-20 short:size-14"
+                />
+                {/* ratukai */}
+                <span aria-hidden className="flex w-full justify-around">
+                  <span className="size-3 rounded-full bg-ink md:size-5" />
+                  <span className="size-3 rounded-full bg-ink md:size-5" />
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

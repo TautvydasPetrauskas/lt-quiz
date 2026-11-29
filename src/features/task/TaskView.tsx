@@ -29,7 +29,7 @@ export function TaskView(props: TaskViewProps) {
       {/* 🔊 prie pat teksto: vaikas neskaito — paspaudęs išgirsta užduotį (kids-ux.md 1).
           Užduotims be vaizdo didelis 🔊 yra ekrano centre — antro nerodom. */}
       <div className="flex items-center justify-center gap-3 md:gap-4 short:gap-2">
-        {!(ia.kind === 'choice' && v.kind === 'none' && ia.layout !== 'queue') && (
+        {!(ia.kind === 'choice' && v.kind === 'none' && ia.layout !== 'train') && (
           <AudioButton speech={task.prompt} beforeSay={() => actions.ensureSoundOn()} />
         )}
         <p className="text-xl font-bold text-ink-soft md:text-3xl short:text-base">

@@ -1,83 +1,71 @@
 import { SPRITE_IDS, SPRITES, type Sprite, type SpriteId } from '@/content/sprites';
 
-import { capitalize, SIZE_WORDS } from '../lt';
+import { capitalize } from '../lt';
 import { createRng } from '../rng';
 import { speak } from '../speech';
 import type { Generator, Item, Level, Option } from '../types';
 import { levelParams } from './helpers';
 
-// ─── Kuris didžiausias? ──────────────────────────────────────────────────────
+// ─── Kam kuris tinka? (Trys meškiukai) ────────────────────────────────────────
 
 const SIZE_ID = 'size-order';
 /**
- * Tas pats objektas keliais dydžiais (`Item.scale`), klausiama didžiausio / mažiausio.
- * Tas pats daiktavardis → aiški giminė: „Kuris obuolys didžiausias?“, „Kuri kriaušė mažiausia?“.
- *  L1 2 dydžiai, skirtumas dvigubas („didesnis / mažesnis“) · L2 3, aiškus skirtumas · L3 4 artimesni
- *  L4 **surikiuok** 3 nuo mažiausio iki didžiausio (`orderSlots`) · L5 surikiuok 4, kartais nuo didžiausio.
+ * Pasaka „Trys meškiukai“: viršuje meškiukai nuo mažiausio iki didžiausio, apačioje — jų lovytės / kėdutės /
+ * dubenėliai sumaišyti. „Kurioje lovytėje miegos mažasis meškiukas?“ — reikia sulyginti dydį su dydžiu.
+ * Founderis 2026-11-29: senas „Kuris obuolys didžiausias?“ dukrai „neįdomus“ → pakeista į istoriją.
+ *  L1 2 meškiukai (mažas / didelis), tik lovytės · L2 3, klausiama mažojo / didžiojo, lovytės ar kėdutės
+ *  L3 3, klausiama ir vidutinio, visi daiktai · L4 3, dydžiai artimesni · L5 3, dar artimesni.
  */
-const SIZE_LEVELS: Record<number, { scales: number[]; order: boolean }> = {
-  1: { scales: [0.5, 1], order: false },
-  2: { scales: [0.45, 0.7, 1], order: false },
-  3: { scales: [0.6, 0.75, 0.88, 1], order: false },
-  // L4–5: surikiuoti (□□□ viršuje, spaudžiama iš eilės); L5 — ir atvirkščiai, nuo didžiausio
-  4: { scales: [0.45, 0.72, 1], order: true },
-  5: { scales: [0.5, 0.67, 0.84, 1], order: true },
+type Size = 'small' | 'mid' | 'big';
+const SIZE_LEVELS: Record<number, { scales: number[]; asks: Size[]; things: Thing[] }> = {
+  1: { scales: [0.5, 1], asks: ['small', 'big'], things: ['bed'] },
+  2: { scales: [0.45, 0.72, 1], asks: ['small', 'big'], things: ['bed', 'chair'] },
+  3: { scales: [0.45, 0.72, 1], asks: ['small', 'mid', 'big'], things: ['bed', 'chair', 'bowl'] },
+  4: { scales: [0.55, 0.78, 1], asks: ['small', 'mid', 'big'], things: ['bed', 'chair', 'bowl'] },
+  5: {
+    scales: [0.65, 0.83, 1],
+    asks: ['mid', 'mid', 'small', 'big'],
+    things: ['bed', 'chair', 'bowl'],
+  },
 };
-type SizeAsk = keyof typeof SIZE_WORDS;
-const sizePrompt = (id: SpriteId, ask: SizeAsk) => {
-  const n = SPRITES[id].noun;
-  return `${n.gender === 'f' ? 'Kuri' : 'Kuris'} ${n.nomSg} ${SIZE_WORDS[ask][n.gender]}?`;
+type Thing = 'bed' | 'chair' | 'bowl';
+/** Įvardžiuotinė forma: „mažasis meškiukas“ */
+const BEAR: Record<Size, string> = { small: 'mažasis', mid: 'vidutinis', big: 'didysis' };
+const THING_PROMPT: Record<Thing, (who: string) => string> = {
+  bed: (w) => `Kurioje lovytėje miegos ${w} meškiukas?`,
+  chair: (w) => `Ant kurios kėdutės sės ${w} meškiukas?`,
+  bowl: (w) => `Iš kurio dubenėlio valgys ${w} meškiukas?`,
 };
-
-/** „Sudėk obuolius nuo mažiausio iki didžiausio.“ / „Sudėk kriaušes nuo mažiausios iki didžiausios.“ */
-const SUPER_GEN = {
-  small: { m: 'mažiausio', f: 'mažiausios' },
-  big: { m: 'didžiausio', f: 'didžiausios' },
-} as const;
-const orderPrompt = (id: SpriteId, fromSmall: boolean) => {
-  const n = SPRITES[id].noun;
-  const [a, b] = fromSmall ? (['small', 'big'] as const) : (['big', 'small'] as const);
-  return `Sudėk ${n.accPl} nuo ${SUPER_GEN[a][n.gender]} iki ${SUPER_GEN[b][n.gender]}.`;
+const sizePrompt = (thing: Thing, size: Size) => THING_PROMPT[thing](BEAR[size]);
+/** „Mažam meškiukui – maža lovytė!“ */
+const FOR: Record<Size, string> = { small: 'Mažam', mid: 'Vidutiniam', big: 'Dideliam' };
+const ADJ: Record<Size, { m: string; f: string }> = {
+  small: { m: 'mažas', f: 'maža' },
+  mid: { m: 'vidutinis', f: 'vidutinė' },
+  big: { m: 'didelis', f: 'didelė' },
+};
+const sizeExplain = (thing: Thing, size: Size) => {
+  const n = SPRITES[thing].noun;
+  return `${FOR[size]} meškiukui – ${ADJ[size][n.gender]} ${n.nomSg}!`;
 };
 
 export const sizeOrder: Generator = {
   id: SIZE_ID,
   skillId: 'sizes',
-  title: 'Kuris didžiausias',
+  title: 'Kam kuris tinka?',
   levels: [1, 2, 3, 4, 5],
   generate(seed, level: Level) {
     const rng = createRng(seed);
     const p = levelParams(SIZE_LEVELS, level, SIZE_ID);
-    const id = rng.pick(SPRITE_IDS);
-    if (p.order) {
-      const fromSmall = level === 4 || rng.next() < 0.6;
-      const options: Option[] = rng
-        .shuffle(p.scales)
-        .map((scale, i) => ({ id: `s${i}`, item: { kind: 'sprite', sprite: id, scale } }));
-      const scaleOf = (o: Option) => (o.item.kind === 'sprite' ? (o.item.scale ?? 1) : 0);
-      const sorted = options.toSorted((a, b) =>
-        fromSmall ? scaleOf(a) - scaleOf(b) : scaleOf(b) - scaleOf(a),
-      );
-      return {
-        id: `${SIZE_ID}:${seed}`,
-        generatorId: SIZE_ID,
-        skillId: this.skillId,
-        level,
-        seed,
-        prompt: speak(orderPrompt(id, fromSmall)),
-        visual: { kind: 'none' },
-        interaction: { kind: 'orderSlots', options },
-        solution: { kind: 'order', ids: sorted.map((o) => o.id) },
-      };
-    }
-    const big = rng.next() < 0.5;
-    const ask: SizeAsk =
-      p.scales.length === 2 ? (big ? 'bigger' : 'smaller') : big ? 'biggest' : 'smallest';
+    const thing = rng.pick(p.things);
+    // su 2 meškiukais „vidutinio“ nėra
+    const size = rng.pick(p.asks.filter((a) => p.scales.length === 3 || a !== 'mid'));
+    const rank = size === 'small' ? 0 : size === 'big' ? p.scales.length - 1 : 1;
+    const want = p.scales[rank]!;
     const scales = rng.shuffle(p.scales);
-    const want = big ? Math.max(...scales) : Math.min(...scales);
     const options: Option[] = scales.map((scale, i) => ({
       id: `s${i}`,
-      item: { kind: 'sprite', sprite: id, scale },
+      item: { kind: 'sprite', sprite: thing, scale },
     }));
 
     return {
@@ -86,19 +74,22 @@ export const sizeOrder: Generator = {
       skillId: this.skillId,
       level,
       seed,
-      prompt: speak(sizePrompt(id, ask)),
-      visual: { kind: 'none' },
+      prompt: speak(sizePrompt(thing, size)),
+      // meškiukai — kaip pasakoje, nuo mažiausio iki didžiausio
+      visual: {
+        kind: 'sequence',
+        large: true,
+        items: p.scales.map((scale) => ({ kind: 'sprite', sprite: 'teddy', scale })),
+      },
       interaction: { kind: 'choice', options },
       solution: { kind: 'choice', optionId: `s${scales.indexOf(want)}` },
+      explain: speak(sizeExplain(thing, size)),
     };
   },
   phrases() {
-    const asks = Object.keys(SIZE_WORDS) as SizeAsk[];
-    return SPRITE_IDS.flatMap((id) => [
-      ...asks.map((a) => sizePrompt(id, a)),
-      orderPrompt(id, true),
-      orderPrompt(id, false),
-    ]);
+    const things: Thing[] = ['bed', 'chair', 'bowl'];
+    const sizes: Size[] = ['small', 'mid', 'big'];
+    return things.flatMap((t) => sizes.flatMap((z) => [sizePrompt(t, z), sizeExplain(t, z)]));
   },
 };
 
@@ -106,19 +97,34 @@ export const sizeOrder: Generator = {
 
 const SHADOW_ID = 'shadow-match';
 /**
- * Viršuje juodas siluetas (`silhouette` — tas pats sprite, CSS), apačioje spalvoti variantai.
- *  L1 3 variantai iš skirtingų kategorijų · L2 3 bet kokie · L3 4 bet kokie
- *  L4 4, kiek galima tos pačios kategorijos (obuolys tarp kriaušių, braškių) · L5 5, tos pačios kategorijos.
- * Su emoji placeholder'iais siluetai artimi tikriems; su sugeneruotais sprite'ais — dar aiškiau.
+ * Šešėlis (`silhouette` — tas pats sprite, CSS juodas) ir spalvoti variantai. Founderis 2026-11-29: „per lengvas“ →
+ * nuo L3 svarbi ne tik forma, bet ir KRYPTIS (veidrodis / aukštyn kojom), ir atvirkščia užduotis.
+ *  L1 šešėlis + 3 daiktai iš skirtingų kategorijų · L2 šešėlis + 4 tos pačios kategorijos
+ *  L3 ATVIRKŠČIAI: spalvotas daiktas + 3 šešėliai tos pačios kategorijos
+ *  L4 šešėlis + tas pats daiktas 3 kryptimis (normalus / veidrodis / aukštyn kojom)
+ *  L5 ATVIRKŠČIAI su kryptimis: spalvotas daiktas + 4 jo šešėliai skirtingomis kryptimis.
+ * Kryptims — tik nesimetriški objektai (`ASYMMETRIC`), kad visi variantai tikrai skirtųsi.
  */
-const SHADOW_LEVELS: Record<number, { options: number; mode: 'apart' | 'any' | 'near' }> = {
+type ShadowMode = 'apart' | 'near' | 'reverse' | 'orient' | 'reverseOrient';
+const SHADOW_LEVELS: Record<number, { options: number; mode: ShadowMode }> = {
   1: { options: 3, mode: 'apart' },
-  2: { options: 3, mode: 'any' },
-  3: { options: 4, mode: 'any' },
-  4: { options: 4, mode: 'near' },
-  5: { options: 5, mode: 'near' },
+  2: { options: 4, mode: 'near' },
+  3: { options: 3, mode: 'reverse' },
+  4: { options: 3, mode: 'orient' },
+  5: { options: 4, mode: 'reverseOrient' },
 };
+/** Atrodo kitaip veidrodyje ir apvertus (emoji ir būsimi paveikslėliai — iš šono). */
+const ASYMMETRIC: SpriteId[] = ['banana', 'duck', 'fish', 'car', 'pear', 'balloon'];
+const ORIENTS: { mirrored?: boolean; upsideDown?: boolean }[] = [
+  {},
+  { mirrored: true },
+  { upsideDown: true },
+  { mirrored: true, upsideDown: true },
+];
 const SHADOW_PROMPT = 'Kieno čia šešėlis?';
+const REVERSE_PROMPT = 'Kuris šešėlis jo?';
+const ORIENT_PROMPT = 'Kuris tiksliai tinka prie šešėlio? Žiūrėk atidžiai!';
+const REVERSE_ORIENT_PROMPT = 'Kuris šešėlis tiksliai jo? Žiūrėk atidžiai!';
 const cat = (id: SpriteId): Sprite['category'] => SPRITES[id].category;
 
 export const shadowMatch: Generator = {
@@ -129,26 +135,48 @@ export const shadowMatch: Generator = {
   generate(seed, level: Level) {
     const rng = createRng(seed);
     const p = levelParams(SHADOW_LEVELS, level, SHADOW_ID);
-    const target = rng.pick(SPRITE_IDS);
-    const others = rng.shuffle(SPRITE_IDS.filter((id) => id !== target));
+    const orient = p.mode === 'orient' || p.mode === 'reverseOrient';
+    const reverse = p.mode === 'reverse' || p.mode === 'reverseOrient';
+    const target = rng.pick(orient ? ASYMMETRIC : SPRITE_IDS);
     const k = p.options - 1;
-    let wrong: SpriteId[];
-    if (p.mode === 'apart') {
-      // po vieną iš skirtingų kategorijų, ne taikinio
-      const seen = new Set([cat(target)]);
-      wrong = others.filter((id) => !seen.has(cat(id)) && seen.add(cat(id))).slice(0, k);
-    } else if (p.mode === 'near') {
-      const near = others.filter((id) => cat(id) === cat(target));
-      wrong = [...near, ...others.filter((id) => cat(id) !== cat(target))].slice(0, k);
+
+    // variantai: kiti daiktai (L1–3) arba tas pats daiktas kitomis kryptimis (L4–5)
+    let items: Item[];
+    let answer: Item;
+    if (orient) {
+      const looks = rng.shuffle(ORIENTS).slice(0, p.options);
+      items = looks.map((o) => ({ kind: 'sprite', sprite: target, ...o }));
+      answer = items[0]!;
     } else {
-      wrong = others.slice(0, k);
+      const others = rng.shuffle(SPRITE_IDS.filter((id) => id !== target));
+      let wrong: SpriteId[];
+      if (p.mode === 'apart') {
+        // po vieną iš skirtingų kategorijų, ne taikinio
+        const seen = new Set([cat(target)]);
+        wrong = others.filter((id) => !seen.has(cat(id)) && seen.add(cat(id))).slice(0, k);
+      } else {
+        const near = others.filter((id) => cat(id) === cat(target));
+        wrong = [...near, ...others.filter((id) => cat(id) !== cat(target))].slice(0, k);
+      }
+      answer = { kind: 'sprite', sprite: target };
+      items = [answer, ...wrong.map((id): Item => ({ kind: 'sprite', sprite: id }))];
     }
-    const all = rng.shuffle([target, ...wrong]);
-    const options: Option[] = all.map((id, i) => ({
+    const shown = rng.shuffle(items);
+    // atvirkščiai: viršuje spalvotas, variantai — šešėliai; kitaip — viršuje šešėlis
+    const asShadow = (it: Item): Item => (it.kind === 'sprite' ? { ...it, silhouette: true } : it);
+    const options: Option[] = shown.map((it, i) => ({
       id: `h${i}`,
-      item: { kind: 'sprite', sprite: id },
+      item: reverse ? asShadow(it) : it,
     }));
-    const shadow: Item = { kind: 'sprite', sprite: target, silhouette: true };
+    const top = reverse ? answer : asShadow(answer);
+    const prompt =
+      p.mode === 'orient'
+        ? ORIENT_PROMPT
+        : p.mode === 'reverseOrient'
+          ? REVERSE_ORIENT_PROMPT
+          : reverse
+            ? REVERSE_PROMPT
+            : SHADOW_PROMPT;
 
     return {
       id: `${SHADOW_ID}:${seed}`,
@@ -156,14 +184,20 @@ export const shadowMatch: Generator = {
       skillId: this.skillId,
       level,
       seed,
-      prompt: speak(SHADOW_PROMPT),
-      visual: { kind: 'group', item: shadow, count: 1, layout: 'row' },
+      prompt: speak(prompt),
+      visual: { kind: 'group', item: top, count: 1, layout: 'row' },
       interaction: { kind: 'choice', options },
-      solution: { kind: 'choice', optionId: `h${all.indexOf(target)}` },
+      solution: { kind: 'choice', optionId: `h${shown.indexOf(answer)}` },
       explain: speak(`${capitalize(SPRITES[target].noun.nomSg)}!`),
     };
   },
   phrases() {
-    return [SHADOW_PROMPT, ...SPRITE_IDS.map((id) => `${capitalize(SPRITES[id].noun.nomSg)}!`)];
+    return [
+      SHADOW_PROMPT,
+      REVERSE_PROMPT,
+      ORIENT_PROMPT,
+      REVERSE_ORIENT_PROMPT,
+      ...SPRITE_IDS.map((id) => `${capitalize(SPRITES[id].noun.nomSg)}!`),
+    ];
   },
 };

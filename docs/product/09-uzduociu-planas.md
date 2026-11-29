@@ -23,11 +23,15 @@ Oficialūs Synthesis žinių bazės puslapiai neatsidarė (404), todėl remiamas
 - **Temos:** sudėtis, atimtis, **skaičiaus sandara (vienetai, dešimtys, šimtai)**, daugyba, dalyba, trupmenos; dar tekstiniai uždaviniai, geometrijos ir tikimybių pradmenys. Tai JAV K–5 programa (≈ 1–5 kl.).
 - **Amžius:** rašo „5–11“, bet tėvai apžvalgose sako, kad realiai **nuo 6–7 m.**: reikia skaityti ir rašyti klaviatūra. Founderio nuotraukoje rodomas „325 − 148“ stulpeliu, o tai jau **2–3 klasė**.
 - **Ko iš jų verta pasimokyti:** skaitmenų spalvos pagal vietą (vienetai, dešimtys, šimtai), tuščios vietos atsakymui, viena aiški užduotis ekrane, „tutor“ balsas.
+- **Kaip atrodo pamoka (iš apžvalgų):** balsas veda per uždavinį, vaikas atsako **tempdamas ekrane** kubelius, šokinėdamas skaičių tiese, dėliodamas trupmenų dalis, arba balsu. Ta pati idėja rodoma keliais būdais (kubeliai → tiesė → uždavinys). Viena tėvų pastaba: 6-metis išlaiko dėmesį ~15 min.
+- **Ką kritikuoja:** įgūdis „įskaitomas“ po 1–2 teisingų ir prie jo **nebegrįžtama** (nėra kartojimo); kai kam per lengva; apžvalgose minima: „jei darželinukas dar mokosi skaičiuoti, bus sunku“.
+- **Mums iš to:** (1) **kartojimas** — retkarčiais grąžinti jau išmoktus įgūdžius į sesiją; (2) **ta pati sąvoka keliais vaizdais** (objektai → skaičių tiesė → skaičiai), tai tinka M2, M4, M5; (3) sesija ~8 užduočių (~10 min.) — gerai.
+- **Ko neradau:** viešo pamokų sąrašo po vieną nėra. Oficialūs mokymo programos puslapiai grąžina 404, o tikslų turinį matytų tik išbandžius programėlę (yra nemokamas bandymas).
 - **Kuo mes kitokie:** lietuviškai, **be skaitymo** (viskas balsu), 5–7 m. pradžia, piešimas, užduotys iš gyvenimo (eurai, laikrodis), jokių paskyrų ir serverio.
 
 **Išvada:** Synthesis prasideda ten, kur mes baigiam (≈ 7 m.). Nuoseklus kelias: **mes 5–7 m. → vėliau „vyresniems“ (7–9 m.) su skaičiaus sandara ir stulpeliais, kaip Synthesis.**
 
-Šaltiniai: [synthesis.com/gift](https://synthesis.com/gift) · [homeschoolfox review](https://homeschoolfox.com/curriculum/synthesis-tutor) · [aitoolsforkids review](https://www.aitoolsforkids.com/blog/synthesis-tutor-review-ai-math-tutor-for-kids) · [brighterly review](https://brighterly.com/blog/synthesis-tutor-review)
+Šaltiniai: [synthesis.com/gift](https://synthesis.com/gift) · [homeschoolfox review](https://homeschoolfox.com/curriculum/synthesis-tutor) · [aitoolsforkids review](https://www.aitoolsforkids.com/blog/synthesis-tutor-review-ai-math-tutor-for-kids) · [brighterly review](https://brighterly.com/blog/synthesis-tutor-review) · [App Store](https://apps.apple.com/us/app/synthesis-math-tutor-for-kids/id6448335635) · [homeschoolclarity](https://homeschoolclarity.com/synthesis-tutor-review/) · [kritika (Medium)](https://medium.com/@mattdaw7/improving-synthesis-tutoring-a108c7d6fc4c) · [A. Matuschak užrašai](https://notes.andymatuschak.org/zN24T3P8FH7F73F6gBy4XCM)
 
 ---
 

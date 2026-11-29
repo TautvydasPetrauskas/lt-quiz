@@ -15,7 +15,12 @@ export type Sprite = {
   /** Anglų kalba — paveikslėlių modeliams tiksliau. */
   imageSubject: string;
   /** Kategorija rūšiavimo užduotims. */
-  category: 'vaisiai' | 'gyvūnai' | 'žaislai' | 'gamta' | 'transportas';
+  category: 'vaisiai' | 'gyvūnai' | 'žaislai' | 'gamta' | 'transportas' | 'namai';
+  /**
+   * Tik pasakų / scenų užduotims („Kam kuris tinka?“) — NE skaičiavimui, rūšiavimui ir pan.
+   * Neįtraukiami į `SPRITE_IDS`.
+   */
+  story?: true;
   /** Kad būtų galima sakyti „Kiek raudonų obuolių?“ vėliau — kol kas nenaudojama. */
   color?: ColorId;
 };
@@ -240,9 +245,69 @@ export const SPRITES = {
     imageSubject: 'an orange autumn maple leaf',
     category: 'gamta',
   },
+  // ─── Pasaka „Trys meškiukai“ („Kam kuris tinka?“) — story: ne skaičiavimui ───
+  teddy: {
+    id: 'teddy',
+    noun: {
+      gender: 'm',
+      nomSg: 'meškiukas',
+      nomPl: 'meškiukai',
+      genPl: 'meškiukų',
+      accSg: 'meškiuką',
+      accPl: 'meškiukus',
+    },
+    imageSubject: 'a friendly brown teddy bear sitting, facing front',
+    category: 'žaislai',
+    story: true,
+  },
+  bed: {
+    id: 'bed',
+    noun: {
+      gender: 'f',
+      nomSg: 'lovytė',
+      nomPl: 'lovytės',
+      genPl: 'lovyčių',
+      accSg: 'lovytę',
+      accPl: 'lovytes',
+    },
+    imageSubject: 'a small wooden bed with a pillow and blanket, side view',
+    category: 'namai',
+    story: true,
+  },
+  chair: {
+    id: 'chair',
+    noun: {
+      gender: 'f',
+      nomSg: 'kėdutė',
+      nomPl: 'kėdutės',
+      genPl: 'kėdučių',
+      accSg: 'kėdutę',
+      accPl: 'kėdutes',
+    },
+    imageSubject: 'a small wooden chair, side view',
+    category: 'namai',
+    story: true,
+  },
+  bowl: {
+    id: 'bowl',
+    noun: {
+      gender: 'm',
+      nomSg: 'dubenėlis',
+      nomPl: 'dubenėliai',
+      genPl: 'dubenėlių',
+      accSg: 'dubenėlį',
+      accPl: 'dubenėlius',
+    },
+    imageSubject: 'a round bowl of porridge with a spoon',
+    category: 'namai',
+    story: true,
+  },
 } as const satisfies Record<string, Sprite>;
 
-export const SPRITE_IDS = Object.keys(SPRITES) as SpriteId[];
+/** Objektai skaičiavimui ir kt. (be `story` — pasakų daiktų). */
+export const SPRITE_IDS = (Object.keys(SPRITES) as SpriteId[]).filter(
+  (id) => !(SPRITES[id] as Sprite).story,
+);
 
 /** Sprite'ai, tinkami „išnykti“ atimties animacijoje (nuskrenda, nubėga, suvalgomi…). */
 export const SUBTRACT_FRIENDLY: SpriteId[] = [

@@ -90,10 +90,9 @@ export const SKILLS: Skill[] = [
 export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['sujunk-taskus', 'connect-dots', 'Sujunk taškus', '✏️'],
   ['labirintas', 'number-maze', 'Skaičių labirintas', '🧭'],
-  ['paspausk-tiek', 'tap-n-objects', 'Paspausk tiek, kiek reikia', '👆'],
-  ['idek-tiek', 'make-count', 'Įdėk tiek, kiek ant stogo', '🏠'],
-  ['kelintas', 'ordinal-position', 'Kelintas eilėje?', '🚩'],
-  ['pagal-dydi', 'size-order', 'Surikiuok pagal dydį', '📏'],
+  ['idek-tiek', 'make-count', 'Įdėk tiek, kiek reikia', '🏠'],
+  ['kelintas', 'ordinal-position', 'Kelintas eilėje?', '🚂'],
+  ['meskiukai', 'size-order', 'Kam kuris tinka?', '🧸'],
   ['seselis', 'shadow-match', 'Kieno šešėlis?', '👤'],
   ['uzdaviniai', 'word-problems', 'Uždaviniai', '🚗'],
   ['kiek-bus', 'tap-result', 'Kiek bus?', '➕'],

@@ -33,3 +33,17 @@ Kiekvienas žaidimas — įrašas. Stebėti **ką daro**, ne ką sako. Nepadėti
 - P2 balsas: užduotys gerai, bet **„Valio!“ ir pagyrimai per lėti** — galimas sprendimas: pagyrimams normalus tempas (0 %), užduotims −15 %; arba palyginti ElevenLabs.
 - P2 garso efektai (sintetiniai) — **patinka, palikti**. Kenney CC0 kandidatai buvo atrinkti, bet nereikalingi.
 - P2 kampo 🔊 ikona neaiški. Founderio idėja: atskirai „garsas įjungti/išjungti“ ir „kartoti užduotį“. Rizika: vaikas išjungia garsą ir nebesupranta užduočių (`kids-ux.md` 1, 5). Variantai: (1) tik aiškesnė „kartoti“ ikona; (2) jungiklis tik efektams; (3) jungiklis viskam su ryškia „išjungta“ būsena — nuspręsti vėliau.
+
+### 2026-11-29 — dukra, 4–5 m. ir founderis — localhost (naujos užduotys)
+
+- **Kas neįdomu:** **„Surikiuok pagal dydį“** — dukra pasakė „neįdomus“. Sprendimas — laukia founderio (žr. 07, 5 skyrius).
+- **Founderio pastabos → kas padaryta:**
+  - P0 naujos užduotys maišėsi su kitomis → ✅ kiekviena atskira kortelė temų ekrane
+  - P0 atimtis „🍓 ✕🍓 = □“ be minuso → ✅ „🍓🍓 − 🍓 = □“
+  - P1 sujungtas paveikslėlis dingsta per greitai → ✅ tėvų zonoje „po 1/2/3 s“ arba „mygtukas ▶“
+  - P1 pagalba po 2 klaidų „viską parodo“ → ✅ po 3 klaidų, po teisingo žingsnio dingsta
+  - P1 🚩 „Kelintas eilėje“ neaiški → ✅ traukinukas, garvežys kartais iš kitos pusės
+  - P1 tas pats klausimas 3 kartus iš eilės → ✅ sesijoje klausimai nesikartoja
+  - P0 visi labirintai vienodi → ✅ ~470 skirtingų kelių, 🐜/🧺 bet kur kraštuose
+  - P1 „Paspausk N“ = „Įdėk į namelį“ (dublikatas) → ✅ sujungta: L1–3 namelis, L4–5 „paspausk N“ tarp kitų
+- **Bendrai:** užduotys per lengvos 5-mečiui → planas `09-uzduociu-planas.md`

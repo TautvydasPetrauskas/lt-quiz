@@ -15,7 +15,6 @@ import { ordinalPosition } from './ordinal-position';
 import { patterns } from './patterns';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
-import { tapNObjects } from './tap-n-objects';
 import { tapResult, wordProblems } from './word-problems';
 
 /**
@@ -24,7 +23,6 @@ import { tapResult, wordProblems } from './word-problems';
  */
 export const GENERATORS: Generator[] = [
   countObjects,
-  tapNObjects,
   makeCount,
   findNumber,
   numberMaze,

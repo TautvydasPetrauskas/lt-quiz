@@ -12,7 +12,6 @@ import { audio, type SfxName } from '@/lib/audio';
 const SFX: SfxName[] = ['tap', 'correct', 'wrong', 'fanfare'];
 /** Pažymėti 🆕 sąraše — nauji tipai (2026-11-29). */
 const NEW_IDS = new Set([
-  'tap-n-objects',
   'make-count',
   'ordinal-position',
   'connect-dots',

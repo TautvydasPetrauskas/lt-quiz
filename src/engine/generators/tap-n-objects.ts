@@ -9,6 +9,7 @@ import { levelParams } from './helpers';
 const ID = 'tap-n-objects';
 
 /**
+ * NEREGISTRUOTAS atskirai — naudojamas `make-count` 4–5 lygiuose (founderis 2026-11-29: dublikatas su nameliu).
  * „Paspausk keturis obuolius.“ — atvirkščias skaičiavimas: ne „kiek čia?“, o „atskaičiuok N“.
  * Vaikas žymi objektus ir spaudžia ✓ (auto-pabaigos nėra — kitaip užtektų spaudinėti, kol baigsis).
  *  L1–3: visi objektai vienodi, jų daugiau nei N (reikia sustoti laiku).

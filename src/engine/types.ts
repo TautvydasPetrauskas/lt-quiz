@@ -24,6 +24,8 @@ export type Item =
       kind: 'sprite';
       sprite: SpriteId;
       upsideDown?: boolean;
+      /** veidrodinis (žiūri į kitą pusę) — „Kieno šešėlis?“ L4–5 */
+      mirrored?: boolean;
       scale?: number;
       silhouette?: boolean;
     }
@@ -52,8 +54,8 @@ export type Visual =
       right: { item: Item; count: number };
       showNumbers: boolean;
     }
-  /** Seka su tuščia vieta. null = tuščia vieta. */
-  | { kind: 'sequence'; items: (Item | null)[] }
+  /** Seka su tuščia vieta. null = tuščia vieta. `large` — dideli, stovi ant vienos linijos (meškiukai). */
+  | { kind: 'sequence'; items: (Item | null)[]; large?: boolean }
   /** Skaičių tiesė su paslėptu skaičiumi (kaimynai). */
   | { kind: 'numberLine'; from: number; to: number; hiddenValue: number }
   /** Išmėtyti įvairūs objektai (rasti / rūšiuoti). */
@@ -67,10 +69,10 @@ export type Option = { id: string; item: Item };
 
 export type Interaction =
   /**
-   * Paspausk vieną teisingą. `layout: 'queue'` — variantai yra eilė (🚩 kairėje, nesilaužia į kelias
-   * eilutes, tvarka svarbi): „Kas eilėje trečias?“
+   * Paspausk vieną teisingą. `layout: 'train'` — variantai yra traukinio vagonėliai (nesilaužia į kelias
+   * eilutes, tvarka svarbi): `options[0]` — prie garvežio; `engineSide` — kurioje pusėje garvežys.
    */
-  | { kind: 'choice'; options: Option[]; layout?: 'queue' }
+  | { kind: 'choice'; options: Option[]; layout?: 'train'; engineSide?: 'left' | 'right' }
   /** Pažymėk visus teisingus (iš `visual.scatter`). */
   | { kind: 'multiSelect'; targetIds: string[] }
   /** Įtempk vieną variantą į tuščią vietą. */

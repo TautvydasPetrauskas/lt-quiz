@@ -12,7 +12,11 @@ import { Sprite } from './Sprite';
 export function ItemView({ item, className }: { item: Item; className?: string }) {
   switch (item.kind) {
     case 'sprite': {
-      const look = cn(item.upsideDown && 'rotate-180', item.silhouette && 'brightness-0');
+      const look = cn(
+        item.upsideDown && 'rotate-180',
+        item.mirrored && '-scale-x-100',
+        item.silhouette && 'brightness-0',
+      );
       if (item.scale === undefined) {
         return <Sprite id={item.sprite} className={cn(look, className)} />;
       }
