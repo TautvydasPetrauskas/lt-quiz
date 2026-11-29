@@ -15,6 +15,10 @@ export type NounForms = {
   nomPl: string;
   /** dgs. kilmininkas: obuolių (naudojama „Kiek …?“) */
   genPl: string;
+  /** vns. galininkas: obuolį („Paspausk vieną obuolį.“). Reikia tik ten, kur daiktavardis galininku. */
+  accSg?: string;
+  /** dgs. galininkas: obuolius („Paspausk tris obuolius.“) */
+  accPl?: string;
 };
 
 export function nounForCount(n: number, f: NounForms): string {
@@ -169,6 +173,69 @@ export function numberToWordsAcc(n: number): string {
 
   return n < 10 ? (UNITS_ACC[n] as string) : numberToWords(n);
 }
+
+const UNITS_ACC_F = [
+  'nulį',
+  'vieną',
+  'dvi',
+  'tris',
+  'keturias',
+  'penkias',
+  'šešias',
+  'septynias',
+  'aštuonias',
+  'devynias',
+];
+
+/**
+ * „N daiktų“ **galininku** su derinimu pagal giminę, 1–20: „vieną obuolį“, „dvi kriaušes“,
+ * „keturis obuolius“, „keturias braškes“, „dešimt obuolių“ (10–20 — dgs. kilmininkas, kaip vardininke).
+ */
+export function countAcc(n: number, f: NounForms): string {
+  if (!Number.isInteger(n) || n < 1 || n > 20) {
+    throw new Error(`countAcc: nepalaikoma ${n} (tik 1–20)`);
+  }
+  if (!f.accSg || !f.accPl) {
+    throw new Error(`countAcc: „${f.nomSg}“ neturi galininko formų`);
+  }
+  if (n >= 10) {
+    return `${numberToWords(n)} ${f.genPl}`;
+  }
+  const num = (f.gender === 'f' ? UNITS_ACC_F : UNITS_ACC)[n] as string;
+
+  return `${num} ${n === 1 ? f.accSg : f.accPl}`;
+}
+
+/** Kelintiniai skaitvardžiai (vardininkas), 1–10: pirmas/pirma, antras/antra … */
+const ORDINALS = [
+  'pirm',
+  'antr',
+  'treči',
+  'ketvirt',
+  'penkt',
+  'šešt',
+  'septint',
+  'aštunt',
+  'devint',
+  'dešimt',
+];
+
+export function ordinal(n: number, gender: 'm' | 'f' = 'm'): string {
+  const stem = ORDINALS[n - 1];
+  if (!stem) {
+    throw new Error(`ordinal: nepalaikoma ${n} (tik 1–10)`);
+  }
+
+  return stem + (gender === 'f' ? 'a' : 'as');
+}
+
+/** Aukščiausiasis laipsnis / lyginamasis pagal giminę: didžiausias/didžiausia, didesnis/didesnė. */
+export const SIZE_WORDS = {
+  bigger: { m: 'didesnis', f: 'didesnė' },
+  smaller: { m: 'mažesnis', f: 'mažesnė' },
+  biggest: { m: 'didžiausias', f: 'didžiausia' },
+  smallest: { m: 'mažiausias', f: 'mažiausia' },
+} as const;
 
 export function capitalize(s: string): string {
   return s.charAt(0).toLocaleUpperCase('lt') + s.slice(1);

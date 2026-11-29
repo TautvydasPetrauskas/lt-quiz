@@ -7,6 +7,7 @@ import { ChoiceTask } from './interactions/ChoiceTask';
 import { CompareTask } from './interactions/CompareTask';
 import { DragToSlotTask } from './interactions/DragToSlotTask';
 import { MultiSelectTask } from './interactions/MultiSelectTask';
+import { SelectCountTask } from './interactions/SelectCountTask';
 import { SortToBinsTask } from './interactions/SortToBinsTask';
 import type { TaskViewProps } from './types';
 
@@ -24,7 +25,7 @@ export function TaskView(props: TaskViewProps) {
       {/* 🔊 prie pat teksto: vaikas neskaito — paspaudęs išgirsta užduotį (kids-ux.md 1).
           Užduotims be vaizdo didelis 🔊 yra ekrano centre — antro nerodom. */}
       <div className="flex items-center justify-center gap-3 md:gap-4 short:gap-2">
-        {!(ia.kind === 'choice' && v.kind === 'none') && (
+        {!(ia.kind === 'choice' && v.kind === 'none' && ia.layout !== 'queue') && (
           <AudioButton speech={task.prompt} beforeSay={() => actions.ensureSoundOn()} />
         )}
         <p className="text-xl font-bold text-ink-soft md:text-3xl short:text-base">
@@ -43,6 +44,8 @@ export function TaskView(props: TaskViewProps) {
           <Unsupported />
         ) : ia.kind === 'multiSelect' ? (
           <MultiSelectTask {...props} v={v} />
+        ) : ia.kind === 'selectCount' ? (
+          <SelectCountTask {...props} v={v} ia={ia} />
         ) : (
           <SortToBinsTask {...props} v={v} ia={ia} />
         )}
@@ -51,5 +54,5 @@ export function TaskView(props: TaskViewProps) {
   );
 }
 
-/** multiSelect / sortToBins be scatter vaizdo — generatoriaus klaida (dev'ui matosi iškart). */
+/** multiSelect / selectCount / sortToBins be scatter vaizdo — generatoriaus klaida (dev'ui matosi iškart). */
 const Unsupported = () => <p className="text-center text-ink-soft">Ši užduotis dar nepalaikoma.</p>;

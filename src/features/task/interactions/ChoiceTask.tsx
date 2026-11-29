@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { AudioButton } from '@/components/AudioButton';
 import type { Interaction } from '@/engine/types';
 import { actions } from '@/features/progress/store';
+import { cn } from '@/lib/cn';
 
 import type { TaskViewProps } from '../types';
 import { VisualView } from '../visuals/VisualView';
@@ -38,6 +39,31 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
     }
   };
 
+  if (ia.layout === 'queue') {
+    // Eilė yra pats vaizdas — ekrano centre. Viena eilutė (tvarka svarbi), 🚩 virš pirmojo.
+    return (
+      <div className="flex flex-1 flex-nowrap items-center justify-center gap-2 md:gap-gutter-sm">
+        {ia.options.map((o, i) => (
+          <div key={o.id} className="flex flex-col items-center gap-1">
+            <span aria-hidden className={cn('text-3xl md:text-5xl', i > 0 && 'invisible')}>
+              🚩
+            </span>
+            <OptionTile
+              item={o.item}
+              size="free"
+              state={stateOf(o.id)}
+              shake={wrong.get(o.id) ?? 0}
+              disabled={phase !== 'task'}
+              onClick={() => pick(o.id)}
+              className="p-2"
+              itemClassName="size-10 md:size-24 short:size-14"
+            />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <>
       <div className="flex flex-1 items-center justify-center">
@@ -57,6 +83,12 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
             disabled={phase !== 'task'}
             onClick={() => pick(o.id)}
             className={task.visual.kind === 'none' ? 'md:min-h-36 md:min-w-36' : undefined}
+            // dydžių palyginimui paveikslėlis didesnis — 10 % skirtumas turi matytis
+            itemClassName={
+              o.item.kind === 'sprite' && o.item.scale !== undefined
+                ? 'size-20 md:size-28 short:size-14'
+                : undefined
+            }
           />
         ))}
       </div>

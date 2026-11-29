@@ -20,6 +20,8 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'multiSelect', selectedIds: s.ids };
     case 'sortToBins':
       return { kind: 'sortToBins', placement: s.placement };
+    case 'selectCount':
+      return { kind: 'selectCount', selectedIds: s.validIds.slice(0, s.count) };
   }
 };
 
@@ -278,5 +280,98 @@ describe('audio raktai', () => {
       expect(prev === undefined || prev === p, `kolizija: "${prev}" vs "${p}"`).toBe(true);
       keys.set(k, p);
     }
+  });
+});
+
+describe('nauji tipai: atsakymas teisingas iš esmės', () => {
+  const gen = (id: string) => GENERATORS.find((g) => g.id === id)!;
+  const each = (id: string, fn: (t: Task) => void) => {
+    for (const level of gen(id).levels) {
+      for (const seed of SEEDS) {
+        fn(gen(id).generate(seed, level));
+      }
+    }
+  };
+
+  it('size-order: teisingas — didžiausias / mažiausias, dydžiai skirtingi', () => {
+    each('size-order', (t) => {
+      if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+        throw new Error();
+      }
+      const scale = (i: Item) => (i.kind === 'sprite' ? (i.scale ?? 1) : NaN);
+      const scales = t.interaction.options.map((o) => scale(o.item));
+      expect(new Set(scales).size).toBe(scales.length);
+      const optionId = t.solution.optionId;
+      const chosen = scale(t.interaction.options.find((o) => o.id === optionId)!.item);
+      const big = /didesn|didžiausi/.test(t.prompt.text);
+      expect(chosen).toBe(big ? Math.max(...scales) : Math.min(...scales));
+    });
+  });
+
+  it('tap-n-objects: tinkamų yra daugiau nei N, kitokių pažymėti negalima', () => {
+    each('tap-n-objects', (t) => {
+      if (t.solution.kind !== 'selectCount' || t.visual.kind !== 'scatter') {
+        throw new Error();
+      }
+      const { validIds, count } = t.solution;
+      expect(validIds.length).toBeGreaterThan(count);
+      const other = t.visual.items.find((x) => !validIds.includes(x.id));
+      const few = validIds.slice(0, count - 1);
+      const many = validIds.slice(0, count + 1);
+      expect(checkAnswer(t, { kind: 'selectCount', selectedIds: few }).correct).toBe(false);
+      expect(checkAnswer(t, { kind: 'selectCount', selectedIds: many }).correct).toBe(false);
+      if (other) {
+        const mixed = [...validIds.slice(0, count - 1), other.id];
+        expect(checkAnswer(t, { kind: 'selectCount', selectedIds: mixed }).correct).toBe(false);
+      }
+    });
+  });
+
+  it('ordinal-position: teisingas variantas stovi klausiamoje vietoje', () => {
+    const POS: Record<string, (n: number) => number> = {
+      pirmas: () => 0,
+      antras: () => 1,
+      trečias: () => 2,
+      ketvirtas: () => 3,
+      penktas: () => 4,
+      paskutinis: (n) => n - 1,
+      priešpaskutinis: (n) => n - 2,
+    };
+    each('ordinal-position', (t) => {
+      if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+        throw new Error();
+      }
+      const word = t.prompt.text.replace('Kas eilėje ', '').replace('?', '');
+      const n = t.interaction.options.length;
+      const index = t.interaction.options.findIndex(
+        (o) => o.id === (t.solution as { optionId: string }).optionId,
+      );
+      expect(index).toBe(POS[word]!(n));
+      const sprites = t.interaction.options.map((o) =>
+        o.item.kind === 'sprite' ? o.item.sprite : '',
+      );
+      expect(new Set(sprites).size).toBe(n);
+    });
+  });
+
+  it('shadow-match: šešėlis yra tarp variantų, variantai skirtingi', () => {
+    each('shadow-match', (t) => {
+      if (
+        t.visual.kind !== 'group' ||
+        t.visual.item.kind !== 'sprite' ||
+        t.interaction.kind !== 'choice' ||
+        t.solution.kind !== 'choice'
+      ) {
+        throw new Error();
+      }
+      const target = t.visual.item.sprite;
+      const optionId = t.solution.optionId;
+      const chosen = t.interaction.options.find((o) => o.id === optionId)!.item;
+      expect(chosen).toEqual({ kind: 'sprite', sprite: target });
+      const sprites = t.interaction.options.map((o) =>
+        o.item.kind === 'sprite' ? o.item.sprite : '',
+      );
+      expect(new Set(sprites).size).toBe(sprites.length);
+    });
   });
 });

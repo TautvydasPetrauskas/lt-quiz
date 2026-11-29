@@ -11,8 +11,20 @@ import { Sprite } from './Sprite';
  */
 export function ItemView({ item, className }: { item: Item; className?: string }) {
   switch (item.kind) {
-    case 'sprite':
-      return <Sprite id={item.sprite} className={cn(item.upsideDown && 'rotate-180', className)} />;
+    case 'sprite': {
+      const look = cn(item.upsideDown && 'rotate-180', item.silhouette && 'brightness-0');
+      if (item.scale === undefined) {
+        return <Sprite id={item.sprite} className={cn(look, className)} />;
+      }
+      // dėžutė lieka pilno dydžio (variantai vienodi), mažėja tik paveikslėlis joje
+      return (
+        <span className={cn('inline-flex size-16 items-center justify-center', className)}>
+          <span className="inline-flex size-full" style={{ transform: `scale(${item.scale})` }}>
+            <Sprite id={item.sprite} className={cn(look, 'size-full')} />
+          </span>
+        </span>
+      );
+    }
     case 'shape':
       return <Shape shape={item.shape} color={item.color} className={className} />;
     case 'number':

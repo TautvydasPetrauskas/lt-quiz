@@ -42,6 +42,10 @@ type Generator = {
 | `missing-in-set`   | skaičių eilė      | sequence                   | dragToSlot      | 1–3 iš eilės → 1–6 sumaišyti                                |
 | `match-same`       | logika            | group (1)                  | choice          | viskas skiriasi → artimi distraktoriai, apverstas           |
 | `odd-one-out`      | logika            | none                       | choice          | spalva → forma → kategorija → apverstas                     |
+| `tap-n-objects`    | skaičiavimas      | scatter                    | selectCount (✓) | 1–3 iš 5 vienodų → 5–9 tarp tos pačios kategorijos          |
+| `ordinal-position` | skaičių eilė      | none                       | choice (queue)  | 3 obj., pirmas/antras → 5 obj., paskutinis/priešpaskutinis  |
+| `size-order`       | dydžiai           | none                       | choice (scale)  | 2 dydžiai ×2 → 5 dydžiai, skirtumas ~10 %                   |
+| `shadow-match`     | logika            | group (silhouette)         | choice          | 3 skirtingų kategorijų → 5 tos pačios kategorijos           |
 
 ## Kaip rašyti naują
 

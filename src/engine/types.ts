@@ -16,8 +16,17 @@ export type Speech = { text: string; audioKey: string };
 // ─── Ką rodom ─────────────────────────────────────────────────────────────────
 
 export type Item =
-  /** `upsideDown` — apverstas aukštyn kojom (subtilus skirtumas „Kuris kitoks?“, „Rask tokį patį“). */
-  | { kind: 'sprite'; sprite: SpriteId; upsideDown?: boolean }
+  /**
+   * `upsideDown` — apverstas aukštyn kojom (subtilus skirtumas „Kuris kitoks?“, „Rask tokį patį“).
+   * `scale` — santykinis dydis 0..1 („Kuris didžiausias?“); `silhouette` — juodas šešėlis („Kieno šešėlis?“).
+   */
+  | {
+      kind: 'sprite';
+      sprite: SpriteId;
+      upsideDown?: boolean;
+      scale?: number;
+      silhouette?: boolean;
+    }
   | { kind: 'shape'; shape: ShapeId; color: ColorId }
   | { kind: 'number'; value: number };
 
@@ -57,26 +66,37 @@ export type Visual =
 export type Option = { id: string; item: Item };
 
 export type Interaction =
-  /** Paspausk vieną teisingą. */
-  | { kind: 'choice'; options: Option[] }
+  /**
+   * Paspausk vieną teisingą. `layout: 'queue'` — variantai yra eilė (🚩 kairėje, nesilaužia į kelias
+   * eilutes, tvarka svarbi): „Kas eilėje trečias?“
+   */
+  | { kind: 'choice'; options: Option[]; layout?: 'queue' }
   /** Pažymėk visus teisingus (iš `visual.scatter`). */
   | { kind: 'multiSelect'; targetIds: string[] }
   /** Įtempk vieną variantą į tuščią vietą. */
   | { kind: 'dragToSlot'; options: Option[] }
   /** Surūšiuok objektus į dėžes. */
-  | { kind: 'sortToBins'; bins: { id: string; label: Speech; item?: Item }[] };
+  | { kind: 'sortToBins'; bins: { id: string; label: Speech; item?: Item }[] }
+  /**
+   * Pažymėk lygiai `count` objektų (bet kuriuos tinkamus iš `visual.scatter`) ir paspausk ✓.
+   * „Paspausk keturis obuolius.“ — vaikas skaičiuoja pats; auto-pabaigos nėra, kitaip užtektų spaudinėti.
+   */
+  | { kind: 'selectCount'; count: number };
 
 export type Answer =
   | { kind: 'choice'; optionId: string }
   | { kind: 'multiSelect'; selectedIds: string[] }
   | { kind: 'dragToSlot'; optionId: string }
-  | { kind: 'sortToBins'; placement: Record<string, string> }; // itemId → binId
+  | { kind: 'sortToBins'; placement: Record<string, string> } // itemId → binId
+  | { kind: 'selectCount'; selectedIds: string[] };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
   | { kind: 'multiSelect'; ids: string[] }
   | { kind: 'dragToSlot'; optionId: string }
-  | { kind: 'sortToBins'; placement: Record<string, string> };
+  | { kind: 'sortToBins'; placement: Record<string, string> }
+  /** `validIds` — kuriuos galima žymėti (tinkamos rūšies); teisinga, kai pažymėta lygiai `count` iš jų. */
+  | { kind: 'selectCount'; validIds: string[]; count: number };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

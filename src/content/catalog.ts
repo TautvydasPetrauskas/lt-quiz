@@ -70,6 +70,8 @@ export const SKILLS: Skill[] = [
   },
   // „Rask tokį patį“, „Kuris kitoks?“ — vizualinis skyrimas ir logika
   { id: 'logic', track: 'preschool', topicId: 'formos-desningumai', title: 'Logika', order: 4 },
+  // „Kuris didžiausias?“ — dydžių palyginimas (vėliau: surikiuok, ilgesnis/trumpesnis)
+  { id: 'sizes', track: 'preschool', topicId: 'formos-desningumai', title: 'Dydžiai', order: 5 },
 ];
 
 export const skillsForTopic = (topicId: string) =>

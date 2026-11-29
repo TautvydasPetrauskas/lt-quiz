@@ -1,6 +1,6 @@
 import { SPRITE_IDS, SUBTRACT_FRIENDLY } from '@/content/sprites';
 
-import { capitalize, numberToWords, numberToWordsGen } from '../lt';
+import { capitalize, numberToWords, numberToWordsAcc, numberToWordsGen } from '../lt';
 import { createRng } from '../rng';
 import { speak } from '../speech';
 import type { Generator, Item, Level } from '../types';
@@ -36,22 +36,28 @@ const SUB_LEVELS: Record<number, P> = {
 
 const W = (n: number) => numberToWords(n);
 const G = (n: number) => numberToWordsGen(n);
-// Founderio sprendimas 2026-11-28 (docs/product/06-phrases.md): „pridėti / atimti“, „Kiek bus iš viso?“,
-// skaičiai pačiame klausime — vaikas girdi, ką skaičiuoja.
+const A = (n: number) => numberToWordsAcc(n);
+/**
+ * Founderio sprendimas 2026-11-29, variantas D (docs/product/06-phrases.md, „Gramatika“):
+ *  - klausime veiksmažodis vartojamas taisyklingai — liepiamoji nuosaka + galininkas:
+ *    „Iš aštuonių atimk tris.“ (ne „Aštuoni atimti trys“ — veiksmažodis nėra ženklo vardas);
+ *  - po teisingo — lygybė su ženklų vardais, skaičiai vardininku: „Aštuoni minus trys lygu penki!“
+ *    („lygu“ žodžiu — TTS brūkšnį skaito kaip pauzę).
+ */
 export const addExplain = (a: number, b: number) =>
-  `${capitalize(W(a))} pridėti ${W(b)} – ${W(a + b)}.`;
+  `${capitalize(W(a))} plius ${W(b)} lygu ${W(a + b)}!`;
 export const subExplain = (a: number, b: number) =>
-  `${capitalize(W(a))} atimti ${W(b)} – ${W(a - b)}.`;
+  `${capitalize(W(a))} minus ${W(b)} lygu ${W(a - b)}!`;
 
-/** a + b = □ → „Trys pridėti penki. Kiek bus iš viso?“; a + □ = c → „Kiek reikia pridėti prie trijų, kad būtų aštuoni?“ */
+/** a + b = □ → „Prie trijų pridėk penkis. Kiek bus?“; a + □ = c → „Kiek reikia pridėti prie trijų, kad būtų aštuoni?“ */
 const addPrompt = (hidden: 'result' | 'right', a: number, b: number) =>
   hidden === 'result'
-    ? `${capitalize(W(a))} pridėti ${W(b)}. Kiek bus iš viso?`
+    ? `Prie ${G(a)} pridėk ${A(b)}. Kiek bus?`
     : `Kiek reikia pridėti prie ${G(a)}, kad būtų ${W(a + b)}?`;
-/** a − b = □ → „Aštuoni atimti trys. Kiek liks?“; a − □ = c → „Kiek reikia atimti iš aštuonių, kad liktų penki?“ */
+/** a − b = □ → „Iš aštuonių atimk tris. Kiek liks?“; a − □ = c → „Kiek reikia atimti iš aštuonių, kad liktų penki?“ */
 const subPrompt = (hidden: 'result' | 'right', a: number, b: number) =>
   hidden === 'result'
-    ? `${capitalize(W(a))} atimti ${W(b)}. Kiek liks?`
+    ? `Iš ${G(a)} atimk ${A(b)}. Kiek liks?`
     : `Kiek reikia atimti iš ${G(a)}, kad liktų ${W(a - b)}?`;
 
 export const addition: Generator = {

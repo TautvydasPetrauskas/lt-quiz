@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { COLORS } from '@/content/sprites';
+import { COLORS, SPRITES } from '@/content/sprites';
 import { addition, subtraction } from '@/engine/generators/arithmetic';
 import { numberBonds } from '@/engine/generators/number-bonds';
-import { nounForCount, numberToWords, numberToWordsAcc, numberToWordsGen } from '@/engine/lt';
+import {
+  countAcc,
+  nounForCount,
+  numberToWords,
+  numberToWordsAcc,
+  numberToWordsGen,
+  ordinal,
+} from '@/engine/lt';
 
 const apple = { gender: 'm' as const, nomSg: 'obuolys', nomPl: 'obuoliai', genPl: 'obuolių' };
 
@@ -108,15 +115,53 @@ describe('„Kiek trūksta iki …?“ — kilmininkas', () => {
   });
 });
 
-describe('aritmetikos frazės (founderio formuluotė: pridėti / atimti, iš viso)', () => {
+describe('aritmetikos frazės (variantas D: „iš … atimk tris“, „minus … lygu“)', () => {
   it('klausimai su skaičiais, taisyklingi linksniai', () => {
     const add = addition.phrases();
     const sub = subtraction.phrases();
-    expect(add).toContain('Trys pridėti penki. Kiek bus iš viso?');
+    expect(add).toContain('Prie trijų pridėk penkis. Kiek bus?');
+    expect(add).toContain('Prie vieno pridėk vieną. Kiek bus?');
+    expect(add).toContain('Prie dviejų pridėk dešimt. Kiek bus?');
     expect(add).toContain('Kiek reikia pridėti prie trijų, kad būtų aštuoni?');
-    expect(add).toContain('Trys pridėti penki – aštuoni.');
-    expect(sub).toContain('Aštuoni atimti trys. Kiek liks?');
+    expect(add).toContain('Trys plius penki lygu aštuoni!');
+    expect(sub).toContain('Iš aštuonių atimk tris. Kiek liks?');
+    expect(sub).toContain('Iš penkiolikos atimk keturis. Kiek liks?');
     expect(sub).toContain('Kiek reikia atimti iš aštuonių, kad liktų penki?');
-    expect([...add, ...sub].some((p) => /kartu\?|Kiek liko\?| ir .* – /.test(p))).toBe(false);
+    expect(sub).toContain('Aštuoni minus trys lygu penki!');
+    // jokių „atimti trys“ (veiksmažodis kaip ženklo vardas) ir brūkšnio vietoj „lygu“
+    expect([...add, ...sub].some((p) => /pridėti \S+\.|atimti \S+\.| – /.test(p))).toBe(false);
   });
+});
+
+describe('countAcc (galininkas: „Paspausk …“)', () => {
+  it.each([
+    [1, 'apple', 'vieną obuolį'],
+    [2, 'apple', 'du obuolius'],
+    [3, 'apple', 'tris obuolius'],
+    [4, 'apple', 'keturis obuolius'],
+    [1, 'pear', 'vieną kriaušę'],
+    [2, 'pear', 'dvi kriaušes'],
+    [4, 'pear', 'keturias kriaušes'],
+    [9, 'duck', 'devynias antis'],
+    [2, 'dog', 'du šunis'],
+    [1, 'dog', 'vieną šunį'],
+    [10, 'apple', 'dešimt obuolių'],
+  ] as const)('%i %s → %s', (n, id, w) => expect(countAcc(n, SPRITES[id].noun)).toBe(w));
+
+  it("visi sprite'ai turi galininko formas", () => {
+    for (const s of Object.values(SPRITES)) {
+      expect(() => countAcc(2, s.noun)).not.toThrow();
+    }
+  });
+});
+
+describe('ordinal (kelintiniai)', () => {
+  it.each([
+    [1, 'm', 'pirmas'],
+    [1, 'f', 'pirma'],
+    [3, 'm', 'trečias'],
+    [3, 'f', 'trečia'],
+    [4, 'm', 'ketvirtas'],
+    [7, 'f', 'septinta'],
+  ] as const)('%i %s → %s', (n, g, w) => expect(ordinal(n, g)).toBe(w));
 });

@@ -32,17 +32,31 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
       const ok = keys.filter((k) => answer.placement[k] === sol.placement[k]).length;
       return { correct: ok === keys.length, partial: keys.length ? ok / keys.length : 1 };
     }
+    case 'selectCount': {
+      if (answer.kind !== 'selectCount') {
+        return { correct: false };
+      }
+      const got = new Set(answer.selectedIds);
+      const valid = [...got].filter((id) => sol.validIds.includes(id)).length;
+      return {
+        correct: valid === got.size && got.size === sol.count,
+        partial: Math.min(valid, sol.count) / sol.count,
+      };
+    }
   }
 }
 
 /**
  * Ar vienas veiksmas (paspaudimas / įtempimas) teisingas — UI naudoja momentiniam grįžtamajam ryšiui
- * multiSelect ir sortToBins užduotyse (vaikas sužino iškart, ne pabaigoje).
+ * multiSelect, selectCount ir sortToBins užduotyse (vaikas sužino iškart, ne pabaigoje).
  */
 export function isStepCorrect(task: Task, step: { itemId: string; binId?: string }): boolean {
   const sol = task.solution;
   if (sol.kind === 'multiSelect') {
     return sol.ids.includes(step.itemId);
+  }
+  if (sol.kind === 'selectCount') {
+    return sol.validIds.includes(step.itemId);
   }
   if (sol.kind === 'sortToBins') {
     return sol.placement[step.itemId] === step.binId;

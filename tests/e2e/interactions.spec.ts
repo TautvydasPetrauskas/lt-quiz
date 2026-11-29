@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 
+import { getGenerator } from '../../src/engine/generators';
 import { ready } from './layout';
 
 /** Sąveika: tai, ką vaikas daro pirštu / pele. */
@@ -123,4 +124,34 @@ test('spalvinimas: ◀ ▶ pereina tarp paveikslėlių', async ({ page }) => {
   await expect(page).not.toHaveURL(/\/piesti\/house$/);
   await page.getByRole('button', { name: 'Ankstesnis paveikslėlis' }).click();
   await expect(page).toHaveURL(/\/piesti\/house$/);
+});
+
+test('paspausk N: per daug → ✓ nepriima; nuimi vieną → ✓ teisinga', async ({ page }) => {
+  const t = getGenerator('tap-n-objects').generate(1, 4);
+  if (t.solution.kind !== 'selectCount' || t.visual.kind !== 'scatter') {
+    throw new Error('netikėta užduotis');
+  }
+  const { validIds, count } = t.solution;
+  const index = (id: string) =>
+    t.visual.kind === 'scatter' ? t.visual.items.findIndex((x) => x.id === id) : -1;
+  await ready(page, '/dev/task?embed=1&g=tap-n-objects&l=4&s=1');
+  const tiles = page.locator('[data-option-state]');
+  const done = page.getByTestId('select-done');
+  await expect(done).toBeDisabled();
+  // kitokios rūšies objektas — nepažymimas
+  const other = t.visual.items.find((x) => !validIds.includes(x.id));
+  if (other) {
+    await tiles.nth(index(other.id)).click();
+    await expect(tiles.nth(index(other.id))).toHaveAttribute('data-option-state', 'wrong');
+  }
+  for (const id of validIds.slice(0, count + 1)) {
+    await tiles.nth(index(id)).click();
+  }
+  await expect(page.locator('[data-option-state="selected"]')).toHaveCount(count + 1);
+  await done.click();
+  await expect(page.locator('[data-option-state="correct"]')).toHaveCount(0);
+  // nuimam vieną
+  await tiles.nth(index(validIds[0]!)).click();
+  await done.click();
+  await expect(page.locator('[data-option-state="correct"]')).toHaveCount(count);
 });

@@ -1,6 +1,6 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-11-28. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-11-29. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ---
@@ -9,7 +9,7 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 | Kas                        | Kur app'e                                                      | Pastaba                                                                         |
 | -------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 4 užduočių temos           | Žaisti → kortelės                                              | 20 užduočių tipų, 11 įgūdžių, 5 lygiai                                          |
+| 4 užduočių temos           | Žaisti → kortelės                                              | 24 užduočių tipai, 12 įgūdžių, 5 lygiai                                         |
 | 🎨 Piešti                  | Žaisti → oranžinė kortelė „Piešti“                             | piešimo lenta + 15 spalvinimo paveikslėlių (◀ ▶, ↶, 💾, trintukas)              |
 | **Tėvų zona (nustatymai)** | pradžios ekrane, apačioje dešinėje: **🔒 Tėvams — laikyk 3 s** | sesijos ilgis, balsas, garsai, lygiai, progreso išvalymas, „kaip veikia lygiai“ |
 | Dev peržiūra               | `/dev/task`                                                    | bet kuri užduotis bet kuriuo lygiu                                              |
@@ -58,6 +58,20 @@ netilpo į iPad stačiai, rūšiavimo krepšeliai per aukšti iPhone SE, dev „
    - **sesija telefone gulsčiai: atsakymų variantai nusileidžia žemiau ekrano** (matyta 844×390, „Rask tokį patį“).
 3. `pnpm check` + `test:e2e` prieš kiekvieną commit'ą, kuriame keičiamas UI (`testing.md` papildyti).
 
+## ✅ Nauji užduočių tipai (padaryta 2026-11-29)
+
+**Founderis 2026-11-29:** „geriau naujos užduotys“ (garsų kol kas nedarom).
+
+| Užduotis                       | Kur (tema → įgūdis)           | Kaip atrodo                                                                             |
+| ------------------------------ | ----------------------------- | --------------------------------------------------------------------------------------- |
+| **Paspausk keturis obuolius**  | Skaičiai → Skaičiavimas       | spaudi objektus (pakyla), paspaudus dar kartą — nuimi, tada **✓**. L4–5 tarp jų kitokie |
+| **Kas eilėje trečias?**        | Skaičiai → Skaičių eilė       | 5 objektai eilėje, 🚩 rodo pradžią; L4–5 „paskutinis“, „priešpaskutinis“                |
+| **Kuris obuolys didžiausias?** | Formos → **Dydžiai** (naujas) | tas pats objektas 2–5 dydžiais; L5 skiriasi ~10 %                                       |
+| **Kieno čia šešėlis?**         | Formos → Logika               | juodas siluetas + 3–5 spalvoti variantai; L4–5 panašūs (vaisiai tarp vaisių)            |
+
+**Patikrinti playtest'e:** ar mažoji supranta **✓** mygtuką (be jo užtektų spaudinėti, kol baigsis — todėl jis yra);
+ar 🚩 pakanka suprasti, iš kurios pusės skaičiuoti eilę.
+
 ## 2. Eiga — ką darom toliau (eilės tvarka)
 
 | #   | Darbas                                                                                         | Būsena                      | Detalės                            |
@@ -67,9 +81,10 @@ netilpo į iPad stačiai, rūšiavimo krepšeliai per aukšti iPhone SE, dev „
 | 3   | Nauji tipai be naujo UI: kuris skaičius didesnis, mini sudoku, rask tokį patį, kuris kitoks    | ✅                          | `05-task-expansion.md` D3          |
 | 4   | Piešimas: lenta + spalvinimo knygelė (51 pav.)                                                 | ✅                          | šis failas, 4 skyrius              |
 | 4b  | **Mobile sustiprinti + Playwright testai**                                                     | ✅ `pnpm test:e2e`          | `testing.md`                       |
-| 5   | **Frazių patvirtinimas → garsai** (sudėtis/atimtis ir visi nauji tipai dabar BE garso)         | ⏳ laukia founderio         | `06-phrases.md`                    |
+| 5   | **Frazių patvirtinimas** (garsai — tik kai produktas galutinis, founderis 2026-11-29)          | ⏳ laukia founderio         | `06-phrases.md`                    |
 | 6   | Playtest su dukra (ypač: piešimas, „kuris kitoks“, mini sudoku)                                | ⏳                          | `/playtest` → `04-playtest-log.md` |
-| 7   | Nauji tipai su nauju UI: paspausk N obuolių, kelintas eilėje, dydžių rikiavimas, šešėliai      | toliau                      | `05-task-expansion.md` B           |
+| 7   | Nauji tipai su nauju UI: paspausk N obuolių, kelintas eilėje, kuris didžiausias, šešėliai      | ✅ 2026-11-29               | žemiau „Nauji tipai“               |
+| 7b  | Toliau: surikiuok pagal dydį (□□□), `make-n`, sujunk taškus, `subitize` (laukia atsakymo)      | toliau                      | `05-task-expansion.md` B           |
 | 8   | Piešimas + matematika: **sujunk taškus 1→N**, **spalvink pagal skaičių**                       | toliau (po playtest'o)      | 4 skyrius                          |
 | 9   | **Raidės ir skaitymas** (nauja tema)                                                           | laukia atsakymų (3 skyrius) | 3 skyrius                          |
 | 9b  | **Ką dar išmokti:** kūno dalys, jausmai, erdvė, priešingybės, metų laikai, atminties kortelės… | idėjos, laukia founderio    | `08-ka-ismokti.md`                 |
@@ -135,7 +150,7 @@ Prieš R1 reikia founderio atsakymų (`05-task-expansion.md` „Raidės“):
 
 ## 5. Laukiama iš founderio
 
-- [ ] **Frazės** `06-phrases.md` → tada `pnpm audio:gen` (dabar ~1100 frazių be garso: sudėtis/atimtis „pridėti/atimti“, nauji tipai, piešimas).
+- [ ] **Frazės** `06-phrases.md` (garsai — tik kai produktas galutinis).
 - [ ] Raidžių klausimai 1–4 (3 skyrius).
 - [ ] Lygių rodymas sesijoje: palikti kaip yra (su įgūdžio pavadinimu) / temos lygis / nerodyti (1 skyrius).
 - [ ] `subitize` („parodyti trumpam“) — ar tinka, nors taisyklė „nėra laikmačių“.

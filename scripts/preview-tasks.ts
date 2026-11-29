@@ -12,7 +12,7 @@ const fmtItem = (i: Item): string =>
   i.kind === 'number'
     ? String(i.value)
     : i.kind === 'sprite'
-      ? `[${i.sprite}${i.upsideDown ? '↓' : ''}]`
+      ? `[${i.silhouette ? '■' : ''}${i.sprite}${i.upsideDown ? '↓' : ''}${i.scale ? `×${i.scale}` : ''}]`
       : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
@@ -51,6 +51,9 @@ const fmtAnswer = (t: Task): string => {
   }
   if (s.kind === 'multiSelect') {
     return `pažymėti: ${s.ids.join(', ')}`;
+  }
+  if (s.kind === 'selectCount') {
+    return `pažymėti ${s.count} iš ${s.validIds.length} tinkamų`;
   }
   return `rūšiuoti: ${Object.entries(s.placement)
     .map(([k, v]) => `${k}→${v}`)

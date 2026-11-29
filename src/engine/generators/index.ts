@@ -8,8 +8,11 @@ import { matchSame, oddOneOut } from './logic';
 import { missingInSet } from './missing-in-set';
 import { numberNeighbors } from './neighbors';
 import { numberBonds } from './number-bonds';
+import { ordinalPosition } from './ordinal-position';
 import { patterns } from './patterns';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
+import { shadowMatch, sizeOrder } from './sizes';
+import { tapNObjects } from './tap-n-objects';
 
 /**
  * Registras. Naujas generatorius = naujas failas + eilutė čia + įgūdis content/catalog.ts.
@@ -17,11 +20,13 @@ import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
  */
 export const GENERATORS: Generator[] = [
   countObjects,
+  tapNObjects,
   findNumber,
   compareGroups,
   compareNumbers,
   numberNeighbors,
   missingInSet,
+  ordinalPosition,
   addition,
   subtraction,
   numberBonds,
@@ -32,6 +37,8 @@ export const GENERATORS: Generator[] = [
   sortByCategory,
   matchSame,
   oddOneOut,
+  shadowMatch,
+  sizeOrder,
 ];
 
 const byId = new Map(GENERATORS.map((g) => [g.id, g]));
