@@ -9,7 +9,7 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 | Kas                        | Kur app'e                                                            | Pastaba                                                                         |
 | -------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 4 užduočių temos           | Žaisti → kortelės                                                    | 25 užduočių tipai, 13 įgūdžių, 5 lygiai                                         |
+| 4 užduočių temos           | Žaisti → kortelės                                                    | 26 užduočių tipai, 13 įgūdžių, 5 lygiai                                         |
 | **Naujos užduotys**        | Žaisti → **atskira kortelė kiekvienam** (Sujunk taškus, Labirintas…) | 9 naujų tipų; sesija tik iš to tipo (founderis 2026-11-29)                      |
 | 🎨 Piešti                  | Žaisti → oranžinė kortelė „Piešti“                                   | piešimo lenta + 15 spalvinimo paveikslėlių (◀ ▶, ↶, 💾, trintukas)              |
 | **Tėvų zona (nustatymai)** | pradžios ekrane, apačioje dešinėje: **🔒 Tėvams — laikyk 3 s**       | sesijos ilgis, balsas, garsai, lygiai, progreso išvalymas, „kaip veikia lygiai“ |

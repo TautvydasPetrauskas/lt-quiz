@@ -247,3 +247,24 @@ test('parduotuvė: per daug → ✓ nepriima; grąžini monetą → priima', asy
   await done.click();
   await expect(page.getByTestId('tray')).toHaveClass(/bg-correct/);
 });
+
+test('rask visus būdus: kartotinis neužskaitomas; visi būdai → teisinga', async ({ page }) => {
+  await ready(page, '/dev/task?embed=1&g=number-split&l=1&s=1');
+  // L1: 4 kaladėlės, reikia 2 būdų (1 + 3 ir 2 + 2)
+  const blk = (i: number) => page.getByRole('button', { name: `Kaladėlė ${i}`, exact: true });
+  const ok = page.getByTestId('select-done');
+  await expect(ok).toBeDisabled();
+  await blk(1).click();
+  await ok.click();
+  await expect(page.locator('[data-way="1"]')).toHaveCount(1);
+  // 3 perdažytos = 3 + 1 — tas pats būdas
+  for (const i of [1, 2, 3]) {
+    await blk(i).click();
+  }
+  await ok.click();
+  await expect(page.locator('[data-way="3"]')).toHaveCount(0);
+  // grąžinam vieną → 2 + 2 — naujas, paskutinis
+  await blk(3).click();
+  await ok.click();
+  await expect(page.locator('[data-way="2"]')).toHaveCount(1);
+});

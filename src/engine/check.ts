@@ -44,6 +44,14 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
     }
     case 'makeCount':
       return { correct: answer.kind === 'makeCount' && answer.count === sol.count };
+    case 'split': {
+      if (answer.kind !== 'split') {
+        return { correct: false };
+      }
+      const keys = answer.ways.map((a) => splitKey(sol.total, a));
+      const valid = keys.every((k) => k !== null) && new Set(keys).size === keys.length;
+      return { correct: valid && keys.length === sol.need, partial: keys.length / sol.need };
+    }
     case 'pay':
       return {
         correct: answer.kind === 'pay' && answer.coins.reduce((a, b) => a + b, 0) === sol.price,
@@ -125,4 +133,24 @@ export function isPathStepOk(task: Task, head: number, cell: number): boolean {
 export function isPathDone(task: Task, head: number): boolean {
   const g = task.interaction;
   return g.kind === 'gridPath' && head !== g.start && adjacent(g.cols, head, g.goal);
+}
+
+/** Skaidymo raktas: 3 + 4 ir 4 + 3 — tas pats (mažesnioji dalis); netinkamas (0 arba visos) — null. */
+const splitKey = (total: number, a: number): number | null =>
+  a >= 1 && a <= total - 1 ? Math.min(a, total - a) : null;
+
+/**
+ * „Rask visus būdus“ žingsnis: ar `a` (antros spalvos kaladėlių) yra naujas būdas, jau rastas, ar netinkamas.
+ * UI naudoja kiekvienam ✓ paspaudimui (atsakymo pats netikrina).
+ */
+export function splitStep(task: Task, found: number[], a: number): 'new' | 'repeat' | 'invalid' {
+  const sol = task.solution;
+  if (sol.kind !== 'split') {
+    return 'invalid';
+  }
+  const key = splitKey(sol.total, a);
+  if (key === null) {
+    return 'invalid';
+  }
+  return found.some((f) => splitKey(sol.total, f) === key) ? 'repeat' : 'new';
 }

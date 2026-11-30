@@ -91,6 +91,7 @@ export const SKILLS: Skill[] = [
  */
 export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   // iš gyvenimo (2026-11-29) — pirmos, kad founderis iškart matytų
+  ['budai', 'number-split', 'Rask visus būdus', '🧱'],
   ['parduotuve', 'shop', 'Parduotuvė', '🛒'],
   ['sujunk-taskus', 'connect-dots', 'Sujunk taškus', '✏️'],
   ['labirintas', 'number-maze', 'Skaičių labirintas', '🧭'],

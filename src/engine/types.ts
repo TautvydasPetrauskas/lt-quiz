@@ -118,7 +118,12 @@ export type Interaction =
    * Parduotuvė: `item` kainuoja `price` centų. Vaikas spaudžia monetas (`coins` — kokios yra piniginėje,
    * neribotai), jos krenta į lėkštelę; paspaudus monetą lėkštelėje — grįžta. ✓ — moka.
    */
-  | { kind: 'pay'; item: Item; price: number; coins: number[] };
+  | { kind: 'pay'; item: Item; price: number; coins: number[] }
+  /**
+   * „Rask visus būdus“: `total` kaladėlių; paspaudus — perdažoma kita spalva (`colors[1]`), ✓ — užrašomas būdas
+   * (kiek kaladėlių antros spalvos). Reikia rasti `need` SKIRTINGŲ būdų (3 + 4 ir 4 + 3 — tas pats).
+   */
+  | { kind: 'split'; total: number; need: number; colors: [ColorId, ColorId] };
 
 export type Answer =
   | { kind: 'choice'; optionId: string }
@@ -131,7 +136,9 @@ export type Answer =
   /** labirintas: paspaustų langelių indeksai nuo starto (be starto ir tikslo) */
   | { kind: 'path'; cells: number[] }
   /** parduotuvė: sumokėtos monetos (vertės centais) */
-  | { kind: 'pay'; coins: number[] };
+  | { kind: 'pay'; coins: number[] }
+  /** rask visus būdus: kiekvieno rasto būdo antros spalvos kaladėlių skaičius */
+  | { kind: 'split'; ways: number[] };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -146,7 +153,9 @@ export type Solution =
   /** vienas teisingas kelias (pagalbai); priimamas bet kuris taisyklingas kelias */
   | { kind: 'path'; cells: number[] }
   /** priimamas bet koks monetų rinkinys, kurio suma = kaina */
-  | { kind: 'pay'; price: number };
+  | { kind: 'pay'; price: number }
+  /** `need` skirtingų skaidymų `total` = a + b (a, b ≥ 1; a + b ir b + a — tas pats) */
+  | { kind: 'split'; total: number; need: number };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

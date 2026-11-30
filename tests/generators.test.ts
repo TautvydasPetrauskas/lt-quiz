@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DOT_PICTURES, minDotDistance } from '@/content/dots';
 import { COLORS, SHAPES, SPRITE_IDS, SPRITES } from '@/content/sprites';
-import { checkAnswer } from '@/engine/check';
+import { checkAnswer, splitStep } from '@/engine/check';
 import { GENERATORS } from '@/engine/generators';
 import { audioKeyFor } from '@/engine/speech';
 import type { Answer, Item, Task } from '@/engine/types';
@@ -31,6 +31,8 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'path', cells: s.cells };
     case 'pay':
       return { kind: 'pay', coins: Array.from({ length: s.price }, () => 1) };
+    case 'split':
+      return { kind: 'split', ways: Array.from({ length: s.need }, (_, i) => i + 1) };
   }
 };
 
@@ -326,6 +328,30 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
           ? bears.at(-1)
           : bears[1];
       expect(chosen).toBe(want);
+    });
+  });
+
+  it('number-split: reikia visų būdų; kartotinis ar netinkamas būdas neužskaitomas', () => {
+    each('number-split', (t) => {
+      if (t.solution.kind !== 'split') {
+        throw new Error();
+      }
+      const { total, need } = t.solution;
+      expect(need).toBe(Math.floor(total / 2));
+      const all = Array.from({ length: need }, (_, i) => i + 1);
+      expect(checkAnswer(t, { kind: 'split', ways: all }).correct).toBe(true);
+      // 3 + 4 ir 4 + 3 — tas pats: veidrodiniai irgi tinka
+      expect(checkAnswer(t, { kind: 'split', ways: all.map((a) => total - a) }).correct).toBe(true);
+      // trūksta vieno
+      expect(checkAnswer(t, { kind: 'split', ways: all.slice(1) }).correct).toBe(false);
+      // pasikartojantis (1 ir total − 1 — tas pats būdas) neužskaitomas
+      expect(checkAnswer(t, { kind: 'split', ways: [...all.slice(1), total - 2] }).correct).toBe(
+        false,
+      );
+      expect(splitStep(t, [1], total - 1)).toBe('repeat');
+      expect(splitStep(t, [1], 0)).toBe('invalid');
+      expect(splitStep(t, [1], total)).toBe('invalid');
+      expect(splitStep(t, [], 2)).toBe('new');
     });
   });
 

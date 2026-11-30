@@ -11,6 +11,7 @@ import { missingInSet } from './missing-in-set';
 import { numberNeighbors } from './neighbors';
 import { numberBonds } from './number-bonds';
 import { numberMaze } from './number-maze';
+import { numberSplit } from './number-split';
 import { ordinalPosition } from './ordinal-position';
 import { patterns } from './patterns';
 import { shop } from './real-life';
@@ -36,6 +37,7 @@ export const GENERATORS: Generator[] = [
   addition,
   subtraction,
   numberBonds,
+  numberSplit,
   wordProblems,
   tapResult,
   shop,
