@@ -52,6 +52,22 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
       const valid = keys.every((k) => k !== null) && new Set(keys).size === keys.length;
       return { correct: valid && keys.length === sol.need, partial: keys.length / sol.need };
     }
+    case 'pairs': {
+      if (answer.kind !== 'pairs' || task.interaction.kind !== 'pairs') {
+        return { correct: false };
+      }
+      const ia = task.interaction;
+      const used = answer.pairs.flat();
+      const ok =
+        new Set(used).size === used.length && answer.pairs.every(([a, b]) => pairStep(task, a, b));
+      return {
+        correct:
+          ok &&
+          answer.pairs.length === sol.pairs &&
+          used.every((id) => ia.cards.some((c) => c.id === id)),
+        partial: answer.pairs.length / sol.pairs,
+      };
+    }
     case 'pay':
       return {
         correct: answer.kind === 'pay' && answer.coins.reduce((a, b) => a + b, 0) === sol.price,
@@ -153,4 +169,15 @@ export function splitStep(task: Task, found: number[], a: number): 'new' | 'repe
     return 'invalid';
   }
   return found.some((f) => splitKey(sol.total, f) === key) ? 'repeat' : 'new';
+}
+
+/** „Rask poras“ žingsnis: ar dvi skirtingos kortelės kartu sudaro `target`. */
+export function pairStep(task: Task, a: string, b: string): boolean {
+  const ia = task.interaction;
+  if (ia.kind !== 'pairs' || a === b) {
+    return false;
+  }
+  const va = ia.cards.find((c) => c.id === a)?.value;
+  const vb = ia.cards.find((c) => c.id === b)?.value;
+  return va !== undefined && vb !== undefined && va + vb === ia.target;
 }

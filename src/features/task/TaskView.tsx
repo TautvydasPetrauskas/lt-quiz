@@ -11,6 +11,7 @@ import { GridPathTask } from './interactions/GridPathTask';
 import { MakeCountTask } from './interactions/MakeCountTask';
 import { MultiSelectTask } from './interactions/MultiSelectTask';
 import { OrderSlotsTask } from './interactions/OrderSlotsTask';
+import { PairsTask } from './interactions/PairsTask';
 import { PayTask } from './interactions/PayTask';
 import { SelectCountTask } from './interactions/SelectCountTask';
 import { SortToBinsTask } from './interactions/SortToBinsTask';
@@ -58,6 +59,8 @@ export function TaskView(props: TaskViewProps) {
           <PayTask {...props} ia={ia} />
         ) : ia.kind === 'split' ? (
           <SplitTask {...props} ia={ia} />
+        ) : ia.kind === 'pairs' ? (
+          <PairsTask {...props} ia={ia} />
         ) : v.kind !== 'scatter' ? (
           <Unsupported />
         ) : ia.kind === 'multiSelect' ? (

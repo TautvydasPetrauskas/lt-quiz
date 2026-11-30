@@ -123,7 +123,16 @@ export type Interaction =
    * „Rask visus būdus“: `total` kaladėlių; paspaudus — perdažoma kita spalva (`colors[1]`), ✓ — užrašomas būdas
    * (kiek kaladėlių antros spalvos). Reikia rasti `need` SKIRTINGŲ būdų (3 + 4 ir 4 + 3 — tas pats).
    */
-  | { kind: 'split'; total: number; need: number; colors: [ColorId, ColorId] };
+  | { kind: 'split'; total: number; need: number; colors: [ColorId, ColorId] }
+  /**
+   * „Rask poras“: kortelės (`cards` — vertė ir kaip rodoma: taškai dešimtuke ar skaičius). Paspaudi dvi —
+   * jei kartu `target`, pora dingsta. Kortelės be poros (L5) — klaidinančios, jų nereikia.
+   */
+  | {
+      kind: 'pairs';
+      target: number;
+      cards: { id: string; value: number; show: 'dots' | 'number' }[];
+    };
 
 export type Answer =
   | { kind: 'choice'; optionId: string }
@@ -138,7 +147,9 @@ export type Answer =
   /** parduotuvė: sumokėtos monetos (vertės centais) */
   | { kind: 'pay'; coins: number[] }
   /** rask visus būdus: kiekvieno rasto būdo antros spalvos kaladėlių skaičius */
-  | { kind: 'split'; ways: number[] };
+  | { kind: 'split'; ways: number[] }
+  /** rask poras: sujungtų kortelių id poros */
+  | { kind: 'pairs'; pairs: [string, string][] };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -155,7 +166,9 @@ export type Solution =
   /** priimamas bet koks monetų rinkinys, kurio suma = kaina */
   | { kind: 'pay'; price: number }
   /** `need` skirtingų skaidymų `total` = a + b (a, b ≥ 1; a + b ir b + a — tas pats) */
-  | { kind: 'split'; total: number; need: number };
+  | { kind: 'split'; total: number; need: number }
+  /** visos poros, kurių suma `target`; `pairs` — kiek jų turi būti (kortelės be poros lieka) */
+  | { kind: 'pairs'; target: number; pairs: number };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

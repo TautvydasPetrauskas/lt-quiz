@@ -9,7 +9,7 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 | Kas                        | Kur app'e                                                            | Pastaba                                                                         |
 | -------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 4 užduočių temos           | Žaisti → kortelės                                                    | 26 užduočių tipai, 13 įgūdžių, 5 lygiai                                         |
+| 4 užduočių temos           | Žaisti → kortelės                                                    | 27 užduočių tipai, 13 įgūdžių, 5 lygiai                                         |
 | **Naujos užduotys**        | Žaisti → **atskira kortelė kiekvienam** (Sujunk taškus, Labirintas…) | 9 naujų tipų; sesija tik iš to tipo (founderis 2026-11-29)                      |
 | 🎨 Piešti                  | Žaisti → oranžinė kortelė „Piešti“                                   | piešimo lenta + 15 spalvinimo paveikslėlių (◀ ▶, ↶, 💾, trintukas)              |
 | **Tėvų zona (nustatymai)** | pradžios ekrane, apačioje dešinėje: **🔒 Tėvams — laikyk 3 s**       | sesijos ilgis, balsas, garsai, lygiai, progreso išvalymas, „kaip veikia lygiai“ |
@@ -97,6 +97,7 @@ ar traukinukas aiškus, kai garvežys dešinėje.
 | 8   | Piešimas + matematika: ~~sujunk taškus 1→N~~ ✅, **spalvink pagal skaičių**                                          | toliau (po playtest'o)                    | 4 skyrius                          |
 | 8a  | ✅ **Iš gyvenimo: Parduotuvė** (Svarstyklės ir Padalink išimtos 2026-11-30)                                          | ✅ 2026-11-29                             | `09-uzduociu-planas.md` G1         |
 | 8a2 | **„Rask visus būdus“** (bokštelio skaidymas, sudėtis iki 10 manipuliuojant) — po konkurentų tyrimo                   | ⭐ dabar                                  | `12-konkurentai-synthesis-dino.md` |
+| 8a3 | **„Rask poras“** — dešimtukas (taškai → skaičiai), poros iki 5/7/10                                                  | ✅ 2026-11-30                             | `12-konkurentai-synthesis-dino.md` |
 | 8b  | **Sunkesnės + iš gyvenimo:** pradinis lygis, parduotuvė, svarstyklės, padalink, dienos tvarka, iki 20, skaičių tiesė | ⭐ toliau (founderis 2026-11-29: „VAROM“) | `09-uzduociu-planas.md`            |
 | 8c  | **Paveikslėliai** (72: P1 esami 16, P2 gyvenimo 32, P3 pasauliai 20)                                                 | laukia founderio (Codex)                  | `10-paveiksleliai.md`              |
 | 9   | **Raidės ir skaitymas** (nauja tema)                                                                                 | laukia atsakymų (3 skyrius)               | 3 skyrius                          |

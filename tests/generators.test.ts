@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DOT_PICTURES, minDotDistance } from '@/content/dots';
 import { COLORS, SHAPES, SPRITE_IDS, SPRITES } from '@/content/sprites';
-import { checkAnswer, splitStep } from '@/engine/check';
+import { checkAnswer, pairStep, splitStep } from '@/engine/check';
 import { GENERATORS } from '@/engine/generators';
 import { audioKeyFor } from '@/engine/speech';
 import type { Answer, Item, Task } from '@/engine/types';
@@ -33,6 +33,20 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'pay', coins: Array.from({ length: s.price }, () => 1) };
     case 'split':
       return { kind: 'split', ways: Array.from({ length: s.need }, (_, i) => i + 1) };
+    case 'pairs': {
+      // godžiai sujungiam papildomas poras
+      const cards = t.interaction.kind === 'pairs' ? [...t.interaction.cards] : [];
+      const pairs: [string, string][] = [];
+      while (pairs.length < s.pairs) {
+        const a = cards.shift()!;
+        const i = cards.findIndex((c) => c.value + a.value === s.target);
+        if (i >= 0) {
+          pairs.push([a.id, cards[i]!.id]);
+          cards.splice(i, 1);
+        }
+      }
+      return { kind: 'pairs', pairs };
+    }
   }
 };
 
@@ -328,6 +342,36 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
           ? bears.at(-1)
           : bears[1];
       expect(chosen).toBe(want);
+    });
+  });
+
+  it('number-pairs: visada galima sujungti visas poras; kortelės be poros niekam netinka', () => {
+    each('number-pairs', (t) => {
+      if (t.interaction.kind !== 'pairs' || t.solution.kind !== 'pairs') {
+        throw new Error();
+      }
+      const { target, pairs } = t.solution;
+      const cards = t.interaction.cards;
+      const fits = (c: (typeof cards)[number]) =>
+        cards.some((o) => o.id !== c.id && o.value + c.value === target);
+      const loners = cards.filter((c) => !fits(c));
+      expect(cards.length - loners.length).toBe(pairs * 2);
+      expect(loners.length).toBe(t.level === 5 ? 2 : 0);
+      // bet kuri teisinga pora nepakenkia: kiekvienai vertei partnerių tiek pat
+      for (const c of cards.filter(fits)) {
+        const same = cards.filter((o) => o.value === c.value).length;
+        const partners = cards.filter((o) => o.value === target - c.value).length;
+        expect(c.value * 2 === target ? same % 2 : same - partners).toBe(0);
+      }
+      if (t.level === 4) {
+        expect(new Set(cards.map((c) => c.show)).size).toBe(2);
+      }
+      // poros skirtingos, kai įmanoma (L3–5 iki 10 — visada)
+      if (t.level >= 3) {
+        const lows = cards.filter(fits).map((c) => Math.min(c.value, target - c.value));
+        expect(new Set(lows).size).toBe(pairs);
+      }
+      expect(pairStep(t, cards[0]!.id, cards[0]!.id)).toBe(false);
     });
   });
 

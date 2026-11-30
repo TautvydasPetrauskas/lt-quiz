@@ -268,3 +268,30 @@ test('rask visus būdus: kartotinis neužskaitomas; visi būdai → teisinga', a
   await ok.click();
   await expect(page.locator('[data-way="2"]')).toHaveCount(1);
 });
+
+test('rask poras: netinkama pora sudreba; visos poros → teisinga', async ({ page }) => {
+  const t = getGenerator('number-pairs').generate(1, 3);
+  if (t.interaction.kind !== 'pairs') {
+    throw new Error('netikėta užduotis');
+  }
+  const { cards, target } = t.interaction;
+  await ready(page, '/dev/task?embed=1&g=number-pairs&l=3&s=1');
+  const btn = (id: string) =>
+    page.locator('[data-testid="cards"] button').nth(cards.findIndex((c) => c.id === id));
+  // netinkama pora
+  const a = cards[0]!;
+  const bad = cards.find((c) => c.id !== a.id && c.value + a.value !== target)!;
+  await btn(a.id).click();
+  await btn(bad.id).click();
+  await expect(btn(a.id)).toHaveAttribute('data-option-state', 'idle');
+  // visos teisingos poros
+  const left = [...cards];
+  while (left.length > 0) {
+    const x = left.shift()!;
+    const i = left.findIndex((c) => c.value + x.value === target);
+    const y = left.splice(i, 1)[0]!;
+    await btn(x.id).click();
+    await btn(y.id).click();
+  }
+  await expect(page.locator('[data-option-state="correct"]')).toHaveCount(cards.length);
+});
