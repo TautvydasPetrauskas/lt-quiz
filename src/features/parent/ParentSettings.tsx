@@ -79,11 +79,15 @@ export function ParentSettings() {
             parašyta, kurio įgūdžio tai lygis.
           </li>
           <li>
-            <b>Aukštyn:</b> 2 teisingi iš eilės iš pirmo karto. Naujas įgūdis be klaidų (pirmos 6
-            užduotys) kyla iškart per 2 lygius.
+            <b>Lygis keičiasi tik sesijos pabaigoje</b> — visa sesija sprendžiama tame pačiame
+            lygyje.
           </li>
           <li>
-            <b>Žemyn:</b> 2 klaidos iš eilės — vienu lygiu. Vaikui nerodoma, kad „nukrito“.
+            <b>Aukštyn:</b> ≥ 75 % užduočių teisingai iš pirmo karto (pvz. 6 iš 8) — vienu lygiu,
+            vaikas pamato „⬆️ Kitas lygis!“.
+          </li>
+          <li>
+            <b>Žemyn:</b> ≤ 40 % (pvz. 3 iš 8) — vienu lygiu. Vaikui nerodoma, kad „nukrito“.
           </li>
           <li>Galite nustatyti lygį patys — žemiau, visiems iš karto arba kiekvienam atskirai.</li>
         </ul>

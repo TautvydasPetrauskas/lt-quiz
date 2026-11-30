@@ -42,6 +42,8 @@
   --color-muted-deep: #c9c0ad;
   --color-star: #ffc83d;
   --color-wrong-mark: #e5484d; /* atimties ✕ (perbrauktas objektas) */
+  --color-coin-copper: #d98a4e; /* 1, 2, 5 ct monetos */
+  --color-coin-gold: #f2c94c; /* 10, 20, 50 ct monetos */
 
   /* temų kortelės */
   --color-topic-numbers: #5cb8ff;

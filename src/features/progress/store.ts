@@ -11,6 +11,7 @@ import {
   recordSessionDone,
   resetProgress,
   saveProgress,
+  type SessionResult,
 } from '@/engine/progress';
 import type { Level } from '@/engine/types';
 import { audio } from '@/lib/audio';
@@ -69,13 +70,16 @@ export function useAppState(): State {
 export const getAppState = getSnapshot;
 
 export const actions = {
-  recordAttempt(skillId: string, firstTry: boolean, maxLevel?: Level, generatorId?: string) {
+  recordAttempt(skillId: string, firstTry: boolean, generatorId?: string) {
     ensureLoaded();
-    set({ progress: recordAttempt(state.progress, skillId, firstTry, maxLevel, generatorId) });
+    set({ progress: recordAttempt(state.progress, skillId, firstTry, generatorId) });
   },
-  recordSessionDone() {
+  /** Sesijos pabaiga: lygiai keičiami čia (ne per sesiją). Grąžina įgūdžius, kurių lygis pakilo. */
+  recordSessionDone(results: readonly SessionResult[]): string[] {
     ensureLoaded();
-    set({ progress: recordSessionDone(state.progress) });
+    const { progress, leveledUp } = recordSessionDone(state.progress, results);
+    set({ progress });
+    return leveledUp;
   },
   /** Tėvų zona: rankinis lygio keitimas. */
   setSkillLevel(skillId: string, level: Level) {

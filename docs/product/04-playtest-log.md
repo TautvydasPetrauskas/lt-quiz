@@ -47,3 +47,8 @@ Kiekvienas žaidimas — įrašas. Stebėti **ką daro**, ne ką sako. Nepadėti
   - P0 visi labirintai vienodi → ✅ ~470 skirtingų kelių, 🐜/🧺 bet kur kraštuose
   - P1 „Paspausk N“ = „Įdėk į namelį“ (dublikatas) → ✅ sujungta: L1–3 namelis, L4–5 „paspausk N“ tarp kitų
 - **Bendrai:** užduotys per lengvos 5-mečiui → planas `09-uzduociu-planas.md`
+- P1 parduotuvė L1: „1 ct ir viena moneta — neaišku“ → ✅ L1 2–5 ct, monetos 1 ir 2 ct
+- P0 lygis šoko per greitai (kortelėje per 4 užduotis iki L5) → ✅ lygis keičiasi tik sesijos pabaigoje (≥ 75 % → +1 „⬆️ Kitas lygis!“, ≤ 40 % → −1)
+- P1 parduotuvė vis dar per lengva („2 ct — paspaudi 2“) → ✅ kaina niekada ne viena moneta, L1 3–9 ct su 1, 2, 5 ct; L5 be 1 ct
+- P0 „Svarstyklės“ — „nesąmoningas, labai lengvas, viskas aišku po kelių kartų, niekas nesikeičia“ → ✅ išimta visai (2026-11-30)
+- P0 „Padalink po lygiai“ — „visos tokios pat, po 2 reikia įdėti, nesąmoninga“ → ✅ išimta visai (2026-11-30)

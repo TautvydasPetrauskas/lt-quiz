@@ -1,5 +1,10 @@
-import { initialSkillState, updateSkill, type SkillState } from './difficulty';
-import type { Level } from './types';
+import {
+  applyLevelChange,
+  initialSkillState,
+  sessionLevelChange,
+  type SkillState,
+  updateSkill,
+} from './difficulty';
 
 /**
  * Progresas v1 — tik įrenginyje (localStorage). Jokie duomenys neišeina iš įrenginio.
@@ -76,7 +81,6 @@ export function recordAttempt(
   p: ProgressV1,
   skillId: string,
   firstTry: boolean,
-  maxLevel?: Level,
   generatorId?: string,
 ): ProgressV1 {
   const prev = p.skills[skillId] ?? initialSkillState();
@@ -86,13 +90,39 @@ export function recordAttempt(
   return {
     ...p,
     ...(played ? { played } : {}),
-    skills: { ...p.skills, [skillId]: updateSkill(prev, firstTry, maxLevel) },
+    skills: { ...p.skills, [skillId]: updateSkill(prev, firstTry) },
     stars: p.stars + (firstTry ? 1 : 0),
   };
 }
 
-export function recordSessionDone(p: ProgressV1): ProgressV1 {
-  return { ...p, sessionsCompleted: p.sessionsCompleted + 1 };
+/** Vienos sesijos užduoties rezultatas (lygiui pabaigoje). */
+export type SessionResult = { skillId: string; firstTry: boolean };
+
+/**
+ * Sesijos pabaiga: kiekvienam sesijos įgūdžiui pritaikomas lygio pokytis (`sessionLevelChange`).
+ * Grąžina naują progresą ir įgūdžius, kurių lygis pakilo („Kitas lygis!“).
+ */
+export function recordSessionDone(
+  p: ProgressV1,
+  results: readonly SessionResult[] = [],
+): { progress: ProgressV1; leveledUp: string[] } {
+  const skills = { ...p.skills };
+  const leveledUp: string[] = [];
+  for (const skillId of new Set(results.map((r) => r.skillId))) {
+    const mine = results.filter((r) => r.skillId === skillId);
+    const change = sessionLevelChange(mine.length, mine.filter((r) => r.firstTry).length);
+    const prev = skills[skillId] ?? initialSkillState();
+    const next = applyLevelChange(prev, change);
+    if (next.level > prev.level) {
+      leveledUp.push(skillId);
+    }
+    skills[skillId] = next;
+  }
+
+  return {
+    progress: { ...p, skills, sessionsCompleted: p.sessionsCompleted + 1 },
+    leveledUp,
+  };
 }
 
 export function resetProgress(store: KeyValueStore): void {

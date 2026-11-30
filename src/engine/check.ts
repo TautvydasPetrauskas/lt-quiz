@@ -44,6 +44,10 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
     }
     case 'makeCount':
       return { correct: answer.kind === 'makeCount' && answer.count === sol.count };
+    case 'pay':
+      return {
+        correct: answer.kind === 'pay' && answer.coins.reduce((a, b) => a + b, 0) === sol.price,
+      };
     case 'path': {
       if (answer.kind !== 'path' || task.interaction.kind !== 'gridPath') {
         return { correct: false };

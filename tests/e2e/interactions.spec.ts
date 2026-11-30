@@ -225,3 +225,25 @@ test('labirintas: ne tas skaičius sudreba, keliu — iki pintinės; grįžti ga
   await expect(page.locator('[data-cell][data-option-state="correct"]')).toHaveCount(path.length);
   await expect(cell(path[0]!)).toBeDisabled();
 });
+
+test('parduotuvė: per daug → ✓ nepriima; grąžini monetą → priima', async ({ page }) => {
+  const t = getGenerator('shop').generate(1, 1);
+  if (t.interaction.kind !== 'pay') {
+    throw new Error('netikėta užduotis');
+  }
+  const price = t.interaction.price;
+  await ready(page, '/dev/task?embed=1&g=shop&l=1&s=1');
+  const coin = page.getByRole('button', { name: 'Moneta 1 ct' });
+  const done = page.getByTestId('select-done');
+  await expect(done).toBeDisabled();
+  // L1 kainos ≥ 2 — mokam vien 1 ct monetomis
+  for (let i = 0; i < price + 1; i++) {
+    await coin.click();
+  }
+  await done.click();
+  await expect(page.getByTestId('tray')).not.toHaveClass(/bg-correct/);
+  // grąžinam vieną monetą iš lėkštelės
+  await page.getByTestId('tray').getByRole('button').first().click();
+  await done.click();
+  await expect(page.getByTestId('tray')).toHaveClass(/bg-correct/);
+});

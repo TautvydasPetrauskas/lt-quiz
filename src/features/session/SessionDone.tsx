@@ -6,7 +6,16 @@ import { Confetti, Pop, StaggerIn } from '@/components/motion';
 import { Pressable } from '@/components/Pressable';
 
 /** Sesijos pabaiga: konfeti, „Valio!“, žvaigždutės po vieną, „Dar!“ ir 🏠. Niekas neblokuoja mygtukų. */
-export function SessionDone({ stars, onAgain }: { stars: number; onAgain: () => void }) {
+export function SessionDone({
+  stars,
+  levelUp = false,
+  onAgain,
+}: {
+  stars: number;
+  /** bent vieno įgūdžio lygis pakilo — „⬆️ Kitas lygis!“ (balsu ir ženklu) */
+  levelUp?: boolean;
+  onAgain: () => void;
+}) {
   const router = useRouter();
 
   return (
@@ -15,6 +24,16 @@ export function SessionDone({ stars, onAgain }: { stars: number; onAgain: () => 
       <Pop active>
         <p className="text-6xl font-black md:text-7xl">🎉 Valio! 🎉</p>
       </Pop>
+      {levelUp ? (
+        <Pop active>
+          <p
+            className="rounded-card border-chunky border-line bg-hint px-6 py-2 text-3xl font-black shadow-press-sm md:text-4xl"
+            data-testid="level-up"
+          >
+            ⬆️ Kitas lygis!
+          </p>
+        </Pop>
+      ) : null}
       <p
         className="flex max-w-xl flex-wrap justify-center gap-2 text-5xl"
         aria-label={`${stars} žvaigždutės`}

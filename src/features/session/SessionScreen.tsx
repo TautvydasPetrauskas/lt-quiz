@@ -34,7 +34,7 @@ export function SessionScreen({ topicId }: { topicId: string }) {
       />
 
       {state.phase === 'done' ? (
-        <SessionDone stars={state.stars} onAgain={restart} />
+        <SessionDone stars={state.stars} levelUp={state.levelUp} onAgain={restart} />
       ) : (
         <Appear key={state.task.id + state.index} className="flex flex-1 flex-col">
           <TaskView

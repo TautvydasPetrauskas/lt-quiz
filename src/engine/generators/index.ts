@@ -13,6 +13,7 @@ import { numberBonds } from './number-bonds';
 import { numberMaze } from './number-maze';
 import { ordinalPosition } from './ordinal-position';
 import { patterns } from './patterns';
+import { shop } from './real-life';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
 import { tapResult, wordProblems } from './word-problems';
@@ -37,6 +38,7 @@ export const GENERATORS: Generator[] = [
   numberBonds,
   wordProblems,
   tapResult,
+  shop,
   patterns,
   findShapes,
   sortByColor,

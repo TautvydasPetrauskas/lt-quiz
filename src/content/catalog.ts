@@ -80,6 +80,8 @@ export const SKILLS: Skill[] = [
   { id: 'logic', track: 'preschool', topicId: 'formos-desningumai', title: 'Logika', order: 4 },
   // „Kuris didžiausias?“ — dydžių palyginimas (vėliau: surikiuok, ilgesnis/trumpesnis)
   { id: 'sizes', track: 'preschool', topicId: 'formos-desningumai', title: 'Dydžiai', order: 5 },
+  // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
+  { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
 ];
 
 /**
@@ -88,6 +90,8 @@ export const SKILLS: Skill[] = [
  * Sesija = tik to tipo užduotys. Lygis skaičiuojamas pagal generatoriaus įgūdį. Ikona — `emoji:<simbolis>`.
  */
 export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
+  // iš gyvenimo (2026-11-29) — pirmos, kad founderis iškart matytų
+  ['parduotuve', 'shop', 'Parduotuvė', '🛒'],
   ['sujunk-taskus', 'connect-dots', 'Sujunk taškus', '✏️'],
   ['labirintas', 'number-maze', 'Skaičių labirintas', '🧭'],
   ['idek-tiek', 'make-count', 'Įdėk tiek, kiek reikia', '🏠'],

@@ -1,66 +1,72 @@
 import { describe, expect, it } from 'vitest';
 
 import { NEW_TOPICS, TOPICS } from '@/content/catalog';
-import { initialSkillState, type SkillState, updateSkill } from '@/engine/difficulty';
+import { initialSkillState, sessionLevelChange, updateSkill } from '@/engine/difficulty';
 import {
   emptyProgress,
   loadProgress,
   memoryStore,
   recordAttempt,
+  recordSessionDone,
   saveProgress,
 } from '@/engine/progress';
 import { nextTask } from '@/engine/session';
 import type { Task } from '@/engine/types';
 
-const answer = (s: SkillState, results: boolean[]) =>
-  results.reduce((acc, ok) => updateSkill(acc, ok), s);
-
-describe('adaptyvus lygis', () => {
-  it('greitas startas: naujas įgūdis be klaidų — po 2 teisingų +2 lygiai', () => {
-    const s = answer(initialSkillState(1), [true, true]);
-    expect(s.level).toBe(3);
-    expect(answer(s, [true, true]).level).toBe(5);
-  });
-  it('greitas startas baigiasi po pirmos klaidos — toliau +1', () => {
-    const s = answer(initialSkillState(1), [false, true, true]);
-    expect(s.level).toBe(2);
-  });
-  it('greitas startas baigiasi po 6 bandymų — toliau +1', () => {
-    // jau 6 bandymai (net ir be klaidų) — greitas startas nebegalioja, kyla +1
-    const veteran: SkillState = {
-      ...initialSkillState(2),
-      totalAttempts: 6,
-      totalCorrectFirstTry: 6,
-    };
-    expect(answer(veteran, [true, true]).level).toBe(3);
-  });
-  it('2 teisingi iš eilės → aukštyn; vienas — ne', () => {
-    const veteran: SkillState = {
-      ...initialSkillState(2),
-      totalAttempts: 10,
-      totalCorrectFirstTry: 7,
-    };
-    expect(answer(veteran, [true]).level).toBe(2);
-    expect(answer(veteran, [true, true]).level).toBe(3);
-    expect(answer(veteran, [true, false, true]).level).toBe(2);
-  });
-  it('greitas startas neperšoka max lygio', () => {
-    expect(answer(initialSkillState(4), [true, true]).level).toBe(5);
-    expect(answer(initialSkillState(1), [true, true]).level).toBeLessThanOrEqual(5);
-  });
-  it('2 klaidos iš eilės → žemyn, bet ne žemiau 1', () => {
-    let s = initialSkillState(2);
-    s = updateSkill(updateSkill(s, false), false);
-    expect(s.level).toBe(1);
-    s = updateSkill(updateSkill(s, false), false);
-    expect(s.level).toBe(1);
-  });
-  it('neviršija max lygio', () => {
-    let s = initialSkillState(5);
-    for (let i = 0; i < 10; i++) {
+describe('adaptyvus lygis — keičiasi tik sesijos pabaigoje (founderis 2026-11-29)', () => {
+  it('per sesiją lygis nekinta, kad ir kiek teisingų iš eilės', () => {
+    let s = initialSkillState(1);
+    for (let i = 0; i < 20; i++) {
       s = updateSkill(s, true);
     }
-    expect(s.level).toBe(5);
+    expect(s.level).toBe(1);
+    expect(s.totalCorrectFirstTry).toBe(20);
+  });
+  it('8 užduotys: ≥ 6 iš pirmo karto → +1, 4–5 → lieka, ≤ 3 → −1', () => {
+    expect(sessionLevelChange(8, 8)).toBe(1);
+    expect(sessionLevelChange(8, 6)).toBe(1);
+    expect(sessionLevelChange(8, 5)).toBe(0);
+    expect(sessionLevelChange(8, 4)).toBe(0);
+    expect(sessionLevelChange(8, 3)).toBe(-1);
+    expect(sessionLevelChange(8, 0)).toBe(-1);
+  });
+  it('mažai užduočių: 1 — nekeičia; 2 — abi gerai +1, abi blogai −1', () => {
+    expect(sessionLevelChange(1, 1)).toBe(0);
+    expect(sessionLevelChange(1, 0)).toBe(0);
+    expect(sessionLevelChange(2, 2)).toBe(1);
+    expect(sessionLevelChange(2, 1)).toBe(0);
+    expect(sessionLevelChange(2, 0)).toBe(-1);
+  });
+  it('sesijos pabaiga: kyla daugiausia vienu lygiu, ne virš 5 ir ne žemiau 1', () => {
+    const results = (skillId: string, oks: boolean[]) =>
+      oks.map((firstTry) => ({ skillId, firstTry }));
+    let p = emptyProgress();
+    const all = results(
+      'money',
+      Array.from({ length: 8 }, () => true),
+    );
+    let r = recordSessionDone(p, all);
+    expect(r.progress.skills.money?.level).toBe(2);
+    expect(r.leveledUp).toEqual(['money']);
+    p = { ...r.progress, skills: { money: { ...initialSkillState(5) } } };
+    r = recordSessionDone(p, all);
+    expect(r.progress.skills.money?.level).toBe(5);
+    expect(r.leveledUp).toEqual([]);
+    r = recordSessionDone(emptyProgress(), results('money', [false, false, false, true]));
+    expect(r.progress.skills.money?.level).toBe(1);
+  });
+  it('mišri sesija: kiekvienas įgūdis vertinamas atskirai', () => {
+    const r = recordSessionDone(emptyProgress(), [
+      { skillId: 'counting', firstTry: true },
+      { skillId: 'counting', firstTry: true },
+      { skillId: 'shapes', firstTry: false },
+      { skillId: 'shapes', firstTry: false },
+      { skillId: 'logic', firstTry: true },
+    ]);
+    expect(r.progress.skills.counting?.level).toBe(2);
+    expect(r.progress.skills.shapes?.level).toBe(1);
+    expect(r.progress.skills.logic?.level).toBe(1);
+    expect(r.leveledUp).toEqual(['counting']);
   });
 });
 

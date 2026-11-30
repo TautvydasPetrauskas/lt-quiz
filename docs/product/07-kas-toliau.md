@@ -9,7 +9,7 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 | Kas                        | Kur app'e                                                            | Pastaba                                                                         |
 | -------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 4 užduočių temos           | Žaisti → kortelės                                                    | 24 užduočių tipai, 13 įgūdžių, 5 lygiai                                         |
+| 4 užduočių temos           | Žaisti → kortelės                                                    | 25 užduočių tipai, 13 įgūdžių, 5 lygiai                                         |
 | **Naujos užduotys**        | Žaisti → **atskira kortelė kiekvienam** (Sujunk taškus, Labirintas…) | 9 naujų tipų; sesija tik iš to tipo (founderis 2026-11-29)                      |
 | 🎨 Piešti                  | Žaisti → oranžinė kortelė „Piešti“                                   | piešimo lenta + 15 spalvinimo paveikslėlių (◀ ▶, ↶, 💾, trintukas)              |
 | **Tėvų zona (nustatymai)** | pradžios ekrane, apačioje dešinėje: **🔒 Tėvams — laikyk 3 s**       | sesijos ilgis, balsas, garsai, lygiai, progreso išvalymas, „kaip veikia lygiai“ |
@@ -20,7 +20,7 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 - Lygis (1–5) yra **kiekvienam įgūdžiui atskiras** (11 įgūdžių: skaičiavimas, figūros, sudėtis…).
 - Sesija maišo kelis įgūdžius, todėl **žvaigždutės viršuje keičiasi tarp užduočių** — tai ne klaida, o kito
   įgūdžio lygis. Dabar šalia žvaigždučių mažai parašyta, kurio įgūdžio tai lygis.
-- Aukštyn: 2 teisingi iš eilės iš pirmo karto (naujas įgūdis be klaidų — iškart per 2 lygius). Žemyn: 2 klaidos iš eilės.
+- **Lygis keičiasi tik sesijos pabaigoje** (founderis 2026-11-29): ≥ 75 % iš pirmo karto (6 iš 8) → +1 ir „⬆️ Kitas lygis!“; ≤ 40 % → −1 tyliai. Per sesiją lygis nekinta.
 - Tėvų zonoje matosi kiekvieno įgūdžio lygis (★), kokios užduotys jam priklauso, ir galima nustatyti ranka.
 
 Jei ir taip neaišku / nepatinka — variantai sprendimui: (a) rodyti vieną „temos lygį“ (vidurkis), (b) žvaigždučių
@@ -95,6 +95,8 @@ ar traukinukas aiškus, kai garvežys dešinėje.
 | 7b  | Sujunk taškus, surikiuok pagal dydį (□□□), įdėk tiek kiek ant stogo                                                  | ✅ 2026-11-29                             | žemiau „Nauji tipai“               |
 | 7c  | Skaičių labirintas ✅ · toliau: spalvink pagal skaičių, `subitize` (laukia atsakymo)                                 | dalinai                                   | `05-task-expansion.md` B           |
 | 8   | Piešimas + matematika: ~~sujunk taškus 1→N~~ ✅, **spalvink pagal skaičių**                                          | toliau (po playtest'o)                    | 4 skyrius                          |
+| 8a  | ✅ **Iš gyvenimo: Parduotuvė** (Svarstyklės ir Padalink išimtos 2026-11-30)                                          | ✅ 2026-11-29                             | `09-uzduociu-planas.md` G1         |
+| 8a2 | **„Rask visus būdus“** (bokštelio skaidymas, sudėtis iki 10 manipuliuojant) — po konkurentų tyrimo                   | ⭐ dabar                                  | `12-konkurentai-synthesis-dino.md` |
 | 8b  | **Sunkesnės + iš gyvenimo:** pradinis lygis, parduotuvė, svarstyklės, padalink, dienos tvarka, iki 20, skaičių tiesė | ⭐ toliau (founderis 2026-11-29: „VAROM“) | `09-uzduociu-planas.md`            |
 | 8c  | **Paveikslėliai** (72: P1 esami 16, P2 gyvenimo 32, P3 pasauliai 20)                                                 | laukia founderio (Codex)                  | `10-paveiksleliai.md`              |
 | 9   | **Raidės ir skaitymas** (nauja tema)                                                                                 | laukia atsakymų (3 skyrius)               | 3 skyrius                          |

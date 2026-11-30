@@ -31,6 +31,11 @@ const PLACEHOLDER: Record<SpriteId, string> = {
   bed: '🛏️',
   chair: '🪑',
   bowl: '🥣',
+  lollipop: '🍭',
+  cupcake: '🧁',
+  cookie: '🍪',
+  candy: '🍬',
+  croissant: '🥐',
 };
 
 /** Kurių failų nėra — kad 404 nekartotume kiekvienam objektui (20 obuolių = 1 užklausa). */

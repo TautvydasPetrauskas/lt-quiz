@@ -113,7 +113,12 @@ export type Interaction =
       start: number;
       goal: number;
       target: number;
-    };
+    }
+  /**
+   * Parduotuvė: `item` kainuoja `price` centų. Vaikas spaudžia monetas (`coins` — kokios yra piniginėje,
+   * neribotai), jos krenta į lėkštelę; paspaudus monetą lėkštelėje — grįžta. ✓ — moka.
+   */
+  | { kind: 'pay'; item: Item; price: number; coins: number[] };
 
 export type Answer =
   | { kind: 'choice'; optionId: string }
@@ -124,7 +129,9 @@ export type Answer =
   | { kind: 'order'; ids: string[] }
   | { kind: 'makeCount'; count: number }
   /** labirintas: paspaustų langelių indeksai nuo starto (be starto ir tikslo) */
-  | { kind: 'path'; cells: number[] };
+  | { kind: 'path'; cells: number[] }
+  /** parduotuvė: sumokėtos monetos (vertės centais) */
+  | { kind: 'pay'; coins: number[] };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -137,7 +144,9 @@ export type Solution =
   | { kind: 'order'; ids: string[] }
   | { kind: 'makeCount'; count: number }
   /** vienas teisingas kelias (pagalbai); priimamas bet kuris taisyklingas kelias */
-  | { kind: 'path'; cells: number[] };
+  | { kind: 'path'; cells: number[] }
+  /** priimamas bet koks monetų rinkinys, kurio suma = kaina */
+  | { kind: 'pay'; price: number };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

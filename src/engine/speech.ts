@@ -31,6 +31,9 @@ export const TRY_AGAIN = [
   'Beveik! Pažiūrėk dar kartą.',
   'Hmm, ne visai. Bandyk dar.',
 ] as const;
+/** Sesijos pabaigoje, kai bent vieno įgūdžio lygis pakilo. */
+export const LEVEL_UP = 'Kitas lygis!';
+
 export const SESSION_DONE = [
   'Valio! Visos užduotėlės įveiktos!',
   'Viskas padaryta! Puikus darbas!',
@@ -40,6 +43,7 @@ export const UI_PHRASES = [
   ...PRAISE,
   ...TRY_AGAIN,
   ...SESSION_DONE,
+  LEVEL_UP,
   'Pasirink, ką nori spręsti.',
   'Paspausk, kad išgirstum dar kartą.',
   'Laikas pailsėti. Iki kito karto!',

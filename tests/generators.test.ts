@@ -29,6 +29,8 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'makeCount', count: s.count };
     case 'path':
       return { kind: 'path', cells: s.cells };
+    case 'pay':
+      return { kind: 'pay', coins: Array.from({ length: s.price }, () => 1) };
   }
 };
 
@@ -324,6 +326,22 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
           ? bears.at(-1)
           : bears[1];
       expect(chosen).toBe(want);
+    });
+  });
+
+  it('shop: kaina nesutampa su viena moneta ir ją galima sumokėti esamomis monetomis', () => {
+    each('shop', (t) => {
+      if (t.interaction.kind !== 'pay') {
+        throw new Error();
+      }
+      const { price, coins } = t.interaction;
+      expect(coins).not.toContain(price);
+      // dinaminis patikrinimas: ar suma sudedama
+      const can = [true, ...Array.from({ length: price }, () => false)];
+      for (let s = 1; s <= price; s++) {
+        can[s] = coins.some((c) => c <= s && can[s - c]);
+      }
+      expect(can[price]).toBe(true);
     });
   });
 

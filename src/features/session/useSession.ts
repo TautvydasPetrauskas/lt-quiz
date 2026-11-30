@@ -6,7 +6,7 @@ import { getTopic, topicSpeech } from '@/content/catalog';
 import { checkAnswer } from '@/engine/check';
 import { randomSeed } from '@/engine/rng';
 import { nextTask, type SessionPlan } from '@/engine/session';
-import { PRAISE, SESSION_DONE, speak, TRY_AGAIN } from '@/engine/speech';
+import { LEVEL_UP, PRAISE, SESSION_DONE, speak, TRY_AGAIN } from '@/engine/speech';
 import type { Answer, Task } from '@/engine/types';
 import { actions, getAppState } from '@/features/progress/store';
 import { audio } from '@/lib/audio';
@@ -45,6 +45,10 @@ export type SessionState = {
   misses: number;
   /** žvaigždutės šioje sesijoje (teisingai iš pirmo karto) */
   stars: number;
+  /** kiekvienos išspręstos užduoties įgūdis ir ar iš pirmo karto — lygiams sesijos pabaigoje */
+  results: { skillId: string; firstTry: boolean }[];
+  /** pabaigoje: ar bent vieno įgūdžio lygis pakilo („Kitas lygis!“) */
+  levelUp: boolean;
   /** keičiasi kiekvieną kartą, kai vaikas suklysta — renderiai „sudreba“ */
   wrongTick: number;
 };
@@ -74,6 +78,8 @@ function newSession(topicId: string): SessionState {
     mistakes: 0,
     misses: 0,
     stars: 0,
+    results: [],
+    levelUp: false,
     wrongTick: 0,
   };
 }
@@ -122,10 +128,10 @@ export function useSession(topicId: string) {
     }
     const index = cur.index + 1;
     if (index >= cur.plan.length) {
-      actions.recordSessionDone();
+      const levelUp = actions.recordSessionDone(cur.results).length > 0;
       audio.sfx('fanfare');
-      void audio.say(say(SESSION_DONE));
-      commit({ ...cur, phase: 'done' });
+      void audio.sayAll([say(SESSION_DONE), levelUp ? speak(LEVEL_UP) : undefined]);
+      commit({ ...cur, phase: 'done', levelUp });
 
       return;
     }
@@ -169,11 +175,12 @@ export function useSession(topicId: string) {
         return false;
       }
       const firstTry = cur.mistakes === 0;
-      actions.recordAttempt(cur.task.skillId, firstTry, undefined, cur.task.generatorId);
+      actions.recordAttempt(cur.task.skillId, firstTry, cur.task.generatorId);
       const next: SessionState = {
         ...cur,
         phase: 'correct',
         stars: cur.stars + (firstTry ? 1 : 0),
+        results: [...cur.results, { skillId: cur.task.skillId, firstTry }],
       };
       commit(next);
       audio.sfx('correct');
