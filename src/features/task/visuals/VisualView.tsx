@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { Coin } from '@/components/Coin';
 import { ItemView } from '@/components/ItemView';
 import type { Task } from '@/engine/types';
 
@@ -35,6 +36,8 @@ export function VisualView({
           count={v.count}
           layout={v.layout}
           layoutKey={task.id}
+          // laikrodis — vienas, didelis (skaičiai ant jo turi būti įskaitomi)
+          size={v.item.kind === 'clock' ? 'size-44 md:size-64 short:size-40' : undefined}
           // skaičiukai (1, 2, 3…) — tik skaičiavimui; šešėlis / „Rask tokį patį“ — vienas paveikslėlis, ne kiekis
           // (founderis 2026-11-29: „kam tas skaičiukas?“)
           countUp={celebrate && task.skillId === 'counting'}
@@ -56,6 +59,18 @@ export function VisualView({
         />
       );
     }
+    case 'coins':
+      // piniginė: monetos ant odinės „piniginės“ — vaikas suskaičiuoja pats
+      return (
+        <div
+          className="flex max-w-md flex-wrap items-center justify-center gap-2 rounded-card border-chunky border-line bg-coin-copper/30 p-3 md:max-w-xl md:gap-3 md:p-5"
+          data-testid="wallet"
+        >
+          {v.coins.map((c, i) => (
+            <Coin key={i} value={c} className="size-14 md:size-20 short:size-12" />
+          ))}
+        </div>
+      );
     case 'compare':
     case 'none':
       return null;

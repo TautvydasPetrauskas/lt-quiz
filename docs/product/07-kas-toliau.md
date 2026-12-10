@@ -1,6 +1,6 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-11-29. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-10. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ---
@@ -9,7 +9,7 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 | Kas                        | Kur app'e                                                            | Pastaba                                                                         |
 | -------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 4 užduočių temos           | Žaisti → kortelės                                                    | 27 užduočių tipai, 13 įgūdžių, 5 lygiai                                         |
+| 4 užduočių temos           | Žaisti → kortelės                                                    | 30 užduočių tipų, 14 įgūdžių, 5 lygiai                                          |
 | **Naujos užduotys**        | Žaisti → **atskira kortelė kiekvienam** (Sujunk taškus, Labirintas…) | 9 naujų tipų; sesija tik iš to tipo (founderis 2026-11-29)                      |
 | 🎨 Piešti                  | Žaisti → oranžinė kortelė „Piešti“                                   | piešimo lenta + 15 spalvinimo paveikslėlių (◀ ▶, ↶, 💾, trintukas)              |
 | **Tėvų zona (nustatymai)** | pradžios ekrane, apačioje dešinėje: **🔒 Tėvams — laikyk 3 s**       | sesijos ilgis, balsas, garsai, lygiai, progreso išvalymas, „kaip veikia lygiai“ |
@@ -82,28 +82,33 @@ ar traukinukas aiškus, kai garvežys dešinėje.
 
 ## 2. Eiga — ką darom toliau (eilės tvarka)
 
-| #   | Darbas                                                                                                               | Būsena                                    | Detalės                            |
-| --- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------- |
-| 1   | Lygių kilimas greitesnis + „visiems įgūdžiams“                                                                       | ✅                                        | `05-task-expansion.md` A           |
-| 2   | Esamų užduočių įvairinimas (7 generatoriai)                                                                          | ✅                                        | `05-task-expansion.md` C           |
-| 3   | Nauji tipai be naujo UI: kuris skaičius didesnis, mini sudoku, rask tokį patį, kuris kitoks                          | ✅                                        | `05-task-expansion.md` D3          |
-| 4   | Piešimas: lenta + spalvinimo knygelė (51 pav.)                                                                       | ✅                                        | šis failas, 4 skyrius              |
-| 4b  | **Mobile sustiprinti + Playwright testai**                                                                           | ✅ `pnpm test:e2e`                        | `testing.md`                       |
-| 5   | **Frazių patvirtinimas** (garsai — tik kai produktas galutinis, founderis 2026-11-29)                                | ⏳ laukia founderio                       | `06-phrases.md`                    |
-| 6   | Playtest su dukra (ypač: piešimas, „kuris kitoks“, mini sudoku)                                                      | ⏳                                        | `/playtest` → `04-playtest-log.md` |
-| 7   | Nauji tipai su nauju UI: paspausk N obuolių, kelintas eilėje, kuris didžiausias, šešėliai                            | ✅ 2026-11-29                             | žemiau „Nauji tipai“               |
-| 7b  | Sujunk taškus, surikiuok pagal dydį (□□□), įdėk tiek kiek ant stogo                                                  | ✅ 2026-11-29                             | žemiau „Nauji tipai“               |
-| 7c  | Skaičių labirintas ✅ · toliau: spalvink pagal skaičių, `subitize` (laukia atsakymo)                                 | dalinai                                   | `05-task-expansion.md` B           |
-| 8   | Piešimas + matematika: ~~sujunk taškus 1→N~~ ✅, **spalvink pagal skaičių**                                          | toliau (po playtest'o)                    | 4 skyrius                          |
-| 8a  | ✅ **Iš gyvenimo: Parduotuvė** (Svarstyklės ir Padalink išimtos 2026-11-30)                                          | ✅ 2026-11-29                             | `09-uzduociu-planas.md` G1         |
-| 8a2 | **„Rask visus būdus“** (bokštelio skaidymas, sudėtis iki 10 manipuliuojant) — po konkurentų tyrimo                   | ⭐ dabar                                  | `12-konkurentai-synthesis-dino.md` |
-| 8a3 | **„Rask poras“** — dešimtukas (taškai → skaičiai), poros iki 5/7/10                                                  | ✅ 2026-11-30                             | `12-konkurentai-synthesis-dino.md` |
-| 8b  | **Sunkesnės + iš gyvenimo:** pradinis lygis, parduotuvė, svarstyklės, padalink, dienos tvarka, iki 20, skaičių tiesė | ⭐ toliau (founderis 2026-11-29: „VAROM“) | `09-uzduociu-planas.md`            |
-| 8c  | **Paveikslėliai** (72: P1 esami 16, P2 gyvenimo 32, P3 pasauliai 20)                                                 | laukia founderio (Codex)                  | `10-paveiksleliai.md`              |
-| 9   | **Raidės ir skaitymas** (nauja tema)                                                                                 | laukia atsakymų (3 skyrius)               | 3 skyrius                          |
-| 9b  | **Ką dar išmokti:** kūno dalys, jausmai, erdvė, priešingybės, metų laikai, atminties kortelės…                       | idėjos, laukia founderio                  | `08-ka-ismokti.md`                 |
-| 10  | Pasauliai (🐱 Gyvūnai / 🦕 Dinozaurai) — vaikas renkasi objektus                                                     | po raidžių                                | `05-task-expansion.md` E           |
-| 11  | v1.1: privatus URL, PWA (ikona iPad ekrane)                                                                          | po v1 signalo                             | `02-roadmap.md`                    |
+| #    | Darbas                                                                                                               | Būsena                                    | Detalės                            |
+| ---- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------- |
+| 1    | Lygių kilimas greitesnis + „visiems įgūdžiams“                                                                       | ✅                                        | `05-task-expansion.md` A           |
+| 2    | Esamų užduočių įvairinimas (7 generatoriai)                                                                          | ✅                                        | `05-task-expansion.md` C           |
+| 3    | Nauji tipai be naujo UI: kuris skaičius didesnis, mini sudoku, rask tokį patį, kuris kitoks                          | ✅                                        | `05-task-expansion.md` D3          |
+| 4    | Piešimas: lenta + spalvinimo knygelė (51 pav.)                                                                       | ✅                                        | šis failas, 4 skyrius              |
+| 4b   | **Mobile sustiprinti + Playwright testai**                                                                           | ✅ `pnpm test:e2e`                        | `testing.md`                       |
+| 5    | **Frazių patvirtinimas** (garsai — tik kai produktas galutinis, founderis 2026-11-29)                                | ⏳ laukia founderio                       | `06-phrases.md`                    |
+| 6    | Playtest su dukra (ypač: piešimas, „kuris kitoks“, mini sudoku)                                                      | ⏳                                        | `/playtest` → `04-playtest-log.md` |
+| 7    | Nauji tipai su nauju UI: paspausk N obuolių, kelintas eilėje, kuris didžiausias, šešėliai                            | ✅ 2026-11-29                             | žemiau „Nauji tipai“               |
+| 7b   | Sujunk taškus, surikiuok pagal dydį (□□□), įdėk tiek kiek ant stogo                                                  | ✅ 2026-11-29                             | žemiau „Nauji tipai“               |
+| 7c   | Skaičių labirintas ✅ · toliau: spalvink pagal skaičių, `subitize` (laukia atsakymo)                                 | dalinai                                   | `05-task-expansion.md` B           |
+| 8    | Piešimas + matematika: ~~sujunk taškus 1→N~~ ✅, **spalvink pagal skaičių**                                          | toliau (po playtest'o)                    | 4 skyrius                          |
+| 8a   | ✅ **Iš gyvenimo: Parduotuvė** (Svarstyklės ir Padalink išimtos 2026-11-30)                                          | ✅ 2026-11-29                             | `09-uzduociu-planas.md` G1         |
+| 8a2  | ~~„Rask visus būdus“~~ — ❌ išimta 2026-11-30 (founderis: „nesąmonė“)                                                | ❌                                        | `04-playtest-log.md`               |
+| 8a3  | **„Rask poras“** — dešimtukas (taškai → skaičiai), poros iki 5/7/10                                                  | ✅ 2026-11-30                             | `12-konkurentai-synthesis-dino.md` |
+| 8a4  | **🔁 Kartojimas** — atskira kortelė: tik jau žaisti tipai, pirmiausia seniai žaisti ir su klaidomis                  | ✅ 2026-11-30                             | `12-konkurentai-synthesis-dino.md` |
+| 8a5  | **🐸 Varlytė ant skaičių tiesės** (M4) — šuoliukai pirmyn/atgal, L5 iki 20                                           | ✅ 2026-12-08                             | `09-uzduociu-planas.md` M4         |
+| 8a6  | **🕒 Laikrodis** (G5) ir **👛 Ką nupirksi?** (G2) — atskiros kortelės                                                | ✅ 2026-12-08                             | `09-uzduociu-planas.md` G2, G5     |
+| 8a6b | **🐣 Kas po ko?** (G6 Dienos tvarka) — diena, viščiukas, žmogus, metų laikai, augalas, lietus, obuolys, duona        | ✅ 2026-12-10 · patikrinti playtest'e     | `09-uzduociu-planas.md` G6         |
+| 8a7  | **Paveikslėlių sąrašas** — ką generuoti pirmiausia, kad viskas būtų gražu                                            | ⏳ laukia founderio (Codex)               | `10-paveiksleliai.md`              |
+| 8b   | **Sunkesnės + iš gyvenimo:** pradinis lygis, parduotuvė, svarstyklės, padalink, dienos tvarka, iki 20, skaičių tiesė | ⭐ toliau (founderis 2026-11-29: „VAROM“) | `09-uzduociu-planas.md`            |
+| 8c   | **Paveikslėliai** (72: P1 esami 16, P2 gyvenimo 32, P3 pasauliai 20)                                                 | laukia founderio (Codex)                  | `10-paveiksleliai.md`              |
+| 9    | **Raidės ir skaitymas** (nauja tema)                                                                                 | laukia atsakymų (3 skyrius)               | 3 skyrius                          |
+| 9b   | **Ką dar išmokti:** kūno dalys, jausmai, erdvė, priešingybės, metų laikai, atminties kortelės…                       | idėjos, laukia founderio                  | `08-ka-ismokti.md`                 |
+| 10   | Pasauliai (🐱 Gyvūnai / 🦕 Dinozaurai) — vaikas renkasi objektus                                                     | po raidžių                                | `05-task-expansion.md` E           |
+| 11   | v1.1: privatus URL, PWA (ikona iPad ekrane)                                                                          | po v1 signalo                             | `02-roadmap.md`                    |
 
 **Principas:** po kiekvieno didesnio žingsnio — playtest. Ko vaikas nežaidžia, to neplečiam.
 

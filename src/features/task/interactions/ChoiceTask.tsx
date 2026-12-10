@@ -102,7 +102,11 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
             itemClassName={
               o.item.kind === 'sprite' && o.item.scale !== undefined
                 ? 'size-20 md:size-28 short:size-14'
-                : undefined
+                : o.item.kind === 'sprite' && o.item.price !== undefined
+                  ? 'size-14 md:size-20 short:size-9'
+                  : o.item.kind === 'clock'
+                    ? 'size-24 md:size-40 short:size-24'
+                    : undefined
             }
           />
         ))}

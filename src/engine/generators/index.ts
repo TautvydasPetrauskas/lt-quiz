@@ -1,5 +1,6 @@
 import type { Generator } from '../types';
 import { addition, subtraction } from './arithmetic';
+import { clockGen } from './clock';
 import { compareGroups } from './compare-groups';
 import { compareNumbers } from './compare-numbers';
 import { connectDots } from './connect-dots';
@@ -10,12 +11,13 @@ import { makeCount } from './make-count';
 import { missingInSet } from './missing-in-set';
 import { numberNeighbors } from './neighbors';
 import { numberBonds } from './number-bonds';
+import { numberLineHop } from './number-line-hop';
 import { numberMaze } from './number-maze';
 import { numberPairs } from './number-pairs';
-import { numberSplit } from './number-split';
 import { ordinalPosition } from './ordinal-position';
 import { patterns } from './patterns';
-import { shop } from './real-life';
+import { shop, shopAfford } from './real-life';
+import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
 import { tapResult, wordProblems } from './word-problems';
@@ -34,15 +36,18 @@ export const GENERATORS: Generator[] = [
   numberNeighbors,
   missingInSet,
   ordinalPosition,
+  numberLineHop,
+  clockGen,
   connectDots,
   addition,
   subtraction,
   numberBonds,
-  numberSplit,
   numberPairs,
   wordProblems,
   tapResult,
   shop,
+  shopAfford,
+  sequenceOrder,
   patterns,
   findShapes,
   sortByColor,

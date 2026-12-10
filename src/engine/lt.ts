@@ -233,15 +233,26 @@ const ORDINALS = [
   'aštunt',
   'devint',
   'dešimt',
+  'vienuolikt',
+  'dvylikt',
 ];
 
 export function ordinal(n: number, gender: 'm' | 'f' = 'm'): string {
   const stem = ORDINALS[n - 1];
   if (!stem) {
-    throw new Error(`ordinal: nepalaikoma ${n} (tik 1–10)`);
+    throw new Error(`ordinal: nepalaikoma ${n} (tik 1–12)`);
   }
 
   return stem + (gender === 'f' ? 'a' : 'as');
+}
+
+/**
+ * Valandos (mot. g. kelintinis): „trečia valanda“ (vard.), „rodo trečią valandą“ (gal.),
+ * „pusė ketvirtos“ (kilm.). 1–12.
+ */
+export function hourWord(n: number, c: 'nom' | 'acc' | 'gen'): string {
+  const nom = ordinal(n, 'f');
+  return c === 'nom' ? nom : nom.slice(0, -1) + (c === 'acc' ? 'ą' : 'os');
 }
 
 /** Kelintinis vietininku, vyr. g.: 1 → „pirmame“, 3 → „trečiame“ (… vagonėlyje). */

@@ -28,9 +28,13 @@ export type Item =
       mirrored?: boolean;
       scale?: number;
       silhouette?: boolean;
+      /** kainos etiketė centais („Ką nupirksi?“) */
+      price?: number;
     }
   | { kind: 'shape'; shape: ShapeId; color: ColorId }
-  | { kind: 'number'; value: number };
+  | { kind: 'number'; value: number }
+  /** Rodyklinis laikrodis (SVG): `hour` 1–12, `minute` 0–55 (kas 5). */
+  | { kind: 'clock'; hour: number; minute: number };
 
 export type Visual =
   /** N vienodų objektų grupė (skaičiavimas). layout padeda UI: eilė / „kauliukas“ / išbarstyta. */
@@ -60,6 +64,8 @@ export type Visual =
   | { kind: 'numberLine'; from: number; to: number; hiddenValue: number }
   /** Išmėtyti įvairūs objektai (rasti / rūšiuoti). */
   | { kind: 'scatter'; items: { id: string; item: Item }[] }
+  /** Piniginė: monetos (centais) — vaikas suskaičiuoja, kiek turi. */
+  | { kind: 'coins'; coins: number[] }
   /** Tik užduoties tekstas/balsas, be papildomo vaizdo (pvz. „Rask skaičių 7“). */
   | { kind: 'none' };
 
@@ -120,11 +126,6 @@ export type Interaction =
    */
   | { kind: 'pay'; item: Item; price: number; coins: number[] }
   /**
-   * „Rask visus būdus“: `total` kaladėlių; paspaudus — perdažoma kita spalva (`colors[1]`), ✓ — užrašomas būdas
-   * (kiek kaladėlių antros spalvos). Reikia rasti `need` SKIRTINGŲ būdų (3 + 4 ir 4 + 3 — tas pats).
-   */
-  | { kind: 'split'; total: number; need: number; colors: [ColorId, ColorId] }
-  /**
    * „Rask poras“: kortelės (`cards` — vertė ir kaip rodoma: taškai dešimtuke ar skaičius). Paspaudi dvi —
    * jei kartu `target`, pora dingsta. Kortelės be poros (L5) — klaidinančios, jų nereikia.
    */
@@ -132,7 +133,12 @@ export type Interaction =
       kind: 'pairs';
       target: number;
       cards: { id: string; value: number; show: 'dots' | 'number' }[];
-    };
+    }
+  /**
+   * Varlytė ant skaičių tiesės: skaičiai `from`…`to`, varlytė sėdi ant `start`. Vaikas paspaudžia skaičių,
+   * kur ji nusileis (kiek šuolių ir kuria kryptimi — balse).
+   */
+  | { kind: 'hop'; from: number; to: number; start: number };
 
 export type Answer =
   | { kind: 'choice'; optionId: string }
@@ -146,10 +152,10 @@ export type Answer =
   | { kind: 'path'; cells: number[] }
   /** parduotuvė: sumokėtos monetos (vertės centais) */
   | { kind: 'pay'; coins: number[] }
-  /** rask visus būdus: kiekvieno rasto būdo antros spalvos kaladėlių skaičius */
-  | { kind: 'split'; ways: number[] }
   /** rask poras: sujungtų kortelių id poros */
-  | { kind: 'pairs'; pairs: [string, string][] };
+  | { kind: 'pairs'; pairs: [string, string][] }
+  /** varlytė: paspaustas skaičius tiesėje */
+  | { kind: 'hop'; value: number };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -165,10 +171,9 @@ export type Solution =
   | { kind: 'path'; cells: number[] }
   /** priimamas bet koks monetų rinkinys, kurio suma = kaina */
   | { kind: 'pay'; price: number }
-  /** `need` skirtingų skaidymų `total` = a + b (a, b ≥ 1; a + b ir b + a — tas pats) */
-  | { kind: 'split'; total: number; need: number }
   /** visos poros, kurių suma `target`; `pairs` — kiek jų turi būti (kortelės be poros lieka) */
-  | { kind: 'pairs'; target: number; pairs: number };
+  | { kind: 'pairs'; target: number; pairs: number }
+  | { kind: 'hop'; value: number };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

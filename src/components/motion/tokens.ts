@@ -10,6 +10,8 @@ export const duration = {
   exit: 0.2,
   flyAway: 0.6,
   merge: 0.5,
+  /** varlytė: vienas šuoliukas (≤ 6 šuoliai ≈ 0,7 s) */
+  hop: 0.12,
   /** CountUp: visų objektų „sužibimas“ kartu — ne ilgiau */
   countUpMax: 1.2,
 } as const;

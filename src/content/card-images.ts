@@ -1,0 +1,35 @@
+/**
+ * Temų kortelių paveikslėliai (temų ekranas). Failas: `public/sprites/card-<id>.webp`, id = temos id
+ * (`TOPICS`, `NEW_TOPICS`) arba `piesti`. Kol failo nėra — kortelėje rodoma dabartinė emoji / SVG ikona.
+ *
+ * Kortelei galima keli daiktai vienoje scenoje (founderis 2026-11-29), bet be teksto ir skaičių.
+ * Prompt'ai ir sąrašas — `pnpm images:prompts` → `assets/prompts/sprites.json` + `docs/product/10-paveiksleliai.md`.
+ */
+export const CARD_IMAGES: Record<string, string> = {
+  // temos
+  skaiciai: 'a colorful wooden toy abacus with round beads',
+  'sudetis-atimtis': 'two small groups of red apples coming together on a table',
+  'formos-desningumai': 'a yellow triangle, a blue cube and a red ball toy blocks together',
+  misrus: 'a toy box overflowing with a star, a heart, a ball and a toy car',
+  kartojimas: 'a cute owl wearing round glasses reading an open picture book',
+  piesti: 'a painter palette with a brush and colorful crayons',
+  // naujos užduotys (kiekviena — sava kortelė)
+  'kas-po-ko': 'three little picture cards in a row: an egg, a hatching chick, a fluffy chick',
+  laikrodis: 'a cheerful round red alarm clock with two bells on top',
+  varlyte: 'a cute green frog jumping in an arc over round stepping stones',
+  poros: 'two playing cards with dots leaning on each other like friends',
+  parduotuve:
+    'a small friendly market stall with a striped awning, sweets and a few coins on the counter',
+  'ka-nupirksi': 'an open red coin purse with a few copper coins and a lollipop next to it',
+  'sujunk-taskus': 'a pencil drawing a star by connecting dots, no numbers',
+  labirintas: 'a cute ant walking through a simple maze toward a picnic basket',
+  'idek-tiek': 'a small cute house with apples visible in its open windows',
+  kelintas: 'a cute toy steam train with three colorful wagons, an animal in each wagon',
+  meskiukai:
+    'three teddy bears of clearly different sizes standing in a row: small, medium and big',
+  seselis: 'a cute cat sitting next to its black silhouette shadow',
+  uzdaviniai: 'a red toy car and a wrapped gift box',
+  'kiek-bus': 'a hand putting one more apple into a small basket of apples',
+};
+
+export const cardImageSrc = (id: string) => `/sprites/card-${id}.webp`;

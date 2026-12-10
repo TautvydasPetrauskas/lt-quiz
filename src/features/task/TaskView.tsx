@@ -8,6 +8,7 @@ import { CompareTask } from './interactions/CompareTask';
 import { ConnectDotsTask } from './interactions/ConnectDotsTask';
 import { DragToSlotTask } from './interactions/DragToSlotTask';
 import { GridPathTask } from './interactions/GridPathTask';
+import { HopTask } from './interactions/HopTask';
 import { MakeCountTask } from './interactions/MakeCountTask';
 import { MultiSelectTask } from './interactions/MultiSelectTask';
 import { OrderSlotsTask } from './interactions/OrderSlotsTask';
@@ -15,7 +16,6 @@ import { PairsTask } from './interactions/PairsTask';
 import { PayTask } from './interactions/PayTask';
 import { SelectCountTask } from './interactions/SelectCountTask';
 import { SortToBinsTask } from './interactions/SortToBinsTask';
-import { SplitTask } from './interactions/SplitTask';
 import type { TaskViewProps } from './types';
 
 /**
@@ -57,10 +57,10 @@ export function TaskView(props: TaskViewProps) {
           <GridPathTask {...props} ia={ia} />
         ) : ia.kind === 'pay' ? (
           <PayTask {...props} ia={ia} />
-        ) : ia.kind === 'split' ? (
-          <SplitTask {...props} ia={ia} />
         ) : ia.kind === 'pairs' ? (
           <PairsTask {...props} ia={ia} />
+        ) : ia.kind === 'hop' ? (
+          <HopTask {...props} ia={ia} />
         ) : v.kind !== 'scatter' ? (
           <Unsupported />
         ) : ia.kind === 'multiSelect' ? (

@@ -89,6 +89,66 @@ describe('sesija', () => {
   );
 });
 
+describe('🔁 kartojimas', () => {
+  const run = (
+    skills: Record<string, ReturnType<typeof initialSkillState>>,
+    played: Record<string, number>,
+    seed: number,
+  ) => {
+    const hist: Task[] = [];
+    for (let i = 0; i < 8; i++) {
+      hist.push(nextTask({ topicId: 'kartojimas', length: 8, seed }, i, skills, hist, played));
+    }
+    return hist.map((t) => t.generatorId);
+  };
+  it('tik jau žaisti tipai; tas pats ne iš eilės', () => {
+    const played = { 'connect-dots': 3, 'number-maze': 2, shop: 4, 'number-pairs': 1 };
+    for (let seed = 1; seed < 30; seed++) {
+      const ids = run({}, played, seed);
+      expect(ids.every((id) => id in played)).toBe(true);
+      for (let i = 1; i < ids.length; i++) {
+        expect(ids[i]).not.toBe(ids[i - 1]);
+      }
+    }
+  });
+  it('nieko nežaista — imami visi tipai (ne klaida)', () => {
+    expect(run({}, {}, 1)).toHaveLength(8);
+  });
+  it('pirmiausia — įgūdis su daugiau klaidų ir seniau žaistas', () => {
+    const old = new Date(Date.now() - 10 * 86_400_000).toISOString();
+    const skills = {
+      money: {
+        ...initialSkillState(2),
+        totalAttempts: 10,
+        totalCorrectFirstTry: 3,
+        lastPlayedAt: old,
+      },
+      'number-order': {
+        ...initialSkillState(2),
+        totalAttempts: 10,
+        totalCorrectFirstTry: 10,
+        lastPlayedAt: new Date().toISOString(),
+      },
+    };
+    const played = {
+      shop: 5,
+      'connect-dots': 5,
+      'ordinal-position': 5,
+      'number-maze': 5,
+      'shadow-match': 5,
+      patterns: 5,
+    };
+    let shopFirst = 0;
+    for (let seed = 1; seed < 60; seed++) {
+      if (run(skills, played, seed)[0] === 'shop') {
+        shopFirst++;
+      }
+    }
+    // 6 kandidatai: atsitiktinai shop pirmas būtų ~1/6 (≈ 10 iš 59); su prioritetu — ~1/3 (≈ 20)
+    expect(shopFirst).toBeGreaterThan(14);
+  });
+});
+
 describe('progresas', () => {
   it('išsaugo ir užkrauna', () => {
     const store = memoryStore();

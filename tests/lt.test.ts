@@ -9,6 +9,7 @@ import {
   numberToWords,
   numberToWordsAcc,
   numberToWordsGen,
+  hourWord,
   ordinal,
   ordinalLocative,
 } from '@/engine/lt';
@@ -173,6 +174,16 @@ describe('ordinal (kelintiniai)', () => {
     [4, 'ketvirtame'],
     [5, 'penktame'],
   ] as const)('vietininkas %i → %s (vagonėlyje)', (n, w) => expect(ordinalLocative(n)).toBe(w));
+
+  it.each([
+    [3, 'nom', 'trečia'],
+    [3, 'acc', 'trečią'],
+    [4, 'gen', 'ketvirtos'],
+    [1, 'gen', 'pirmos'],
+    [11, 'nom', 'vienuolikta'],
+    [12, 'acc', 'dvyliktą'],
+    [12, 'gen', 'dvyliktos'],
+  ] as const)('valanda %i %s → %s', (n, c, w) => expect(hourWord(n, c)).toBe(w));
 });
 
 describe('uždaviniai balsu ir „paspausk tiek, kiek bus“', () => {

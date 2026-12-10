@@ -52,3 +52,4 @@ Kiekvienas žaidimas — įrašas. Stebėti **ką daro**, ne ką sako. Nepadėti
 - P1 parduotuvė vis dar per lengva („2 ct — paspaudi 2“) → ✅ kaina niekada ne viena moneta, L1 3–9 ct su 1, 2, 5 ct; L5 be 1 ct
 - P0 „Svarstyklės“ — „nesąmoningas, labai lengvas, viskas aišku po kelių kartų, niekas nesikeičia“ → ✅ išimta visai (2026-11-30)
 - P0 „Padalink po lygiai“ — „visos tokios pat, po 2 reikia įdėti, nesąmoninga“ → ✅ išimta visai (2026-11-30)
+- P0 „Rask visus būdus“ (perdažyk kaladėles) — „trink lauk, nesąmonė“ → ✅ išimta visai (2026-11-30). Pamoka: manipuliacija pati savaime nedaro užduoties įdomios — reikia aiškaus tikslo/istorijos.

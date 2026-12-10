@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
+import { CARD_IMAGES } from '@/content/card-images';
+import { NEW_TOPICS, TOPICS } from '@/content/catalog';
 import { DOT_PICTURES, minDotDistance } from '@/content/dots';
 import { COLORS, SHAPES, SPRITE_IDS, SPRITES } from '@/content/sprites';
-import { checkAnswer, pairStep, splitStep } from '@/engine/check';
+import { checkAnswer, pairStep } from '@/engine/check';
 import { GENERATORS } from '@/engine/generators';
+import { addExplain, subExplain } from '@/engine/generators/arithmetic';
+import { SEQUENCE_STORIES } from '@/engine/generators/sequence-order';
+import { hourWord } from '@/engine/lt';
 import { audioKeyFor } from '@/engine/speech';
 import type { Answer, Item, Task } from '@/engine/types';
 
@@ -31,8 +36,6 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'path', cells: s.cells };
     case 'pay':
       return { kind: 'pay', coins: Array.from({ length: s.price }, () => 1) };
-    case 'split':
-      return { kind: 'split', ways: Array.from({ length: s.need }, (_, i) => i + 1) };
     case 'pairs': {
       // godžiai sujungiam papildomas poras
       const cards = t.interaction.kind === 'pairs' ? [...t.interaction.cards] : [];
@@ -47,6 +50,8 @@ const answerFromSolution = (t: Task): Answer => {
       }
       return { kind: 'pairs', pairs };
     }
+    case 'hop':
+      return { kind: 'hop', value: s.value };
   }
 };
 
@@ -345,6 +350,93 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
     });
   });
 
+  it('shop-afford: teisinga prekė kainuoja lygiai tiek, kiek monetų; teisinga ne visada toje pačioje vietoje', () => {
+    for (const level of gen('shop-afford').levels) {
+      const ranks = new Set<number>();
+      for (const seed of SEEDS) {
+        const t = gen('shop-afford').generate(seed, level);
+        if (
+          t.visual.kind !== 'coins' ||
+          t.interaction.kind !== 'choice' ||
+          t.solution.kind !== 'choice'
+        ) {
+          throw new Error();
+        }
+        const sum = t.visual.coins.reduce((a, b) => a + b, 0);
+        expect(t.visual.coins.length).toBeGreaterThanOrEqual(2);
+        const prices = t.interaction.options.map((o) =>
+          o.item.kind === 'sprite' ? o.item.price! : NaN,
+        );
+        expect(new Set(prices).size).toBe(3);
+        const sol = t.solution;
+        const right = t.interaction.options.findIndex((o) => o.id === sol.optionId);
+        expect(prices[right]).toBe(sum);
+        ranks.add(prices.toSorted((a, b) => a - b).indexOf(sum));
+      }
+      // mažiausia, vidurinė ir didžiausia — visos pasitaiko (nėra triuko)
+      expect(ranks.size).toBe(3);
+    }
+  });
+
+  it('clock: teisingas variantas rodo tą laiką, kurį sako balsas; variantai skirtingi', () => {
+    each('clock', (t) => {
+      if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+        throw new Error();
+      }
+      const sol = t.solution;
+      const right = t.interaction.options.find((o) => o.id === sol.optionId)!.item;
+      const keys = t.interaction.options.map((o) => JSON.stringify(o.item));
+      expect(new Set(keys).size).toBe(3);
+      const shown = t.visual.kind === 'group' ? t.visual.item : null;
+      if (right.kind === 'clock') {
+        // find: balse — ta valanda (pusė → kita valanda kilmininku)
+        const h = right.minute === 30 ? (right.hour % 12) + 1 : right.hour;
+        expect(t.prompt.text).toContain(right.minute === 30 ? 'pusę' : 'valandą');
+        expect(t.explain?.text.toLowerCase()).toContain(
+          hourWord(h, right.minute === 30 ? 'gen' : 'nom'),
+        );
+      } else if (right.kind === 'number' && shown?.kind === 'clock') {
+        const k =
+          ['vienos', 'dviejų', 'trijų'].findIndex((w) => t.prompt.text.includes(`po ${w}`)) + 1;
+        expect(right.value).toBe(((shown.hour + k - 1) % 12) + 1);
+      } else {
+        throw new Error('netikėtas variantas');
+      }
+    });
+  });
+
+  it('number-line-hop: atsakymas = pradžia ± šuoliai, visi skaičiai tiesėje, kryptis pagal lygį', () => {
+    each('number-line-hop', (t) => {
+      if (t.interaction.kind !== 'hop' || t.solution.kind !== 'hop') {
+        throw new Error();
+      }
+      const { from, to, start } = t.interaction;
+      const end = t.solution.value;
+      expect(to - from).toBe(10);
+      expect(start).toBeGreaterThanOrEqual(from);
+      expect(start).toBeLessThanOrEqual(to);
+      expect(end).toBeGreaterThanOrEqual(from);
+      expect(end).toBeLessThanOrEqual(to);
+      expect(end).not.toBe(start);
+      const hops = Math.abs(end - start);
+      const dir = end > start ? 'pirmyn' : 'atgal';
+      expect(t.prompt.text).toContain(dir);
+      if (t.level <= 2) {
+        expect(dir).toBe('pirmyn');
+      }
+      if (t.level === 3) {
+        expect(dir).toBe('atgal');
+      }
+      if (t.level < 5) {
+        expect(from).toBe(0);
+      }
+      // paaiškinimas — lygybė su tais pačiais skaičiais
+      expect(t.explain?.text).toBe(
+        dir === 'pirmyn' ? addExplain(start, hops) : subExplain(start, hops),
+      );
+    });
+  });
+
   it('number-pairs: visada galima sujungti visas poras; kortelės be poros niekam netinka', () => {
     each('number-pairs', (t) => {
       if (t.interaction.kind !== 'pairs' || t.solution.kind !== 'pairs') {
@@ -372,30 +464,6 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
         expect(new Set(lows).size).toBe(pairs);
       }
       expect(pairStep(t, cards[0]!.id, cards[0]!.id)).toBe(false);
-    });
-  });
-
-  it('number-split: reikia visų būdų; kartotinis ar netinkamas būdas neužskaitomas', () => {
-    each('number-split', (t) => {
-      if (t.solution.kind !== 'split') {
-        throw new Error();
-      }
-      const { total, need } = t.solution;
-      expect(need).toBe(Math.floor(total / 2));
-      const all = Array.from({ length: need }, (_, i) => i + 1);
-      expect(checkAnswer(t, { kind: 'split', ways: all }).correct).toBe(true);
-      // 3 + 4 ir 4 + 3 — tas pats: veidrodiniai irgi tinka
-      expect(checkAnswer(t, { kind: 'split', ways: all.map((a) => total - a) }).correct).toBe(true);
-      // trūksta vieno
-      expect(checkAnswer(t, { kind: 'split', ways: all.slice(1) }).correct).toBe(false);
-      // pasikartojantis (1 ir total − 1 — tas pats būdas) neužskaitomas
-      expect(checkAnswer(t, { kind: 'split', ways: [...all.slice(1), total - 2] }).correct).toBe(
-        false,
-      );
-      expect(splitStep(t, [1], total - 1)).toBe('repeat');
-      expect(splitStep(t, [1], 0)).toBe('invalid');
-      expect(splitStep(t, [1], total)).toBe('invalid');
-      expect(splitStep(t, [], 2)).toBe('new');
     });
   });
 
@@ -605,5 +673,48 @@ describe('skaičių labirintas', () => {
       expect(mazes.size).toBeGreaterThanOrEqual(SEEDS.length * (level === 1 ? 0.2 : 0.4));
       expect(ends.size).toBeGreaterThanOrEqual(10);
     }
+  });
+});
+
+describe('Kas po ko?', () => {
+  const gen = GENERATORS.find((g) => g.id === 'sequence-order')!;
+  const storyOf = (id: string) => SEQUENCE_STORIES.find((s) => s.steps.includes(id as never))!;
+
+  it('teisinga tvarka — pasakojimo tvarka; netinkantys iš kitos grupės; niekada jau surikiuota', () => {
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'orderSlots' || t.solution.kind !== 'order') {
+          throw new Error();
+        }
+        const sprite = new Map(
+          t.interaction.options.map((o) => [o.id, o.item.kind === 'sprite' ? o.item.sprite : '']),
+        );
+        const ids = t.solution.ids;
+        const right = ids.map((id) => sprite.get(id)!);
+        const story = storyOf(right[0]!);
+        // pasakojimo eilės tvarka (3 iš 4 — be vieno, bet tvarka ta pati)
+        const idx = right.map((s) => story.steps.indexOf(s as never));
+        expect(idx.every((v, i) => v >= 0 && (i === 0 || v > idx[i - 1]!))).toBe(true);
+        expect(right).toHaveLength(level <= 2 ? 3 : story.steps.length);
+        // paveikslėliai unikalūs
+        expect(new Set(sprite.values()).size).toBe(sprite.size);
+        const extras = [...sprite.entries()].filter(([id]) => !ids.includes(id));
+        expect(extras).toHaveLength(level === 4 ? 1 : level === 5 ? 5 - right.length : 0);
+        for (const [, s] of extras) {
+          expect(storyOf(s).group).not.toBe(story.group);
+        }
+        // pirmasis iš kairės ne visada teisingas — bet visa eilė niekada nesurikiuota
+        const order = t.interaction.options.map((o) => o.id);
+        expect(ids.every((id, i) => order[i] === id)).toBe(false);
+      }
+    }
+  });
+});
+
+describe('paveikslėliai', () => {
+  it('kiekviena temų kortelė turi paveikslėlio aprašą (card-images.ts → 10-paveiksleliai.md)', () => {
+    const missing = [...TOPICS, ...NEW_TOPICS].filter((t) => !CARD_IMAGES[t.id]).map((t) => t.id);
+    expect(missing).toEqual([]);
   });
 });

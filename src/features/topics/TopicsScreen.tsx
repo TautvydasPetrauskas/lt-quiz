@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
+import { CardImage } from '@/components/CardImage';
 import { HomeButton } from '@/components/HomeButton';
 import { type pressable, Pressable } from '@/components/Pressable';
 import { StarCount } from '@/components/StarCount';
@@ -21,6 +22,7 @@ const TONE: Record<string, Tone> = {
   'topic-plus-minus': 'topic-plusminus',
   'topic-shapes': 'topic-shapes',
   'topic-mix': 'topic-mix',
+  'emoji:🔁': 'hint',
 };
 
 const CHOOSE = speak('Pasirink, ką nori spręsti.');
@@ -55,7 +57,7 @@ export function TopicsScreen() {
             // temos pavadinimą pasako sesijos ekranas prieš pirmą užduotį (kad balsai nesusikirstų)
             onClick={() => router.push(`/sesija/${topic.id}`)}
           >
-            <TopicIcon icon={topic.icon} />
+            <CardImage id={topic.id} fallback={<TopicIcon icon={topic.icon} />} />
             {/* tekstas — tėvams; vaikas atpažįsta iš paveikslėlio ir išgirsta balsu */}
             <span className="text-base font-extrabold sm:text-xl md:text-2xl">{topic.title}</span>
           </Pressable>
@@ -68,7 +70,7 @@ export function TopicsScreen() {
             className="min-h-32 flex-col gap-2 text-center md:min-h-44"
             onClick={() => router.push(`/sesija/${topic.id}`)}
           >
-            <TopicIcon icon={topic.icon} />
+            <CardImage id={topic.id} fallback={<TopicIcon icon={topic.icon} />} />
             <span className="text-base font-extrabold sm:text-xl md:text-2xl">{topic.title}</span>
           </Pressable>
         ))}
@@ -79,9 +81,14 @@ export function TopicsScreen() {
           className="min-h-32 flex-col gap-2 text-center md:min-h-44"
           onClick={() => router.push('/piesti')}
         >
-          <span className="text-5xl leading-none md:text-6xl" aria-hidden>
-            🎨
-          </span>
+          <CardImage
+            id="piesti"
+            fallback={
+              <span className="text-5xl leading-none md:text-6xl" aria-hidden>
+                🎨
+              </span>
+            }
+          />
           <span className="text-base font-extrabold sm:text-xl md:text-2xl">Piešti</span>
         </Pressable>
       </div>

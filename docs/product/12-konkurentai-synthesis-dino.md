@@ -29,7 +29,7 @@ Dino turi ir svarstykles, laikrodį, skiemenų traukinuką, paveikslėlio atiden
    vieną iš trijų atsakymų (Synthesis metodas).
 3. **Ta pati sąvoka keliais vaizdais:** objektai → kaladėlės → skaičiai (sudėtis iki 10 — pirmoji tokia tema).
 4. **Įvairovė užduotyje, ne tik tarp užduočių:** kiekviena užduotis turi daug skirtingų teisingų kelių / variantų
-   (labirintas — ~470 kelių; „Rask visus būdus“ — vaikas pats ieško kitų sprendimų).
+   (labirintas — ~470 kelių; „Rask poras“ — kaskart kitas rinkinys).
 5. **Kartojimas:** retkarčiais grąžinti jau išmoktus įgūdžius (to Synthesis neturi). → planas, ne dar padaryta.
 6. **Pagalba po klaidos — vizuali**, ne raudonas ✕ (jau yra: pagalba po 3 klaidų, dingsta po teisingo žingsnio).
 
@@ -40,13 +40,13 @@ klaida 200–300 ms, perėjimas 150–400 ms) — nieko keisti nereikia.
 
 ## 3. Ką tai reiškia darbams (eiga — `09-uzduociu-planas.md`)
 
-| Prioritetas                | Darbas                                                                                                                                                    | Kodėl                                                                                                 |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| ✅ **Padaryta 2026-11-30** | **„Rask visus būdus“** — bokštelis iš N kaladėlių, vaikas jį perskelia į dvi dalis (3 + 4); kiekvieną kartą — **kitaip**, kol randa reikiamą skaičių būdų | Manipuliacija + skaičiaus sudėtis (pagrindinis 5–7 m. įgūdis) + kiekvieną kartą reikia galvoti naujai |
-| Toliau                     | Dešimtukas (10 langelių rėmelis): „Kiek trūksta iki 10?“ dėliojant                                                                                        | Antras sudėties iki 10 vaizdas                                                                        |
-| Toliau                     | Kartojimas sesijose: 1–2 užduotys iš jau išmoktų įgūdžių                                                                                                  | Synthesis spraga                                                                                      |
-| Vėliau                     | Raidės / garsai (laukia founderio atsakymų, `07` 3 skyrius)                                                                                               | Dino stipriausia sritis — ateiti su savo sprendimu                                                    |
-| Netaikom                   | 78 žaidimų / 400 lygių, AI balsas, „fejerverkų“ animacijos                                                                                                | Tyrimo „Nevertėtų daryti iškart“                                                                      |
+| Prioritetas              | Darbas                                                             | Kodėl                                                                           |
+| ------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| ❌ **Išimta 2026-11-30** | ~~„Rask visus būdus“~~ — perdažyk kaladėles, rask visus būdus      | Founderis: „nesąmonė“ — manipuliacija pati savaime dar nedaro užduoties įdomios |
+| Toliau                   | Dešimtukas (10 langelių rėmelis): „Kiek trūksta iki 10?“ dėliojant | Antras sudėties iki 10 vaizdas                                                  |
+| Toliau                   | Kartojimas sesijose: 1–2 užduotys iš jau išmoktų įgūdžių           | Synthesis spraga                                                                |
+| Vėliau                   | Raidės / garsai (laukia founderio atsakymų, `07` 3 skyrius)        | Dino stipriausia sritis — ateiti su savo sprendimu                              |
+| Netaikom                 | 78 žaidimų / 400 lygių, AI balsas, „fejerverkų“ animacijos         | Tyrimo „Nevertėtų daryti iškart“                                                |
 
 ---
 

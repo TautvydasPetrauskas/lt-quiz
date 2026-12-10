@@ -1,6 +1,7 @@
 import type { Item } from '@/engine/types';
 import { cn } from '@/lib/cn';
 
+import { ClockFace } from './ClockFace';
 import { NumberTile } from './NumberTile';
 import { Shape } from './Shape';
 import { Sprite } from './Sprite';
@@ -17,6 +18,17 @@ export function ItemView({ item, className }: { item: Item; className?: string }
         item.mirrored && '-scale-x-100',
         item.silhouette && 'brightness-0',
       );
+      if (item.price !== undefined) {
+        // prekė su kainos etikete („Ką nupirksi?“): kaina — skaičius šriftu
+        return (
+          <span className="inline-flex flex-col items-center gap-1 short:gap-0">
+            <Sprite id={item.sprite} className={cn(look, className)} />
+            <span className="rounded-full border-2 border-line bg-surface px-3 text-2xl leading-9 font-black tabular-nums md:text-3xl md:leading-11 short:text-lg short:leading-6">
+              {item.price} ct
+            </span>
+          </span>
+        );
+      }
       if (item.scale === undefined) {
         return <Sprite id={item.sprite} className={cn(look, className)} />;
       }
@@ -33,5 +45,7 @@ export function ItemView({ item, className }: { item: Item; className?: string }
       return <Shape shape={item.shape} color={item.color} className={className} />;
     case 'number':
       return <NumberTile value={item.value} className={cn('text-number', className)} />;
+    case 'clock':
+      return <ClockFace hour={item.hour} minute={item.minute} className={className} />;
   }
 }

@@ -12,8 +12,10 @@ const fmtItem = (i: Item): string =>
   i.kind === 'number'
     ? String(i.value)
     : i.kind === 'sprite'
-      ? `[${i.silhouette ? '■' : ''}${i.sprite}${i.upsideDown ? '↓' : ''}${i.scale ? `×${i.scale}` : ''}]`
-      : `<${i.color} ${i.shape}>`;
+      ? `[${i.silhouette ? '■' : ''}${i.sprite}${i.upsideDown ? '↓' : ''}${i.scale ? `×${i.scale}` : ''}${i.price ? ` ${i.price}ct` : ''}]`
+      : i.kind === 'clock'
+        ? `🕒${i.hour}:${String(i.minute).padStart(2, '0')}`
+        : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
   switch (v.kind) {
@@ -33,6 +35,8 @@ const fmtVisual = (v: Visual): string => {
         .join(' ');
     case 'scatter':
       return v.items.map((x) => fmtItem(x.item)).join(' ');
+    case 'coins':
+      return `piniginė: ${v.coins.map((c) => `${c}ct`).join(' + ')}`;
     case 'none':
       return '—';
   }
@@ -83,6 +87,13 @@ const fmtAnswer = (t: Task): string => {
         .join(''),
     );
     return `\n      ${rows.join('\n      ')}`;
+  }
+  if (s.kind === 'hop' && t.interaction.kind === 'hop') {
+    const h = t.interaction;
+    const line = Array.from({ length: h.to - h.from + 1 }, (_, i) => h.from + i)
+      .map((n) => (n === h.start ? `🐸${n}` : n === s.value ? `[${n}]` : `${n}`))
+      .join(' ');
+    return `${line}   → ${t.explain?.text ?? ''}`;
   }
   if (s.kind === 'makeCount') {
     return `įdėti ${s.count}`;

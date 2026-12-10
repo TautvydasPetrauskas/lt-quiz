@@ -248,27 +248,6 @@ test('parduotuvė: per daug → ✓ nepriima; grąžini monetą → priima', asy
   await expect(page.getByTestId('tray')).toHaveClass(/bg-correct/);
 });
 
-test('rask visus būdus: kartotinis neužskaitomas; visi būdai → teisinga', async ({ page }) => {
-  await ready(page, '/dev/task?embed=1&g=number-split&l=1&s=1');
-  // L1: 4 kaladėlės, reikia 2 būdų (1 + 3 ir 2 + 2)
-  const blk = (i: number) => page.getByRole('button', { name: `Kaladėlė ${i}`, exact: true });
-  const ok = page.getByTestId('select-done');
-  await expect(ok).toBeDisabled();
-  await blk(1).click();
-  await ok.click();
-  await expect(page.locator('[data-way="1"]')).toHaveCount(1);
-  // 3 perdažytos = 3 + 1 — tas pats būdas
-  for (const i of [1, 2, 3]) {
-    await blk(i).click();
-  }
-  await ok.click();
-  await expect(page.locator('[data-way="3"]')).toHaveCount(0);
-  // grąžinam vieną → 2 + 2 — naujas, paskutinis
-  await blk(3).click();
-  await ok.click();
-  await expect(page.locator('[data-way="2"]')).toHaveCount(1);
-});
-
 test('rask poras: netinkama pora sudreba; visos poros → teisinga', async ({ page }) => {
   const t = getGenerator('number-pairs').generate(1, 3);
   if (t.interaction.kind !== 'pairs') {
@@ -294,4 +273,21 @@ test('rask poras: netinkama pora sudreba; visos poros → teisinga', async ({ pa
     await btn(y.id).click();
   }
   await expect(page.locator('[data-option-state="correct"]')).toHaveCount(cards.length);
+});
+
+test('varlytė: ne tas skaičius sudreba; teisingas → varlytė nušoka ir sužaliuoja', async ({
+  page,
+}) => {
+  const t = getGenerator('number-line-hop').generate(1, 4);
+  if (t.interaction.kind !== 'hop' || t.solution.kind !== 'hop') {
+    throw new Error('netikėta užduotis');
+  }
+  const end = t.solution.value;
+  const { start } = t.interaction;
+  await ready(page, '/dev/task?embed=1&g=number-line-hop&l=4&s=1');
+  const tile = (n: number) => page.locator(`[data-testid="hop-line"] button[data-value="${n}"]`);
+  await tile(start).click();
+  await expect(tile(end)).toHaveAttribute('data-option-state', 'idle');
+  await tile(end).click();
+  await expect(tile(end)).toHaveAttribute('data-option-state', 'correct');
 });

@@ -25,6 +25,8 @@ export const TOPICS: Topic[] = [
   },
   // „Mišrus“ rinkinys — po vieną iš visų įgūdžių pagal esamą lygį
   { id: 'misrus', track: 'preschool', title: 'Visko po truputį', icon: 'topic-mix', order: 4 },
+  // 🔁 Kartojimas — tik jau žaisti tipai, pirmiausia seniai žaisti ir su klaidomis (engine/session.ts reviewTask)
+  { id: 'kartojimas', track: 'preschool', title: 'Kartojimas', icon: 'emoji:🔁', order: 5 },
 ];
 
 export const SKILLS: Skill[] = [
@@ -44,6 +46,8 @@ export const SKILLS: Skill[] = [
     order: 3,
   },
   { id: 'number-order', track: 'preschool', topicId: 'skaiciai', title: 'Skaičių eilė', order: 4 },
+  // laikrodis (2026-12-08, G5) — iš gyvenimo
+  { id: 'time', track: 'preschool', topicId: 'skaiciai', title: 'Laikrodis', order: 5 },
   { id: 'addition', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Sudėtis', order: 1 },
   { id: 'subtraction', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Atimtis', order: 2 },
   {
@@ -91,9 +95,12 @@ export const SKILLS: Skill[] = [
  */
 export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   // iš gyvenimo (2026-11-29) — pirmos, kad founderis iškart matytų
-  ['budai', 'number-split', 'Rask visus būdus', '🧱'],
-  ['poros', 'number-pairs', 'Rask poras', '🃏'],
+  ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
+  ['laikrodis', 'clock', 'Laikrodis', '🕒'],
+  ['varlyte', 'number-line-hop', 'Varlytė šokinėja', '🐸'],
+  ['poros', 'number-pairs', 'Rask poras', '🔟'],
   ['parduotuve', 'shop', 'Parduotuvė', '🛒'],
+  ['ka-nupirksi', 'shop-afford', 'Ką nupirksi?', '👛'],
   ['sujunk-taskus', 'connect-dots', 'Sujunk taškus', '✏️'],
   ['labirintas', 'number-maze', 'Skaičių labirintas', '🧭'],
   ['idek-tiek', 'make-count', 'Įdėk tiek, kiek reikia', '🏠'],
@@ -112,6 +119,9 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
 }));
 
 /** Temos, sudarytos ne iš įgūdžių, o iš konkrečių užduočių tipų (generatorId). */
+/** Kartojimo tema — užduotys parenkamos ne pagal įgūdžius, o pagal tai, kas jau žaista. */
+export const REVIEW_TOPIC = 'kartojimas';
+
 export const TOPIC_GENERATORS: Record<string, string[]> = Object.fromEntries(
   NEW_TOPICS.map((t) => [t.id, [t.generatorId]]),
 );

@@ -229,3 +229,23 @@ export function Appear({ children, className }: Wrap) {
     </motion.div>
   );
 }
+
+/**
+ * Šuoliukas: atsiradęs naujoje vietoje, objektas „nusileidžia“ iš viršaus lanku (varlytė ant tiesės).
+ * Naudoti su `key` — kiekvienas naujas key = vienas šuolis. `still` — be animacijos (pradinė vieta).
+ */
+export function Hop({ still, children, className }: Wrap & { still?: boolean }) {
+  const reduce = useReducedMotion();
+  const animate = !still && !reduce;
+
+  return (
+    <motion.span
+      className={className ?? 'inline-flex'}
+      initial={animate ? { y: '-60%', scale: 0.9 } : false}
+      animate={{ y: 0, scale: 1 }}
+      transition={{ duration: duration.hop, ease: 'easeOut' }}
+    >
+      {children}
+    </motion.span>
+  );
+}
