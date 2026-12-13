@@ -29,6 +29,7 @@ export function taskAssets(task: Task): { audioKeys: string[]; sprites: SpriteId
       items.push(...v.items.map((i) => i.item));
       break;
     case 'numberLine':
+    case 'word':
     case 'none':
       break;
   }

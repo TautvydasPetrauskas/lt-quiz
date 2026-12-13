@@ -11,10 +11,13 @@ export function Slot({
   filled,
   over = false,
   hint = false,
+  wide = false,
   className,
   itemClassName,
 }: {
   filled?: Item;
+  /** platus (skiemuo „KRIAU“) — aukštis kaip įprasta, plotis pagal turinį */
+  wide?: boolean;
   over?: boolean;
   hint?: boolean;
   className?: string;
@@ -25,7 +28,10 @@ export function Slot({
     <Pop active={Boolean(filled)}>
       <span
         className={cn(
-          'inline-flex size-target-sm shrink-0 items-center justify-center rounded-tile md:size-target',
+          'inline-flex shrink-0 items-center justify-center rounded-tile',
+          wide
+            ? 'h-target-sm min-w-target-sm px-2 md:h-target md:min-w-target'
+            : 'size-target-sm md:size-target',
           'border-chunky transition-[background-color,scale] duration-100',
           filled ? 'border-line bg-correct' : 'border-dashed border-ink-soft bg-surface',
           !filled && over && 'scale-110 border-solid border-line bg-hint',

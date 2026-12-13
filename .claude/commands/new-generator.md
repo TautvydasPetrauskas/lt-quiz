@@ -9,4 +9,4 @@ Naujas užduočių generatorius: $ARGUMENTS
 3. Įgyvendink `src/engine/generators/<id>.ts`, registruok `index.ts`.
 4. `pnpm test` — turi praeiti automatinė patikra. Pridėk matematinio teisingumo testą.
 5. `pnpm preview:tasks <id>` — parodyk išvestį ir pats peržiūrėk: ar užduotys prasmingos 5–7 m. vaikui?
-6. `pnpm audio:list` — kiek naujų frazių.
+6. `pnpm audio:list` — kiek naujų frazių, tada **`pnpm audio:gen`** (Seraphina DragonHD — founderis 2026-12-13: naujoms užduotims visada iškart garsai).

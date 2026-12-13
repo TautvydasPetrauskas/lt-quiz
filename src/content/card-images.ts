@@ -14,6 +14,13 @@ export const CARD_IMAGES: Record<string, string> = {
   kartojimas: 'a cute owl wearing round glasses reading an open picture book',
   piesti: 'a painter palette with a brush and colorful crayons',
   // naujos užduotys (kiekviena — sava kortelė)
+  raides: 'a stack of colorful wooden toy blocks next to an open picture book',
+  'rask-raide': 'a magnifying glass over colorful wooden toy blocks',
+  'pirmoji-raide': 'a cute cat sitting next to colorful wooden toy blocks',
+  skiemenys: 'two colorful wooden toy blocks side by side, joined like train cars',
+  'sudek-zodi': 'two colorful puzzle pieces joining together next to a cute cat',
+  perskaityk: 'an open colorful picture book with a cute cat on the page',
+  'kur-suklydo': 'a row of colorful toy blocks with a magnifying glass over one odd block',
   'kas-po-ko': 'three little picture cards in a row: an egg, a hatching chick, a fluffy chick',
   laikrodis: 'a cheerful round red alarm clock with two bells on top',
   varlyte: 'a cute green frog jumping in an arc over round stepping stones',

@@ -7,32 +7,79 @@ import type { Generator, Item, Level } from '../types';
 import { levelParams, numberOptions, range } from './helpers';
 
 /**
- * Sudėtis ir atimtis. Lygiai pereina nuo objektų prie skaičių:
- *  1–2: tik paveikslėliai (vaikas skaičiuoja), 3: paveikslėliai + skaičiai, 4–5: tik skaičiai.
+ * Sudėtis ir atimtis — **skaičių laiptai**, tokie pat kaip kitų skaičių įgūdžių (founderis 2026-12-13:
+ * „iki 20 — tai kitas lygis, ne atskira kortelė“):
+ *  ★     iki 5, su paveikslėliais (vaikas skaičiuoja)
+ *  ★★    iki 10, su paveikslėliais
+ *  ★★★   iki 10, tik skaičiai; ir „kiek reikia pridėti / atimti?“
+ *  ★★★★  iki 20 be perėjimo per dešimtį: 10 + 4, 13 + 4, 17 − 4, 18 − 8
+ *  ★★★★★ iki 20 per dešimtį: 8 + 5, 13 − 5; ir „kiek reikia…?“
+ * Atimtyje paveikslėliai irgi tik ★–★★ (playtest 2026-11-28: su objektais per lengva).
+ * Paveikslėlių arba skaičių — niekada abiejų tam pačiam kiekiui.
  */
-type P = {
-  maxResult: number;
-  withSprites: boolean;
-  options: number;
-  hidden: ('result' | 'right')[];
-};
+type Kind = 'upTo5' | 'upTo10' | 'teens' | 'cross';
+type P = { kind: Kind; withSprites: boolean; options: number; hidden: ('result' | 'right')[] };
 
 const ADD_LEVELS: Record<number, P> = {
-  1: { maxResult: 5, withSprites: true, options: 3, hidden: ['result'] },
-  2: { maxResult: 10, withSprites: true, options: 3, hidden: ['result'] },
-  3: { maxResult: 10, withSprites: true, options: 4, hidden: ['result'] },
-  4: { maxResult: 10, withSprites: false, options: 4, hidden: ['result', 'right'] },
-  5: { maxResult: 20, withSprites: false, options: 4, hidden: ['result', 'right'] },
+  1: { kind: 'upTo5', withSprites: true, options: 3, hidden: ['result'] },
+  2: { kind: 'upTo10', withSprites: true, options: 3, hidden: ['result'] },
+  3: { kind: 'upTo10', withSprites: false, options: 4, hidden: ['result', 'result', 'right'] },
+  4: { kind: 'teens', withSprites: false, options: 4, hidden: ['result'] },
+  5: { kind: 'cross', withSprites: false, options: 4, hidden: ['result', 'result', 'right'] },
 };
+const SUB_LEVELS: Record<number, P> = ADD_LEVELS;
 
-// Atimtis be paveikslėlių jau nuo L3 (playtest 2026-11-28: su objektais per lengva — tiesiog suskaičiuoja likusius).
-const SUB_LEVELS: Record<number, P> = {
-  1: { maxResult: 5, withSprites: true, options: 3, hidden: ['result'] },
-  2: { maxResult: 10, withSprites: true, options: 3, hidden: ['result'] },
-  3: { maxResult: 10, withSprites: false, options: 4, hidden: ['result'] },
-  4: { maxResult: 10, withSprites: false, options: 4, hidden: ['result', 'right'] },
-  5: { maxResult: 20, withSprites: false, options: 4, hidden: ['result', 'right'] },
-};
+/** Kiek didžiausias skaičius lygyje (variantams). */
+const MAX: Record<Kind, number> = { upTo5: 5, upTo10: 10, teens: 20, cross: 20 };
+
+type Rng = ReturnType<typeof createRng>;
+
+/** [a, b] sudėčiai a + b pagal laiptelį. */
+function addPair(kind: Kind, rng: Rng): [number, number] {
+  switch (kind) {
+    case 'upTo5':
+    case 'upTo10': {
+      const result = rng.int(2, MAX[kind]);
+      const a = rng.int(1, result - 1);
+      return [a, result - a];
+    }
+    case 'teens': {
+      // 10 + n, n + 10 arba 13 + 4 (vienetai neperžengia 9)
+      if (rng.next() < 0.35) {
+        const n = rng.int(1, 9);
+        return rng.next() < 0.5 ? [10, n] : [n, 10];
+      }
+      const a = rng.int(11, 17);
+      return [a, rng.int(1, 19 - a)];
+    }
+    case 'cross': {
+      const a = rng.int(5, 9);
+      const b = rng.int(11 - a, 9);
+      return rng.next() < 0.5 ? [a, b] : [b, a];
+    }
+  }
+}
+
+/** [a, b] atimčiai a − b (rezultatas ≥ 1 — „nieko neliko“ 5-mečiams painu). */
+function subPair(kind: Kind, rng: Rng): [number, number] {
+  switch (kind) {
+    case 'upTo5':
+    case 'upTo10': {
+      const a = rng.int(2, MAX[kind]);
+      return [a, rng.int(1, a - 1)];
+    }
+    case 'teens': {
+      // 17 − 4, 18 − 8 (= 10): vienetai atimami iš vienetų
+      const a = rng.int(12, 19);
+      return [a, rng.int(1, a - 10)];
+    }
+    case 'cross': {
+      // 13 − 5: reikia „pereiti“ per dešimtį
+      const a = rng.int(11, 18);
+      return [a, rng.int(a - 9, 9)];
+    }
+  }
+}
 
 const W = (n: number) => numberToWords(n);
 const G = (n: number) => numberToWordsGen(n);
@@ -50,12 +97,12 @@ export const subExplain = (a: number, b: number) =>
   `${capitalize(W(a))} minus ${W(b)} lygu ${W(a - b)}!`;
 
 /** a + b = □ → „Prie trijų pridėk penkis. Kiek bus?“; a + □ = c → „Kiek reikia pridėti prie trijų, kad būtų aštuoni?“ */
-const addPrompt = (hidden: 'result' | 'right', a: number, b: number) =>
+export const addPrompt = (hidden: 'result' | 'right', a: number, b: number) =>
   hidden === 'result'
     ? `Prie ${G(a)} pridėk ${A(b)}. Kiek bus?`
     : `Kiek reikia pridėti prie ${G(a)}, kad būtų ${W(a + b)}?`;
 /** a − b = □ → „Iš aštuonių atimk tris. Kiek liks?“; a − □ = c → „Kiek reikia atimti iš aštuonių, kad liktų penki?“ */
-const subPrompt = (hidden: 'result' | 'right', a: number, b: number) =>
+export const subPrompt = (hidden: 'result' | 'right', a: number, b: number) =>
   hidden === 'result'
     ? `Iš ${G(a)} atimk ${A(b)}. Kiek liks?`
     : `Kiek reikia atimti iš ${G(a)}, kad liktų ${W(a - b)}?`;
@@ -68,15 +115,14 @@ export const addition: Generator = {
   generate(seed, level: Level) {
     const rng = createRng(seed);
     const p = levelParams(ADD_LEVELS, level, 'addition');
-    const result = rng.int(2, p.maxResult);
-    const left = rng.int(1, result - 1);
-    const right = result - left;
+    const [left, right] = addPair(p.kind, rng);
+    const result = left + right;
     const hidden = rng.pick(p.hidden);
     const answer = hidden === 'result' ? result : right;
     const item: Item | undefined = p.withSprites
       ? { kind: 'sprite', sprite: rng.pick(SPRITE_IDS) }
       : undefined;
-    const { options, correctId } = numberOptions(rng, answer, p.options, 0, p.maxResult);
+    const { options, correctId } = numberOptions(rng, answer, p.options, 0, MAX[p.kind]);
     return {
       id: `addition:${seed}`,
       generatorId: 'addition',
@@ -113,15 +159,14 @@ export const subtraction: Generator = {
   generate(seed, level: Level) {
     const rng = createRng(seed);
     const p = levelParams(SUB_LEVELS, level, 'subtraction');
-    const left = rng.int(2, p.maxResult);
-    const right = rng.int(1, left - 1); // rezultatas ≥ 1 — „nieko neliko“ 5-mečiams painu
+    const [left, right] = subPair(p.kind, rng);
     const result = left - right;
     const hidden = rng.pick(p.hidden);
     const answer = hidden === 'result' ? result : right;
     const item: Item | undefined = p.withSprites
       ? { kind: 'sprite', sprite: rng.pick(SUBTRACT_FRIENDLY) }
       : undefined;
-    const { options, correctId } = numberOptions(rng, answer, p.options, 0, p.maxResult);
+    const { options, correctId } = numberOptions(rng, answer, p.options, 0, MAX[p.kind]);
     return {
       id: `subtraction:${seed}`,
       generatorId: 'subtraction',

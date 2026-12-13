@@ -30,7 +30,9 @@ UI: AudioManager.play(task.prompt.audioKey)
 | Kokybė    | stabili, aiški                                        | gyvesnė, emocingesnė                           |
 | Default   | ✅ v1                                                 | alternatyva, jei Azure skamba per „robotiškai“ |
 
-Vaikams: `lt-LT-LeonasNeural`, tempas −15 %, tonas natūralus (SSML `prosody`, `scripts/tts/providers.ts`). Pasirinkta 2026-11-28 palyginus 7 variantus (Ona/Leonas, skirtingi tempai, daugiakalbiai balsai).
+Vaikams: **`de-DE-Seraphina:DragonHDLatestNeural`** su `<lang xml:lang="lt-LT">`, tempas −10 % (`scripts/tts/providers.ts`). Pasirinkta 2026-12-13 palyginus 12 Azure variantų (Leonas/Ona, daugiakalbiai, DragonHD) — geriausi lietuviški kirčiai. Iki tol — `lt-LT-LeonasNeural` −15 % (2026-11-28). ElevenLabs raktas `.env` negalioja, OpenAI rakto nėra — jų nelyginta.
+
+`pnpm audio:gen -- --concurrency 6` — kelios užklausos vienu metu (numatyta 4).
 
 ## Kokybės kontrolė
 

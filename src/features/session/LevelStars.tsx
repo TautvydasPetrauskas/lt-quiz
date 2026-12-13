@@ -1,5 +1,5 @@
 import { StaggerIn } from '@/components/motion';
-import { SKILLS } from '@/content/catalog';
+import { levelLabel, SKILLS } from '@/content/catalog';
 import type { Level } from '@/engine/types';
 import { cn } from '@/lib/cn';
 
@@ -12,7 +12,10 @@ import { cn } from '@/lib/cn';
  * „šokinėti“ (skaičiavimas ★★★, figūros ★). Mažas įgūdžio pavadinimas šalia — tėvams, kad būtų aišku kodėl.
  */
 export function LevelStars({ level, skillId }: { level: Level; skillId?: string }) {
-  const skill = SKILLS.find((s) => s.id === skillId)?.title;
+  const title = SKILLS.find((s) => s.id === skillId)?.title;
+  // „Sudėtis · iki 20“ — kad tėvams būtų aišku, ką reiškia žvaigždutės
+  const range = levelLabel(skillId, level);
+  const skill = title && range ? `${title} · ${range}` : title;
 
   return (
     <div

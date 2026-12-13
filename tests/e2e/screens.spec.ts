@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { NEW_TOPICS, TOPICS } from '../../src/content/catalog';
+import { CATEGORIES, getTopic, NEW_TOPICS, TOPICS } from '../../src/content/catalog';
 import { COLORING_PICTURES } from '../../src/content/coloring';
 import { expectGoodLayout, ready } from './layout';
 
@@ -12,11 +12,17 @@ test('pradžia', async ({ page }) => {
   await expectGoodLayout(page, { fit: true, targets: false });
 });
 
-test('temos', async ({ page }) => {
+test('temos: kiekviena kategorija rodo savo korteles', async ({ page }) => {
   await ready(page, '/temos');
-  await expect(page.getByRole('button', { name: /Piešti/ })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Sujunk taškus/ })).toBeVisible();
-  await expectGoodLayout(page);
+  for (const c of CATEGORIES) {
+    await page.locator(`[data-category="${c.id}"]`).click();
+    await expect(page.locator(`[data-category="${c.id}"]`)).toHaveAttribute('aria-pressed', 'true');
+    for (const id of c.cards) {
+      const title = id === 'piesti' ? 'Piešti' : getTopic(id)!.title;
+      await expect(page.getByTestId('cards').getByRole('button', { name: title })).toBeVisible();
+    }
+    await test.step(c.id, () => expectGoodLayout(page));
+  }
 });
 
 test('tėvų zona', async ({ page }) => {

@@ -79,6 +79,32 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
     );
   }
 
+  if (ia.layout === 'strip') {
+    // „Kur suklydo?“: variantai patys yra dėsningumo eilė — tankiai, eilutėmis kaip knygoje
+    return (
+      <div className="flex flex-1 items-center justify-center">
+        <div
+          className="flex max-w-5xl flex-wrap content-center justify-center gap-2 md:gap-3"
+          data-testid="strip"
+        >
+          {ia.options.map((o) => (
+            <OptionTile
+              key={o.id}
+              item={o.item}
+              size="free"
+              state={stateOf(o.id)}
+              shake={wrong.get(o.id) ?? 0}
+              disabled={phase !== 'task'}
+              onClick={() => pick(o.id)}
+              className="p-1.5 md:p-2"
+              itemClassName="size-12 md:size-20 short:size-11"
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <>
       <div className="flex flex-1 items-center justify-center">
@@ -106,7 +132,10 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
                   ? 'size-14 md:size-20 short:size-9'
                   : o.item.kind === 'clock'
                     ? 'size-24 md:size-40 short:size-24'
-                    : undefined
+                    : // skiemuo („MA“) — mažesnis šriftas, kad tilptų plytelėje
+                      o.item.kind === 'letter' && o.item.value.length > 1
+                      ? 'px-1 text-5xl md:text-7xl short:text-4xl'
+                      : undefined
             }
           />
         ))}

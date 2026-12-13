@@ -45,6 +45,18 @@ export function ItemView({ item, className }: { item: Item; className?: string }
       return <Shape shape={item.shape} color={item.color} className={className} />;
     case 'number':
       return <NumberTile value={item.value} className={cn('text-number', className)} />;
+    case 'letter':
+      // raidė — šriftu, kaip skaičius (Nunito, founderis 2026-12-13)
+      return (
+        <span
+          className={cn(
+            'inline-flex items-center justify-center text-number leading-none font-black text-ink',
+            className,
+          )}
+        >
+          {item.value}
+        </span>
+      );
     case 'clock':
       return <ClockFace hour={item.hour} minute={item.minute} className={className} />;
   }

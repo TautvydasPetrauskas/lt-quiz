@@ -5,12 +5,13 @@
  *   npm run audio:gen    — sugeneruoja TRŪKSTAMAS (esamų neliečia)
  *   npm run audio:gen -- --force "Kiek obuolių?"   — pergeneruoja vieną frazę
  *   npm run audio:gen -- --trim-existing   — nukerpa tylą jau sugeneruotuose (be API kvietimų)
+ *   npm run audio:gen -- --prune   — ištrina garsus frazių, kurių nebėra (išimtos užduotys)
  *   npm run audio:gen -- --limit 10   — tik N trūkstamų, įvairių (perklausyti prieš generuojant visas)
  *
  * Rezultatas: public/audio/<audioKey>.mp3 + public/audio/manifest.json (key → tekstas, tiekėjas, data).
  * Manifest commitinamas — matosi, kuo sugeneruota kiekviena frazė.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { TOPIC_PHRASES } from '../src/content/catalog';
@@ -61,6 +62,22 @@ const phrases = [
 ].toSorted();
 mkdirSync(OUT, { recursive: true });
 const manifest: Manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
+
+if (args.includes('--prune')) {
+  const keep = new Set(phrases.map(audioKeyFor));
+  let n = 0;
+  for (const f of readdirSync(OUT)) {
+    const key = f.replace(/\.mp3$/, '');
+    if (f.endsWith('.mp3') && !keep.has(key)) {
+      rmSync(join(OUT, f));
+      delete manifest[key];
+      n++;
+    }
+  }
+  writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2));
+  console.log(`Ištrinta nebenaudojamų garsų: ${n}.`);
+  process.exit(0);
+}
 
 const missing = phrases.filter((t) => {
   const key = audioKeyFor(t);
@@ -124,22 +141,28 @@ if (dryRun) {
 const { getProvider } = await import('./tts/providers');
 const provider = getProvider();
 let done = 0;
-for (const text of todo) {
-  const key = audioKeyFor(text);
-  const bytes = trimSilence(await provider.synthesize(text));
-  writeFileSync(join(OUT, `${key}.mp3`), bytes);
-  manifest[key] = {
-    text,
-    provider: provider.name,
-    generatedAt: new Date().toISOString(),
-    trimmed: true,
-  };
-  done++;
-  if (done % 25 === 0) {
-    writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2));
-    console.log(`  ${done}/${todo.length}`);
+// --concurrency N (numatyta 4): kelios užklausos vienu metu; 429 kartojamas providers.ts
+const concIdx = args.indexOf('--concurrency');
+const concurrency = concIdx >= 0 ? Number(args[concIdx + 1]) : 4;
+const queue = [...todo];
+async function worker() {
+  for (let text = queue.shift(); text !== undefined; text = queue.shift()) {
+    const key = audioKeyFor(text);
+    const bytes = trimSilence(await provider.synthesize(text));
+    writeFileSync(join(OUT, `${key}.mp3`), bytes);
+    manifest[key] = {
+      text,
+      provider: provider.name,
+      generatedAt: new Date().toISOString(),
+      trimmed: true,
+    };
+    done++;
+    if (done % 50 === 0) {
+      writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2));
+      console.log(`  ${done}/${todo.length}`);
+    }
   }
-  await new Promise((r) => setTimeout(r, 120)); // švelnus rate limit
 }
+await Promise.all(Array.from({ length: concurrency }, worker));
 writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2));
 console.log(`Sugeneruota ${done} failų (${provider.name}).`);

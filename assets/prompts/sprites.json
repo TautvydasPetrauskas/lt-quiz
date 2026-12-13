@@ -66,6 +66,83 @@
     "status": "todo"
   },
   {
+    "id": "card-raides",
+    "kind": "card",
+    "title": "Raidės",
+    "subject": "a stack of colorful wooden toy blocks next to an open picture book",
+    "prompt": "a stack of colorful wooden toy blocks next to an open picture book. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-raides.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-rask-raide",
+    "kind": "card",
+    "title": "Rask raidę",
+    "subject": "a magnifying glass over colorful wooden toy blocks",
+    "prompt": "a magnifying glass over colorful wooden toy blocks. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-rask-raide.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-pirmoji-raide",
+    "kind": "card",
+    "title": "Kokia raide prasideda?",
+    "subject": "a cute cat sitting next to colorful wooden toy blocks",
+    "prompt": "a cute cat sitting next to colorful wooden toy blocks. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-pirmoji-raide.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-skiemenys",
+    "kind": "card",
+    "title": "Skiemenys",
+    "subject": "two colorful wooden toy blocks side by side, joined like train cars",
+    "prompt": "two colorful wooden toy blocks side by side, joined like train cars. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-skiemenys.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-sudek-zodi",
+    "kind": "card",
+    "title": "Sudėk žodį",
+    "subject": "two colorful puzzle pieces joining together next to a cute cat",
+    "prompt": "two colorful puzzle pieces joining together next to a cute cat. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-sudek-zodi.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-perskaityk",
+    "kind": "card",
+    "title": "Perskaityk",
+    "subject": "an open colorful picture book with a cute cat on the page",
+    "prompt": "an open colorful picture book with a cute cat on the page. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-perskaityk.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-kur-suklydo",
+    "kind": "card",
+    "title": "Kur suklydo?",
+    "subject": "a row of colorful toy blocks with a magnifying glass over one odd block",
+    "prompt": "a row of colorful toy blocks with a magnifying glass over one odd block. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kur-suklydo.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-kas-po-ko",
     "kind": "card",
     "title": "Kas po ko?",

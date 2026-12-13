@@ -4,7 +4,8 @@
 
 - Visi garsai **sugeneruojami iš anksto** (`pnpm audio:gen`) → `public/audio/<audioKey>.mp3`. Runtime TTS nėra.
 - `audioKey` = hash nuo teksto (`speak()` iš `engine/speech.ts`). Tekstas pasikeitė → naujas failas.
-- Tiekėjas: Azure `lt-LT-LeonasNeural`, tempas −15 % (founderio pasirinkimas 2026-11-28, palyginus 7 variantus), alternatyva ElevenLabs. Raktai tik `.env`, niekada kliente.
+- Tiekėjas: Azure **`de-DE-Seraphina:DragonHDLatestNeural`** (daugiakalbis HD, kalba lietuviškai per `<lang xml:lang="lt-LT">`), tempas −10 % — founderio pasirinkimas 2026-12-13 iš 12 variantų (geriausi kirčiai). Ankstesnis — Leonas −15 %. Raktai tik `.env`, niekada kliente.
+- **Naujos užduotys / pakeisti tekstai → iškart `pnpm audio:gen`** (founderis 2026-12-13: „visada naujoms užduotims irgi šitas“). Užduotis „padaryta“ tik su garsais.
 - `public/audio/manifest.json` commitinamas — matosi, kuo ir kada sugeneruota.
 - Prieš masinį generavimą: sugeneruoti 10 frazių, perklausyti (kirčiai, tempas). Blogai skambanti frazė → perrašyti tekstą arba `--force` su SSML pataisymu.
 - Garso efektai (teisinga/klaida/šventimas) — atskiri failai `public/sfx/`, ne TTS.

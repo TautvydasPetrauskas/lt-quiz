@@ -1,17 +1,18 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { CardImage } from '@/components/CardImage';
 import { HomeButton } from '@/components/HomeButton';
 import { type pressable, Pressable } from '@/components/Pressable';
 import { StarCount } from '@/components/StarCount';
-import { NEW_TOPICS, TOPICS } from '@/content/catalog';
+import { CATEGORIES, type CategoryId, getTopic } from '@/content/catalog';
 import { speak } from '@/engine/speech';
 import { useAppState } from '@/features/progress/store';
 import { SoundToggle } from '@/features/session/SoundToggle';
 import { audio } from '@/lib/audio';
+import { cn } from '@/lib/cn';
 
 import { TopicIcon } from './TopicIcon';
 
@@ -25,20 +26,53 @@ const TONE: Record<string, Tone> = {
   'emoji:🔁': 'hint',
 };
 
-const CHOOSE = speak('Pasirink, ką nori spręsti.');
+/** Skirtuko spalva — kaip pagrindinės temos kortelė, kad vaikas susietų. */
+const CATEGORY_TONE: Record<CategoryId, Tone> = {
+  skaiciai: 'topic-numbers',
+  sudetis: 'topic-plusminus',
+  logika: 'topic-shapes',
+  gyvenimas: 'topic-mix',
+  raides: 'primary',
+  kita: 'topic-draw',
+};
 
+const CHOOSE = speak('Pasirink, ką nori spręsti.');
+const SAY_CATEGORY = Object.fromEntries(
+  CATEGORIES.map((c) => [c.id, speak(`${c.title}.`)]),
+) as Record<CategoryId, ReturnType<typeof speak>>;
+const STORAGE_KEY = 'uzd.topics.category';
+
+/**
+ * Temos — skirtukai pagal kategorijas (founderis 2026-12-13): viršuje 5 dideli skirtukai su paveikslėliu
+ * (vaikas neskaito — paspaudus pasakomas pavadinimas), apačioje tik tos kategorijos kortelės.
+ * Paskutinis pasirinktas skirtukas prisimenamas (grįžus iš sesijos — ten pat).
+ */
 export function TopicsScreen() {
   const router = useRouter();
   const { progress, loaded } = useAppState();
+  const [cat, setCat] = useState<CategoryId>('skaiciai');
 
   useEffect(() => {
+    const saved = window.sessionStorage.getItem(STORAGE_KEY);
+    if (saved && CATEGORIES.some((c) => c.id === saved)) {
+      // oxlint-disable-next-line react/set-state-in-effect -- sessionStorage pasiekiamas tik kliente
+      setCat(saved as CategoryId);
+    }
     if (audio.unlocked) {
       void audio.say(CHOOSE);
     }
   }, []);
 
+  const choose = (id: CategoryId) => {
+    setCat(id);
+    window.sessionStorage.setItem(STORAGE_KEY, id);
+    void audio.say(SAY_CATEGORY[id]);
+  };
+
+  const category = CATEGORIES.find((c) => c.id === cat) ?? CATEGORIES[0];
+
   return (
-    <main className="flex min-h-full flex-col gap-gutter-sm p-4 md:gap-gutter md:p-8">
+    <main className="flex min-h-full flex-col gap-gutter-sm p-3 sm:p-4 md:gap-gutter md:p-8">
       <header className="flex items-center justify-between">
         <StarCount value={loaded ? progress.stars : null} />
         <div className="flex items-center gap-gutter-sm">
@@ -47,50 +81,80 @@ export function TopicsScreen() {
         </div>
       </header>
 
-      <div className="grid flex-1 grid-cols-2 gap-gutter-sm md:grid-cols-3 md:gap-gutter">
-        {TOPICS.map((topic) => (
-          <Pressable
-            key={topic.id}
-            size="card"
-            tone={TONE[topic.icon] ?? 'surface'}
-            className="min-h-32 flex-col gap-2 text-center md:min-h-44"
-            // temos pavadinimą pasako sesijos ekranas prieš pirmą užduotį (kad balsai nesusikirstų)
-            onClick={() => router.push(`/sesija/${topic.id}`)}
-          >
-            <CardImage id={topic.id} fallback={<TopicIcon icon={topic.icon} />} />
-            {/* tekstas — tėvams; vaikas atpažįsta iš paveikslėlio ir išgirsta balsu */}
-            <span className="text-base font-extrabold sm:text-xl md:text-2xl">{topic.title}</span>
-          </Pressable>
-        ))}
-        {/* Naujos užduotys — kiekvienas tipas atskira kortelė čia pat (founderis 2026-11-29) */}
-        {NEW_TOPICS.map((topic) => (
-          <Pressable
-            key={topic.id}
-            size="card"
-            className="min-h-32 flex-col gap-2 text-center md:min-h-44"
-            onClick={() => router.push(`/sesija/${topic.id}`)}
-          >
-            <CardImage id={topic.id} fallback={<TopicIcon icon={topic.icon} />} />
-            <span className="text-base font-extrabold sm:text-xl md:text-2xl">{topic.title}</span>
-          </Pressable>
-        ))}
-        {/* Piešimas — ne užduočių sesija, todėl ne TOPICS kataloge (founderis 2026-11-28) */}
-        <Pressable
-          size="card"
-          tone="topic-draw"
-          className="min-h-32 flex-col gap-2 text-center md:min-h-44"
-          onClick={() => router.push('/piesti')}
-        >
-          <CardImage
-            id="piesti"
-            fallback={
-              <span className="text-5xl leading-none md:text-6xl" aria-hidden>
-                🎨
+      {/* kategorijų skirtukai */}
+      <nav className="flex justify-center gap-0.5 sm:gap-2 md:gap-4" aria-label="Kategorijos">
+        {CATEGORIES.map((c) => {
+          const active = c.id === cat;
+          return (
+            <Pressable
+              key={c.id}
+              size="free"
+              tone={active ? CATEGORY_TONE[c.id] : 'surface'}
+              aria-pressed={active}
+              aria-label={`Kategorija: ${c.title}`}
+              data-category={c.id}
+              onClick={() => choose(c.id)}
+              className={cn(
+                'flex min-h-14 min-w-14 flex-col items-center justify-center gap-0.5 px-1 py-1 sm:min-h-16 sm:min-w-16 sm:px-2 md:min-w-28 md:px-4 md:py-2',
+                active ? '-translate-y-1 shadow-lift' : 'opacity-80',
+              )}
+            >
+              <span aria-hidden className="text-2xl leading-none sm:text-3xl md:text-5xl">
+                {c.emoji}
               </span>
-            }
-          />
-          <span className="text-base font-extrabold sm:text-xl md:text-2xl">Piešti</span>
-        </Pressable>
+              <span className="hidden text-sm font-extrabold md:block">{c.title}</span>
+            </Pressable>
+          );
+        })}
+      </nav>
+
+      <div
+        key={cat}
+        data-testid="cards"
+        className="grid flex-1 auto-rows-fr grid-cols-2 gap-gutter-sm md:grid-cols-3 md:gap-gutter"
+      >
+        {category.cards.map((id) => {
+          if (id === 'piesti') {
+            // Piešimas — ne užduočių sesija, todėl ne TOPICS kataloge (founderis 2026-11-28)
+            return (
+              <Pressable
+                key={id}
+                size="card"
+                tone="topic-draw"
+                className="min-h-32 flex-col gap-2 text-center md:min-h-44"
+                onClick={() => router.push('/piesti')}
+              >
+                <CardImage
+                  id="piesti"
+                  fallback={
+                    <span className="text-5xl leading-none md:text-6xl" aria-hidden>
+                      🎨
+                    </span>
+                  }
+                />
+                <span className="text-base font-extrabold sm:text-xl md:text-2xl">Piešti</span>
+              </Pressable>
+            );
+          }
+          const topic = getTopic(id);
+          if (!topic) {
+            return null;
+          }
+          return (
+            <Pressable
+              key={id}
+              size="card"
+              tone={TONE[topic.icon] ?? 'surface'}
+              className="min-h-32 flex-col gap-2 text-center md:min-h-44"
+              // temos pavadinimą pasako sesijos ekranas prieš pirmą užduotį (kad balsai nesusikirstų)
+              onClick={() => router.push(`/sesija/${topic.id}`)}
+            >
+              <CardImage id={topic.id} fallback={<TopicIcon icon={topic.icon} />} />
+              {/* tekstas — tėvams; vaikas atpažįsta iš paveikslėlio ir išgirsta balsu */}
+              <span className="text-base font-extrabold sm:text-xl md:text-2xl">{topic.title}</span>
+            </Pressable>
+          );
+        })}
       </div>
     </main>
   );

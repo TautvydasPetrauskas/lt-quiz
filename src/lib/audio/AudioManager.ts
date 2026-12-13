@@ -43,11 +43,14 @@ class AudioManager {
       return null;
     }
     const ctx = new AudioContext();
+    // Automatiniai testai (Playwright: navigator.webdriver) — tylūs. Headless WebKit nenutildomas ir grodavo
+    // užduotis founderio Mac garsiakalbiuose (2026-12-13). Logika ta pati, tik garsumas 0.
+    const muted = navigator.webdriver;
     this.voiceGain = ctx.createGain();
-    this.voiceGain.gain.value = VOICE_GAIN;
+    this.voiceGain.gain.value = muted ? 0 : VOICE_GAIN;
     this.voiceGain.connect(ctx.destination);
     this.sfxGain = ctx.createGain();
-    this.sfxGain.gain.value = SFX_GAIN;
+    this.sfxGain.gain.value = muted ? 0 : SFX_GAIN;
     this.sfxGain.connect(ctx.destination);
     this.ctx = ctx;
 

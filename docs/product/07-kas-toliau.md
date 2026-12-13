@@ -80,6 +80,50 @@ ar traukinukas aiškus, kai garvežys dešinėje.
 - **Po teisingo atsakymo** (tėvų zona): po 1 / **2 (numatyta)** / 3 s arba **mygtukas ▶** (tada paspaudimas kitur nepereina).
 - **Pagalba** — po **3** klaidų (ne 2); po teisingo žingsnio dingsta, vėl — tik po dar 3 klaidų.
 
+## ✅ Iš pratybų (2026-12-13)
+
+**Founderis 2026-12-13:** „pratybų daug — surask ir pridėk panašiai, dabar kai kurie tavo sugalvoti žaidimai nepatinka“;
+„jau gal iki 20 sudėti, atimti?“. Šaltiniai: founderio nuotrauka „Lipk aukštyn!“ (kepurė–pirštinė–šalikas, termometrai),
+`examples/`, „Vingrybės 1 kl.“ (Pegasas, viešas pavyzdys — užduotys 8–16, 40–49, 78–83).
+
+| Kortelė                    | Iš kur                                                    | Kaip                                                                                                    |
+| -------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| ~~🔢 Iki 20~~ → **lygiai** | founderio prašymas                                        | ❌ ne atskira kortelė (founderis: „sumalei į vieną“) — tapo Sudėties ir Atimties ★★★★–★★★★★, žr. žemiau |
+| ~~Bokštelis~~ ❌           | „Vingrybės“ 8                                             | išimta 2026-12-13 (founderis: „nesąmoningas žaidimas“) — žr. `04-playtest-log.md`                       |
+| 🔍 **Kur suklydo?**        | „Vingrybės“ 44 (Agnė dėlioja figūras), 13 (ežiukas klydo) | eilė su dėsningumu ir viena klaida — paspausk netinkamą; L4–5 skiriasi tik spalva/forma                 |
+
+**Kiti pratybų tipai — kandidatai (laukia founderio pasirinkimo):**
+
+| Idėja                                                             | Iš kur                         | Ar reikia galvoti kaskart?                  |
+| ----------------------------------------------------------------- | ------------------------------ | ------------------------------------------- |
+| **Kas priekyje?** kepurė–pirštinė–šalikas uždengia vienas kitą    | „Lipk aukštyn!“, „Vingrybės“ 9 | taip — tvarka kaskart kita                  |
+| **Domino po lygiai:** nupiešk taškų, kad abiejuose būtų po lygiai | „Vingrybės“ 16                 | taip (sudėtis 2 pusėse)                     |
+| **Kur ne po lygiai?** lapai su obuoliais ir kriaušėmis            | „Vingrybės“ 13                 | taip                                        |
+| **Kuri detalė tinka į skylę?** (pasukta / veidrodinė)             | „Vingrybės“ 79                 | taip — erdvinis mąstymas                    |
+| **Uždėk vieną ant kito** — kas matysis?                           | „Vingrybės“ 82                 | taip (6–7 m.)                               |
+| **Sniego seniai:** skaičiai pagal taisyklę (1 · 4 · 2 → ?)        | „Vingrybės“ 43                 | taip (7 m.)                                 |
+| **Termometrai:** šilta ar šalta                                   | „Lipk aukštyn!“                | ⚠️ ne — po 2 kartų aišku (kaip svarstyklės) |
+| **Kopijuok tinklelyje**                                           | `examples/02`                  | taip, bet didelis UI darbas                 |
+
+## ✅ Struktūra: skaičių laiptai, amžius, kategorijos (2026-12-13)
+
+**Founderis:** „sumalei į vieną… kaip dabar ± bus visi skaičiai? kaip dėl lvl? gal čia next level? gal pagal metus
+skaidom? plius kategorijos?“
+
+1. **Skaičių laiptai = lygiai** (ne atskiros kortelės „iki 20“). Sudėtis ir atimtis:
+   ★ iki 5 su paveikslėliais → ★★ iki 10 su paveikslėliais → ★★★ iki 10 skaičiais (+ „kiek reikia?“) →
+   ★★★★ iki 20 be perėjimo (13 + 4, 17 − 4) → ★★★★★ iki 20 per dešimtį (8 + 5, 13 − 5). Tas pats ritmas kaip
+   kitų skaičių įgūdžių (rask skaičių, palygink, kaimynai: 5 → 10 → 10 → 20 → 20). Sesijoje prie žvaigždučių
+   parašyta „Sudėtis · iki 20“; tėvų zonoje — irgi.
+2. **Pagal amžių** (tėvų zona, „Progresas“): 4–5 m. (★, iki 5) · 5–6 m. (★★, iki 10) · 6–7 m. (★★★) ·
+   7 m./1 kl. (★★★★, iki 20) — nustato pradinį lygį visiems įgūdžiams; toliau kyla/krenta pats. Amžiaus
+   nesaugom (`privacy.md`) — tik lygį. Kaip Dino (3–7 m. vienoje programoje su lygiais), ne atskiros programos.
+3. **Kategorijos** temų ekrane — 5 skirtukai (kaip Dino „sritys“): 🔢 Skaičiai · ➕ Sudėtis ir atimtis ·
+   🧩 Logika ir formos · 🛒 Iš gyvenimo · 🎨 Piešti ir kartoti. Paspaudus — balsas pasako pavadinimą;
+   grįžus iš sesijos lieka tas pats skirtukas. Nauja kortelė → įrašyti į `CATEGORIES` (testas tikrina).
+
+**Laukia founderio:** ar kategorijų sudėtis gera; ar amžiaus ribos (ypač 6–7 m. = ★★★) atitinka darželį.
+
 ## 2. Eiga — ką darom toliau (eilės tvarka)
 
 | #    | Darbas                                                                                                               | Būsena                                    | Detalės                            |
@@ -89,7 +133,7 @@ ar traukinukas aiškus, kai garvežys dešinėje.
 | 3    | Nauji tipai be naujo UI: kuris skaičius didesnis, mini sudoku, rask tokį patį, kuris kitoks                          | ✅                                        | `05-task-expansion.md` D3          |
 | 4    | Piešimas: lenta + spalvinimo knygelė (51 pav.)                                                                       | ✅                                        | šis failas, 4 skyrius              |
 | 4b   | **Mobile sustiprinti + Playwright testai**                                                                           | ✅ `pnpm test:e2e`                        | `testing.md`                       |
-| 5    | **Frazių patvirtinimas** (garsai — tik kai produktas galutinis, founderis 2026-11-29)                                | ⏳ laukia founderio                       | `06-phrases.md`                    |
+| 5    | **Garsai — Seraphina DragonHD** (founderis 2026-12-13), visos frazės pergeneruotos                                   | ✅ 2026-12-13                             | `06-phrases.md`                    |
 | 6    | Playtest su dukra (ypač: piešimas, „kuris kitoks“, mini sudoku)                                                      | ⏳                                        | `/playtest` → `04-playtest-log.md` |
 | 7    | Nauji tipai su nauju UI: paspausk N obuolių, kelintas eilėje, kuris didžiausias, šešėliai                            | ✅ 2026-11-29                             | žemiau „Nauji tipai“               |
 | 7b   | Sujunk taškus, surikiuok pagal dydį (□□□), įdėk tiek kiek ant stogo                                                  | ✅ 2026-11-29                             | žemiau „Nauji tipai“               |
@@ -105,7 +149,7 @@ ar traukinukas aiškus, kai garvežys dešinėje.
 | 8a7  | **Paveikslėlių sąrašas** — ką generuoti pirmiausia, kad viskas būtų gražu                                            | ⏳ laukia founderio (Codex)               | `10-paveiksleliai.md`              |
 | 8b   | **Sunkesnės + iš gyvenimo:** pradinis lygis, parduotuvė, svarstyklės, padalink, dienos tvarka, iki 20, skaičių tiesė | ⭐ toliau (founderis 2026-11-29: „VAROM“) | `09-uzduociu-planas.md`            |
 | 8c   | **Paveikslėliai** (72: P1 esami 16, P2 gyvenimo 32, P3 pasauliai 20)                                                 | laukia founderio (Codex)                  | `10-paveiksleliai.md`              |
-| 9    | **Raidės ir skaitymas** (nauja tema)                                                                                 | laukia atsakymų (3 skyrius)               | 3 skyrius                          |
+| 9    | **Raidės ir skaitymas** (nauja tema)                                                                                 | ✅ R1–R4 (2026-12-13)                     | 3 skyrius                          |
 | 9b   | **Ką dar išmokti:** kūno dalys, jausmai, erdvė, priešingybės, metų laikai, atminties kortelės…                       | idėjos, laukia founderio                  | `08-ka-ismokti.md`                 |
 | 10   | Pasauliai (🐱 Gyvūnai / 🦕 Dinozaurai) — vaikas renkasi objektus                                                     | po raidžių                                | `05-task-expansion.md` E           |
 | 11   | v1.1: privatus URL, PWA (ikona iPad ekrane)                                                                          | po v1 signalo                             | `02-roadmap.md`                    |
@@ -126,12 +170,26 @@ Nauja tema „Raidės“ (5-oji kortelė). Daroma žingsniais, kiekvienas — at
 | R4       | **Skaityk:** trumpas žodis + 3 paveikslėliai — kuris tinka? (KATĖ → 🐱)                             | ne                    |
 | R5       | Raidžių vedžiojimas pirštu punktyru                                                                 | taip (didelis darbas) |
 
-Prieš R1 reikia founderio atsakymų (`05-task-expansion.md` „Raidės“):
+**Founderio atsakymai (2026-12-13):** balsas sako **abu** — pavadinimą ir garsą (per žodį: „raidę em, kaip žodyje
+mama“, nes pavienio priebalsio TTS neištaria); **didžiosios ir mažosios** (mažosios — ★★★★+); **dažniausios
+pirmiausia** (A M O S T L I U E R K P…, Š Ž Č Ė Ū — vėliau); šriftas **Nunito**. Turinys — `src/content/letters.ts`.
 
-1. Raidės **pavadinimas** („bė“) ar **garsas** („b“) — kaip moko darželyje?
-2. Didžiosios (pratybose — didžiosios), mažosios ar abi?
-3. Nuo kurių raidžių pradėti; ar Š, Ž, Č, Ė, Ū iš karto (pratybose — taip)?
-4. Šriftas raidėms — Nunito ar „mokyklinis“?
+**✅ Padaryta (2026-12-13)** — kategorija 🔤 Raidės (skirtukas temų ekrane):
+
+Founderis 2026-12-13 (pamatęs „Perskaityk“ — ŠUO): „sudėtinga iškart; skaitymas nuo skiemenų prasideda, kai raides
+žino“ → kortelės sunkumo tvarka: **raidės → skiemenys → žodis iš skiemenų → skaitymas**.
+
+| Kortelė                   | Kaip                                                                                                             |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 🔤 Raidės                 | visos raidžių užduotys kartu (įgūdžiai Raidės, Skiemenys, Skaitymas)                                             |
+| 🅰️ Rask raidę             | ★ 8 raidės, 3 variantai → ★★★ visos + panašios (E/Ė, S/Š, I/Į/Y) → ★★★★–★★★★★ mažosios (b/d/p, m/n)              |
+| 🐱 Kokia raide prasideda? | paveikslėlis → raidė; ★★★★ mažosios; ★★★★★ atvirkščiai: raidė → paveikslėlis                                     |
+| 🔡 Skiemenys              | „Rask skiemenį ma“: ★ M S T L × A O U I (MA/MO/LA) → ★★★ + apversti (AM) → ★★★★★ mažosios, bu/ub/du/pu           |
+| 🧱 Sudėk žodį             | paveikslėlis + skiemenų plytelės → spausk iš eilės (KA·TĖ); ★★ + klaidinantis skiemuo → ★★★★★ sau·sai·nis        |
+| 📖 Perskaityk             | žodis → paveikslėlis (balsas žodžio nesako); ★–★★ suskaidyta (KA-TĖ), ★★★ visas žodis, ★★★★★ sausainis/saldainis |
+
+**Patikrinti playtest'e:** ar mažoji supranta „kaip žodyje mama“; ar „Perskaityk“ ★ ne per sunku (jei dar neskaito —
+pradėti nuo „Rask raidę“). Toliau: R5 vedžiojimas pirštu; sakiniai iš 2–3 žodžių („MAMA ANT LOVOS“).
 
 ---
 

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import { Pressable } from '@/components/Pressable';
-import { SKILLS, TOPICS } from '@/content/catalog';
+import { AGE_PRESETS, levelLabel, SKILLS, TOPICS } from '@/content/catalog';
 import { initialSkillState, MAX_LEVEL, MIN_LEVEL } from '@/engine/difficulty';
 import { generatorsForSkill } from '@/engine/generators';
 import type { Level } from '@/engine/types';
@@ -89,7 +89,15 @@ export function ParentSettings() {
           <li>
             <b>Žemyn:</b> ≤ 40 % (pvz. 3 iš 8) — vienu lygiu. Vaikui nerodoma, kad „nukrito“.
           </li>
-          <li>Galite nustatyti lygį patys — žemiau, visiems iš karto arba kiekvienam atskirai.</li>
+          <li>
+            <b>Skaičių laiptai</b> (sudėtis, atimtis ir kiti skaičių įgūdžiai): ★ iki 5 → ★★ iki 10
+            su paveikslėliais → ★★★ iki 10 skaičiais → ★★★★ iki 20 → ★★★★★ iki 20 per dešimtį (8 +
+            5, 13 − 5).
+          </li>
+          <li>
+            Galite nustatyti lygį patys — žemiau: <b>pagal amžių</b>, visiems iš karto arba
+            kiekvienam atskirai.
+          </li>
         </ul>
       </Section>
 
@@ -97,6 +105,31 @@ export function ParentSettings() {
         title="Progresas"
         note={`⭐ ${progress.stars} · sesijų: ${progress.sessionsCompleted}`}
       >
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-4 py-2">
+          <div className="min-w-40">
+            <div className="font-bold">Pagal amžių</div>
+            <div className="text-sm text-ink-soft">pradinis lygis visiems; toliau kyla pats</div>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {AGE_PRESETS.map((a) => (
+              <Choice
+                key={a.label}
+                active={SKILLS.every((s) => (progress.skills[s.id]?.level ?? 1) === a.level)}
+                onClick={() =>
+                  actions.setAllLevels(
+                    SKILLS.map((s) => s.id),
+                    a.level,
+                  )
+                }
+              >
+                <span className="flex flex-col items-center leading-tight">
+                  {a.label}
+                  <span className="text-xs font-normal">{a.note}</span>
+                </span>
+              </Choice>
+            ))}
+          </div>
+        </div>
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-4 py-2">
           <div className="min-w-40">
             <div className="font-bold">Visiems įgūdžiams</div>
@@ -140,6 +173,12 @@ export function ParentSettings() {
                         {'★'.repeat(st.level)}
                         <span className="text-muted-deep">{'★'.repeat(5 - st.level)}</span>
                       </span>
+                      {levelLabel(skill.id, st.level) && (
+                        <span className="font-normal text-ink-soft">
+                          {' '}
+                          · {levelLabel(skill.id, st.level)}
+                        </span>
+                      )}
                     </div>
                     <div className="text-sm text-ink-soft">
                       {generatorsForSkill(skill.id)

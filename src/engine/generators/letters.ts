@@ -1,0 +1,466 @@
+import {
+  AMBIGUOUS_NAME,
+  confusable,
+  LETTERS,
+  LOOKALIKES,
+  letterOf,
+  READ_WORDS,
+  type Letter,
+} from '@/content/letters';
+
+import { capitalize } from '../lt';
+import { createRng, type Rng } from '../rng';
+import { speak } from '../speech';
+import type { Generator, Item, Level, Option } from '../types';
+import { levelParams } from './helpers';
+
+/**
+ * Raidės ir skaitymas (founderis 2026-12-13: „nėra nei vieno su skaitymu“). Trys užduotys, visos — pasirinkimas
+ * iš didelių variantų (ekranui natūralu, be ilgų užuominų — pamoka iš „Bokštelio“):
+ *  - „Rask raidę“: balsas — pavadinimas + žodis („Rask raidę em, kaip žodyje mama.“), vaikas randa raidę;
+ *  - „Kokia raide prasideda?“: paveikslėlis → raidė (L5 atvirkščiai: raidė → paveikslėlis);
+ *  - „Perskaityk“: parašytas žodis → paveikslėlis. Balsas žodžio NEPASAKO — vaikas skaito pats.
+ * Kad reikėtų galvoti kaskart: aukštesniuose lygiuose klaidinantys variantai — panašios raidės (E/Ė, b/d)
+ * arba žodžiai ta pačia raide (SAUSAINIS / SALDAINIS).
+ */
+
+const upper = (s: string) => s.toLocaleUpperCase('lt');
+const letterItem = (value: string): Item => ({ kind: 'letter', value });
+const toOptions = (items: Item[]): Option[] => items.map((item, i) => ({ id: `o${i}`, item }));
+
+/** Klaidinantys variantai raidei `target`: pirmiau panašios (jei `lookalike`), tada atsitiktinės iš `pool`. */
+function letterDistractors(
+  rng: Rng,
+  target: string,
+  pool: string[],
+  count: number,
+  lookalike: boolean,
+): string[] {
+  const out: string[] = [];
+  if (lookalike) {
+    const group = LOOKALIKES.find((g) => g.includes(target)) ?? [];
+    out.push(...rng.shuffle(group.filter((c) => c !== target)).slice(0, count));
+  }
+  for (const c of rng.shuffle(pool)) {
+    if (out.length >= count) {
+      break;
+    }
+    if (c !== target && !out.includes(c)) {
+      out.push(c);
+    }
+  }
+  return out;
+}
+
+// ─── Rask raidę ───────────────────────────────────────────────────────────────
+
+/**
+ *  L1 8 dažniausios didžiosios (A M O S T L I U), 3 variantai
+ *  L2 16 didžiųjų, 4 variantai
+ *  L3 visos didžiosios, panašios (E/Ė, S/Š, M/N)
+ *  L4 mažosios iš 16 dažniausių
+ *  L5 visos mažosios, panašios (b/d/p, i/j/l), 5 variantai
+ */
+const FIND_LEVELS: Record<
+  number,
+  { pool: number; lower: boolean; options: number; lookalike: boolean }
+> = {
+  1: { pool: 8, lower: false, options: 3, lookalike: false },
+  2: { pool: 16, lower: false, options: 4, lookalike: false },
+  3: { pool: LETTERS.length, lower: false, options: 4, lookalike: true },
+  4: { pool: 16, lower: true, options: 4, lookalike: false },
+  5: { pool: LETTERS.length, lower: true, options: 5, lookalike: true },
+};
+
+export const findLetterPrompt = (l: Letter, lower: boolean) =>
+  `Rask ${lower ? 'mažąją ' : ''}raidę ${l.name}, kaip žodyje ${l.word}.`;
+
+export const findLetter: Generator = {
+  id: 'find-letter',
+  skillId: 'letters',
+  title: 'Rask raidę',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(FIND_LEVELS, level, this.id);
+    const pool = LETTERS.slice(0, p.pool);
+    const target = rng.pick(pool);
+    const ch = (l: Letter) => (p.lower ? l.lower : l.upper);
+    const others = letterDistractors(rng, ch(target), pool.map(ch), p.options - 1, p.lookalike);
+    const options = toOptions(rng.shuffle([ch(target), ...others]).map(letterItem));
+    const correct = options.find((o) => o.item.kind === 'letter' && o.item.value === ch(target))!;
+    return {
+      id: `${this.id}:${seed}`,
+      generatorId: this.id,
+      skillId: this.skillId,
+      level,
+      seed,
+      prompt: speak(findLetterPrompt(target, p.lower)),
+      visual: { kind: 'none' },
+      interaction: { kind: 'choice', options },
+      solution: { kind: 'choice', optionId: correct.id },
+    };
+  },
+  phrases() {
+    return LETTERS.flatMap((l) => [findLetterPrompt(l, false), findLetterPrompt(l, true)]);
+  },
+};
+
+// ─── Kokia raide prasideda? ──────────────────────────────────────────────────
+
+/**
+ *  L1 trumpi žodžiai (≤ 5 raidės), didžiosios, 3 variantai
+ *  L2 visi žodžiai, 4 variantai
+ *  L3 + panašios raidės (Ž/Z, Š/S, K…)
+ *  L4 mažosios + panašios
+ *  L5 atvirkščiai: rodoma raidė — rask paveikslėlį, kuris ja prasideda (4, visi skirtingomis raidėmis)
+ */
+const FIRST_LEVELS: Record<
+  number,
+  { words: number; lower: boolean; options: number; lookalike: boolean; reverse: boolean }
+> = {
+  1: { words: 14, lower: false, options: 3, lookalike: false, reverse: false },
+  2: { words: READ_WORDS.length, lower: false, options: 4, lookalike: false, reverse: false },
+  3: { words: READ_WORDS.length, lower: false, options: 4, lookalike: true, reverse: false },
+  4: { words: READ_WORDS.length, lower: true, options: 4, lookalike: true, reverse: false },
+  5: { words: READ_WORDS.length, lower: false, options: 4, lookalike: false, reverse: true },
+};
+
+export const firstLetterPrompt = (word: string) => `Kokia raide prasideda žodis ${word}?`;
+export const firstLetterExplain = (word: string) =>
+  `${capitalize(word)} prasideda raide ${letterOf(word[0]!)!.name}.`;
+export const startsWithPrompt = (l: Letter) => `Kas prasideda raide ${l.name}?`;
+
+export const firstLetter: Generator = {
+  id: 'first-letter',
+  skillId: 'letters',
+  title: 'Kokia raide prasideda?',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(FIRST_LEVELS, level, this.id);
+    const words = READ_WORDS.slice(0, p.words);
+    const base = {
+      id: `${this.id}:${seed}`,
+      generatorId: this.id,
+      skillId: this.skillId,
+      level,
+      seed,
+    };
+
+    if (p.reverse) {
+      // 4 žodžiai skirtingomis pirmosiomis raidėmis; vienas iš jų — atsakymas
+      const picked: typeof words = [];
+      for (const w of rng.shuffle(words)) {
+        if (!picked.some((x) => x.word[0] === w.word[0] || confusable(x.sprite, w.sprite))) {
+          picked.push(w);
+        }
+        if (picked.length === p.options) {
+          break;
+        }
+      }
+      const answer = rng.pick(picked);
+      const l = letterOf(answer.word[0]!)!;
+      const options = toOptions(picked.map((w) => ({ kind: 'sprite', sprite: w.sprite })));
+      return {
+        ...base,
+        prompt: speak(startsWithPrompt(l)),
+        visual: {
+          kind: 'group',
+          item: letterItem(rng.next() < 0.5 ? l.upper : l.lower),
+          count: 1,
+          layout: 'row',
+        },
+        interaction: { kind: 'choice', options },
+        solution: { kind: 'choice', optionId: options[picked.indexOf(answer)]!.id },
+        explain: speak(firstLetterExplain(answer.word)),
+      };
+    }
+
+    const w = rng.pick(words);
+    const l = letterOf(w.word[0]!)!;
+    const ch = (x: Letter) => (p.lower ? x.lower : x.upper);
+    const pool = LETTERS.slice(0, 20).map(ch);
+    const others = letterDistractors(rng, ch(l), pool, p.options - 1, p.lookalike);
+    const options = toOptions(rng.shuffle([ch(l), ...others]).map(letterItem));
+    const correct = options.find((o) => o.item.kind === 'letter' && o.item.value === ch(l))!;
+    return {
+      ...base,
+      prompt: speak(firstLetterPrompt(w.word)),
+      visual: {
+        kind: 'group',
+        item: { kind: 'sprite', sprite: w.sprite },
+        count: 1,
+        layout: 'row',
+      },
+      interaction: { kind: 'choice', options },
+      solution: { kind: 'choice', optionId: correct.id },
+      explain: speak(firstLetterExplain(w.word)),
+    };
+  },
+  phrases() {
+    const starts = [...new Set(READ_WORDS.map((w) => w.word[0]!))].map((c) =>
+      startsWithPrompt(letterOf(c)!),
+    );
+    return [
+      ...READ_WORDS.flatMap((w) => [firstLetterPrompt(w.word), firstLetterExplain(w.word)]),
+      ...starts,
+    ];
+  },
+};
+
+// ─── Perskaityk ───────────────────────────────────────────────────────────────
+
+/**
+ *  L1 ≤ 4 raidžių žodžiai (MAMA, ŠUO, KATĖ), DIDŽIOSIOMIS, 3 paveikslėliai
+ *  L2 + 5 raidžių (ANTIS, LAPAS)
+ *  L3 + 6–7 raidžių; klaidinantys — ta pačia pirmąja raide (reikia skaityti toliau nei pirmą raidę)
+ *  L4 tas pats mažosiomis raidėmis
+ *  L5 ilgi žodžiai mažosiomis (sausainis / saldainis, kiaušinis / kūdikis)
+ */
+const READ_LEVELS: Record<
+  number,
+  { words: number; lower: boolean; options: number; sameStart: boolean }
+> = {
+  1: { words: 6, lower: false, options: 3, sameStart: false },
+  2: { words: 14, lower: false, options: 3, sameStart: false },
+  3: { words: 24, lower: false, options: 4, sameStart: true },
+  4: { words: 24, lower: true, options: 4, sameStart: true },
+  5: { words: READ_WORDS.length, lower: true, options: 4, sameStart: true },
+};
+
+export const READ_PROMPT = 'Perskaityk. Kas čia parašyta?';
+export const readExplain = (word: string) => `${capitalize(word)}!`;
+
+export const readWord: Generator = {
+  id: 'read-word',
+  skillId: 'reading',
+  title: 'Perskaityk',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(READ_LEVELS, level, this.id);
+    // L5 — tik ilgi žodžiai (paskutiniai sąraše), kitur — visi iki ribos
+    const words = level === 5 ? READ_WORDS.slice(14) : READ_WORDS.slice(0, p.words);
+    const answer = rng.pick(words);
+    const rest = READ_WORDS.filter(
+      (w) => w.sprite !== answer.sprite && !confusable(w.sprite, answer.sprite),
+    );
+    const same = p.sameStart ? rng.shuffle(rest.filter((w) => w.word[0] === answer.word[0])) : [];
+    // godžiai: pirmiau ta pačia raide, be tarpusavyje painiojamų paveikslėlių
+    const distractors: typeof rest = [];
+    for (const w of [...same, ...rng.shuffle(rest.filter((x) => !same.includes(x)))]) {
+      if (
+        distractors.length < p.options - 1 &&
+        !distractors.some((d) => confusable(d.sprite, w.sprite))
+      ) {
+        distractors.push(w);
+      }
+    }
+    const picked = rng.shuffle([answer, ...distractors]);
+    const options = toOptions(picked.map((w) => ({ kind: 'sprite', sprite: w.sprite })));
+    return {
+      id: `${this.id}:${seed}`,
+      generatorId: this.id,
+      skillId: this.skillId,
+      level,
+      seed,
+      prompt: speak(READ_PROMPT),
+      // ★–★★ suskaidyta skiemenimis (KA-TĖ), kaip darželyje; nuo ★★★ — visas žodis
+      visual: {
+        kind: 'word',
+        text: (p.lower ? (s: string) => s : upper)(level <= 2 ? answer.syl : answer.word),
+      },
+      interaction: { kind: 'choice', options },
+      solution: { kind: 'choice', optionId: options[picked.indexOf(answer)]!.id },
+      explain: speak(readExplain(answer.word)),
+    };
+  },
+  phrases() {
+    return [READ_PROMPT, ...READ_WORDS.map((w) => readExplain(w.word))];
+  },
+};
+
+// ─── Sudėk žodį iš skiemenų ──────────────────────────────────────────────────
+
+/**
+ * Paveikslėlis + skiemenų plytelės; vaikas spaudžia skiemenis iš eilės → žodis susideda □□ vietose
+ * (`orderSlots`). Balsas žodžio nesako — vaikas pats susieja paveikslėlį su skiemenimis (skaitymas).
+ *  L1 dviskiemeniai (KA-TĖ, LO-VA), tik reikalingi skiemenys
+ *  L2 dviskiemeniai + 1 klaidinantis skiemuo
+ *  L3 dviskiemeniai ir triskiemeniai (BA-NA-NAS) + 1 klaidinantis
+ *  L4 mažosiomis, + 2 klaidinantys
+ *  L5 ilgi mažosiomis (sau-sai-nis), klaidinantys — iš žodžių ta pačia raide (sal-, kiau-)
+ * Žodžiai su pasikartojančiu skiemeniu (MA-MA) ir vienaskiemeniai (ŠUO) — netinka.
+ */
+const BUILD_LEVELS: Record<
+  number,
+  { minSyl: number; maxSyl: number; lower: boolean; extra: number; long: boolean }
+> = {
+  1: { minSyl: 2, maxSyl: 2, lower: false, extra: 0, long: false },
+  2: { minSyl: 2, maxSyl: 2, lower: false, extra: 1, long: false },
+  3: { minSyl: 2, maxSyl: 3, lower: false, extra: 1, long: false },
+  4: { minSyl: 2, maxSyl: 3, lower: true, extra: 2, long: false },
+  5: { minSyl: 3, maxSyl: 3, lower: true, extra: 2, long: true },
+};
+
+export const BUILD_PROMPT = 'Sudėk, kas nupiešta.';
+const sylOf = (w: { syl: string }) => w.syl.split('-');
+const BUILDABLE = READ_WORDS.filter((w) => {
+  const s = sylOf(w);
+  return s.length >= 2 && new Set(s).size === s.length && !AMBIGUOUS_NAME.includes(w.sprite);
+});
+
+export const buildWord: Generator = {
+  id: 'build-word',
+  skillId: 'reading',
+  title: 'Sudėk žodį iš skiemenų',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(BUILD_LEVELS, level, this.id);
+    const pool = BUILDABLE.filter((w) => {
+      const n = sylOf(w).length;
+      return n >= p.minSyl && n <= p.maxSyl && (!p.long || w.word.length >= 8);
+    });
+    const w = rng.pick(pool);
+    const parts = sylOf(w);
+    const show = (s: string) => (p.lower ? s : upper(s));
+
+    // klaidinantys skiemenys: pirmiau iš žodžių ta pačia raide, tada bet kurie; ne tokie patys kaip žodyje
+    const others = BUILDABLE.filter((x) => x !== w);
+    const near = rng.shuffle(others.filter((x) => x.word[0] === w.word[0])).flatMap(sylOf);
+    const far = rng.shuffle(others).flatMap(sylOf);
+    const extra: string[] = [];
+    for (const s of [...near, ...far]) {
+      if (extra.length < p.extra && !parts.includes(s) && !extra.includes(s)) {
+        extra.push(s);
+      }
+    }
+
+    const tiles = parts.map((s, i) => ({ id: `s${i}`, s }));
+    const extraTiles = extra.map((s, i) => ({ id: `x${i}`, s }));
+    let shuffled = rng.shuffle([...tiles, ...extraTiles]);
+    // ne iš karto teisinga tvarka (kitaip užtektų spausti iš kairės)
+    if (shuffled.filter((t) => t.id.startsWith('s')).every((t, i) => t.id === `s${i}`)) {
+      shuffled = shuffled.toReversed();
+    }
+    return {
+      id: `${this.id}:${seed}`,
+      generatorId: this.id,
+      skillId: this.skillId,
+      level,
+      seed,
+      prompt: speak(BUILD_PROMPT),
+      visual: {
+        kind: 'group',
+        item: { kind: 'sprite', sprite: w.sprite },
+        count: 1,
+        layout: 'row',
+      },
+      interaction: {
+        kind: 'orderSlots',
+        options: shuffled.map((t) => ({ id: t.id, item: letterItem(show(t.s)) })),
+      },
+      solution: { kind: 'order', ids: tiles.map((t) => t.id) },
+      explain: speak(readExplain(w.word)),
+    };
+  },
+  phrases() {
+    return [BUILD_PROMPT, ...BUILDABLE.map((w) => readExplain(w.word))];
+  },
+};
+
+// ─── Skiemenys ───────────────────────────────────────────────────────────────
+
+/**
+ * „Rask skiemenį ma.“ — tarpinis žingsnis tarp raidžių ir žodžių (founderis 2026-12-13: „skaitymas nuo
+ * skiemenų prasideda, kai raides žino“). Atviri skiemenys priebalsis + balsis (MA, LO, KU), kaip skiemenuoja
+ * darželyje. Klaidinantys — tikėtinos klaidos: tas pats priebalsis su kitu balsiu (MO), kitas priebalsis su
+ * tuo pačiu balsiu (LA), apverstas (AM), panaši raidė (ŠA / SA).
+ *  L1 M S T L × A O U I, 3 variantai
+ *  L2 + R K P N, + E, 4 variantai
+ *  L3 + apversti (AM) klaidinantys
+ *  L4 mažosiomis, + D V J G, + Ė
+ *  L5 mažosiomis, + B Ž Š Z Č, + Y Ū, panašios raidės, 5 variantai
+ */
+const SYL_LEVELS: Record<
+  number,
+  { cons: number; vowels: string[]; lower: boolean; options: number; reversed: boolean }
+> = {
+  1: { cons: 4, vowels: ['a', 'o', 'u', 'i'], lower: false, options: 3, reversed: false },
+  2: { cons: 8, vowels: ['a', 'o', 'u', 'i', 'e'], lower: false, options: 4, reversed: false },
+  3: { cons: 8, vowels: ['a', 'o', 'u', 'i', 'e'], lower: false, options: 4, reversed: true },
+  4: { cons: 12, vowels: ['a', 'o', 'u', 'i', 'e', 'ė'], lower: true, options: 4, reversed: true },
+  5: {
+    cons: 17,
+    vowels: ['a', 'o', 'u', 'i', 'e', 'ė', 'y', 'ū'],
+    lower: true,
+    options: 5,
+    reversed: true,
+  },
+};
+const VOWELS = new Set(['a', 'ą', 'e', 'ę', 'ė', 'i', 'į', 'y', 'o', 'u', 'ų', 'ū']);
+/** Priebalsiai mokymo tvarka (M S T L R K P N D V J G B Ž Š Z Č). */
+export const CONSONANTS = LETTERS.map((l) => l.lower)
+  .filter((c) => !VOWELS.has(c) && !['c', 'h', 'f'].includes(c))
+  .slice(0, 17);
+
+export const findSyllablePrompt = (syl: string) => `Rask skiemenį ${syl}.`;
+
+export const findSyllable: Generator = {
+  id: 'find-syllable',
+  skillId: 'syllables',
+  title: 'Skiemenys',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(SYL_LEVELS, level, this.id);
+    const cons = CONSONANTS.slice(0, p.cons);
+    const c = rng.pick(cons);
+    const v = rng.pick(p.vowels);
+    const target = c + v;
+
+    const cand: string[] = [];
+    // tas pats priebalsis + kitas balsis; tas pats balsis + kitas priebalsis
+    cand.push(c + rng.pick(p.vowels.filter((x) => x !== v)));
+    cand.push(rng.pick(cons.filter((x) => x !== c)) + v);
+    if (p.reversed) {
+      cand.push(v + c);
+    }
+    if (level === 5) {
+      const look = LOOKALIKES.find((g) => g.includes(c))?.filter((x) => x !== c && !VOWELS.has(x));
+      if (look?.length) {
+        cand.push(rng.pick(look) + v);
+      }
+    }
+    while (cand.length < p.options + 2) {
+      cand.push(rng.pick(cons) + rng.pick(p.vowels));
+    }
+    const others = [...new Set(cand.filter((x) => x !== target))].slice(0, p.options - 1);
+    while (others.length < p.options - 1) {
+      const x = rng.pick(cons) + rng.pick(p.vowels);
+      if (x !== target && !others.includes(x)) {
+        others.push(x);
+      }
+    }
+    const show = (s: string) => (p.lower ? s : upper(s));
+    const options = toOptions(rng.shuffle([target, ...others]).map((s) => letterItem(show(s))));
+    const correct = options.find((o) => o.item.kind === 'letter' && o.item.value === show(target))!;
+    return {
+      id: `${this.id}:${seed}`,
+      generatorId: this.id,
+      skillId: this.skillId,
+      level,
+      seed,
+      prompt: speak(findSyllablePrompt(target)),
+      visual: { kind: 'none' },
+      interaction: { kind: 'choice', options },
+      solution: { kind: 'choice', optionId: correct.id },
+    };
+  },
+  phrases() {
+    const vowels = SYL_LEVELS[5]!.vowels;
+    return CONSONANTS.flatMap((c) => vowels.map((v) => findSyllablePrompt(c + v)));
+  },
+};

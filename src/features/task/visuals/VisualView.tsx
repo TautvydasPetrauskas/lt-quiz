@@ -37,7 +37,16 @@ export function VisualView({
           layout={v.layout}
           layoutKey={task.id}
           // laikrodis — vienas, didelis (skaičiai ant jo turi būti įskaitomi)
-          size={v.item.kind === 'clock' ? 'size-44 md:size-64 short:size-40' : undefined}
+          size={
+            v.item.kind === 'clock'
+              ? 'size-44 md:size-64 short:size-40'
+              : v.item.kind === 'letter'
+                ? 'text-9xl md:text-[12rem] short:text-8xl'
+                : // „Kokia raide prasideda?“ — vienas didelis paveikslėlis
+                  (task.skillId === 'letters' || task.skillId === 'reading') && v.count === 1
+                  ? 'size-32 md:size-48 short:size-28'
+                  : undefined
+          }
           // skaičiukai (1, 2, 3…) — tik skaičiavimui; šešėlis / „Rask tokį patį“ — vienas paveikslėlis, ne kiekis
           // (founderis 2026-11-29: „kam tas skaičiukas?“)
           countUp={celebrate && task.skillId === 'counting'}
@@ -70,6 +79,16 @@ export function VisualView({
             <Coin key={i} value={c} className="size-14 md:size-20 short:size-12" />
           ))}
         </div>
+      );
+    case 'word':
+      // skaitymui — didelės raidės, plačiai (vaikas veda pirštu po raidę)
+      return (
+        <span
+          className="rounded-card border-chunky border-line bg-surface px-6 py-3 text-5xl font-black tracking-widest text-ink md:px-10 md:py-5 md:text-7xl short:py-1 short:text-4xl"
+          data-testid="read-word"
+        >
+          {v.text}
+        </span>
       );
     case 'compare':
     case 'none':

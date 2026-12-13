@@ -15,7 +15,9 @@ const fmtItem = (i: Item): string =>
       ? `[${i.silhouette ? '■' : ''}${i.sprite}${i.upsideDown ? '↓' : ''}${i.scale ? `×${i.scale}` : ''}${i.price ? ` ${i.price}ct` : ''}]`
       : i.kind === 'clock'
         ? `🕒${i.hour}:${String(i.minute).padStart(2, '0')}`
-        : `<${i.color} ${i.shape}>`;
+        : i.kind === 'letter'
+          ? `„${i.value}“`
+          : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
   switch (v.kind) {
@@ -37,6 +39,8 @@ const fmtVisual = (v: Visual): string => {
       return v.items.map((x) => fmtItem(x.item)).join(' ');
     case 'coins':
       return `piniginė: ${v.coins.map((c) => `${c}ct`).join(' + ')}`;
+    case 'word':
+      return `žodis: ${v.text}`;
     case 'none':
       return '—';
   }

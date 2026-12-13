@@ -6,6 +6,7 @@ import { compareNumbers } from './compare-numbers';
 import { connectDots } from './connect-dots';
 import { countObjects } from './count-objects';
 import { findNumber } from './find-number';
+import { buildWord, findLetter, findSyllable, firstLetter, readWord } from './letters';
 import { matchSame, oddOneOut } from './logic';
 import { makeCount } from './make-count';
 import { missingInSet } from './missing-in-set';
@@ -15,6 +16,7 @@ import { numberLineHop } from './number-line-hop';
 import { numberMaze } from './number-maze';
 import { numberPairs } from './number-pairs';
 import { ordinalPosition } from './ordinal-position';
+import { patternError } from './pattern-error';
 import { patterns } from './patterns';
 import { shop, shopAfford } from './real-life';
 import { sequenceOrder } from './sequence-order';
@@ -49,6 +51,7 @@ export const GENERATORS: Generator[] = [
   shopAfford,
   sequenceOrder,
   patterns,
+  patternError,
   findShapes,
   sortByColor,
   sortByShape,
@@ -57,6 +60,11 @@ export const GENERATORS: Generator[] = [
   oddOneOut,
   shadowMatch,
   sizeOrder,
+  findLetter,
+  firstLetter,
+  findSyllable,
+  readWord,
+  buildWord,
 ];
 
 const byId = new Map(GENERATORS.map((g) => [g.id, g]));

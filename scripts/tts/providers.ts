@@ -16,11 +16,12 @@ const escapeXml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /**
- * Azure Neural TTS: lt-LT-LeonasNeural (vyr., pasirinktas 2026-11-28) / lt-LT-OnaNeural (mot.).
- * Tempas −15 % (vaikams), tonas natūralus — founderis palygino 7 variantus, „Leonas lėčiau“ skambėjo geriausiai.
- * Nemokamas planas (F0) riboja užklausų greitį → 429 kartojamas su pauze.
+ * Azure Neural TTS: **de-DE-Seraphina:DragonHDLatestNeural** (mot., daugiakalbis HD balsas) kalba lietuviškai
+ * per `<lang xml:lang="lt-LT">`. Founderis 2026-12-13 palygino 12 variantų (Leonas/Ona, daugiakalbiai, DragonHD):
+ * „Seraphina DragonHD — geras“, ypač dėl kirčių. Ankstesnis: lt-LT-LeonasNeural −15 % (2026-11-28).
+ * Tempas −10 %. Nemokamas planas (F0) riboja užklausų greitį → 429 kartojamas su pauze.
  */
-const AZURE_RATE = '-15%';
+const AZURE_RATE = '-10%';
 const AZURE_PITCH = '0%';
 const MAX_RETRIES = 8;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -28,11 +29,12 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export function azure(): TtsProvider {
   const key = req('AZURE_SPEECH_KEY');
   const region = process.env.AZURE_SPEECH_REGION ?? 'westeurope';
-  const voice = process.env.AZURE_VOICE ?? 'lt-LT-LeonasNeural';
+  const voice = process.env.AZURE_VOICE ?? 'de-DE-Seraphina:DragonHDLatestNeural';
   return {
     name: `azure:${voice}`,
     async synthesize(text) {
-      const ssml = `<speak version="1.0" xml:lang="lt-LT"><voice name="${voice}"><prosody rate="${AZURE_RATE}" pitch="${AZURE_PITCH}">${escapeXml(text)}</prosody></voice></speak>`;
+      // daugiakalbiam balsui kalba nurodoma <lang> — kitaip gali skaityti vokiškai/angliškai
+      const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="lt-LT"><voice name="${voice}"><lang xml:lang="lt-LT"><prosody rate="${AZURE_RATE}" pitch="${AZURE_PITCH}">${escapeXml(text)}</prosody></lang></voice></speak>`;
       for (let attempt = 0; ; attempt++) {
         const res = await fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
           method: 'POST',

@@ -53,3 +53,12 @@ Kiekvienas žaidimas — įrašas. Stebėti **ką daro**, ne ką sako. Nepadėti
 - P0 „Svarstyklės“ — „nesąmoningas, labai lengvas, viskas aišku po kelių kartų, niekas nesikeičia“ → ✅ išimta visai (2026-11-30)
 - P0 „Padalink po lygiai“ — „visos tokios pat, po 2 reikia įdėti, nesąmoninga“ → ✅ išimta visai (2026-11-30)
 - P0 „Rask visus būdus“ (perdažyk kaladėles) — „trink lauk, nesąmonė“ → ✅ išimta visai (2026-11-30). Pamoka: manipuliacija pati savaime nedaro užduoties įdomios — reikia aiškaus tikslo/istorijos.
+
+### 2026-12-13 — founderis — localhost (pratybų užduotys, struktūra)
+
+- P0 „Iki 20“ kaip atskira kortelė — „sumalei į vieną“ → ✅ iki 20 tapo Sudėties ir Atimties ★★★★–★★★★★ (skaičių laiptai), + „Pagal amžių“ tėvų zonoje, + 5 kategorijų skirtukai temų ekrane
+- P0 „Bokštelis“ (spalvink žiedus pagal užuominas „apatinis / uždėtas ant / tarp“) — „nesąmoningas žaidimas“ → ✅ išimta visai.
+  Pamoka: pratybų užduotis, perkelta į ekraną 1:1, neveikia — popieriuje tai spalvinimo malonumas su pieštukais, ekrane lieka
+  tik „klausyk ilgų sakinių ir atspėk“; užuominų paveikslėliai (mini bokšteliai, pusiau spalvoti žiedai) — nesuprantami.
+  Iš pratybų imti **mintį** (ko moko), o mechaniką daryti ekranui natūralią (paspausk, tempk, rask).
+- Balsas: perėjimas į Azure Seraphina DragonHD (geresni kirčiai), visos frazės pergeneruotos

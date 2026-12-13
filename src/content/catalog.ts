@@ -27,6 +27,8 @@ export const TOPICS: Topic[] = [
   { id: 'misrus', track: 'preschool', title: 'Visko po truputį', icon: 'topic-mix', order: 4 },
   // 🔁 Kartojimas — tik jau žaisti tipai, pirmiausia seniai žaisti ir su klaidomis (engine/session.ts reviewTask)
   { id: 'kartojimas', track: 'preschool', title: 'Kartojimas', icon: 'emoji:🔁', order: 5 },
+  // Raidės ir skaitymas (founderis 2026-12-13) — visos raidžių užduotys kartu
+  { id: 'raides', track: 'preschool', title: 'Raidės', icon: 'emoji:🔤', order: 6 },
 ];
 
 export const SKILLS: Skill[] = [
@@ -86,7 +88,34 @@ export const SKILLS: Skill[] = [
   { id: 'sizes', track: 'preschool', topicId: 'formos-desningumai', title: 'Dydžiai', order: 5 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
+  // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
+  { id: 'letters', track: 'preschool', topicId: 'raides', title: 'Raidės', order: 1 },
+  { id: 'syllables', track: 'preschool', topicId: 'raides', title: 'Skiemenys', order: 2 },
+  { id: 'reading', track: 'preschool', topicId: 'raides', title: 'Skaitymas', order: 3 },
 ];
+
+/**
+ * Ką reiškia lygis (tėvams ir šalia žvaigždučių sesijoje): „Sudėtis · iki 20“.
+ * Tik įgūdžiams, kur lygis tiksliai atitinka skaičių ribą (kitur lygis = keli parametrai, žr. generatorius).
+ */
+export const LEVEL_LABELS: Record<string, readonly [string, string, string, string, string]> = {
+  addition: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 20', 'iki 20 per dešimtį'],
+  subtraction: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 20', 'iki 20 per dešimtį'],
+};
+export const levelLabel = (skillId: string | undefined, level: number): string | undefined =>
+  skillId ? LEVEL_LABELS[skillId]?.[level - 1] : undefined;
+
+/**
+ * Pagal amžių — pradinis lygis VISIEMS įgūdžiams (tėvų zona). Amžiaus nesaugom (privacy.md) — tik lygį.
+ * Skaičių laiptai: 4–5 m. — iki 5; 5–6 m. — iki 10; 6–7 m. (priešmokyklinė) — iki 10 be paveikslėlių;
+ * 7 m. (1 klasė) — iki 20. Toliau lygis kyla/krenta pats pagal sesijas.
+ */
+export const AGE_PRESETS = [
+  { label: '4–5 m.', level: 1, note: 'iki 5' },
+  { label: '5–6 m.', level: 2, note: 'iki 10' },
+  { label: '6–7 m.', level: 3, note: 'iki 10, be paveikslėlių' },
+  { label: '7 m. (1 kl.)', level: 4, note: 'iki 20' },
+] as const;
 
 /**
  * Naujos užduotys — KIEKVIENAS tipas atskira kortelė (founderis 2026-11-29: „turi būti sujunk taškus ir pan,
@@ -94,7 +123,15 @@ export const SKILLS: Skill[] = [
  * Sesija = tik to tipo užduotys. Lygis skaičiuojamas pagal generatoriaus įgūdį. Ikona — `emoji:<simbolis>`.
  */
 export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
-  // iš gyvenimo (2026-11-29) — pirmos, kad founderis iškart matytų
+  // raidės ir skaitymas (2026-12-13)
+  ['rask-raide', 'find-letter', 'Rask raidę', '🅰️'],
+  ['pirmoji-raide', 'first-letter', 'Kokia raide prasideda?', '🐱'],
+  ['skiemenys', 'find-syllable', 'Skiemenys', '🔡'],
+  ['sudek-zodi', 'build-word', 'Sudėk žodį', '🧱'],
+  ['perskaityk', 'read-word', 'Perskaityk', '📖'],
+  // iš pratybų (2026-12-13, founderis: „kaip pratybose“) — pirmos, kad iškart matytųsi
+  ['kur-suklydo', 'pattern-error', 'Kur suklydo?', '🔍'],
+  // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['laikrodis', 'clock', 'Laikrodis', '🕒'],
   ['varlyte', 'number-line-hop', 'Varlytė šokinėja', '🐸'],
@@ -118,6 +155,53 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   order: i,
 }));
 
+/**
+ * Kategorijos temų ekrane (skirtukai) — kortelių per daug vienoje krūvoje (founderis 2026-12-13: „plius kategorijos“).
+ * Kaip Dino Mokyklėlė (sritys) ir mūsų 09-uzduociu-planas.md 4 skyrius. Kiekviena kortelė — lygiai vienoje
+ * kategorijoje (testas tikrina). `piesti` — ne sesija, o piešimo lenta.
+ */
+export const CATEGORIES = [
+  {
+    id: 'skaiciai',
+    title: 'Skaičiai',
+    emoji: '🔢',
+    cards: ['skaiciai', 'idek-tiek', 'kelintas', 'labirintas', 'sujunk-taskus', 'varlyte', 'poros'],
+  },
+  {
+    id: 'sudetis',
+    title: 'Sudėtis ir atimtis',
+    emoji: '➕',
+    cards: ['sudetis-atimtis', 'kiek-bus', 'uzdaviniai'],
+  },
+  {
+    id: 'logika',
+    title: 'Logika ir formos',
+    emoji: '🧩',
+    cards: ['formos-desningumai', 'kur-suklydo', 'seselis', 'meskiukai'],
+  },
+  {
+    id: 'gyvenimas',
+    title: 'Iš gyvenimo',
+    emoji: '🛒',
+    cards: ['parduotuve', 'ka-nupirksi', 'laikrodis', 'kas-po-ko'],
+  },
+  {
+    id: 'raides',
+    title: 'Raidės',
+    emoji: '🔤',
+    // sunkumo tvarka: raidės → skiemenys → žodis iš skiemenų → skaitymas (founderis 2026-12-13)
+    cards: ['raides', 'rask-raide', 'pirmoji-raide', 'skiemenys', 'sudek-zodi', 'perskaityk'],
+  },
+  {
+    id: 'kita',
+    title: 'Piešti ir kartoti',
+    emoji: '🎨',
+    cards: ['piesti', 'misrus', 'kartojimas'],
+  },
+] as const;
+export type CategoryId = (typeof CATEGORIES)[number]['id'];
+export const CATEGORY_PHRASES = CATEGORIES.map((c) => `${c.title}.`);
+
 /** Temos, sudarytos ne iš įgūdžių, o iš konkrečių užduočių tipų (generatorId). */
 /** Kartojimo tema — užduotys parenkamos ne pagal įgūdžius, o pagal tai, kas jau žaista. */
 export const REVIEW_TOPIC = 'kartojimas';
@@ -136,4 +220,7 @@ export const getTopic = (topicId: string): Topic | undefined =>
 
 /** Ką balsas pasako paspaudus temos kortelę. Įtraukta į `audio:gen` (TOPIC_PHRASES). */
 export const topicSpeech = (topic: Topic): Speech => speak(`${topic.title}.`);
-export const TOPIC_PHRASES = [...TOPICS, ...NEW_TOPICS].map((t) => topicSpeech(t).text);
+export const TOPIC_PHRASES = [
+  ...[...TOPICS, ...NEW_TOPICS].map((t) => topicSpeech(t).text),
+  ...CATEGORY_PHRASES,
+];

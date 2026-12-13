@@ -43,7 +43,10 @@ test('užduotis: po 3 klaidų — paryškinamas teisingas', async ({ page }) => 
 
 test('sesija: kortelė → užduotis su garsiakalbiu, 🏠 grąžina', async ({ page }) => {
   await ready(page, '/temos');
-  await page.getByRole('button', { name: /Skaičiai/ }).click();
+  await page
+    .getByTestId('cards')
+    .getByRole('button', { name: /Skaičiai/ })
+    .click();
   await expect(page).toHaveURL(/\/sesija\/skaiciai/);
   await expect(page.getByRole('button', { name: 'Paklausyk užduoties' }).first()).toBeVisible();
   await page.getByRole('button', { name: 'Į pradžią' }).click();
@@ -290,4 +293,42 @@ test('varlytė: ne tas skaičius sudreba; teisingas → varlytė nušoka ir suž
   await expect(tile(end)).toHaveAttribute('data-option-state', 'idle');
   await tile(end).click();
   await expect(tile(end)).toHaveAttribute('data-option-state', 'correct');
+});
+
+test('sudėk žodį: klaidinantis skiemuo sudreba; iš eilės — žodis susideda', async ({ page }) => {
+  const t = getGenerator('build-word').generate(3, 2);
+  if (t.interaction.kind !== 'orderSlots' || t.solution.kind !== 'order') {
+    throw new Error('netikėta užduotis');
+  }
+  const ia = t.interaction;
+  const order = t.solution.ids;
+  const label = (id: string) => {
+    const it = ia.options.find((o) => o.id === id)!.item;
+    return it.kind === 'letter' ? it.value : '';
+  };
+  await ready(page, '/dev/task?embed=1&g=build-word&l=2&s=3');
+  const tile = (id: string) =>
+    page.locator('[data-option-state]').filter({ hasText: new RegExp(`^${label(id)}$`) });
+  const extra = ia.options.find((o) => !order.includes(o.id))!;
+  await tile(extra.id).click();
+  await expect(tile(extra.id)).toHaveAttribute('data-option-state', 'wrong');
+  for (const id of order) {
+    await tile(id).click();
+  }
+  await expect(page.getByTestId('slots')).toHaveText(order.map(label).join(''));
+});
+
+test('perskaityk / skiemenys / rask raidę: teisingas atsakymas sužaliuoja', async ({ page }) => {
+  for (const g of ['read-word', 'find-syllable', 'find-letter', 'first-letter']) {
+    const t = getGenerator(g).generate(5, 1);
+    if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+      throw new Error('netikėta užduotis');
+    }
+    const idx = t.interaction.options.findIndex(
+      (o) => t.solution.kind === 'choice' && o.id === t.solution.optionId,
+    );
+    await ready(page, `/dev/task?embed=1&g=${g}&l=1&s=5`);
+    await page.locator('[data-option-state]').nth(idx).click();
+    await expect(page.locator('[data-option-state="correct"]')).toHaveCount(1);
+  }
 });

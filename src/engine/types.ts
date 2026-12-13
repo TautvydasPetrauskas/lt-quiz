@@ -33,6 +33,8 @@ export type Item =
     }
   | { kind: 'shape'; shape: ShapeId; color: ColorId }
   | { kind: 'number'; value: number }
+  /** Raidė (šriftu, kaip skaičius): „A“, „m“ */
+  | { kind: 'letter'; value: string }
   /** Rodyklinis laikrodis (SVG): `hour` 1–12, `minute` 0–55 (kas 5). */
   | { kind: 'clock'; hour: number; minute: number };
 
@@ -66,6 +68,8 @@ export type Visual =
   | { kind: 'scatter'; items: { id: string; item: Item }[] }
   /** Piniginė: monetos (centais) — vaikas suskaičiuoja, kiek turi. */
   | { kind: 'coins'; coins: number[] }
+  /** Žodis skaitymui („Perskaityk“) — didelėmis raidėmis šriftu */
+  | { kind: 'word'; text: string }
   /** Tik užduoties tekstas/balsas, be papildomo vaizdo (pvz. „Rask skaičių 7“). */
   | { kind: 'none' };
 
@@ -78,7 +82,13 @@ export type Interaction =
    * Paspausk vieną teisingą. `layout: 'train'` — variantai yra traukinio vagonėliai (nesilaužia į kelias
    * eilutes, tvarka svarbi): `options[0]` — prie garvežio; `engineSide` — kurioje pusėje garvežys.
    */
-  | { kind: 'choice'; options: Option[]; layout?: 'train'; engineSide?: 'left' | 'right' }
+  | {
+      kind: 'choice';
+      options: Option[];
+      /** `strip` — variantai patys yra eilė (dėsningumas „Kur suklydo?“), tankiai, be atskiro vaizdo */
+      layout?: 'train' | 'strip';
+      engineSide?: 'left' | 'right';
+    }
   /** Pažymėk visus teisingus (iš `visual.scatter`). */
   | { kind: 'multiSelect'; targetIds: string[] }
   /** Įtempk vieną variantą į tuščią vietą. */

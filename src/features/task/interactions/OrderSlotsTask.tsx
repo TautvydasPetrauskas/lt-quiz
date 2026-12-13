@@ -7,6 +7,7 @@ import type { Interaction } from '@/engine/types';
 
 import type { TaskViewProps } from '../types';
 import { Slot } from '../visuals/Slot';
+import { VisualView } from '../visuals/VisualView';
 import { OptionTile, type TileState } from './OptionTile';
 import { useWrongIds } from './useWrongIds';
 
@@ -44,23 +45,34 @@ export function OrderSlotsTask({ task, ia, phase, hint, onAnswer, onStep }: Prop
 
   const stateOf = (id: string): TileState =>
     hint && id === nextId ? 'hint' : wrong.has(id) ? 'wrong' : 'idle';
-  const big = 'size-16 md:size-24 short:size-12';
+  // skiemenys („Sudėk žodį“) — tekstas, plotis pagal skiemenį; kitur — kvadratiniai paveikslėliai
+  const syllables = ia.options.some((o) => o.item.kind === 'letter');
+  const big = syllables
+    ? 'h-12 px-1 text-4xl md:h-20 md:text-6xl short:h-10 short:text-3xl'
+    : 'size-16 md:size-24 short:size-12';
 
   return (
     <>
-      <div className="flex flex-1 items-center justify-center gap-gutter-sm md:gap-gutter">
-        {order.map((_, i) => {
-          const o = placed[i] ? byId.get(placed[i]) : undefined;
-          return (
-            <Slot
-              key={i}
-              filled={o?.item}
-              hint={hint && i === placed.length}
-              className="md:size-36"
-              itemClassName={big}
-            />
-          );
-        })}
+      <div className="flex flex-1 flex-col items-center justify-center gap-gutter-sm md:gap-gutter short:flex-row">
+        {task.visual.kind !== 'none' && <VisualView task={task} />}
+        <div
+          className="flex items-center justify-center gap-gutter-sm md:gap-gutter"
+          data-testid="slots"
+        >
+          {order.map((_, i) => {
+            const o = placed[i] ? byId.get(placed[i]) : undefined;
+            return (
+              <Slot
+                key={i}
+                filled={o?.item}
+                hint={hint && i === placed.length}
+                wide={syllables}
+                className={syllables ? 'md:h-28' : 'md:size-36'}
+                itemClassName={big}
+              />
+            );
+          })}
+        </div>
       </div>
       <div className="flex flex-wrap content-center justify-center gap-gutter-sm pb-2 md:gap-gutter short:pb-0">
         {ia.options.map((o) =>
