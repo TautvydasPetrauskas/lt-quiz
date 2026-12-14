@@ -150,4 +150,36 @@ describe('Sudėk žodį', () => {
       expect(new Set(vals).size).toBe(vals.length);
     }
   });
+
+  // founderis 2026-12-14: „kodėl visi atvirkščiai? pirmas skiemuo paskutinis“ — jokio triuko pagal vietą
+  it.each(LEVELS)('lygis %i: nėra triuko — nei iš kairės, nei iš dešinės', (level) => {
+    let leftToRight = 0;
+    let rightToLeft = 0;
+    let firstLeftOfSecond = 0;
+    for (const seed of SEEDS) {
+      const t = getGenerator('build-word').generate(seed, level);
+      if (t.interaction.kind !== 'orderSlots' || t.solution.kind !== 'order') {
+        throw new Error('netikėta');
+      }
+      const ids = t.interaction.options.map((o) => o.id);
+      const sol = t.solution.ids;
+      const pos = sol.map((id) => ids.indexOf(id));
+      if (pos.every((p, i) => p === i)) {
+        leftToRight++;
+      }
+      if (pos.every((p, i) => p === ids.length - 1 - i)) {
+        rightToLeft++;
+      }
+      if (pos[0]! < pos[1]!) {
+        firstLeftOfSecond++;
+      }
+      // visada yra bent vienas klaidinantis skiemuo (kitaip 2 plytelės = tik 2 tvarkos)
+      expect(ids.length).toBeGreaterThan(sol.length);
+    }
+    expect(leftToRight, 'spaudžiant iš kairės').toBe(0);
+    expect(rightToLeft, 'spaudžiant iš dešinės').toBe(0);
+    // pirmas skiemuo kairėje maždaug pusę kartų, ne visada ir ne niekada
+    expect(firstLeftOfSecond / SEEDS.length).toBeGreaterThan(0.25);
+    expect(firstLeftOfSecond / SEEDS.length).toBeLessThan(0.75);
+  });
 });

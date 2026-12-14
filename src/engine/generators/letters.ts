@@ -286,20 +286,22 @@ export const readWord: Generator = {
 /**
  * Paveikslėlis + skiemenų plytelės; vaikas spaudžia skiemenis iš eilės → žodis susideda □□ vietose
  * (`orderSlots`). Balsas žodžio nesako — vaikas pats susieja paveikslėlį su skiemenimis (skaitymas).
- *  L1 dviskiemeniai (KA-TĖ, LO-VA), tik reikalingi skiemenys
- *  L2 dviskiemeniai + 1 klaidinantis skiemuo
- *  L3 dviskiemeniai ir triskiemeniai (BA-NA-NAS) + 1 klaidinantis
+ *  L1 dviskiemeniai (KA-TĖ, LO-VA) + 1 klaidinantis skiemuo
+ *  L2 dviskiemeniai ir triskiemeniai (BA-NA-NAS) + 1 klaidinantis
+ *  L3 dviskiemeniai ir triskiemeniai + 2 klaidinantys
  *  L4 mažosiomis, + 2 klaidinantys
  *  L5 ilgi mažosiomis (sau-sai-nis), klaidinantys — iš žodžių ta pačia raide (sal-, kiau-)
  * Žodžiai su pasikartojančiu skiemeniu (MA-MA) ir vienaskiemeniai (ŠUO) — netinka.
+ * Visada bent 1 klaidinantis: be jo 2 plytelės turi tik 2 tvarkas — arba jau sudėta, arba visada
+ * atvirkščiai (founderis 2026-12-14: „pirmas skiemuo paskutinis“ — vaikas išmoktų spausti iš dešinės).
  */
 const BUILD_LEVELS: Record<
   number,
   { minSyl: number; maxSyl: number; lower: boolean; extra: number; long: boolean }
 > = {
-  1: { minSyl: 2, maxSyl: 2, lower: false, extra: 0, long: false },
-  2: { minSyl: 2, maxSyl: 2, lower: false, extra: 1, long: false },
-  3: { minSyl: 2, maxSyl: 3, lower: false, extra: 1, long: false },
+  1: { minSyl: 2, maxSyl: 2, lower: false, extra: 1, long: false },
+  2: { minSyl: 2, maxSyl: 3, lower: false, extra: 1, long: false },
+  3: { minSyl: 2, maxSyl: 3, lower: false, extra: 2, long: false },
   4: { minSyl: 2, maxSyl: 3, lower: true, extra: 2, long: false },
   5: { minSyl: 3, maxSyl: 3, lower: true, extra: 2, long: true },
 };
@@ -340,10 +342,15 @@ export const buildWord: Generator = {
 
     const tiles = parts.map((s, i) => ({ id: `s${i}`, s }));
     const extraTiles = extra.map((s, i) => ({ id: `x${i}`, s }));
-    let shuffled = rng.shuffle([...tiles, ...extraTiles]);
-    // ne iš karto teisinga tvarka (kitaip užtektų spausti iš kairės)
-    if (shuffled.filter((t) => t.id.startsWith('s')).every((t, i) => t.id === `s${i}`)) {
-      shuffled = shuffled.toReversed();
+    // atsitiktinė tvarka, tik ne tokia, kad žodis susidėtų spaudžiant iš eilės (iš kairės ar iš dešinės)
+    const all = [...tiles, ...extraTiles];
+    const trivial = (xs: typeof all) => {
+      const pos = tiles.map((t) => xs.indexOf(t));
+      return pos.every((p, i) => p === i) || pos.every((p, i) => p === xs.length - 1 - i);
+    };
+    let shuffled = rng.shuffle(all);
+    for (let i = 0; i < 20 && trivial(shuffled); i++) {
+      shuffled = rng.shuffle(all);
     }
     return {
       id: `${this.id}:${seed}`,
