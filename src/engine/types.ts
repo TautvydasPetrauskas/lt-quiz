@@ -64,8 +64,8 @@ export type Visual =
   | { kind: 'sequence'; items: (Item | null)[]; large?: boolean }
   /** Skaičių tiesė su paslėptu skaičiumi (kaimynai). */
   | { kind: 'numberLine'; from: number; to: number; hiddenValue: number }
-  /** Išmėtyti įvairūs objektai (rasti / rūšiuoti). */
-  | { kind: 'scatter'; items: { id: string; item: Item }[] }
+  /** Išmėtyti įvairūs objektai (rasti / rūšiuoti). `read` — frazė skaitymui virš jų („DU GRYBAI“). */
+  | { kind: 'scatter'; items: { id: string; item: Item }[]; read?: string }
   /** Piniginė: monetos (centais) — vaikas suskaičiuoja, kiek turi. */
   | { kind: 'coins'; coins: number[] }
   /** Žodis skaitymui („Perskaityk“) — didelėmis raidėmis šriftu */

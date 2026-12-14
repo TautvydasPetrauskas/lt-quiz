@@ -129,6 +129,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['skiemenys', 'find-syllable', 'Skiemenys', '🔡'],
   ['sudek-zodi', 'build-word', 'Sudėk žodį', '🧱'],
   ['perskaityk', 'read-word', 'Perskaityk', '📖'],
+  ['skaityk-paspausk', 'read-count', 'Perskaityk ir paspausk', '🍄'],
   // iš pratybų (2026-12-13, founderis: „kaip pratybose“) — pirmos, kad iškart matytųsi
   ['kur-suklydo', 'pattern-error', 'Kur suklydo?', '🔍'],
   // iš gyvenimo (2026-11-29)
@@ -190,7 +191,15 @@ export const CATEGORIES = [
     title: 'Raidės',
     emoji: '🔤',
     // sunkumo tvarka: raidės → skiemenys → žodis iš skiemenų → skaitymas (founderis 2026-12-13)
-    cards: ['raides', 'rask-raide', 'pirmoji-raide', 'skiemenys', 'sudek-zodi', 'perskaityk'],
+    cards: [
+      'raides',
+      'rask-raide',
+      'pirmoji-raide',
+      'skiemenys',
+      'sudek-zodi',
+      'perskaityk',
+      'skaityk-paspausk',
+    ],
   },
   {
     id: 'kita',

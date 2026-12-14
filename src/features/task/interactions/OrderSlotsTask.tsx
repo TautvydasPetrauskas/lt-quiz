@@ -47,8 +47,9 @@ export function OrderSlotsTask({ task, ia, phase, hint, onAnswer, onStep }: Prop
     hint && id === nextId ? 'hint' : wrong.has(id) ? 'wrong' : 'idle';
   // skiemenys („Sudėk žodį“) — tekstas, plotis pagal skiemenį; kitur — kvadratiniai paveikslėliai
   const syllables = ia.options.some((o) => o.item.kind === 'letter');
+  // size-auto: plotis pagal skiemenį (KRIAU), ne kvadratas — kitaip raidės išlenda
   const big = syllables
-    ? 'h-12 px-1 text-4xl md:h-20 md:text-6xl short:h-10 short:text-3xl'
+    ? 'size-auto px-1 text-4xl md:size-auto md:text-6xl short:size-auto short:text-3xl'
     : 'size-16 md:size-24 short:size-12';
 
   return (

@@ -19,7 +19,12 @@ test('temos: kiekviena kategorija rodo savo korteles', async ({ page }) => {
     await expect(page.locator(`[data-category="${c.id}"]`)).toHaveAttribute('aria-pressed', 'true');
     for (const id of c.cards) {
       const title = id === 'piesti' ? 'Piešti' : getTopic(id)!.title;
-      await expect(page.getByTestId('cards').getByRole('button', { name: title })).toBeVisible();
+      await expect(
+        page.getByTestId('cards').getByRole('button', {
+          // pavadinimas kortelės gale (prieš jį gali būti emoji); „Perskaityk“ ≠ „Perskaityk ir paspausk“
+          name: new RegExp(`(^|\\s)${title.replaceAll(/[?.*+()]/g, String.raw`\$&`)}$`),
+        }),
+      ).toBeVisible();
     }
     await test.step(c.id, () => expectGoodLayout(page));
   }

@@ -36,7 +36,7 @@ const fmtVisual = (v: Visual): string => {
         .map((n) => (n === v.hiddenValue ? '□' : n))
         .join(' ');
     case 'scatter':
-      return v.items.map((x) => fmtItem(x.item)).join(' ');
+      return `${v.read ? `„${v.read}“ ` : ''}${v.items.map((x) => fmtItem(x.item)).join(' ')}`;
     case 'coins':
       return `piniginė: ${v.coins.map((c) => `${c}ct`).join(' + ')}`;
     case 'word':

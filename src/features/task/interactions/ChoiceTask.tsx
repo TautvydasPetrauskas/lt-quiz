@@ -134,7 +134,7 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
                     ? 'size-24 md:size-40 short:size-24'
                     : // skiemuo („MA“) — mažesnis šriftas, kad tilptų plytelėje
                       o.item.kind === 'letter' && o.item.value.length > 1
-                      ? 'px-1 text-5xl md:text-7xl short:text-4xl'
+                      ? 'size-auto px-1 text-5xl md:size-auto md:text-7xl short:size-auto short:text-4xl'
                       : undefined
             }
           />

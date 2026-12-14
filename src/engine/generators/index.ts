@@ -18,6 +18,7 @@ import { numberPairs } from './number-pairs';
 import { ordinalPosition } from './ordinal-position';
 import { patternError } from './pattern-error';
 import { patterns } from './patterns';
+import { readCount } from './read-count';
 import { shop, shopAfford } from './real-life';
 import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
@@ -65,6 +66,7 @@ export const GENERATORS: Generator[] = [
   findSyllable,
   readWord,
   buildWord,
+  readCount,
 ];
 
 const byId = new Map(GENERATORS.map((g) => [g.id, g]));

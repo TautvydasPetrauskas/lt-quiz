@@ -82,7 +82,16 @@ export function SelectCountTask({ task, v, ia, phase, hint, onAnswer, onStep }: 
           )}
         />
       </div>
-      <div className="flex items-center justify-center pb-2 short:pb-0">
+      <div className="flex flex-wrap items-center justify-center gap-gutter-sm pb-2 md:gap-gutter short:pb-0">
+        {v.read ? (
+          // „Perskaityk ir paspausk“: frazė skaitymui (balsas jos nesako), šalia ✓ — kad tilptų gulsčiai
+          <span
+            className="rounded-card border-chunky border-line bg-surface px-5 py-1 text-4xl leading-tight font-black tracking-wider text-ink md:px-8 md:text-5xl short:py-0 short:text-3xl"
+            data-testid="read-word"
+          >
+            {v.read}
+          </span>
+        ) : null}
         <Shake tick={doneShake}>
           <Pressable
             tone={picked.length > 0 ? 'correct' : 'muted'}

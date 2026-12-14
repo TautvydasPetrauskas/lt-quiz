@@ -74,6 +74,25 @@ export async function expectGoodLayout(page: Page, { fit = false, targets = true
             );
           }
         }
+        // tekstas neišlenda iš mygtuko (skiemuo „VAR“ kvadratinėje plytelėje — founderis 2026-12-13)
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          if (!n.textContent?.trim()) {
+            continue;
+          }
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          const t = range.getBoundingClientRect();
+          // paslėptas tekstas (`hidden md:block`) — 0×0, ne mūsų rūpestis
+          if (t.width === 0 && t.height === 0) {
+            continue;
+          }
+          if (t.left < r.left - 2 || t.right > r.right + 2) {
+            out.push(
+              `tekstas išlenda: „${label(el)}“ ${Math.round(t.left)}..${Math.round(t.right)} > mygtukas ${Math.round(r.left)}..${Math.round(r.right)}`,
+            );
+          }
+        }
         if (checkSize && (r.width < MIN - 1 || r.height < MIN - 1)) {
           out.push(`per mažas: „${label(el)}“ ${Math.round(r.width)}×${Math.round(r.height)}`);
         }

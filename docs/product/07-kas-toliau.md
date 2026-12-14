@@ -179,14 +179,15 @@ pirmiausia** (A M O S T L I U E R K P…, Š Ž Č Ė Ū — vėliau); šriftas 
 Founderis 2026-12-13 (pamatęs „Perskaityk“ — ŠUO): „sudėtinga iškart; skaitymas nuo skiemenų prasideda, kai raides
 žino“ → kortelės sunkumo tvarka: **raidės → skiemenys → žodis iš skiemenų → skaitymas**.
 
-| Kortelė                   | Kaip                                                                                                             |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 🔤 Raidės                 | visos raidžių užduotys kartu (įgūdžiai Raidės, Skiemenys, Skaitymas)                                             |
-| 🅰️ Rask raidę             | ★ 8 raidės, 3 variantai → ★★★ visos + panašios (E/Ė, S/Š, I/Į/Y) → ★★★★–★★★★★ mažosios (b/d/p, m/n)              |
-| 🐱 Kokia raide prasideda? | paveikslėlis → raidė; ★★★★ mažosios; ★★★★★ atvirkščiai: raidė → paveikslėlis                                     |
-| 🔡 Skiemenys              | „Rask skiemenį ma“: ★ M S T L × A O U I (MA/MO/LA) → ★★★ + apversti (AM) → ★★★★★ mažosios, bu/ub/du/pu           |
-| 🧱 Sudėk žodį             | paveikslėlis + skiemenų plytelės → spausk iš eilės (KA·TĖ); ★★ + klaidinantis skiemuo → ★★★★★ sau·sai·nis        |
-| 📖 Perskaityk             | žodis → paveikslėlis (balsas žodžio nesako); ★–★★ suskaidyta (KA-TĖ), ★★★ visas žodis, ★★★★★ sausainis/saldainis |
+| Kortelė                   | Kaip                                                                                                                                                                        |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🔤 Raidės                 | visos raidžių užduotys kartu (įgūdžiai Raidės, Skiemenys, Skaitymas)                                                                                                        |
+| 🅰️ Rask raidę             | ★ 8 raidės, 3 variantai → ★★★ visos + panašios (E/Ė, S/Š, I/Į/Y) → ★★★★–★★★★★ mažosios (b/d/p, m/n)                                                                         |
+| 🐱 Kokia raide prasideda? | paveikslėlis → raidė; ★★★★ mažosios; ★★★★★ atvirkščiai: raidė → paveikslėlis                                                                                                |
+| 🔡 Skiemenys              | „Rask skiemenį ma“: ★ M S T L × A O U I (MA/MO/LA) → ★★★ + apversti (AM) → ★★★★★ mažosios, bu/ub/du/pu                                                                      |
+| 🧱 Sudėk žodį             | paveikslėlis + skiemenų plytelės → spausk iš eilės (KA·TĖ); ★★ + klaidinantis skiemuo → ★★★★★ sau·sai·nis                                                                   |
+| 📖 Perskaityk             | žodis → paveikslėlis (balsas žodžio nesako); ★–★★ suskaidyta (KA-TĖ), ★★★ visas žodis, ★★★★★ sausainis/saldainis                                                            |
+| 🍄 Perskaityk ir paspausk | frazė „DU GRYBAI“ → pažymėk tiek tų objektų (balsas nesako); ★ skaitmuo „2 GRYBAI“, ★★ žodžiu, ★★★ iki 5 + ta pačia raide (VIŠTOS / VIŠČIUKAI), ★★★★ mažosiomis, ★★★★★ ilgi |
 
 **Patikrinti playtest'e:** ar mažoji supranta „kaip žodyje mama“; ar „Perskaityk“ ★ ne per sunku (jei dar neskaito —
 pradėti nuo „Rask raidę“). Toliau: R5 vedžiojimas pirštu; sakiniai iš 2–3 žodžių („MAMA ANT LOVOS“).
