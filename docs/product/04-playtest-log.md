@@ -54,6 +54,20 @@ Kiekvienas žaidimas — įrašas. Stebėti **ką daro**, ne ką sako. Nepadėti
 - P0 „Padalink po lygiai“ — „visos tokios pat, po 2 reikia įdėti, nesąmoninga“ → ✅ išimta visai (2026-11-30)
 - P0 „Rask visus būdus“ (perdažyk kaladėles) — „trink lauk, nesąmonė“ → ✅ išimta visai (2026-11-30). Pamoka: manipuliacija pati savaime nedaro užduoties įdomios — reikia aiškaus tikslo/istorijos.
 
+### 2026-12-14 — dukra ir founderis — localhost (raidės, sujunk taškus)
+
+- **Skiemenys išlindo iš plytelių** (VAR, KRIAU kompiuteryje / iPad) → plytelės pločio pagal tekstą; E2E dabar tikrina, ar tekstas neišlenda iš mygtuko.
+- **„Sudėk žodį“ — pirmas skiemuo visada paskutinis** (2 plytelės = 2 tvarkos, „ne iš karto teisinga“ apversdavo) → visada + klaidinantis skiemuo, testas: nėra triuko nei iš kairės, nei iš dešinės.
+- **Mažoji: „čia viščiukas?“** — antis buvo 🐤 → 🦆, paveikslėlio prompt'as — suaugusi antis.
+- **„Sujunk taškus ★★★ vis tiek šūdas“** — buvo tas pats „eik ratu nuo 1“: vaikas seka kontūrą, skaičių neskaito; pabaigoje — tik spalvotas daugiakampis. Dabar: ★★★ nuo ne vieno + klaidinantis taškas, ★★★★ atgal (10 → 1), ★★★★★ po du (2, 4, 6…) su nelyginiais klaidinančiais; sujungus — paveikslėlis su akimis, langais, dėmėmis.
+- **„Viskas per daug kartojasi — tame pačiame lygyje trys tokie pat“** — sesija lygino tik balso sakinį, o „Sudėk, kas nupiešta.“ visada tas pats → dabar lyginama, **kas** užduotyje (žodis, paveikslėlis), ir ankstesnės sesijos šiame atidaryme. Testas: kiekvienoje kortelėje, kiekviename lygyje 8 užduotys be pasikartojimų, kai yra iš ko rinktis.
+
+- **„Rask poras“ šlykštus** — maži taškeliai didelėse kortelėse, kortelės prie kairės → dešimtukas per visą kortelę, dideli žetonai, iki 5 — viena eilė, eilės centre.
+- **„Viską pagražinti“** — planšetėje viskas per smulku (daug tuščio ploto) → didesni atsakymai, dėsningumai, lygtys, vienas paveikslėlis (šešėlis, „rask tokį patį“) — didelis. Codex paveikslėliai (60/78) — vienas stilius, gerai.
+- **Temų skirtukai išlindo 329 px lange** (slinkimas į šoną) — testai tikrino tik nuo 375 px → siaurame — 2 eilės po 3; testuose +Android 360 px ir 320 px langas.
+
+**Pamoka:** po kiekvienos naujos užduoties — pažaisti visą sesiją (8 iš eilės) kiekviename lygyje ir žiūrėti, ar nesikartoja ir ar nėra triuko pagal vietą.
+
 ### 2026-12-13 — founderis — localhost (pratybų užduotys, struktūra)
 
 - P0 „Iki 20“ kaip atskira kortelė — „sumalei į vieną“ → ✅ iki 20 tapo Sudėties ir Atimties ★★★★–★★★★★ (skaičių laiptai), + „Pagal amžių“ tėvų zonoje, + 5 kategorijų skirtukai temų ekrane

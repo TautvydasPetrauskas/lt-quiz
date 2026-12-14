@@ -96,6 +96,7 @@ export const findLetter: Generator = {
       level,
       seed,
       prompt: speak(findLetterPrompt(target, p.lower)),
+      variety: target.upper,
       visual: { kind: 'none' },
       interaction: { kind: 'choice', options },
       solution: { kind: 'choice', optionId: correct.id },
@@ -212,7 +213,7 @@ export const firstLetter: Generator = {
 // ─── Perskaityk ───────────────────────────────────────────────────────────────
 
 /**
- *  L1 ≤ 4 raidžių žodžiai (MAMA, ŠUO, KATĖ), DIDŽIOSIOMIS, 3 paveikslėliai
+ *  L1 trumpiausi 8 žodžiai (MAMA, ŠUO, KATĖ … ANTIS, LAPAS), DIDŽIOSIOMIS, 3 paveikslėliai
  *  L2 + 5 raidžių (ANTIS, LAPAS)
  *  L3 + 6–7 raidžių; klaidinantys — ta pačia pirmąja raide (reikia skaityti toliau nei pirmą raidę)
  *  L4 tas pats mažosiomis raidėmis
@@ -222,7 +223,7 @@ const READ_LEVELS: Record<
   number,
   { words: number; lower: boolean; options: number; sameStart: boolean }
 > = {
-  1: { words: 6, lower: false, options: 3, sameStart: false },
+  1: { words: 8, lower: false, options: 3, sameStart: false },
   2: { words: 14, lower: false, options: 3, sameStart: false },
   3: { words: 24, lower: false, options: 4, sameStart: true },
   4: { words: 24, lower: true, options: 4, sameStart: true },
@@ -290,7 +291,7 @@ export const readWord: Generator = {
  *  L2 dviskiemeniai ir triskiemeniai (BA-NA-NAS) + 1 klaidinantis
  *  L3 dviskiemeniai ir triskiemeniai + 2 klaidinantys
  *  L4 mažosiomis, + 2 klaidinantys
- *  L5 ilgi mažosiomis (sau-sai-nis), klaidinantys — iš žodžių ta pačia raide (sal-, kiau-)
+ *  L5 tik triskiemeniai mažosiomis (ba-na-nas … sau-sai-nis), klaidinantys — iš žodžių ta pačia raide
  * Žodžiai su pasikartojančiu skiemeniu (MA-MA) ir vienaskiemeniai (ŠUO) — netinka.
  * Visada bent 1 klaidinantis: be jo 2 plytelės turi tik 2 tvarkas — arba jau sudėta, arba visada
  * atvirkščiai (founderis 2026-12-14: „pirmas skiemuo paskutinis“ — vaikas išmoktų spausti iš dešinės).
@@ -303,7 +304,7 @@ const BUILD_LEVELS: Record<
   2: { minSyl: 2, maxSyl: 3, lower: false, extra: 1, long: false },
   3: { minSyl: 2, maxSyl: 3, lower: false, extra: 2, long: false },
   4: { minSyl: 2, maxSyl: 3, lower: true, extra: 2, long: false },
-  5: { minSyl: 3, maxSyl: 3, lower: true, extra: 2, long: true },
+  5: { minSyl: 3, maxSyl: 3, lower: true, extra: 2, long: false },
 };
 
 export const BUILD_PROMPT = 'Sudėk, kas nupiešta.';
@@ -461,6 +462,7 @@ export const findSyllable: Generator = {
       level,
       seed,
       prompt: speak(findSyllablePrompt(target)),
+      variety: target,
       visual: { kind: 'none' },
       interaction: { kind: 'choice', options },
       solution: { kind: 'choice', optionId: correct.id },

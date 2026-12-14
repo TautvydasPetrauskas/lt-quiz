@@ -99,7 +99,8 @@ describe('Perskaityk', () => {
       // 👩 mama ir mergaitė niekada kartu
       expect(sprites.includes('mom') && sprites.includes('girl')).toBe(false);
       if (level === 1) {
-        expect(w.word.length).toBeLessThanOrEqual(4);
+        // trumpiausi 8 (iki 5 raidžių: ANTIS, LAPAS) — kad ★ sesijoje nesikartotų
+        expect(w.word.length).toBeLessThanOrEqual(5);
       }
     }
   });

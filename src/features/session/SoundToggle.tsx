@@ -23,12 +23,15 @@ export function SoundToggle() {
       aria-label={on ? 'Išjungti garsą' : 'Įjungti garsą'}
       aria-pressed={!on}
       className={cn(
-        'h-14 w-24 shrink-0 justify-between rounded-full px-1.5 md:h-16 md:w-28',
+        'h-14 w-20 shrink-0 justify-between rounded-full px-1 min-[400px]:w-24 min-[400px]:px-1.5 md:h-16 md:w-28',
         !on && 'flex-row-reverse',
       )}
       onClick={() => actions.setSound(!on)}
     >
-      <SpeakerIcon muted={!on} className="ml-1 size-9 md:size-10" />
+      <SpeakerIcon
+        muted={!on}
+        className="ml-0.5 size-8 min-[400px]:ml-1 min-[400px]:size-9 md:size-10"
+      />
       <span
         className="size-10 rounded-full border-chunky border-line bg-surface md:size-12"
         aria-hidden

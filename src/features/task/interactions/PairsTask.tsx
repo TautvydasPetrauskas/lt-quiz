@@ -17,16 +17,26 @@ import type { TaskViewProps } from '../types';
 type Props = TaskViewProps & { ia: Extract<Interaction, { kind: 'pairs' }> };
 type Card = Props['ia']['cards'][number];
 
-/** Dešimtukas: 2 eilės po 5 langelius, užpildyta `value` taškų (iš kairės, pirma viršutinė eilė). */
-function TenFrame({ value }: { value: number }) {
+/**
+ * Dešimtukas (iki 5 — penketukas): langeliai per visą kortelę, taškai — dideli žetonai su kontūru,
+ * kad iš toli matytųsi, kiek (founderis 2026-12-14: „šlykštus, viską pagražinti“ — buvo maži taškeliai).
+ */
+function TenFrame({ value, size }: { value: number; size: 5 | 10 }) {
   return (
-    <span className="grid grid-cols-5 gap-0.5 rounded-md border-2 border-line bg-surface p-0.5 md:gap-1 md:p-1">
-      {Array.from({ length: 10 }, (_, i) => (
+    <span
+      className={cn(
+        'grid size-full grid-cols-5 gap-1 rounded-tile bg-muted p-1.5 md:gap-1.5 md:p-2',
+        size === 5 ? 'grid-rows-1' : 'grid-rows-2',
+      )}
+    >
+      {Array.from({ length: size }, (_, i) => (
         <span
           key={i}
-          className="flex size-3.5 items-center justify-center border border-muted-deep md:size-5"
+          className="flex aspect-square items-center justify-center self-center rounded-full bg-surface"
         >
-          {i < value ? <span className="size-2.5 rounded-full bg-primary md:size-3.5" /> : null}
+          {i < value ? (
+            <span className="size-[80%] rounded-full border-2 border-line bg-primary" />
+          ) : null}
         </span>
       ))}
     </span>
@@ -47,6 +57,8 @@ export function PairsTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
   const left = ia.cards.filter((c) => !used.has(c.id));
   const sol = task.solution;
   const need = sol.kind === 'pairs' ? sol.pairs : 0;
+  // iki 5 — pusė dešimtuko (viena eilė): mažiau tuščių langelių, lengviau suskaičiuoti
+  const frame: 5 | 10 = ia.target <= 5 ? 5 : 10;
 
   // pagalba: pirma dar nerasta tinkama pora
   const helpPair = (() => {
@@ -91,10 +103,13 @@ export function PairsTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
   return (
     <div className="flex flex-1 items-center justify-center">
       <div
+        // flex-wrap, ne grid — nepilna eilė centre; plotis riboja eilę: 6 → 3 + 3, 8 → 4 + 4
+        // (kortelė md 13rem + 1rem tarpas; gulsčiai 7rem + 0.75rem; telefone stačiai — po 2)
         className={cn(
-          'grid gap-gutter-sm md:gap-gutter',
-          ia.cards.length > 8 ? 'grid-cols-5 short:grid-cols-5' : 'grid-cols-4',
-          'max-sm:grid-cols-3',
+          'flex flex-wrap content-center justify-center',
+          ia.cards.length === 6
+            ? 'md:max-w-[42rem] short:max-w-[24rem]'
+            : 'md:max-w-[56rem] short:max-w-[32rem]',
         )}
         data-testid="cards"
       >
@@ -102,7 +117,20 @@ export function PairsTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
           const matched = used.has(c.id);
           const help = helpPair.includes(c.id);
           return (
-            <Fade key={c.id} hidden={matched && !done}>
+            <Fade
+              key={c.id}
+              hidden={matched && !done}
+              className={cn(
+                'flex justify-center p-1.5 md:p-2',
+                // eilės po lygiai: 6 → 3 + 3, 8 → 4 + 4, 10 → 5 + 5
+                ia.cards.length === 6
+                  ? 'basis-1/3'
+                  : ia.cards.length > 8
+                    ? 'basis-1/5'
+                    : 'basis-1/4',
+                'max-sm:basis-1/2 short:basis-1/5',
+              )}
+            >
               <Shake tick={shake[c.id] ?? 0}>
                 <Pulse active={help && !done}>
                   <Pressable
@@ -122,10 +150,16 @@ export function PairsTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
                     data-option-state={
                       matched ? 'correct' : selected === c.id ? 'selected' : help ? 'hint' : 'idle'
                     }
-                    className="flex size-20 items-center justify-center md:size-28 short:size-16"
+                    className={cn(
+                      'flex items-center justify-center p-2 transition-transform',
+                      frame === 5
+                        ? 'h-18 w-32 md:h-28 md:w-52 short:h-14 short:w-28'
+                        : 'h-22 w-32 md:h-32 md:w-52 short:h-16 short:w-28',
+                      selected === c.id && '-translate-y-2 shadow-lift',
+                    )}
                   >
                     {c.show === 'dots' ? (
-                      <TenFrame value={c.value} />
+                      <TenFrame value={c.value} size={frame} />
                     ) : (
                       <NumberTile
                         value={c.value}

@@ -62,8 +62,9 @@ export function OptionTile({
                 item.kind === 'number'
                   ? 'text-number-sm md:text-number'
                   : size === 'target'
-                    ? 'size-14 md:size-20'
-                    : 'size-12 md:size-16 short:size-10',
+                    ? 'size-14 md:size-24'
+                    : // < 400 px: 4 stulpeliai turi tilpti į 320 px (plytelė vis tiek ≥ 56 px)
+                      'size-12 max-[400px]:size-10 md:size-20 short:size-10',
                 state === 'wrong' && 'opacity-60',
                 itemClassName,
               )}

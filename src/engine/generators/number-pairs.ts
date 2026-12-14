@@ -52,7 +52,10 @@ export const numberPairs: Generator = {
     ];
     const reserved = allKinds.filter((k) => k * 2 !== target).slice(0, p.decoys);
     const kinds = allKinds.filter((k) => !reserved.includes(k));
-    const lows = Array.from({ length: p.pairs }, (_, i) => kinds[i % kinds.length]!);
+    // rūšių daugiau nei porų (iki 10: 5 rūšys, 4 poros) — atsitiktinis poaibis, kad rinkinys keistųsi
+    // (founderis 2026-12-14: „kartojasi“ — anksčiau visada 1+9, 2+8, 3+7, 4+6); „pusė“ — ne daugiau kaip viena
+    const chosen = kinds.length > p.pairs ? rng.shuffle(kinds).slice(0, p.pairs) : kinds;
+    const lows = Array.from({ length: p.pairs }, (_, i) => chosen[i % chosen.length]!);
     const values: { value: number; show: 'dots' | 'number' }[] = lows.flatMap((a) => {
       const b = target - a;
       if (p.show === 'mixed') {
@@ -86,6 +89,10 @@ export const numberPairs: Generator = {
       interaction: { kind: 'pairs', target, cards },
       solution: { kind: 'pairs', target, pairs: p.pairs },
       explain: speak(DONE),
+      variety: `${target}:${cards
+        .map((c) => `${c.value}${c.show[0]}`)
+        .toSorted()
+        .join(',')}`,
     };
   },
   phrases() {

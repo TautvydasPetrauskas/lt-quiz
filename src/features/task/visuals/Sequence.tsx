@@ -24,7 +24,7 @@ export function Sequence({ v, slot }: { v: Seq; slot: ReactNode }) {
             <ItemView
               item={it}
               className={
-                v.large ? 'size-24 md:size-40 short:size-20' : 'size-10 sm:size-12 md:size-20'
+                v.large ? 'size-24 md:size-40 short:size-20' : 'size-10 sm:size-12 md:size-24'
               }
             />
           ) : (

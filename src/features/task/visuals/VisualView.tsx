@@ -42,9 +42,10 @@ export function VisualView({
               ? 'size-44 md:size-64 short:size-40'
               : v.item.kind === 'letter'
                 ? 'text-9xl md:text-[12rem] short:text-8xl'
-                : // „Kokia raide prasideda?“ — vienas didelis paveikslėlis
-                  (task.skillId === 'letters' || task.skillId === 'reading') && v.count === 1
-                  ? 'size-32 md:size-48 short:size-28'
+                : // vienas paveikslėlis (šešėlis, „Rask tokį patį“, „Kokia raide prasideda?“) — didelis,
+                  // ne mažas daiktelis tuščio ekrano viduryje (founderis 2026-12-14: „pagražinti“)
+                  v.count === 1
+                  ? 'size-32 md:size-52 short:size-28'
                   : undefined
           }
           // skaičiukai (1, 2, 3…) — tik skaičiavimui; šešėlis / „Rask tokį patį“ — vienas paveikslėlis, ne kiekis

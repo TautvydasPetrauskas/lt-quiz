@@ -57,10 +57,25 @@ const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.
 const say = (texts: readonly string[]) => speak(pick(texts));
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
+/**
+ * Ankstesnių sesijų užduotys (šiame programos atidaryme) — kad nauja sesija toje pačioje kortelėje
+ * neprasidėtų tais pačiais piešiniais (founderis 2026-12-14: „viskas per daug kartojasi“). Tik atmintyje.
+ */
+const RECENT_MAX = 24;
+const recent: Task[] = [];
+const remember = (t: Task) => {
+  recent.push(t);
+  if (recent.length > RECENT_MAX) {
+    recent.shift();
+  }
+};
+
 /** Kita užduotis — pagal DABARTINĮ progresą (ką tik atnaujintą). */
 function makeTask(plan: SessionPlan, index: number, history: Task[]): Task {
   const { skills, played } = getAppState().progress;
-  return nextTask(plan, index, skills, history, played);
+  const task = nextTask(plan, index, skills, history, played, recent);
+  remember(task);
+  return task;
 }
 
 function newSession(topicId: string): SessionState {

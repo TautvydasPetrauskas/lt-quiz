@@ -129,10 +129,11 @@ function Coloring({
   };
 
   return (
-    <main className="flex h-full flex-col gap-3 p-3 md:p-5">
-      <header className="flex items-center justify-between gap-2 md:gap-gutter-sm">
+    <main className="flex h-full flex-col gap-3 p-2 min-[400px]:p-3 md:p-5">
+      {/* 5 mygtukai po 56 px — 320 px ekrane telpa tik su mažesniais tarpais */}
+      <header className="flex flex-wrap items-center justify-between gap-1 min-[400px]:gap-2 md:gap-gutter-sm">
         <GalleryButton />
-        <div className="flex gap-2 md:gap-gutter-sm">
+        <div className="flex gap-1 min-[400px]:gap-2 md:gap-gutter-sm">
           <Pressable size="icon" aria-label="Ankstesnis paveikslėlis" onClick={() => go(-1)}>
             ◀
           </Pressable>
@@ -140,7 +141,7 @@ function Coloring({
             ▶
           </Pressable>
         </div>
-        <div className="flex gap-2 md:gap-gutter-sm">
+        <div className="flex gap-1 min-[400px]:gap-2 md:gap-gutter-sm">
           <Pressable
             size="icon"
             aria-label="Atšaukti"

@@ -23,9 +23,10 @@ export function SessionHeader({
   skillId?: string;
 }) {
   return (
-    <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+    // siaurame (< 400 px) vidurys gali susitraukti, užrašas lūžta — kitaip 🔊 išlenda už krašto (320 px)
+    <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 min-[400px]:grid-cols-[1fr_auto_1fr] min-[400px]:gap-4">
       <div className="flex justify-start">{level ? <HomeButton /> : null}</div>
-      <div className="flex flex-col items-center gap-1.5">
+      <div className="flex min-w-0 flex-col items-center gap-1.5">
         <ProgressDots total={total} done={done} />
         {level ? <LevelStars level={level} skillId={skillId} /> : null}
       </div>

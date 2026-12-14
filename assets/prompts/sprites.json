@@ -8,7 +8,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-skaiciai.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-sudetis-atimtis",
@@ -19,7 +24,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-sudetis-atimtis.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-formos-desningumai",
@@ -30,7 +40,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-formos-desningumai.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-misrus",
@@ -41,7 +56,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-misrus.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-kartojimas",
@@ -52,7 +72,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kartojimas.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-piesti",
@@ -63,7 +88,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-piesti.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-raides",
@@ -74,7 +104,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-raides.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-rask-raide",
@@ -85,7 +120,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-rask-raide.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-pirmoji-raide",
@@ -96,7 +136,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-pirmoji-raide.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-skiemenys",
@@ -107,7 +152,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-skiemenys.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated as only two colorful wooden blocks joined like train cars, without animals, people, faces, windows or passengers, and without halo or glow."
+    }
   },
   {
     "id": "card-sudek-zodi",
@@ -118,7 +168,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-sudek-zodi.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-perskaityk",
@@ -129,7 +184,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-perskaityk.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with the whole book and all cover corners and page edges visible, with transparent margins."
+    }
   },
   {
     "id": "card-skaityk-paspausk",
@@ -140,7 +200,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-skaityk-paspausk.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-kur-suklydo",
@@ -151,7 +216,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kur-suklydo.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-kas-po-ko",
@@ -162,7 +232,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kas-po-ko.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-laikrodis",
@@ -173,7 +248,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-laikrodis.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-varlyte",
@@ -184,7 +264,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-varlyte.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with only the frog, dotted jumping arc and three stepping stones; no pond, water, lily pads or flowers."
+    }
   },
   {
     "id": "card-poros",
@@ -195,7 +280,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-poros.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-parduotuve",
@@ -206,7 +296,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-parduotuve.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-ka-nupirksi",
@@ -217,7 +312,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-ka-nupirksi.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-sujunk-taskus",
@@ -228,7 +328,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-sujunk-taskus.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with one yellow pencil and a five-point star drawn with thick dark-blue lines connecting five red dots. Hollow transparent center; no yellow lines, speckles or particles."
+    }
   },
   {
     "id": "card-labirintas",
@@ -239,7 +344,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-labirintas.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-idek-tiek",
@@ -250,7 +360,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-idek-tiek.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-kelintas",
@@ -261,7 +376,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kelintas.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with exactly three wagons and animal passengers with open eyes and closed smiling mouths; no visible teeth."
+    }
   },
   {
     "id": "card-meskiukai",
@@ -272,7 +392,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-meskiukai.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-seselis",
@@ -283,7 +408,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-seselis.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-uzdaviniai",
@@ -294,7 +424,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-uzdaviniai.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "card-kiek-bus",
@@ -305,7 +440,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kiek-bus.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with the entire basket, hand and sleeve visible, with transparent margin below the basket."
+    }
   },
   {
     "id": "apple",
@@ -316,7 +456,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/apple.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "pear",
@@ -327,7 +472,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/pear.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "banana",
@@ -338,7 +488,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/banana.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "strawberry",
@@ -349,7 +504,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/strawberry.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "cat",
@@ -360,7 +520,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/cat.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "dog",
@@ -371,7 +536,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/dog.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "duck",
@@ -382,7 +552,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/duck.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "fish",
@@ -393,7 +568,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/fish.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "ladybug",
@@ -404,7 +584,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/ladybug.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "ball",
@@ -415,7 +600,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/ball.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "balloon",
@@ -426,7 +616,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/balloon.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "car",
@@ -437,7 +632,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/car.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "star",
@@ -448,7 +648,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/star.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "flower",
@@ -459,7 +664,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/flower.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "mushroom",
@@ -470,7 +680,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/mushroom.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "leaf",
@@ -481,7 +696,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/leaf.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "lollipop",
@@ -492,7 +712,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/lollipop.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "cupcake",
@@ -503,7 +728,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/cupcake.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "cookie",
@@ -514,7 +744,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/cookie.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "candy",
@@ -525,7 +760,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/candy.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated without halo or glow."
+    }
   },
   {
     "id": "croissant",
@@ -536,7 +776,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/croissant.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "teddy",
@@ -547,7 +792,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/teddy.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with transparent margin below the feet."
+    }
   },
   {
     "id": "bed",
@@ -558,7 +808,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/bed.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated without halo or glow."
+    }
   },
   {
     "id": "chair",
@@ -569,7 +824,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/chair.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "bowl",
@@ -580,7 +840,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/bowl.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "frog",
@@ -591,7 +856,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/frog.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "alarm",
@@ -602,7 +872,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/alarm.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "kindergarten",
@@ -613,7 +888,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/kindergarten.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "egg",
@@ -624,7 +904,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/egg.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "hatchling",
@@ -635,7 +920,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/hatchling.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with transparent margin below the complete eggshell."
+    }
   },
   {
     "id": "chick",
@@ -646,7 +936,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/chick.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "hen",
@@ -657,7 +952,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/hen.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "baby",
@@ -668,7 +968,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/baby.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with transparent margin below the feet."
+    }
   },
   {
     "id": "girl",
@@ -679,7 +984,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/girl.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "mom",
@@ -690,7 +1000,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/mom.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with clearly adult body proportions, shoulder-length hair without hairbands or bows, teal blouse and dark blue trousers, to distinguish her from the six-year-old girl."
+    }
   },
   {
     "id": "grandma",
@@ -701,7 +1016,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/grandma.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "spring",
@@ -712,7 +1032,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/spring.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "summer",
@@ -723,7 +1048,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/summer.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "autumn",
@@ -734,7 +1064,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/autumn.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "winter",
@@ -745,7 +1080,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/winter.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "seed",
@@ -756,7 +1096,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/seed.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "sprout",
@@ -767,7 +1112,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/sprout.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "sunflower",
@@ -778,7 +1128,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/sunflower.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "cloud",
@@ -789,7 +1144,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/cloud.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "rain",
@@ -800,7 +1160,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/rain.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "rainbow",
@@ -811,7 +1176,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/rainbow.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated without halo or glow, with a strong dark outline."
+    }
   },
   {
     "id": "pie",
@@ -822,7 +1192,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/pie.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "wheat",
@@ -833,7 +1208,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/wheat.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   },
   {
     "id": "bread",
@@ -844,7 +1224,12 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/bread.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated without halo or glow, with a strong dark outline."
+    }
   },
   {
     "id": "sandwich",
@@ -855,6 +1240,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/sandwich.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-14",
+      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+    }
   }
 ]

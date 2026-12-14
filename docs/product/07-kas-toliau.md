@@ -1,11 +1,16 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-10. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-14. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ---
 
 ## 1. Kas jau yra (ir kur tai rasti)
+
+**Paveikslėliai (2026-12-14):** Codex sugeneravo visus 78 `style-v1` paveikslėlius: 50 objektų ir 28 temų korteles.
+Žali 1024×1024 PNG su alfa — `assets/raw/`; centruoti 512×512 WebP — `public/sprites/`.
+`pnpm images:check`: 78/78, trūksta 0, klaidų 0. Bendras lapas — `.cache/sprites-sheet.png`,
+64×64 px peržiūra — `.cache/sprites-sheet-64.png`. Būsena `generated`; laukia Claude peržiūros ir founderio QA programėlėje.
 
 | Kas                        | Kur app'e                                                            | Pastaba                                                                         |
 | -------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -146,9 +151,9 @@ skaidom? plius kategorijos?“
 | 8a5  | **🐸 Varlytė ant skaičių tiesės** (M4) — šuoliukai pirmyn/atgal, L5 iki 20                                           | ✅ 2026-12-08                             | `09-uzduociu-planas.md` M4         |
 | 8a6  | **🕒 Laikrodis** (G5) ir **👛 Ką nupirksi?** (G2) — atskiros kortelės                                                | ✅ 2026-12-08                             | `09-uzduociu-planas.md` G2, G5     |
 | 8a6b | **🐣 Kas po ko?** (G6 Dienos tvarka) — diena, viščiukas, žmogus, metų laikai, augalas, lietus, obuolys, duona        | ✅ 2026-12-10 · patikrinti playtest'e     | `09-uzduociu-planas.md` G6         |
-| 8a7  | **Paveikslėlių sąrašas** — ką generuoti pirmiausia, kad viskas būtų gražu                                            | ⏳ laukia founderio (Codex)               | `10-paveiksleliai.md`              |
+| 8a7  | **Paveikslėlių sąrašas** — 78 objektų ir kortelių prompt'ai                                                          | ✅ sugeneruota 2026-12-14                 | `10-paveiksleliai.md`              |
 | 8b   | **Sunkesnės + iš gyvenimo:** pradinis lygis, parduotuvė, svarstyklės, padalink, dienos tvarka, iki 20, skaičių tiesė | ⭐ toliau (founderis 2026-11-29: „VAROM“) | `09-uzduociu-planas.md`            |
-| 8c   | **Paveikslėliai** (72: P1 esami 16, P2 gyvenimo 32, P3 pasauliai 20)                                                 | laukia founderio (Codex)                  | `10-paveiksleliai.md`              |
+| 8c   | **Paveikslėliai** (78: 50 objektų, 28 temų kortelės)                                                                 | 🟡 78/78; laukia Claude / founderio QA    | `10-paveiksleliai.md`              |
 | 9    | **Raidės ir skaitymas** (nauja tema)                                                                                 | ✅ R1–R4 (2026-12-13)                     | 3 skyrius                          |
 | 9b   | **Ką dar išmokti:** kūno dalys, jausmai, erdvė, priešingybės, metų laikai, atminties kortelės…                       | idėjos, laukia founderio                  | `08-ka-ismokti.md`                 |
 | 10   | Pasauliai (🐱 Gyvūnai / 🦕 Dinozaurai) — vaikas renkasi objektus                                                     | po raidžių                                | `05-task-expansion.md` E           |
@@ -213,16 +218,16 @@ pradėti nuo „Rask raidę“). Toliau: R5 vedžiojimas pirštu; sakiniai iš 2
 
 **Idėjos toliau (kuo daugiau įvairovės — founderis):**
 
-| Idėja                                                                                   | Kam                | Darbo                                         |
-| --------------------------------------------------------------------------------------- | ------------------ | --------------------------------------------- |
-| Daugiau spalvinimo paveikslėlių (sezonai: Kalėdos, Velykos, ruduo; gyvūnai, dinozaurai) | įvairovė           | mažas — kiekvienas ~20 min                    |
-| **Sujunk taškus 1→N** → atsiranda piešinys                                              | skaičių eilė       | vidutinis                                     |
-| **Spalvink pagal skaičių** (1 — raudona, 2 — mėlyna)                                    | skaičių pažinimas  | vidutinis (tie patys SVG + skaičiai plotuose) |
-| Lipdukai ant lentos (⭐🐱🌸)                                                            | džiaugsmas         | mažas                                         |
-| Vaivorykštės pieštukas, spalvų maišymas                                                 | džiaugsmas         | mažas                                         |
-| Simetrija: piešk vienoje pusėje — atsikartoja kitoje                                    | logika             | mažas                                         |
-| Kopijuok piešinį tinklelyje (pratybų pavyzdys 02)                                       | erdvinis mąstymas  | vidutinis                                     |
-| Vedžiojimas punktyru (figūros, skaičiai, raidės)                                        | smulkioji motorika | didelis                                       |
+| Idėja                                                                                                        | Kam                | Darbo                                         |
+| ------------------------------------------------------------------------------------------------------------ | ------------------ | --------------------------------------------- |
+| Daugiau spalvinimo paveikslėlių (sezonai: Kalėdos, Velykos, ruduo; gyvūnai, dinozaurai)                      | įvairovė           | mažas — kiekvienas ~20 min                    |
+| **Sujunk taškus** ★ 1→N · ★★★ nuo ne vieno + klaidinantis · ★★★★ atgal · ★★★★★ po du → piešinys su detalėmis | skaičių eilė       | vidutinis                                     |
+| **Spalvink pagal skaičių** (1 — raudona, 2 — mėlyna)                                                         | skaičių pažinimas  | vidutinis (tie patys SVG + skaičiai plotuose) |
+| Lipdukai ant lentos (⭐🐱🌸)                                                                                 | džiaugsmas         | mažas                                         |
+| Vaivorykštės pieštukas, spalvų maišymas                                                                      | džiaugsmas         | mažas                                         |
+| Simetrija: piešk vienoje pusėje — atsikartoja kitoje                                                         | logika             | mažas                                         |
+| Kopijuok piešinį tinklelyje (pratybų pavyzdys 02)                                                            | erdvinis mąstymas  | vidutinis                                     |
+| Vedžiojimas punktyru (figūros, skaičiai, raidės)                                                             | smulkioji motorika | didelis                                       |
 
 ---
 
@@ -235,4 +240,4 @@ pradėti nuo „Rask raidę“). Toliau: R5 vedžiojimas pirštu; sakiniai iš 2
 - [ ] Pasauliai: ar pasaulyje tik jo objektai.
 - [ ] Playtest'o pastabos po šių pakeitimų.
 - [ ] Pratybų nuotraukos, eiga ir centai/eurai — `09-uzduociu-planas.md` 6 skyrius.
-- [ ] Paveikslėliai pagal `10-paveiksleliai.md` (pirmiausia P1, P2).
+- [ ] Sugeneruotų 78 paveikslėlių QA programėlėje pagal `10-paveiksleliai.md`.

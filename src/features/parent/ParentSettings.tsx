@@ -273,7 +273,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-4 py-2">
       <span className="font-bold">{label}</span>
-      <div className="flex gap-1">{children}</div>
+      <div className="flex flex-wrap gap-1">{children}</div>
     </div>
   );
 }

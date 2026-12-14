@@ -22,13 +22,13 @@ function equationItemSize(v: Eq): string {
   // paveikslėlių eilutėje: kairė grupė + dešinė arba rezultatas („kiek trūksta“)
   const shown = v.left + (v.hidden === 'right' ? v.result : v.right);
   if (shown <= 6) {
-    return 'size-12 md:size-20';
+    return 'size-12 md:size-24';
   }
   if (shown <= 12) {
-    return 'size-10 md:size-14';
+    return 'size-10 md:size-16';
   }
 
-  return 'size-8 md:size-11';
+  return 'size-8 md:size-12';
 }
 
 /**

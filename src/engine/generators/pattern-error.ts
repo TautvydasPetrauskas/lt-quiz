@@ -119,6 +119,7 @@ export const patternError: Generator = {
       interaction: { kind: 'choice', options, layout: 'strip' },
       solution: { kind: 'choice', optionId: `c${errorAt}` },
       explain: speak(EXPLAIN),
+      variety: JSON.stringify(full),
     };
   },
   phrases() {

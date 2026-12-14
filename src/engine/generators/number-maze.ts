@@ -193,6 +193,7 @@ export const numberMaze: Generator = {
       },
       solution: { kind: 'path', cells: path.map(map) },
       explain: speak(EXPLAIN),
+      variety: `${target}:${placed.join(',')}`,
     };
   },
   phrases() {

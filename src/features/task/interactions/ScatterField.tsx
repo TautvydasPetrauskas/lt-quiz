@@ -31,7 +31,7 @@ export function ScatterField({
   return (
     <div
       className={cn(
-        'grid place-items-center gap-gutter-sm md:gap-gutter short:gap-2',
+        'grid place-items-center gap-2 min-[400px]:gap-gutter-sm md:gap-gutter short:gap-2',
         '[grid-template-columns:repeat(var(--cols),auto)] md:[grid-template-columns:repeat(var(--cols-md),auto)] short:[grid-template-columns:repeat(var(--cols-md),auto)]',
       )}
       style={{ '--cols': narrow.cols, '--cols-md': wide.cols } as CSSProperties}

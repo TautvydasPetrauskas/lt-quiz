@@ -102,6 +102,8 @@ export function SortToBinsTask({ task, v, ia, phase, hint, onAnswer, onStep }: P
                   shake={wrong.get(id) ?? 0}
                   disabled={done}
                   onClick={() => setSelected((s) => (s === id ? null : id))}
+                  // 12+ daiktų ir krepšeliai — planšetėje gulsčiai didesni netelpa
+                  itemClassName="md:size-16"
                 />
               </Draggable>
             )
@@ -153,11 +155,11 @@ function BinView({
         onClick={onClick}
         className="min-h-24 w-[4.75rem] flex-col justify-start gap-1 p-1 sm:min-h-32 sm:w-36 sm:gap-2 sm:p-4 md:min-h-40 md:w-48 short:min-h-24 short:w-28 short:p-2"
       >
-        {bin.item ? <ItemView item={bin.item} className="size-10 md:size-12" /> : null}
+        {bin.item ? <ItemView item={bin.item} className="size-10 md:size-16" /> : null}
         <span className="flex flex-wrap justify-center gap-1">
           {items.map((e) => (
             <StaggerIn key={e.id} index={0} total={1}>
-              <ItemView item={e.item} className="size-7 md:size-9" />
+              <ItemView item={e.item} className="size-7 md:size-11" />
             </StaggerIn>
           ))}
         </span>

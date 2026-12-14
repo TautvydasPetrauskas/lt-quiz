@@ -13,13 +13,14 @@ const SIZE_ID = 'size-order';
  * Pasaka „Trys meškiukai“: viršuje meškiukai nuo mažiausio iki didžiausio, apačioje — jų lovytės / kėdutės /
  * dubenėliai sumaišyti. „Kurioje lovytėje miegos mažasis meškiukas?“ — reikia sulyginti dydį su dydžiu.
  * Founderis 2026-11-29: senas „Kuris obuolys didžiausias?“ dukrai „neįdomus“ → pakeista į istoriją.
- *  L1 2 meškiukai (mažas / didelis), tik lovytės · L2 3, klausiama mažojo / didžiojo, lovytės ar kėdutės
+ *  L1 2 meškiukai (mažas / didelis) · L2 3, klausiama mažojo / didžiojo (lovytės, kėdutės, dubenėliai)
  *  L3 3, klausiama ir vidutinio, visi daiktai · L4 3, dydžiai artimesni · L5 3, dar artimesni.
  */
 type Size = 'small' | 'mid' | 'big';
 const SIZE_LEVELS: Record<number, { scales: number[]; asks: Size[]; things: Thing[] }> = {
-  1: { scales: [0.5, 1], asks: ['small', 'big'], things: ['bed'] },
-  2: { scales: [0.45, 0.72, 1], asks: ['small', 'big'], things: ['bed', 'chair'] },
+  // visi daiktai nuo L1 — kitaip ★ turėjo tik 2 skirtingas užduotis (founderis 2026-12-14: „kartojasi“)
+  1: { scales: [0.5, 1], asks: ['small', 'big'], things: ['bed', 'chair', 'bowl'] },
+  2: { scales: [0.45, 0.72, 1], asks: ['small', 'big'], things: ['bed', 'chair', 'bowl'] },
   3: { scales: [0.45, 0.72, 1], asks: ['small', 'mid', 'big'], things: ['bed', 'chair', 'bowl'] },
   4: { scales: [0.55, 0.78, 1], asks: ['small', 'mid', 'big'], things: ['bed', 'chair', 'bowl'] },
   5: {
@@ -114,7 +115,7 @@ const SHADOW_LEVELS: Record<number, { options: number; mode: ShadowMode }> = {
   5: { options: 4, mode: 'reverseOrient' },
 };
 /** Atrodo kitaip veidrodyje ir apvertus (emoji ir būsimi paveikslėliai — iš šono). */
-const ASYMMETRIC: SpriteId[] = ['banana', 'duck', 'fish', 'car', 'pear', 'balloon'];
+const ASYMMETRIC: SpriteId[] = ['banana', 'duck', 'fish', 'car', 'pear', 'balloon', 'hen', 'chick'];
 const ORIENTS: { mirrored?: boolean; upsideDown?: boolean }[] = [
   {},
   { mirrored: true },
@@ -197,7 +198,10 @@ export const shadowMatch: Generator = {
       REVERSE_PROMPT,
       ORIENT_PROMPT,
       REVERSE_ORIENT_PROMPT,
-      ...SPRITE_IDS.map((id) => `${capitalize(SPRITES[id].noun.nomSg)}!`),
+      // ASYMMETRIC — ir objektai ne iš SPRITE_IDS (višta, viščiukas)
+      ...new Set(
+        [...SPRITE_IDS, ...ASYMMETRIC].map((id) => `${capitalize(SPRITES[id].noun.nomSg)}!`),
+      ),
     ];
   },
 };

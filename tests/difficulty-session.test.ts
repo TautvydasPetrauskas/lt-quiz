@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { NEW_TOPICS, TOPICS } from '@/content/catalog';
+import { NEW_TOPICS, TOPIC_GENERATORS, TOPICS } from '@/content/catalog';
 import { initialSkillState, sessionLevelChange, updateSkill } from '@/engine/difficulty';
+import { GENERATORS, getGenerator } from '@/engine/generators';
 import {
   emptyProgress,
   loadProgress,
@@ -10,7 +11,7 @@ import {
   recordSessionDone,
   saveProgress,
 } from '@/engine/progress';
-import { nextTask } from '@/engine/session';
+import { nextTask, taskWhat } from '@/engine/session';
 import type { Task } from '@/engine/types';
 
 describe('adaptyvus lygis — keičiasi tik sesijos pabaigoje (founderis 2026-11-29)', () => {
@@ -227,5 +228,89 @@ describe('sesijos įvairovė (founderis 2026-11-29: „naujų nematau“)', () =
       const ids = run('sudetis-atimtis', seed);
       expect(ids.every((id, i) => i === 0 || id !== ids[i - 1])).toBe(true);
     }
+  });
+});
+
+// founderis 2026-12-14: „tam pačiam lygy kartais trys tokie pat — reikia įvairovės“
+describe('sesijoje užduotys nesikartoja (paveikslėlis / žodis / atsakymas)', () => {
+  const single = Object.entries(TOPIC_GENERATORS).filter(([, ids]) => ids.length === 1);
+  it.each(single)(
+    '%s: 8 užduočių sesijoje kiekviename lygyje — be pasikartojimų',
+    (topicId, ids) => {
+      const gen = getGenerator(ids[0]!);
+      const report: string[] = [];
+      for (const level of gen.levels) {
+        // kiek iš viso skirtingų šiame lygyje
+        const possible = new Set(
+          Array.from({ length: 400 }, (_, s) => taskWhat(gen.generate(s + 1, level))),
+        ).size;
+        for (const seed of [1, 2, 3]) {
+          const history: Task[] = [];
+          const skills = { [gen.skillId]: { ...initialSkillState(level) } };
+          for (let i = 0; i < 8; i++) {
+            history.push(nextTask({ topicId, length: 8, seed }, i, skills, history));
+          }
+          const unique = new Set(history.map(taskWhat)).size;
+          if (unique < Math.min(8, possible)) {
+            report.push(`L${level} s${seed}: ${unique} skirtingų iš 8 (galima ${possible})`);
+          }
+        }
+      }
+      expect(report).toEqual([]);
+    },
+    20_000,
+  );
+});
+
+describe('kita sesija toje pačioje kortelėje — kiti piešiniai', () => {
+  it('sujunk taškus ★★★★: antra sesija nekartoja pirmos, kai yra iš ko rinktis', () => {
+    const gen = getGenerator('connect-dots');
+    const skills = { [gen.skillId]: { ...initialSkillState(4) } };
+    const play = (seed: number, recent: Task[]) => {
+      const h: Task[] = [];
+      for (let i = 0; i < 4; i++) {
+        h.push(nextTask({ topicId: 'sujunk-taskus', length: 4, seed }, i, skills, h, {}, recent));
+      }
+      return h;
+    };
+    const first = play(11, []);
+    const second = play(12, first);
+    const firstWhat = new Set(first.map(taskWhat));
+    // ★★★★ — 9 paveikslėliai, 4 + 4 telpa be pasikartojimų
+    expect(second.filter((t) => firstWhat.has(taskWhat(t)))).toEqual([]);
+  });
+});
+
+/**
+ * Kiekvienas generatorius kiekviename lygyje — ≥ 8 skirtingos užduotys (`taskWhat`), kad 8 užduočių sesijoje
+ * nesikartotų (founderis 2026-12-14). Mažesnis — tik čia, su priežastimi (turinio riba, ne tingėjimas).
+ */
+const SMALL_POOLS: Record<string, { levels: number[]; why: string }> = {
+  'find-number': { levels: [1], why: 'skaičiai 1–5 — tik 5' },
+  'compare-numbers': { levels: [1], why: 'iki 3 — tik tiek porų' },
+  'missing-in-set': {
+    levels: [1, 3],
+    why: 'mažas skaičių rinkinys; maišosi su kitais Skaičių tipais',
+  },
+  'number-pairs': {
+    levels: [1, 2, 3, 4],
+    why: 'iki 5/7/10 tiek porų rūšių; kortelių vieta keičiasi',
+  },
+  'sequence-order': { levels: [1, 2], why: 'lengvų istorijų 5–7' },
+  'size-order': { levels: [1, 2], why: '3 daiktai × 2 dydžiai' },
+  'connect-dots': { levels: [1], why: 'paprastų (4–7 taškų) paveikslėlių 7' },
+};
+
+describe('kiekvienas generatorius — pakankamai skirtingų užduočių kiekviename lygyje', () => {
+  it.each(GENERATORS.map((g) => [g.id, g] as const))('%s', (id, g) => {
+    const low: string[] = [];
+    for (const level of g.levels) {
+      const n = new Set(Array.from({ length: 400 }, (_, s) => taskWhat(g.generate(s + 1, level))))
+        .size;
+      if (n < 8 && !SMALL_POOLS[id]?.levels.includes(level)) {
+        low.push(`L${level}: ${n}`);
+      }
+    }
+    expect(low).toEqual([]);
   });
 });

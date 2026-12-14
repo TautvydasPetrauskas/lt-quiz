@@ -119,6 +119,8 @@ export const matchSame: Generator = {
       visual: { kind: 'group', item: target, count: 1, layout: 'row' },
       interaction: { kind: 'choice', options },
       solution: { kind: 'choice', optionId: correctId },
+      // tas pats ieškomas daiktas = ta pati užduotis, kad ir kiti variantai šalia
+      variety: JSON.stringify(target),
     };
   },
   phrases() {

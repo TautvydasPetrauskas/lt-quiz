@@ -106,8 +106,11 @@ export type Interaction =
    */
   | {
       kind: 'connectDots';
+      /** taškai + klaidinantys (ne `solution` sąraše — paspaudus sudreba) */
       dots: { id: string; x: number; y: number; label: number }[];
       fill: ColorId;
+      /** `DOT_PICTURES` id — sujungus rodomos jo detalės (akys, langai) */
+      picture: string;
     }
   /** Surikiuok: spausk variantus teisinga tvarka — kiekvienas nukeliauja į kitą □ viršuje. */
   | { kind: 'orderSlots'; options: Option[] }
@@ -202,6 +205,12 @@ export type Task = {
   solution: Solution;
   /** Po teisingo atsakymo pasakoma (pvz. „Trys ir du – penki!“). Neprivaloma. */
   explain?: Speech;
+  /**
+   * Kas šioje užduotyje „tas pats“ vaikui (sesija nekartoja, `taskWhat`): raidė, skaičius, paveikslėlis.
+   * Nenurodyta — `explain`, o be jo — sakinys + visi užduoties daiktai. Nurodyti, kai `explain` pastovus
+   * („Radai klaidą!“) arba kai svarbiausias vienas dalykas, o ne visas rinkinys.
+   */
+  variety?: string;
 };
 
 export type CheckResult = { correct: boolean; /** daliniam multiSelect / sort */ partial?: number };

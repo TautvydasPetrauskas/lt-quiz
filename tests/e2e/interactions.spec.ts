@@ -165,20 +165,26 @@ test('paspausk N: per daug → ✓ nepriima; nuimi vieną → ✓ teisinga', asy
   await expect(page.locator('[data-option-state="correct"]')).toHaveCount(count);
 });
 
-test('sujunk taškus: ne tas sudreba, iš eilės — visi žali', async ({ page }) => {
+test('sujunk taškus: klaidinantis sudreba, iš eilės — visi žali, atsiranda detalės', async ({
+  page,
+}) => {
   const t = getGenerator('connect-dots').generate(3, 5);
-  if (t.interaction.kind !== 'connectDots') {
+  if (t.interaction.kind !== 'connectDots' || t.solution.kind !== 'order') {
     throw new Error('netikėta užduotis');
   }
-  const labels = t.interaction.dots.map((d) => d.label).toSorted((a, b) => a - b);
+  const ia = t.interaction;
+  const sol = t.solution.ids;
+  const label = (id: string) => ia.dots.find((d) => d.id === id)!.label;
+  const decoy = ia.dots.find((d) => !sol.includes(d.id))!;
   await ready(page, '/dev/task?embed=1&g=connect-dots&l=5&s=3');
   const dot = (n: number) => page.locator(`[data-dot="${n}"]`);
-  await dot(labels[1]!).click();
-  await expect(dot(labels[1]!)).toHaveAttribute('data-option-state', 'wrong');
-  for (const n of labels) {
-    await dot(n).click();
+  await dot(decoy.label).click();
+  await expect(dot(decoy.label)).toHaveAttribute('data-option-state', 'wrong');
+  for (const id of sol) {
+    await dot(label(id)).click();
   }
-  await expect(page.locator('[data-dot][data-option-state="correct"]')).toHaveCount(labels.length);
+  await expect(page.locator('[data-dot][data-option-state="correct"]')).toHaveCount(sol.length);
+  await expect(page.getByTestId('dots-details').locator('path').first()).toBeAttached();
 });
 
 test('namelis: įdedi per mažai → ✓ nepriima; pridedi — priima', async ({ page }) => {

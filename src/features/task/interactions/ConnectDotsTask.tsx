@@ -4,6 +4,7 @@ import { useState, type CSSProperties } from 'react';
 
 import { Fade, Pulse, Shake } from '@/components/motion';
 import { Pressable } from '@/components/Pressable';
+import { DOT_PICTURES } from '@/content/dots';
 import { COLORS } from '@/content/sprites';
 import { isStepCorrect } from '@/engine/check';
 import type { Interaction } from '@/engine/types';
@@ -29,6 +30,7 @@ export function ConnectDotsTask({ task, ia, phase, hint, onAnswer, onStep }: Pro
   const byId = new Map(ia.dots.map((d) => [d.id, d]));
   const complete = done.length === order.length;
   const nextId = order[done.length];
+  const details = DOT_PICTURES.find((p) => p.id === ia.picture)?.details ?? [];
 
   const tap = (id: string) => {
     if (done.includes(id) || complete) {
@@ -60,6 +62,26 @@ export function ConnectDotsTask({ task, ia, phase, hint, onAnswer, onStep }: Pro
         <Fade hidden={!complete} className="absolute inset-0">
           <svg viewBox="0 0 100 100" className="size-full" aria-hidden>
             <polygon points={all} fill={COLORS[ia.fill].hex} strokeLinejoin="round" />
+            {/* detalės (akys, langai) koordinatėmis 0–100 → kaip taškai (8–92 %) */}
+            <g transform="translate(8 8) scale(0.84)" data-testid="dots-details">
+              {details.map((d, i) => (
+                <path
+                  key={i}
+                  d={d.d}
+                  fill={
+                    d.fill === 'line'
+                      ? 'var(--color-line)'
+                      : d.fill === 'white'
+                        ? 'var(--color-surface)'
+                        : 'none'
+                  }
+                  stroke="var(--color-line)"
+                  strokeWidth={d.fill === 'line' ? 0 : 2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              ))}
+            </g>
           </svg>
         </Fade>
         <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" aria-hidden>

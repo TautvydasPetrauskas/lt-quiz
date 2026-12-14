@@ -82,7 +82,12 @@ export function TopicsScreen() {
       </header>
 
       {/* kategorijų skirtukai */}
-      <nav className="flex justify-center gap-0.5 sm:gap-2 md:gap-4" aria-label="Kategorijos">
+      {/* 6 skirtukai: siaurame telefone (< 400 px) — 2 eilės po 3, kad nebūtų slinkimo į šoną
+          (founderis 2026-12-14: 329 px lange skirtukai išlindo) */}
+      <nav
+        className="grid grid-cols-3 gap-2 min-[400px]:flex min-[400px]:justify-center min-[400px]:gap-1 sm:gap-2 md:gap-4"
+        aria-label="Kategorijos"
+      >
         {CATEGORIES.map((c) => {
           const active = c.id === cat;
           return (

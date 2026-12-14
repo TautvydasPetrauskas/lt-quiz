@@ -27766,5 +27766,59 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-14T05:56:50.042Z",
     "trimmed": true
+  },
+  "lt-1qzfuvl": {
+    "text": "Sujunk taškus nuo dvylikos iki vieno.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-14T19:44:49.583Z",
+    "trimmed": true
+  },
+  "lt-f2uqju": {
+    "text": "Sujunk taškus nuo devynių iki vieno.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-14T19:44:49.643Z",
+    "trimmed": true
+  },
+  "lt-1v31wq2": {
+    "text": "Sujunk taškus nuo aštuonių iki vieno.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-14T19:44:49.699Z",
+    "trimmed": true
+  },
+  "lt-15il9zz": {
+    "text": "Sujunk taškus nuo dešimties iki vieno.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-14T19:44:49.754Z",
+    "trimmed": true
+  },
+  "lt-1leiey6": {
+    "text": "Sujunk taškus nuo penkių iki vieno.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-14T19:44:50.400Z",
+    "trimmed": true
+  },
+  "lt-7vw3b7": {
+    "text": "Sujunk taškus nuo keturių iki vieno.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-14T19:44:50.645Z",
+    "trimmed": true
+  },
+  "lt-1faicsp": {
+    "text": "Sujunk taškus nuo šešių iki vieno.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-14T19:44:50.709Z",
+    "trimmed": true
+  },
+  "lt-aba9sj": {
+    "text": "Sujunk taškus nuo septynių iki vieno.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-14T19:44:50.836Z",
+    "trimmed": true
+  },
+  "lt-1htqixy": {
+    "text": "Sujunk taškus po du: du, keturi, šeši ir toliau.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-14T19:44:51.755Z",
+    "trimmed": true
   }
 }

@@ -20,7 +20,7 @@ export function LevelStars({ level, skillId }: { level: Level; skillId?: string 
   return (
     <div
       key={`${skillId}-${level}`}
-      className="flex items-center gap-1.5 text-sm leading-none md:text-base"
+      className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-center text-sm leading-none md:text-base"
       title={`${skill ? `${skill}: ` : ''}lygis ${level} iš 5`}
     >
       {skill && <span className="text-xs font-bold text-ink-soft md:text-sm">{skill}</span>}

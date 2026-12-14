@@ -31,6 +31,21 @@ export default defineConfig({
       name: 'iphone-se',
       use: { ...devices['Desktop Chrome'], ...touch, viewport: { width: 375, height: 667 } },
     },
+    // siauri: Android (360) ir susiaurintas naršyklės langas (320) — founderis 2026-12-14: skirtukai išlindo
+    // 329 px lange, o testai tikrino tik nuo 375 px
+    {
+      name: 'android',
+      use: { ...devices['Desktop Chrome'], ...touch, viewport: { width: 360, height: 740 } },
+      grepInvert: /@visual/,
+    },
+    {
+      name: 'narrow-320',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 320, height: 720 } },
+      grepInvert: /@visual/,
+      // tik ekranai (temos, tėvų zona, piešimas, sesijos); užduotys — nuo 360 px (`android`): 320 px telefonų
+      // nebėra, o 5 vagonėliai × 56 px + garvežys fiziškai netelpa
+      testMatch: /screens\.spec\.ts/,
+    },
     {
       name: 'iphone',
       use: { ...devices['Desktop Chrome'], ...touch, viewport: { width: 390, height: 844 } },

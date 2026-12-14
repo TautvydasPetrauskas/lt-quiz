@@ -575,8 +575,9 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
 });
 
 describe('sujunk taškus ir įdėk tiek', () => {
-  it('connect-dots: skaičiai iš eilės, ≤ 20, taškai toli vienas nuo kito, tvarka pagal skaičių', () => {
+  it('connect-dots: skaičiai iš eilės (aukštyn / atgal / po du), ≤ 20, klaidinantys ne eilėje, taškai toli', () => {
     const gen = GENERATORS.find((g) => g.id === 'connect-dots')!;
+    const steps = { 1: [1], 2: [1], 3: [1], 4: [-1], 5: [2] } as Record<number, number[]>;
     for (const level of gen.levels) {
       for (const seed of SEEDS) {
         const t = gen.generate(seed, level);
@@ -586,8 +587,33 @@ describe('sujunk taškus ir įdėk tiek', () => {
         const dots = t.interaction.dots;
         const byId = new Map(dots.map((d) => [d.id, d]));
         const labels = t.solution.ids.map((id) => byId.get(id)!.label);
-        expect(labels).toEqual(labels.map((_, i) => labels[0]! + i));
-        expect(labels.at(-1)).toBeLessThanOrEqual(20);
+        const step = steps[level]![0]!;
+        expect(labels).toEqual(labels.map((_, i) => labels[0]! + i * step));
+        expect(Math.max(...labels)).toBeLessThanOrEqual(20);
+        expect(Math.min(...labels)).toBeGreaterThanOrEqual(1);
+        // ★–★★ pradeda nuo vieno, ★★★ — ne nuo vieno, ★★★★ baigia vienu, ★★★★★ — po du nuo dviejų
+        if (level <= 2) {
+          expect(labels[0]).toBe(1);
+        }
+        if (level === 3) {
+          expect(labels[0]).toBeGreaterThan(1);
+        }
+        if (level === 4) {
+          expect(labels.at(-1)).toBe(1);
+        }
+        if (level === 5) {
+          expect(labels[0]).toBe(2);
+        }
+        // klaidinantys: ne sprendime, skaičiai nesikartoja, nuo ★★★ yra bent vienas
+        const solIds = t.solution.ids;
+        const decoys = dots.filter((d) => !solIds.includes(d.id));
+        expect(new Set(dots.map((d) => d.label)).size).toBe(dots.length);
+        if (level < 3) {
+          expect(decoys).toHaveLength(0);
+        }
+        if (level >= 3) {
+          expect(decoys.length).toBeGreaterThanOrEqual(1);
+        }
         expect(minDotDistance(dots.map((d) => [d.x, d.y]))).toBeGreaterThanOrEqual(28);
         // neteisinga tvarka atmetama
         const swapped = [...t.solution.ids].reverse();
@@ -600,6 +626,8 @@ describe('sujunk taškus ir įdėk tiek', () => {
     for (const p of DOT_PICTURES) {
       expect({ id: p.id, d: minDotDistance(p.points) >= 28 }).toEqual({ id: p.id, d: true });
       expect(p.points.flat().every((v) => v >= 0 && v <= 100)).toBe(true);
+      // sujungus — tikras paveikslėlis, ne vien daugiakampis
+      expect({ id: p.id, details: p.details.length > 0 }).toEqual({ id: p.id, details: true });
     }
   });
 

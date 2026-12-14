@@ -36,6 +36,7 @@ export const findNumber: Generator = {
       visual: { kind: 'none' },
       interaction: { kind: 'choice', options },
       solution: { kind: 'choice', optionId: correctId },
+      variety: String(target),
     };
   },
   phrases() {

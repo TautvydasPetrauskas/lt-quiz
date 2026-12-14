@@ -27,10 +27,12 @@ export function nextTask(
   history: Task[],
   /** Kiek kartų kiekvienas tipas išspręstas apskritai (progress.played). */
   played: Record<string, number> = {},
+  /** ankstesnių sesijų užduotys — tik įvairovei (mažesnis svoris nei šios sesijos) */
+  recent: Task[] = [],
 ): Task {
   const rng = createRng(plan.seed + index * 7919);
   if (plan.topicId === REVIEW_TOPIC) {
-    return reviewTask(rng, skillStates, history, played);
+    return reviewTask(rng, skillStates, history, played, recent);
   }
   const listed = TOPIC_GENERATORS[plan.topicId];
   const all = listed
@@ -52,24 +54,58 @@ export function nextTask(
   const level = clampToSupported(state.level, gen.levels);
   return pickVaried(
     history,
+    recent,
     (seed) => gen.generate(seed, level),
     () => rng.int(1, 2 ** 31 - 1),
   );
 }
 
 /** Kiek variantų išbandyti, ieškant nesikartojančio klausimo (generavimas pigus). */
-const VARIETY_TRIES = 40;
+const VARIETY_TRIES = 80;
 
 /**
  * Tas pats klausimas neturi kartotis (founderis 2026-11-29: „tris kartus iš eilės — kas važiuoja paskutiniame“;
- * kortelėse, kur visa sesija — vienas tipas, atsitiktinumas kartojasi dažnai).
- * Iš kelių seed'ų renkamas tas, kurio klausimo sesijoje dar nebuvo; jei visi buvo — bent ne toks pat kaip ką tik.
+ * 2026-12-14: „sujunk taškus ★★★★ — tie patys piešiniai, skiemenys — viskas kartojasi, reikia įvairovės“).
+ * Lyginama ne tik balso klausimas, bet ir **kas užduotyje** (`what`): paveikslėlis, žodis, atsakymas — „Sudėk,
+ * kas nupiešta.“ visada tas pats sakinys, bet žodis kitas; „Sujunk taškus nuo 5 iki 12“ ir „nuo 6 iki 13“ —
+ * skirtingi sakiniai, bet ta pati katė. Iš kelių seed'ų renkamas mažiausiai kartojantis.
  */
-function pickVaried(history: Task[], make: (seed: number) => Task, nextSeed: () => number): Task {
-  const lastPrompt = history.at(-1)?.prompt.text;
+export const taskWhat = (t: Task) =>
+  t.variety ??
+  t.explain?.text ??
+  `${t.prompt.text}|${JSON.stringify(canon(t.visual))}|${JSON.stringify(canon(t.interaction))}`;
+
+/** Tvarka nesvarbi (sumaišyti variantai — ta pati užduotis), `id` — irgi. */
+function canon(x: unknown): unknown {
+  if (Array.isArray(x)) {
+    return x.map(canon).toSorted((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1));
+  }
+  if (x && typeof x === 'object') {
+    return Object.fromEntries(
+      Object.entries(x)
+        .filter(([k]) => k !== 'id' && !k.endsWith('Id') && !k.endsWith('Ids'))
+        .toSorted(([a], [b]) => (a < b ? -1 : 1))
+        .map(([k, v]) => [k, canon(v)]),
+    );
+  }
+  return x;
+}
+
+function pickVaried(
+  history: Task[],
+  recent: Task[],
+  make: (seed: number) => Task,
+  nextSeed: () => number,
+): Task {
+  const last = history.at(-1);
+  // svarbiausia — turinys nesikartoja (ypač ne iš eilės); sakinys — tik antraeilis
   const score = (t: Task) =>
-    (t.prompt.text === lastPrompt ? 100 : 0) +
-    history.filter((h) => h.prompt.text === t.prompt.text).length;
+    (last && taskWhat(t) === taskWhat(last) ? 1000 : 0) +
+    history.filter((h) => taskWhat(h) === taskWhat(t)).length * 100 +
+    (last && t.prompt.text === last.prompt.text ? 10 : 0) +
+    history.filter((h) => h.prompt.text === t.prompt.text).length +
+    // ankstesnės sesijos: geriau kito, bet ne svarbiau nei šios sesijos įvairovė
+    recent.filter((h) => taskWhat(h) === taskWhat(t)).length * 5;
   let best = make(nextSeed());
   for (let i = 1; i < VARIETY_TRIES && score(best) > 0; i++) {
     const next = make(nextSeed());
@@ -99,6 +135,7 @@ function reviewTask(
   skillStates: Record<string, SkillState>,
   history: Task[],
   played: Record<string, number>,
+  recent: Task[],
 ): Task {
   const seen = GENERATORS.filter((g) => (played[g.id] ?? 0) > 0);
   const pool = seen.length >= 3 ? seen : GENERATORS;
@@ -131,6 +168,7 @@ function reviewTask(
   );
   return pickVaried(
     history,
+    recent,
     (seed) => gen.generate(seed, level),
     () => rng.int(1, 2 ** 31 - 1),
   );
