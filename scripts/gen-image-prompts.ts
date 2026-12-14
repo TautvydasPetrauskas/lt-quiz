@@ -13,6 +13,7 @@ import { join } from 'node:path';
 
 import { CARD_IMAGES } from '../src/content/card-images';
 import { NEW_TOPICS, TOPICS } from '../src/content/catalog';
+import { READ_WORDS } from '../src/content/letters';
 import { SPRITES } from '../src/content/sprites';
 
 type Style = { id: string; stylePrompt: string; negativePrompt: string };
@@ -89,12 +90,69 @@ const entries: Entry[] = sources.map((src) => {
 writeFileSync(outPath, JSON.stringify(entries, null, 2) + '\n');
 const todo = entries.filter((e) => e.status === 'todo');
 writeFileSync(join(root, 'docs/product/10-paveiksleliai.md'), markdown(entries));
+writeFileSync(join(root, 'assets/prompts/CODEX.md'), codexBrief(entries));
 console.log(
   `Paveikslėlių: ${entries.length}. Reikia sugeneruoti: ${todo.length}. Stilius: ${style.id}`,
 );
 console.log('Sąrašas founderiui: docs/product/10-paveiksleliai.md');
 for (const e of todo) {
   console.log(`\n# ${e.id} → ${e.file}\n${e.prompt}\nNEGATIVE: ${e.negativePrompt}`);
+}
+
+/**
+ * Užduotis Codex'ui (founderis 2026-12-14: „man reikia tik failo — Codex sugeneruos, tu patikrinsi“).
+ * Tvarka: skaitymo žodžių objektai (vaikas mato dabar) → temų kortelės → likę objektai.
+ */
+function codexBrief(all: Entry[]): string {
+  const reading = new Set<string>(READ_WORDS.map((w) => w.sprite));
+  const rank = (e: Entry) =>
+    e.kind === 'sprite' && reading.has(e.id) ? 0 : e.kind === 'card' ? 1 : 2;
+  const todo = all.filter((e) => e.status === 'todo').toSorted((a, b) => rank(a) - rank(b));
+  const groups = [
+    'Skaitymo užduočių objektai (vaikas mato dabar)',
+    'Temų kortelės',
+    'Kiti objektai',
+  ];
+  const list = todo
+    .map(
+      (e, i) =>
+        `${i === 0 || rank(todo[i - 1]!) !== rank(e) ? `\n## ${groups[rank(e)]}\n\n` : ''}- [ ] \`${e.id}\` (${e.title}) → \`assets/raw/${e.id}.png\`\n  - prompt: ${e.prompt}\n  - negative: ${e.negativePrompt}`,
+    )
+    .join('\n');
+  return `# Codex: sugeneruok programėlės paveikslėlius
+
+> Sugeneruota \`pnpm images:prompts\` — netaisyti rankomis. Stilius: \`${style.id}\` (\`assets/prompts/style.json\`).
+
+Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **${todo.length}** paveikslėlių **vieno stiliaus**:
+vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
+
+## Kaip daryti
+
+1. Kiekvienam sąrašo punktui sugeneruok paveikslėlį: **1024×1024, permatomas fonas (PNG su alfa)**, promptas — tiksliai
+   kaip parašyta (stilius jau įrašytas), negative — irgi. Jei įrankis turi \`background: transparent\` — naudok.
+2. Išsaugok **\`assets/raw/<id>.png\`** (vardas = id iš sąrašo, mažosiomis, be tarpų).
+3. Po kiekvienų ~10 paleisk:
+   \`\`\`
+   pnpm images:import     # apkerpa, centruoja ~80 %, pašalina vientisą foną, → public/sprites/<id>.webp
+   pnpm images:check      # dydis, permatomumas, centras; visi greta → .cache/sprites-sheet.png
+   \`\`\`
+   \`images:check\` klaidą rodo → pergeneruok tą paveikslėlį. Pažiūrėk \`.cache/sprites-sheet.png\`: ar visi atrodo iš vieno
+   rinkinio (vienodas kontūras, spalvos, šviesa iš viršaus kairės). Kitoks — pergeneruok.
+4. Pažymėk \`[x]\` šiame faile. **Necommitink** — patikrins Claude ir founderis.
+
+## Taisyklės (svarbu vaikui)
+
+- **Vienas objektas** (kortelėse — maža scena), centre, visas matomas, nenukirptas.
+- **Jokio teksto, raidžių, skaičių** paveikslėlyje.
+- Turi būti **atpažįstamas 64×64 px** — paprastas siluetas, be smulkmenų.
+- Gyvūnai draugiški, akys atviros, be dantų.
+- **Neturi būti panašus į kitą sąrašo objektą** (vaikas painioja): antis ≠ viščiukas (antis — suaugusi, balta,
+  oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
+- Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
+
+## Sąrašas (${todo.length})
+${list}
+`;
 }
 
 function markdown(all: Entry[]): string {
@@ -136,6 +194,12 @@ function markdown(all: Entry[]): string {
 | **Iš viso** | **${all.length}** | **${left(all)}** | |
 
 ## Kaip generuoti
+
+**Paprasčiausia:** duok Codex'ui failą \`assets/prompts/CODEX.md\` — ten visa užduotis su sąrašu. Codex išsaugo
+\`assets/raw/<id>.png\`, paleidžia \`pnpm images:import\` (apkerpa, centruoja, permatomas fonas → \`public/sprites/\`) ir
+\`pnpm images:check\`. Tada Claude patikrina akimis, founderis — QA programėlėje.
+
+Rankomis:
 
 1. Kopijuok **prompt'ą** (jau su stiliumi) ir **Negative** (žemiau) į Codex. Dydis **1024×1024**, **permatomas fonas**.
 2. Eksportuok **512×512 .webp** tiksliai tokiu vardu, kaip „Failas“ → \`public/sprites/\`.

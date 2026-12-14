@@ -13,7 +13,7 @@
 ## Paveikslėliai
 
 - **Vienas stilius**: `assets/prompts/style.json`. Visi sprite'ai: `stylePrompt` + objekto aprašymas.
-- Generuoja **founderis per Codex** (ne skriptas, jokių API raktų `.env`). Prompt'ai saugomi `assets/prompts/sprites.json` (generuoja `pnpm images:prompts`). Kiekvienam faile įrašyti `generation: { model, seed, date }`.
+- Generuoja **Codex pagal `assets/prompts/CODEX.md`** (founderis tik paleidžia ir daro QA; jokių API raktų `.env`). Žali failai `assets/raw/<id>.png` (negitinami) → `pnpm images:import` → `public/sprites/<id>.webp`; `pnpm images:check` — dydis, permatomumas, centras + `.cache/sprites-sheet.png` peržiūrai. Claude po kiekvienos partijos žiūri lapą akimis (vienas stilius? nepainiojami?). Prompt'ai saugomi `assets/prompts/sprites.json` (generuoja `pnpm images:prompts`). Kiekvienam faile įrašyti `generation: { model, seed, date }`.
 - Failai: `public/sprites/<id>.webp`, 512×512, permatomas fonas, objektas centre ~80 %.
 - Naujas sprite'as → `/new-sprite`. Stiliaus keitimas → naujas `style.id` ir pergeneruoti VISUS.
 - Formos (trikampis, kvadratas…) ir skaičiai **piešiami SVG/šriftu**, ne generuojami — kad būtų tikslūs.

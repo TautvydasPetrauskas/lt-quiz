@@ -21,8 +21,10 @@
     "preview:tasks": "tsx scripts/preview-tasks.ts",
     "audio:list": "tsx scripts/gen-audio.ts --dry-run",
     "audio:gen": "tsx scripts/gen-audio.ts",
-    "images:prompts": "tsx scripts/gen-image-prompts.ts && oxfmt docs/product/10-paveiksleliai.md assets/prompts/sprites.json",
-    "prepare": "husky"
+    "images:prompts": "tsx scripts/gen-image-prompts.ts && oxfmt docs/product/10-paveiksleliai.md assets/prompts/sprites.json assets/prompts/CODEX.md",
+    "prepare": "husky",
+    "images:import": "tsx scripts/images-import.ts",
+    "images:check": "tsx scripts/images-check.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "6.3.1",

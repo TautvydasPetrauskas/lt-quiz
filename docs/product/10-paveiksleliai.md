@@ -15,6 +15,12 @@
 
 ## Kaip generuoti
 
+**Paprasčiausia:** duok Codex'ui failą `assets/prompts/CODEX.md` — ten visa užduotis su sąrašu. Codex išsaugo
+`assets/raw/<id>.png`, paleidžia `pnpm images:import` (apkerpa, centruoja, permatomas fonas → `public/sprites/`) ir
+`pnpm images:check`. Tada Claude patikrina akimis, founderis — QA programėlėje.
+
+Rankomis:
+
 1. Kopijuok **prompt'ą** (jau su stiliumi) ir **Negative** (žemiau) į Codex. Dydis **1024×1024**, **permatomas fonas**.
 2. Eksportuok **512×512 .webp** tiksliai tokiu vardu, kaip „Failas“ → `public/sprites/`.
 3. Atidaryk programėlę — paveikslėlis **atsiranda pats** (kol failo nėra, rodomas emoji). Kodo keisti nereikia.

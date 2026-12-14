@@ -16,3 +16,6 @@ next-env.d.ts
 # Playwright
 test-results/
 playwright-report/
+
+# Žali sugeneruoti paveikslėliai (Codex) — commitinami tik apdoroti public/sprites/*.webp
+assets/raw/
