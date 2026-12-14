@@ -17,7 +17,7 @@ const PLACEHOLDER: Record<SpriteId, string> = {
   strawberry: '🍓',
   cat: '🐱',
   dog: '🐶',
-  duck: '🐤',
+  duck: '🦆', // ne 🐤 — tai viščiukas (mažoji 2026-12-14: „čia viščiukas?“)
   fish: '🐟',
   ladybug: '🐞',
   ball: '⚽',

@@ -118,9 +118,10 @@ export const SPRITES = {
       accSg: 'antį',
       accPl: 'antis',
     },
-    imageSubject: 'a yellow duckling',
+    // suaugusi antis, ne geltonas ančiukas — kitaip vaikas mato viščiuką (2026-12-14)
+    imageSubject:
+      'a white duck with an orange flat beak and orange webbed feet, standing, side view',
     category: 'gyvūnai',
-    color: 'yellow',
   },
   fish: {
     id: 'fish',

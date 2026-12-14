@@ -413,7 +413,7 @@ a sitting brown puppy. Cute children's picture-book illustration, flat vector st
 Failas: `public/sprites/duck.webp`
 
 ```
-a yellow duckling. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+a white duck with an orange flat beak and orange webbed feet, standing, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
 ### 8. ⬜ `fish` — žuvytė
