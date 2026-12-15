@@ -86,6 +86,8 @@ export const SKILLS: Skill[] = [
   { id: 'logic', track: 'preschool', topicId: 'formos-desningumai', title: 'Logika', order: 4 },
   // „Kuris didžiausias?“ — dydžių palyginimas (vėliau: surikiuok, ilgesnis/trumpesnis)
   { id: 'sizes', track: 'preschool', topicId: 'formos-desningumai', title: 'Dydžiai', order: 5 },
+  // „Kur padėti?“ — ant, po, šalia, kairėje, dešinėje, tarp (founderis 2026-12-14 „Erdvė“)
+  { id: 'space', track: 'preschool', topicId: 'formos-desningumai', title: 'Erdvė', order: 6 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -99,8 +101,8 @@ export const SKILLS: Skill[] = [
  * Tik įgūdžiams, kur lygis tiksliai atitinka skaičių ribą (kitur lygis = keli parametrai, žr. generatorius).
  */
 export const LEVEL_LABELS: Record<string, readonly [string, string, string, string, string]> = {
-  addition: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 20', 'iki 20 per dešimtį'],
-  subtraction: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 20', 'iki 20 per dešimtį'],
+  addition: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 15', 'iki 20'],
+  subtraction: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 15', 'iki 20'],
 };
 export const levelLabel = (skillId: string | undefined, level: number): string | undefined =>
   skillId ? LEVEL_LABELS[skillId]?.[level - 1] : undefined;
@@ -108,13 +110,13 @@ export const levelLabel = (skillId: string | undefined, level: number): string |
 /**
  * Pagal amžių — pradinis lygis VISIEMS įgūdžiams (tėvų zona). Amžiaus nesaugom (privacy.md) — tik lygį.
  * Skaičių laiptai: 4–5 m. — iki 5; 5–6 m. — iki 10; 6–7 m. (priešmokyklinė) — iki 10 be paveikslėlių;
- * 7 m. (1 klasė) — iki 20. Toliau lygis kyla/krenta pats pagal sesijas.
+ * 7 m. (1 klasė) — iki 15, toliau iki 20. Toliau lygis kyla/krenta pats pagal sesijas.
  */
 export const AGE_PRESETS = [
   { label: '4–5 m.', level: 1, note: 'iki 5' },
   { label: '5–6 m.', level: 2, note: 'iki 10' },
   { label: '6–7 m.', level: 3, note: 'iki 10, be paveikslėlių' },
-  { label: '7 m. (1 kl.)', level: 4, note: 'iki 20' },
+  { label: '7 m. (1 kl.)', level: 4, note: 'iki 15' },
 ] as const;
 
 /**
@@ -125,6 +127,7 @@ export const AGE_PRESETS = [
 export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   // raidės ir skaitymas (2026-12-13)
   ['rask-raide', 'find-letter', 'Rask raidę', '🅰️'],
+  ['raidziu-labirintas', 'letter-maze', 'Raidžių labirintas', '🐜'],
   ['pirmoji-raide', 'first-letter', 'Kokia raide prasideda?', '🐱'],
   ['skiemenys', 'find-syllable', 'Skiemenys', '🔡'],
   ['sudek-zodi', 'build-word', 'Sudėk žodį', '🧱'],
@@ -132,6 +135,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['skaityk-paspausk', 'read-count', 'Perskaityk ir paspausk', '🍄'],
   // iš pratybų (2026-12-13, founderis: „kaip pratybose“) — pirmos, kad iškart matytųsi
   ['kur-suklydo', 'pattern-error', 'Kur suklydo?', '🔍'],
+  ['kur-padeti', 'place-item', 'Kur padėti?', '🪑'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['laikrodis', 'clock', 'Laikrodis', '🕒'],
@@ -178,7 +182,7 @@ export const CATEGORIES = [
     id: 'logika',
     title: 'Logika ir formos',
     emoji: '🧩',
-    cards: ['formos-desningumai', 'kur-suklydo', 'seselis', 'meskiukai'],
+    cards: ['formos-desningumai', 'kur-padeti', 'kur-suklydo', 'seselis', 'meskiukai'],
   },
   {
     id: 'gyvenimas',
@@ -194,6 +198,7 @@ export const CATEGORIES = [
     cards: [
       'raides',
       'rask-raide',
+      'raidziu-labirintas',
       'pirmoji-raide',
       'skiemenys',
       'sudek-zodi',
@@ -229,6 +234,24 @@ export const getTopic = (topicId: string): Topic | undefined =>
 
 /** Ką balsas pasako paspaudus temos kortelę. Įtraukta į `audio:gen` (TOPIC_PHRASES). */
 export const topicSpeech = (topic: Topic): Speech => speak(`${topic.title}.`);
+
+const norm = (s: string) =>
+  s
+    .toLocaleLowerCase('lt')
+    .replaceAll(/[^\p{L}\p{N} ]/gu, '')
+    .trim();
+/**
+ * Ką pasakyti sesijos pradžioje. Atskiro tipo kortelėse (`NEW_TOPICS`) pavadinimas nesakomas — užduoties sakinys
+ * pats jį pakartoja („Kur suklydo.“ + „Kur suklydo? Paspausk tą…“; founderis 2026-12-15: „pavadinimą pasako du
+ * kartus“). Temose (Skaičiai, Raidės…) — pavadinimas, nebent užduotis juo prasideda.
+ */
+export const sessionIntro = (topic: Topic | undefined, prompt: Speech): Speech[] =>
+  topic &&
+  !NEW_TOPICS.some((t) => t.id === topic.id) &&
+  !norm(prompt.text).startsWith(norm(topic.title))
+    ? [topicSpeech(topic), prompt]
+    : [prompt];
+
 export const TOPIC_PHRASES = [
   ...[...TOPICS, ...NEW_TOPICS].map((t) => topicSpeech(t).text),
   ...CATEGORY_PHRASES,

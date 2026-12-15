@@ -34,8 +34,10 @@ describe('Kur suklydo: lygiai viena klaida, ne pirmame kartojime', () => {
   });
 });
 
-describe('Sudėtis ir atimtis: skaičių laiptai (iki 5 → iki 10 → iki 20 → per dešimtį)', () => {
+describe('Sudėtis ir atimtis: skaičių laiptai (iki 5 → 10 → 10 → 15 → 20 ir per dešimtį)', () => {
   it.each(['addition', 'subtraction'])('%s', (id) => {
+    let crossL5 = 0;
+    let plainL5 = 0;
     for (const level of LEVELS) {
       for (const seed of SEEDS) {
         const t = getGenerator(id).generate(seed, level);
@@ -46,7 +48,7 @@ describe('Sudėtis ir atimtis: skaičių laiptai (iki 5 → iki 10 → iki 20 �
         const big = Math.max(v.left, v.right, v.result);
         expect(v.op === '+' ? v.left + v.right : v.left - v.right).toBe(v.result);
         expect(v.result).toBeGreaterThan(0);
-        expect(big).toBeLessThanOrEqual([5, 10, 10, 20, 20][level - 1]!);
+        expect(big).toBeLessThanOrEqual([5, 10, 10, 15, 20][level - 1]!);
         // paveikslėliai tik ★–★★
         expect(Boolean(v.item)).toBe(level <= 2);
         const units = (n: number) => n % 10;
@@ -58,15 +60,22 @@ describe('Sudėtis ir atimtis: skaičių laiptai (iki 5 → iki 10 → iki 20 �
           ).toBe(true);
         }
         if (level === 5) {
-          // per dešimtį
-          expect(
+          // per dešimtį arba be perėjimo (founderis 2026-12-14: švelnesni laiptai — ne vien perėjimas)
+          const cross =
             v.op === '+'
               ? v.result > 10 && v.left < 10 && v.right < 10
-              : v.left > 10 && v.result < 10,
-          ).toBe(true);
+              : v.left > 10 && v.result < 10;
+          const plain =
+            big > 10 &&
+            (v.op === '+' ? units(v.left) + units(v.right) <= 9 : units(v.left) >= units(v.right));
+          expect(cross || plain).toBe(true);
+          crossL5 += cross ? 1 : 0;
+          plainL5 += plain ? 1 : 0;
         }
       }
     }
+    expect(crossL5).toBeGreaterThan(SEEDS.length / 4);
+    expect(plainL5).toBeGreaterThan(SEEDS.length / 4);
   });
 });
 
@@ -75,5 +84,93 @@ describe('Kategorijos temų ekrane', () => {
     const all = CATEGORIES.flatMap((c) => [...c.cards]);
     const expected = [...TOPICS, ...NEW_TOPICS].map((t) => t.id).concat('piesti');
     expect(all.toSorted()).toEqual(expected.toSorted());
+  });
+});
+
+describe('be triukų (Codex auditas 2026-12-15)', () => {
+  it('Perskaityk ir paspausk: ne visada gausiausia grupė, kita rūšis irgi turi ≥ n', () => {
+    for (const level of LEVELS) {
+      let uniqueLargest = 0;
+      const N = 1000;
+      for (let seed = 1; seed <= N; seed++) {
+        const t = getGenerator('read-count').generate(seed, level);
+        if (t.visual.kind !== 'scatter' || t.solution.kind !== 'selectCount') {
+          throw new Error('netikėta');
+        }
+        const sol = t.solution;
+        const counts = new Map<string, number>();
+        for (const it of t.visual.items) {
+          const k = JSON.stringify(it.item);
+          counts.set(k, (counts.get(k) ?? 0) + 1);
+        }
+        const target = JSON.stringify(
+          t.visual.items.find((i) => sol.validIds.includes(i.id))!.item,
+        );
+        const others = [...counts].filter(([k]) => k !== target).map(([, v]) => v);
+        expect(Math.max(...others)).toBeGreaterThanOrEqual(sol.count);
+        expect(t.visual.items.length).toBeLessThanOrEqual(14);
+        if (counts.get(target)! > Math.max(...others)) {
+          uniqueLargest++;
+        }
+      }
+      expect(uniqueLargest / N).toBeLessThan(0.5);
+    }
+  });
+  it('Ką nupirksi: teisinga kaina pigiausia / vidurinė / brangiausia — po ~⅓', () => {
+    for (const level of LEVELS) {
+      const rank = [0, 0, 0];
+      const N = 1000;
+      for (let seed = 1; seed <= N; seed++) {
+        const t = getGenerator('shop-afford').generate(seed, level);
+        if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+          throw new Error('netikėta');
+        }
+        const sol = t.solution;
+        const prices = t.interaction.options.map((o) =>
+          o.item.kind === 'sprite' ? o.item.price! : 0,
+        );
+        const right = prices[t.interaction.options.findIndex((o) => o.id === sol.optionId)]!;
+        rank[prices.toSorted((a, b) => a - b).indexOf(right)]!++;
+      }
+      for (const r of rank) {
+        expect(r / N).toBeGreaterThan(0.25);
+        expect(r / N).toBeLessThan(0.42);
+      }
+    }
+  });
+});
+
+describe('Kur padėti? (erdvė)', () => {
+  it('teisinga vieta yra scenoje, sakinys ją įvardija, L5 — dvi skirtingos vietos', () => {
+    const words: Record<string, string> = {
+      on: 'ant',
+      under: 'po',
+      left: 'kairėje|šalia',
+      right: 'dešinėje|šalia',
+      between: 'tarp',
+    };
+    for (const level of LEVELS) {
+      const asked = new Map<string, number>();
+      for (const seed of SEEDS) {
+        const t = getGenerator('place-item').generate(seed, level);
+        if (t.interaction.kind !== 'place' || t.solution.kind !== 'sortToBins') {
+          throw new Error('netikėta');
+        }
+        const ia = t.interaction;
+        const spots = Object.values(t.solution.placement);
+        expect(spots).toHaveLength(level === 5 ? 2 : 1);
+        expect(new Set(spots).size).toBe(spots.length);
+        for (const id of spots) {
+          const spot = ia.spots.find((s) => s.id === id)!;
+          expect(spot).toBeDefined();
+          expect(t.prompt.text).toMatch(new RegExp(` (${words[spot.rel]}) `));
+          asked.set(spot.rel, (asked.get(spot.rel) ?? 0) + 1);
+        }
+      }
+      // klausiama įvairių vietų (ne visada ta pati), nė viena neretėja
+      expect(asked.size).toBeGreaterThanOrEqual(2);
+      const counts = [...asked.values()];
+      expect(Math.min(...counts) / Math.max(...counts)).toBeGreaterThan(0.25);
+    }
   });
 });

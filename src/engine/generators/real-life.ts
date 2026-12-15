@@ -126,13 +126,25 @@ const BUY_LEVELS: Record<number, { coins: number[]; sum: [number, number] }> = {
   4: { coins: [2, 5, 10], sum: [9, 17] },
   5: { coins: [1, 2, 5, 10], sum: [12, 20] },
 };
-/** Kitų dviejų kainų skirtumai nuo teisingos (bent viena ±1). */
-const OFF_PAIRS: [number, number][] = [
-  [-1, 1],
-  [-2, -1],
-  [1, 2],
-  [-1, 2],
-  [-2, 1],
+/**
+ * Kitų dviejų kainų skirtumai nuo teisingos (bent viena ±1) pagal tai, kur teisinga kaina tarp trijų:
+ * pigiausia / vidurinė / brangiausia. Pozicija renkama tolygiai (Codex auditas 2026-12-15: anksčiau vidurinė
+ * tiko ~60 % — buvo galima rinktis vidurinę neskaičiavus).
+ */
+const OFF_BY_RANK: [number, number][][] = [
+  [
+    [1, 2],
+    [1, 3],
+  ],
+  [
+    [-1, 1],
+    [-1, 2],
+    [-2, 1],
+  ],
+  [
+    [-2, -1],
+    [-3, -1],
+  ],
 ];
 const MAX_COINS = 7;
 const BUY_PROMPT = 'Suskaičiuok savo pinigus. Ką gali nusipirkti už visus?';
@@ -177,8 +189,10 @@ export const shopAfford: Generator = {
     const items = rng.sample(SHOP_ITEMS, 3);
     // dvi kitos kainos: bent viena ±1 (dažniausia klaida); teisinga kaina kartais mažiausia, kartais
     // vidurinė, kartais didžiausia — kad nebūtų triuko „visada vidurinė“
-    const pairs = OFF_PAIRS.filter(([a, b]) => sum + a >= 1 && sum + b >= 1);
-    const offs = rng.pick(pairs);
+    const ranks = OFF_BY_RANK.map((pairs) =>
+      pairs.filter(([a, b]) => sum + a >= 1 && sum + b >= 1),
+    ).filter((pairs) => pairs.length > 0);
+    const offs = rng.pick(rng.pick(ranks));
     const prices = rng.shuffle([sum, sum + offs[0]!, sum + offs[1]!]);
     const options = items.map((id, i) => ({
       id: `o${i}`,

@@ -22,9 +22,10 @@ const LEVELS: Record<
 > = {
   1: { min: 1, max: 5, span: 3, hide: 'middle', options: 3, modes: ['line'] },
   2: { min: 1, max: 10, span: 3, hide: 'middle', options: 3, modes: ['line', 'line', 'after'] },
+  // 10 → 12 → 15 → 20 (founderis 2026-12-14: po dešimties buvo staigus šuolis)
   3: {
     min: 0,
-    max: 10,
+    max: 12,
     span: 4,
     hide: 'any',
     options: 4,
@@ -32,7 +33,7 @@ const LEVELS: Record<
   },
   4: {
     min: 5,
-    max: 20,
+    max: 15,
     span: 5,
     hide: 'any',
     options: 4,

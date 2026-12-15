@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { NEW_TOPICS, TOPIC_GENERATORS, TOPICS } from '@/content/catalog';
-import { initialSkillState, sessionLevelChange, updateSkill } from '@/engine/difficulty';
+import { NEW_TOPICS, sessionIntro, TOPIC_GENERATORS, TOPICS } from '@/content/catalog';
+import {
+  initialSkillState,
+  sessionLevel,
+  sessionLevelChange,
+  stumbled,
+  updateSkill,
+} from '@/engine/difficulty';
 import { GENERATORS, getGenerator } from '@/engine/generators';
 import {
   emptyProgress,
@@ -13,6 +19,36 @@ import {
 } from '@/engine/progress';
 import { nextTask, taskWhat } from '@/engine/session';
 import type { Task } from '@/engine/types';
+
+describe('greitesnis kritimas (founderis 2026-12-14)', () => {
+  it('2 klaidos iš eilės — likusi sesija vienu lygiu žemiau; pavienės klaidos — ne', () => {
+    expect(stumbled([true, false, true, false])).toBe(false);
+    expect(stumbled([true, false, false])).toBe(true);
+    expect(sessionLevel(3, [false, false])).toBe(2);
+    expect(sessionLevel(3, [false, false, true, true])).toBe(2); // per sesiją atgal nekyla
+    expect(sessionLevel(1, [false, false])).toBe(1);
+    expect(sessionLevel(4, [false, true])).toBe(4);
+  });
+  it('suklupus pabaigoje −1, nebent vis tiek ≥ 75 %', () => {
+    expect(sessionLevelChange(8, 5, true)).toBe(-1);
+    expect(sessionLevelChange(8, 6, true)).toBe(0);
+    expect(sessionLevelChange(8, 5, false)).toBe(0);
+  });
+  it('nextTask: suklupus įgūdyje kita užduotis — žemesnio lygio', () => {
+    const plan = { topicId: 'skaiciai', length: 8, seed: 42 };
+    const skills = { 'number-recognition': initialSkillState(4) };
+    const fails = [
+      { skillId: 'number-recognition', firstTry: false },
+      { skillId: 'number-recognition', firstTry: false },
+    ];
+    for (let i = 0; i < 12; i++) {
+      const t = nextTask(plan, i, skills, [], {}, [], fails);
+      if (t.skillId === 'number-recognition') {
+        expect(t.level).toBe(3);
+      }
+    }
+  });
+});
 
 describe('adaptyvus lygis — keičiasi tik sesijos pabaigoje (founderis 2026-11-29)', () => {
   it('per sesiją lygis nekinta, kad ir kiek teisingų iš eilės', () => {
@@ -114,6 +150,45 @@ describe('🔁 kartojimas', () => {
   });
   it('nieko nežaista — imami visi tipai (ne klaida)', () => {
     expect(run({}, {}, 1)).toHaveLength(8);
+  });
+  it('žaista 1, 2 ar 3 tipai — kartojami TIK jie (Codex auditas 2026-12-15)', () => {
+    const histories: Record<string, number>[] = [
+      { 'find-letter': 8 },
+      { 'find-letter': 8, shop: 2 },
+      { 'find-letter': 8, shop: 2, clock: 1 },
+    ];
+    for (const played of histories) {
+      for (let seed = 1; seed < 20; seed++) {
+        expect(run({}, played, seed).every((id) => id in played)).toBe(true);
+      }
+    }
+  });
+  it('tipo statistika svarbiau nei įgūdžio: seniai žaistas tipas su klaidomis — pirmas', () => {
+    const old = new Date(Date.now() - 10 * 86_400_000).toISOString();
+    const fresh = new Date().toISOString();
+    // tas pats įgūdis „reading“: Perskaityk seniai ir su klaidomis, Perskaityk ir paspausk — ką tik ir gerai
+    const types = {
+      'read-word': { attempts: 10, firstTry: 3, lastPlayedAt: old },
+      'read-count': { attempts: 10, firstTry: 10, lastPlayedAt: fresh },
+      'build-word': { attempts: 10, firstTry: 10, lastPlayedAt: fresh },
+      'find-letter': { attempts: 10, firstTry: 10, lastPlayedAt: fresh },
+    };
+    const played = Object.fromEntries(Object.keys(types).map((k) => [k, 10]));
+    let first = 0;
+    for (let seed = 1; seed <= 30; seed++) {
+      const t = nextTask(
+        { topicId: 'kartojimas', length: 8, seed },
+        0,
+        {},
+        [],
+        played,
+        [],
+        [],
+        types,
+      );
+      first += t.generatorId === 'read-word' ? 1 : 0;
+    }
+    expect(first).toBeGreaterThan(5);
   });
   it('pirmiausia — įgūdis su daugiau klaidų ir seniau žaistas', () => {
     const old = new Date(Date.now() - 10 * 86_400_000).toISOString();
@@ -312,5 +387,17 @@ describe('kiekvienas generatorius — pakankamai skirtingų užduočių kiekvien
       }
     }
     expect(low).toEqual([]);
+  });
+});
+
+describe('sesijos pradžia: pavadinimas nekartojamas (founderis 2026-12-15)', () => {
+  it('atskiro tipo kortelėje — tik užduotis; temoje — pavadinimas ir užduotis', () => {
+    const prompt = { text: 'Kur suklydo? Paspausk tą, kuris netinka.', audioKey: 'x' };
+    const card = NEW_TOPICS.find((t) => t.id === 'kur-suklydo');
+    expect(sessionIntro(card, prompt)).toEqual([prompt]);
+    const theme = TOPICS.find((t) => t.id === 'skaiciai')!;
+    expect(sessionIntro(theme, prompt).map((s) => s.text)).toEqual(['Skaičiai.', prompt.text]);
+    const starts = { text: 'Skaičiai — rask didžiausią.', audioKey: 'y' };
+    expect(sessionIntro(theme, starts)).toEqual([starts]);
   });
 });

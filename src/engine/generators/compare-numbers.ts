@@ -16,8 +16,9 @@ const LEVELS: Record<
 > = {
   1: { count: 2, min: 1, max: 5, minGap: 2, askLess: false },
   2: { count: 2, min: 1, max: 10, minGap: 2, askLess: true },
-  3: { count: 3, min: 0, max: 10, minGap: 1, askLess: true },
-  4: { count: 3, min: 5, max: 20, minGap: 1, askLess: true },
+  // 10 → 12 → 15 → 20 (founderis 2026-12-14: po dešimties buvo staigus šuolis)
+  3: { count: 3, min: 0, max: 12, minGap: 1, askLess: true },
+  4: { count: 3, min: 5, max: 15, minGap: 1, askLess: true },
   5: { count: 4, min: 10, max: 20, minGap: 1, window: 5, askLess: true },
 };
 

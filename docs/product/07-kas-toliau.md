@@ -1,13 +1,13 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-14. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-15. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ---
 
 ## 1. Kas jau yra (ir kur tai rasti)
 
-**Paveikslėliai (2026-12-14):** Codex sugeneravo visus 78 `style-v1` paveikslėlius: 50 objektų ir 28 temų korteles.
+**Paveikslėliai (2026-12-14–15):** Codex sugeneravo visus 78 `style-v1` paveikslėlius: 50 objektų ir 28 temų korteles.
 Žali 1024×1024 PNG su alfa — `assets/raw/`; centruoti 512×512 WebP — `public/sprites/`.
 `pnpm images:check`: 78/78, trūksta 0, klaidų 0. Bendras lapas — `.cache/sprites-sheet.png`,
 64×64 px peržiūra — `.cache/sprites-sheet-64.png`. Būsena `generated`; laukia Claude peržiūros ir founderio QA programėlėje.
@@ -128,6 +128,25 @@ skaidom? plius kategorijos?“
    grįžus iš sesijos lieka tas pats skirtukas. Nauja kortelė → įrašyti į `CATEGORIES` (testas tikrina).
 
 **Laukia founderio:** ar kategorijų sudėtis gera; ar amžiaus ribos (ypač 6–7 m. = ★★★) atitinka darželį.
+
+## 🟡 Founderio pasirinkimas 2026-12-14 — daroma
+
+| Darbas                                                                                                                                                                                                                                                                                   | Būsena                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| **Švelnesni lygiai:** skaičiai ★★★ iki 12, ★★★★ iki 15, ★★★★★ iki 20 (sudėtis/atimtis: ★★★★ iki 15 be perėjimo, ★★★★★ pusė per dešimtį)                                                                                                                                                  | ✅ 2026-12-15                                             |
+| **Greitesnis kritimas:** 2 klaidos iš eilės tame įgūdyje → likusi sesija vienu lygiu lengvesnė, pabaigoje −1 (nebent vis tiek ≥ 75 %)                                                                                                                                                    | ✅ 2026-12-15                                             |
+| Sesijos pradžioje pavadinimas nebesakomas du kartus (atskiro tipo kortelėse — tik užduotis)                                                                                                                                                                                              | ✅ 2026-12-15                                             |
+| 🐜 **Raidžių labirintas** (Raidės skirtukas) — ★ 8 didžiosios → ★★★ + panašios (E/Ė) → ★★★★ mažosios → ★★★★★ b/d/p + aklavietės                                                                                                                                                          | ✅ 2026-12-15, garsai sugeneruoti                         |
+| 🪑 **Kur padėti?** (Erdvė, Logika ir formos skirtukas): balsas „Padėk kamuolį po kėdute“ — vaikas tempia daiktą arba paspaudžia vietą (punktyrinis ratukas). ★ ant/po → ★★ + šalia → ★★★ kairėje/dešinėje → ★★★★ kėdutė ir lovytė + tarp → ★★★★★ du daiktai vienu sakiniu                | ✅ 2026-12-15, ~600 garsų sugeneruota                     |
+| **⏸ Stop — playtest su dukra** (founderis 2026-12-15 „ok“ po Codex audito): žiūrėti Kur padėti?, Raidžių labirintą, švelnesnius lygius, Perskaityk ir paspausk, Ką nupirksi?                                                                                                             | ⏳ dabar                                                  |
+| Savaitės dienos, Trūkstama raidė (_AŠAS), Trumpi sakiniai („KATĖ ANT LOVOS“ → scena), Atmintis „kas dingo?“, Simetrija + kubeliai, Tangramas                                                                                                                                             | ⏸ tik pagal playtest'o rezultatus                         |
+| 1 klasės modulis „Iš ko sudėtas skaičius?“ (dešimtys ir vienetai, `13-uzduoteliu-auditas.md`)                                                                                                                                                                                            | LATER — kol founderis nepasakys                           |
+| „Ką išrinko grupė?“ (balsavimas → diagrama) — idėja iš audito; „Kiek kaladėlių?“ ❌ (matavimas atmestas 2026-12-14)                                                                                                                                                                      | idėja                                                     |
+| **Codex auditas** (`13-uzduoteliu-auditas.md`) 1–3: „Perskaityk ir paspausk“ — kita rūšis irgi ≥ n (gausiausia grupė nebeišduoda); „Ką nupirksi?“ — teisinga kaina pigiausia/vidurinė/brangiausia po ⅓; 🔁 Kartojimas — tik žaisti tipai (ir kai 1–2), prioritetas pagal tipo statistiką | ✅ 2026-12-15, su testais                                 |
+| Toliau iš audito: mišriose sesijose kaupti rezultatus per kelias sesijas; tarpinė pagalba (dešimtukas) sudėčiai                                                                                                                                                                          | ⏳ po naujų užduočių                                      |
+| Kortelių paveikslėliai naujoms užduotims                                                                                                                                                                                                                                                 | ⏳ vienu paketu Codex'ui, kai bus visos (kol kas — emoji) |
+
+Atmesta (founderis 2026-12-14): matavimas, garso vieta žodyje, raidžių vedžiojimas.
 
 ## 2. Eiga — ką darom toliau (eilės tvarka)
 

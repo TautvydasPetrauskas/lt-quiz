@@ -120,7 +120,7 @@ export type Interaction =
    */
   | { kind: 'makeCount'; item: Item; roof: number; max: number }
   /**
-   * Labirintas: tinklelis `rows`×`cols`, langeliai eilutėmis. `cells[i]` — skaičius langelyje,
+   * Labirintas: tinklelis `rows`×`cols`, langeliai eilutėmis. `cells[i]` — skaičius arba raidė langelyje,
    * `null` — startas (🐜, `start`) ir tikslas (🧺, `goal`). Vaikas spaudžia **gretimus** langelius su
    * skaičiumi `target` nuo starto iki tikslo; paspaudus jau eitą — kelias sutrumpėja (grįžti iš aklavietės).
    */
@@ -128,10 +128,10 @@ export type Interaction =
       kind: 'gridPath';
       rows: number;
       cols: number;
-      cells: (number | null)[];
+      cells: (number | string | null)[];
       start: number;
       goal: number;
-      target: number;
+      target: number | string;
     }
   /**
    * Parduotuvė: `item` kainuoja `price` centų. Vaikas spaudžia monetas (`coins` — kokios yra piniginėje,
@@ -151,7 +151,20 @@ export type Interaction =
    * Varlytė ant skaičių tiesės: skaičiai `from`…`to`, varlytė sėdi ant `start`. Vaikas paspaudžia skaičių,
    * kur ji nusileis (kiek šuolių ir kuria kryptimi — balse).
    */
-  | { kind: 'hop'; from: number; to: number; start: number };
+  | { kind: 'hop'; from: number; to: number; start: number }
+  /**
+   * „Kur padėti?“ — scena: baldai eilėje iš kairės (`furniture`), prie jų vietos (`spots`): ant, po, kairėje,
+   * dešinėje, tarp (`ref` — baldas; „tarp“ — kairysis iš dviejų). Vaikas tempia daiktą (`items`) į vietą arba
+   * paspaudžia daiktą → vietą. Sprendimas ir atsakymas — kaip rūšiavime (`placement`: daiktas → vieta).
+   */
+  | {
+      kind: 'place';
+      furniture: { id: string; sprite: SpriteId }[];
+      spots: { id: string; rel: SpotRel; ref: string }[];
+      items: { id: string; item: Item }[];
+    };
+
+export type SpotRel = 'on' | 'under' | 'left' | 'right' | 'between';
 
 export type Answer =
   | { kind: 'choice'; optionId: string }

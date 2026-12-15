@@ -1,7 +1,8 @@
 import { REVIEW_TOPIC, skillsForTopic, TOPIC_GENERATORS } from '@/content/catalog';
 
-import { initialSkillState, type SkillState } from './difficulty';
+import { initialSkillState, sessionLevel, type SkillState } from './difficulty';
 import { GENERATORS, generatorsForSkill, getGenerator } from './generators';
+import type { TypeStats } from './progress';
 import { createRng } from './rng';
 import type { Level, Task } from './types';
 
@@ -29,10 +30,19 @@ export function nextTask(
   played: Record<string, number> = {},
   /** ankstesnių sesijų užduotys — tik įvairovei (mažesnis svoris nei šios sesijos) */
   recent: Task[] = [],
+  /** šios sesijos rezultatai — suklupus (2 klaidos iš eilės) likusi sesija lengvesnė */
+  results: readonly { skillId: string; firstTry: boolean }[] = [],
+  /** kiekvieno tipo statistika (progress.types) — 🔁 Kartojimui */
+  types: Record<string, TypeStats> = {},
 ): Task {
   const rng = createRng(plan.seed + index * 7919);
+  const levelOf = (skillId: string) =>
+    sessionLevel(
+      (skillStates[skillId] ?? initialSkillState()).level,
+      results.filter((r) => r.skillId === skillId).map((r) => r.firstTry),
+    );
   if (plan.topicId === REVIEW_TOPIC) {
-    return reviewTask(rng, skillStates, history, played, recent);
+    return reviewTask(rng, skillStates, history, played, recent, levelOf, types);
   }
   const listed = TOPIC_GENERATORS[plan.topicId];
   const all = listed
@@ -50,8 +60,7 @@ export function nextTask(
   const minPlayed = Math.min(...fresh.map((g) => played[g.id] ?? 0));
   const gen = rng.pick(fresh.filter((g) => (played[g.id] ?? 0) === minPlayed));
 
-  const state = skillStates[gen.skillId] ?? initialSkillState();
-  const level = clampToSupported(state.level, gen.levels);
+  const level = clampToSupported(levelOf(gen.skillId), gen.levels);
   return pickVaried(
     history,
     recent,
@@ -126,9 +135,11 @@ function clampToSupported(level: Level, supported: Level[]): Level {
 }
 
 /**
- * 🔁 Kartojimas (founderis 2026-11-30, `12-konkurentai-synthesis-dino.md`: Synthesis prie išmoktų nebegrįžta):
- * užduotys tik iš JAU ŽAISTŲ tipų (`played`); pirmiausia tie, kurių įgūdis seniausiai žaistas ir kur daugiau
- * klaidų. Sesijoje tas pats tipas — ne iš eilės ir kuo rečiau. Jei žaista < 3 tipų — visi tipai.
+ * 🔁 Kartojimas (founderis 2026-11-30, `12-konkurentai-synthesis-dino.md`): užduotys **tik iš jau žaistų tipų**
+ * (`played`); pirmiausia tie, kurie seniausiai žaisti ir kur daugiau klaidų — vertinama pagal TIPĄ (`types`),
+ * seniems duomenims — pagal įgūdį. Sesijoje tas pats tipas — ne iš eilės ir kuo rečiau (jei tipas vienas —
+ * kartojasi su naujais pavyzdžiais). Nieko nežaista — visi tipai, kaip „Visko po truputį“.
+ * Codex auditas 2026-12-15: anksčiau, kol žaista < 3 tipų, imdavo visą katalogą — kartojime nebuvo nė vieno matyto.
  */
 function reviewTask(
   rng: ReturnType<typeof createRng>,
@@ -136,36 +147,41 @@ function reviewTask(
   history: Task[],
   played: Record<string, number>,
   recent: Task[],
+  levelOf: (skillId: string) => Level,
+  types: Record<string, TypeStats>,
 ): Task {
   const seen = GENERATORS.filter((g) => (played[g.id] ?? 0) > 0);
-  const pool = seen.length >= 3 ? seen : GENERATORS;
+  const pool = seen.length > 0 ? seen : GENERATORS;
   const last = history.at(-1)?.generatorId;
   const shown = (id: string) => history.filter((t) => t.generatorId === id).length;
-  const candidates = pool.filter((g) => g.id !== last);
+  const candidates = pool.length > 1 ? pool.filter((g) => g.id !== last) : pool;
   const minShown = Math.min(...candidates.map((g) => shown(g.id)));
   const fresh = candidates.filter((g) => shown(g.id) === minShown);
 
   const now = Date.now();
-  const priority = (skillId: string) => {
-    const s = skillStates[skillId];
-    if (!s || s.totalAttempts === 0) {
+  const score = (attempts: number, firstTry: number, lastPlayedAt?: string) => {
+    if (attempts === 0) {
       return 0;
     }
-    const days = s.lastPlayedAt ? (now - Date.parse(s.lastPlayedAt)) / 86_400_000 : 0;
-    const errors = 1 - s.totalCorrectFirstTry / s.totalAttempts;
-    return Math.min(days, 14) / 7 + errors * 2;
+    const days = lastPlayedAt ? (now - Date.parse(lastPlayedAt)) / 86_400_000 : 0;
+    return Math.min(days, 14) / 7 + (1 - firstTry / attempts) * 2;
+  };
+  const priority = (g: (typeof GENERATORS)[number]) => {
+    const t = types[g.id];
+    if (t) {
+      return score(t.attempts, t.firstTry, t.lastPlayedAt);
+    }
+    const s = skillStates[g.skillId];
+    return s ? score(s.totalAttempts, s.totalCorrectFirstTry, s.lastPlayedAt) : 0;
   };
   // trys svarbiausi — atsitiktinai vienas iš jų (kad nebūtų vis ta pati tvarka)
   // lygūs prioritetai — atsitiktine tvarka (sumaišom prieš stabilų rikiavimą)
   const top = rng
     .shuffle(fresh)
-    .toSorted((a, b) => priority(b.skillId) - priority(a.skillId))
+    .toSorted((a, b) => priority(b) - priority(a))
     .slice(0, 3);
   const gen = rng.pick(top);
-  const level = clampToSupported(
-    (skillStates[gen.skillId] ?? initialSkillState()).level,
-    gen.levels,
-  );
+  const level = clampToSupported(levelOf(gen.skillId), gen.levels);
   return pickVaried(
     history,
     recent,

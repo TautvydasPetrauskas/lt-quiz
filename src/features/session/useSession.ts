@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { getTopic, topicSpeech } from '@/content/catalog';
+import { getTopic, sessionIntro } from '@/content/catalog';
 import { checkAnswer } from '@/engine/check';
 import { randomSeed } from '@/engine/rng';
 import { nextTask, type SessionPlan } from '@/engine/session';
@@ -71,9 +71,14 @@ const remember = (t: Task) => {
 };
 
 /** Kita užduotis — pagal DABARTINĮ progresą (ką tik atnaujintą). */
-function makeTask(plan: SessionPlan, index: number, history: Task[]): Task {
-  const { skills, played } = getAppState().progress;
-  const task = nextTask(plan, index, skills, history, played, recent);
+function makeTask(
+  plan: SessionPlan,
+  index: number,
+  history: Task[],
+  results: SessionState['results'] = [],
+): Task {
+  const { skills, played, types } = getAppState().progress;
+  const task = nextTask(plan, index, skills, history, played, recent, results, types);
   remember(task);
   return task;
 }
@@ -119,7 +124,7 @@ export function useSession(topicId: string) {
     const topic = getTopic(topicId);
     void preloadTask(next.task).then(() => {
       if (ref.current?.task === next.task) {
-        void audio.sayAll([topic ? topicSpeech(topic) : undefined, next.task.prompt]);
+        void audio.sayAll(sessionIntro(topic, next.task.prompt));
       }
     });
   }, [topicId, commit]);
@@ -150,7 +155,7 @@ export function useSession(topicId: string) {
 
       return;
     }
-    const task = makeTask(cur.plan, index, history.current);
+    const task = makeTask(cur.plan, index, history.current, cur.results);
     history.current.push(task);
     commit({ ...cur, index, task, phase: 'task', mistakes: 0, misses: 0 });
     void preloadTask(task, 400).then(() => {

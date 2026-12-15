@@ -9,8 +9,9 @@ const ID = 'find-number';
 const LEVELS: Record<number, { min: number; max: number; options: number }> = {
   1: { min: 1, max: 5, options: 3 },
   2: { min: 1, max: 10, options: 3 },
-  3: { min: 0, max: 10, options: 4 },
-  4: { min: 10, max: 20, options: 4 },
+  // laipteliai švelnūs (founderis 2026-12-14: „iki 10 gerai, paskui staiga sunku“): 10 → 12 → 15 → 20
+  3: { min: 0, max: 12, options: 4 },
+  4: { min: 8, max: 15, options: 4 },
   5: { min: 0, max: 20, options: 5 },
 };
 

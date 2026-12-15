@@ -54,6 +54,15 @@ Kiekvienas žaidimas — įrašas. Stebėti **ką daro**, ne ką sako. Nepadėti
 - P0 „Padalink po lygiai“ — „visos tokios pat, po 2 reikia įdėti, nesąmoninga“ → ✅ išimta visai (2026-11-30)
 - P0 „Rask visus būdus“ (perdažyk kaladėles) — „trink lauk, nesąmonė“ → ✅ išimta visai (2026-11-30). Pamoka: manipuliacija pati savaime nedaro užduoties įdomios — reikia aiškaus tikslo/istorijos.
 
+### Kitam playtest'ui (paruošta 2026-12-15) — ką stebėti
+
+- **🪑 Kur padėti?** Ar supranta „po“ ir „šalia“ be demonstracijos? Ar tempia, ar spaudžia? Ar po lovyte padėtas daiktas atrodo „po“ (lindi iš po antklodės)? ★★★ „kairėje nuo“ — ar žino kairę/dešinę?
+- **🐜 Raidžių labirintas** — ar ★★★ panašios raidės (E/Ė) neerzina.
+- **Lygiai** — ar po 10 nebėra staigaus šuolio (★★★★ dabar iki 15).
+- **Perskaityk ir paspausk** — kitos rūšies irgi daug: ar skaito daiktavardį, ar spėlioja (Codex: pakeisti tik daiktavardį ir žiūrėti, ar pakeičia rūšį).
+- **Ką nupirksi?** — ar skaičiuoja monetas (vidurinė kaina nebėra triukas).
+- Sesijos pradžioje pavadinimas nebesakomas du kartus — ar dabar aišku, kas daroma?
+
 ### 2026-12-14 — dukra ir founderis — localhost (raidės, sujunk taškus)
 
 - **Skiemenys išlindo iš plytelių** (VAR, KRIAU kompiuteryje / iPad) → plytelės pločio pagal tekstą; E2E dabar tikrina, ar tekstas neišlenda iš mygtuko.

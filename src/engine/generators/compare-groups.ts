@@ -27,7 +27,7 @@ const LEVELS: Record<
   3: { min: 3, max: 10, diff: [1, 2], askLess: true, showNumbers: false, mixedSprites: false },
   // skirtingi objektai: dideli/maži paveikslėliai neturi klaidinti — mokomės, kad skaičius ≠ plotas
   4: { min: 3, max: 10, diff: [1, 2], askLess: true, showNumbers: false, mixedSprites: true },
-  5: { min: 5, max: 20, diff: [1, 3], askLess: true, showNumbers: true, mixedSprites: true },
+  5: { min: 5, max: 15, diff: [1, 3], askLess: true, showNumbers: true, mixedSprites: true },
 };
 
 const prompt = (more: boolean) => (more ? 'Kur daugiau?' : 'Kur mažiau?');

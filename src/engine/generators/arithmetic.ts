@@ -12,25 +12,27 @@ import { levelParams, numberOptions, range } from './helpers';
  *  ★     iki 5, su paveikslėliais (vaikas skaičiuoja)
  *  ★★    iki 10, su paveikslėliais
  *  ★★★   iki 10, tik skaičiai; ir „kiek reikia pridėti / atimti?“
- *  ★★★★  iki 20 be perėjimo per dešimtį: 10 + 4, 13 + 4, 17 − 4, 18 − 8
- *  ★★★★★ iki 20 per dešimtį: 8 + 5, 13 − 5; ir „kiek reikia…?“
+ *  ★★★★  iki 15 be perėjimo per dešimtį: 10 + 4, 12 + 3, 14 − 2, 15 − 5
+ *  ★★★★★ iki 20: pusė be perėjimo (13 + 4, 17 − 4), pusė per dešimtį (8 + 5, 13 − 5); ir „kiek reikia…?“
+ * Founderis 2026-12-14: „iki 10 gerai, o paskui staiga sunku“ → ★★★★ tik iki 15, perėjimas per dešimtį
+ * maišomas su lengvesniais (anksčiau ★★★★★ — vien perėjimas).
  * Atimtyje paveikslėliai irgi tik ★–★★ (playtest 2026-11-28: su objektais per lengva).
  * Paveikslėlių arba skaičių — niekada abiejų tam pačiam kiekiui.
  */
-type Kind = 'upTo5' | 'upTo10' | 'teens' | 'cross';
+type Kind = 'upTo5' | 'upTo10' | 'teens15' | 'to20';
 type P = { kind: Kind; withSprites: boolean; options: number; hidden: ('result' | 'right')[] };
 
 const ADD_LEVELS: Record<number, P> = {
   1: { kind: 'upTo5', withSprites: true, options: 3, hidden: ['result'] },
   2: { kind: 'upTo10', withSprites: true, options: 3, hidden: ['result'] },
   3: { kind: 'upTo10', withSprites: false, options: 4, hidden: ['result', 'result', 'right'] },
-  4: { kind: 'teens', withSprites: false, options: 4, hidden: ['result'] },
-  5: { kind: 'cross', withSprites: false, options: 4, hidden: ['result', 'result', 'right'] },
+  4: { kind: 'teens15', withSprites: false, options: 4, hidden: ['result'] },
+  5: { kind: 'to20', withSprites: false, options: 4, hidden: ['result', 'result', 'right'] },
 };
 const SUB_LEVELS: Record<number, P> = ADD_LEVELS;
 
 /** Kiek didžiausias skaičius lygyje (variantams). */
-const MAX: Record<Kind, number> = { upTo5: 5, upTo10: 10, teens: 20, cross: 20 };
+const MAX: Record<Kind, number> = { upTo5: 5, upTo10: 10, teens15: 15, to20: 20 };
 
 type Rng = ReturnType<typeof createRng>;
 
@@ -43,16 +45,22 @@ function addPair(kind: Kind, rng: Rng): [number, number] {
       const a = rng.int(1, result - 1);
       return [a, result - a];
     }
-    case 'teens': {
-      // 10 + n, n + 10 arba 13 + 4 (vienetai neperžengia 9)
+    case 'teens15': {
+      // 10 + n, n + 10 arba 12 + 3 (suma ≤ 15, vienetai neperžengia 9)
       if (rng.next() < 0.35) {
-        const n = rng.int(1, 9);
+        const n = rng.int(1, 5);
         return rng.next() < 0.5 ? [10, n] : [n, 10];
       }
-      const a = rng.int(11, 17);
-      return [a, rng.int(1, 19 - a)];
+      const a = rng.int(11, 14);
+      return [a, rng.int(1, 15 - a)];
     }
-    case 'cross': {
+    case 'to20': {
+      if (rng.next() < 0.5) {
+        // be perėjimo: 13 + 4, 16 + 3 (vienetai neperžengia 9)
+        const a = rng.int(11, 17);
+        return [a, rng.int(1, 19 - a)];
+      }
+      // per dešimtį: 8 + 5
       const a = rng.int(5, 9);
       const b = rng.int(11 - a, 9);
       return rng.next() < 0.5 ? [a, b] : [b, a];
@@ -68,12 +76,17 @@ function subPair(kind: Kind, rng: Rng): [number, number] {
       const a = rng.int(2, MAX[kind]);
       return [a, rng.int(1, a - 1)];
     }
-    case 'teens': {
-      // 17 − 4, 18 − 8 (= 10): vienetai atimami iš vienetų
-      const a = rng.int(12, 19);
+    case 'teens15': {
+      // 14 − 2, 15 − 5 (= 10): vienetai atimami iš vienetų
+      const a = rng.int(12, 15);
       return [a, rng.int(1, a - 10)];
     }
-    case 'cross': {
+    case 'to20': {
+      if (rng.next() < 0.5) {
+        // 17 − 4, 18 − 8
+        const a = rng.int(13, 19);
+        return [a, rng.int(1, a - 10)];
+      }
       // 13 − 5: reikia „pereiti“ per dešimtį
       const a = rng.int(11, 18);
       return [a, rng.int(a - 9, 9)];

@@ -6,6 +6,7 @@ import { compareNumbers } from './compare-numbers';
 import { connectDots } from './connect-dots';
 import { countObjects } from './count-objects';
 import { findNumber } from './find-number';
+import { letterMaze } from './letter-maze';
 import { buildWord, findLetter, findSyllable, firstLetter, readWord } from './letters';
 import { matchSame, oddOneOut } from './logic';
 import { makeCount } from './make-count';
@@ -18,6 +19,7 @@ import { numberPairs } from './number-pairs';
 import { ordinalPosition } from './ordinal-position';
 import { patternError } from './pattern-error';
 import { patterns } from './patterns';
+import { placeItem } from './place-item';
 import { readCount } from './read-count';
 import { shop, shopAfford } from './real-life';
 import { sequenceOrder } from './sequence-order';
@@ -60,8 +62,10 @@ export const GENERATORS: Generator[] = [
   matchSame,
   oddOneOut,
   shadowMatch,
+  placeItem,
   sizeOrder,
   findLetter,
+  letterMaze,
   firstLetter,
   findSyllable,
   readWord,

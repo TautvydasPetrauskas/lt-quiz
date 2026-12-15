@@ -87,12 +87,14 @@ export function ParentSettings() {
             vaikas pamato „⬆️ Kitas lygis!“.
           </li>
           <li>
-            <b>Žemyn:</b> ≤ 40 % (pvz. 3 iš 8) — vienu lygiu. Vaikui nerodoma, kad „nukrito“.
+            <b>Žemyn:</b> ≤ 40 % (pvz. 3 iš 8) — vienu lygiu. Jei per sesiją suklysta 2 kartus iš
+            eilės — likusios užduotys lengvesnės, o pabaigoje lygis nukrenta (nebent vėliau sekėsi ≥
+            75 %). Vaikui nerodoma, kad „nukrito“.
           </li>
           <li>
             <b>Skaičių laiptai</b> (sudėtis, atimtis ir kiti skaičių įgūdžiai): ★ iki 5 → ★★ iki 10
-            su paveikslėliais → ★★★ iki 10 skaičiais → ★★★★ iki 20 → ★★★★★ iki 20 per dešimtį (8 +
-            5, 13 − 5).
+            su paveikslėliais → ★★★ iki 10 skaičiais (kiti: iki 12) → ★★★★ iki 15 → ★★★★★ iki 20, ir
+            per dešimtį (8 + 5, 13 − 5).
           </li>
           <li>
             Galite nustatyti lygį patys — žemiau: <b>pagal amžių</b>, visiems iš karto arba

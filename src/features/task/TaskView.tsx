@@ -14,6 +14,7 @@ import { MultiSelectTask } from './interactions/MultiSelectTask';
 import { OrderSlotsTask } from './interactions/OrderSlotsTask';
 import { PairsTask } from './interactions/PairsTask';
 import { PayTask } from './interactions/PayTask';
+import { PlaceTask } from './interactions/PlaceTask';
 import { SelectCountTask } from './interactions/SelectCountTask';
 import { SortToBinsTask } from './interactions/SortToBinsTask';
 import type { TaskViewProps } from './types';
@@ -59,6 +60,8 @@ export function TaskView(props: TaskViewProps) {
           <PayTask {...props} ia={ia} />
         ) : ia.kind === 'pairs' ? (
           <PairsTask {...props} ia={ia} />
+        ) : ia.kind === 'place' ? (
+          <PlaceTask {...props} ia={ia} />
         ) : ia.kind === 'hop' ? (
           <HopTask {...props} ia={ia} />
         ) : v.kind !== 'scatter' ? (

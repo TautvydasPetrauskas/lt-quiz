@@ -3,6 +3,7 @@ import {
   initialSkillState,
   sessionLevelChange,
   type SkillState,
+  stumbled,
   updateSkill,
 } from './difficulty';
 
@@ -21,7 +22,14 @@ export type ProgressV1 = {
   createdAt: string;
   /** Kiek kartų išspręstas kiekvienas užduoties tipas (generatorId) — sesija pirmiausia duoda mažiausiai matytus. */
   played?: Record<string, number>;
+  /**
+   * Kiekvieno užduoties tipo bandymai, iš pirmo karto ir kada žaista — 🔁 Kartojimui (Codex auditas 2026-12-15:
+   * įgūdžio data ir klaidos bendros — „Sudėk žodį“ atnaujindavo ir „Perskaityk“). Seni duomenys — be jo.
+   */
+  types?: Record<string, TypeStats>;
 };
+
+export type TypeStats = { attempts: number; firstTry: number; lastPlayedAt: string };
 
 export interface KeyValueStore {
   get(key: string): string | null;
@@ -82,14 +90,27 @@ export function recordAttempt(
   skillId: string,
   firstTry: boolean,
   generatorId?: string,
+  now = new Date(),
 ): ProgressV1 {
   const prev = p.skills[skillId] ?? initialSkillState();
   const played = generatorId
     ? { ...p.played, [generatorId]: (p.played?.[generatorId] ?? 0) + 1 }
     : p.played;
+  const t = generatorId ? p.types?.[generatorId] : undefined;
+  const types = generatorId
+    ? {
+        ...p.types,
+        [generatorId]: {
+          attempts: (t?.attempts ?? 0) + 1,
+          firstTry: (t?.firstTry ?? 0) + (firstTry ? 1 : 0),
+          lastPlayedAt: now.toISOString(),
+        },
+      }
+    : p.types;
   return {
     ...p,
     ...(played ? { played } : {}),
+    ...(types ? { types } : {}),
     skills: { ...p.skills, [skillId]: updateSkill(prev, firstTry) },
     stars: p.stars + (firstTry ? 1 : 0),
   };
@@ -110,7 +131,11 @@ export function recordSessionDone(
   const leveledUp: string[] = [];
   for (const skillId of new Set(results.map((r) => r.skillId))) {
     const mine = results.filter((r) => r.skillId === skillId);
-    const change = sessionLevelChange(mine.length, mine.filter((r) => r.firstTry).length);
+    const change = sessionLevelChange(
+      mine.length,
+      mine.filter((r) => r.firstTry).length,
+      stumbled(mine.map((r) => r.firstTry)),
+    );
     const prev = skills[skillId] ?? initialSkillState();
     const next = applyLevelChange(prev, change);
     if (next.level > prev.level) {

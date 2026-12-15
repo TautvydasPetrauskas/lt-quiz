@@ -38,7 +38,8 @@ const LOOK_ALIKE: Record<number, number[]> = { 1: [7], 7: [1], 3: [8], 8: [3], 6
 
 const prompt = (t: number) =>
   `Padėk skruzdėlytei nueiti iki pintinės. Spausk tik skaičių ${numberToWords(t)}.`;
-const EXPLAIN = 'Skruzdėlytė pasiekė pintinę!';
+export const MAZE_EXPLAIN = 'Skruzdėlytė pasiekė pintinę!';
+const EXPLAIN = MAZE_EXPLAIN;
 
 const neighbors = (rows: number, cols: number, i: number) => {
   const r = Math.floor(i / cols);
@@ -100,7 +101,7 @@ function findPath(
 }
 
 /** 🐜 kairiame krašte, 🧺 dešiniame (eilutės atsitiktinės) + kelias. Kanoniškai; apverčiama vėliau. */
-function layout(rng: Rng, p: P) {
+function layout(rng: Rng, p: MazeParams) {
   const { rows, cols } = p;
   for (let attempt = 0; attempt < 30; attempt++) {
     const start = rng.int(0, rows - 1) * cols;
@@ -114,6 +115,81 @@ function layout(rng: Rng, p: P) {
   return { start: 0, goal: cols - 1, path: range(1, cols - 2) };
 }
 
+export type MazeParams = Pick<P, 'rows' | 'cols' | 'length' | 'deadEnds'>;
+
+/**
+ * Labirinto užduotis bet kokiems langelių ženklams (skaičiams, raidėms): kelias iš `target`,
+ * aplink — atsitiktiniai iš `pool` (be `target`). `variety` — lentelė + tikslas.
+ */
+export function buildMaze<V extends number | string>(
+  rng: Rng,
+  p: MazeParams,
+  target: V,
+  pool: V[],
+) {
+  const { rows, cols } = p;
+  const size = rows * cols;
+  const { start, goal, path } = layout(rng, p);
+  const onPath = new Set([start, goal, ...path]);
+
+  // aklavietės: šalia kelio, liečia tik vieną kelio langelį, ne šalia starto / tikslo
+  const deadEnds: number[] = [];
+  for (const attach of rng.shuffle(path.slice(1, -1))) {
+    if (deadEnds.length >= p.deadEnds) {
+      break;
+    }
+    const spot = rng
+      .shuffle(neighbors(rows, cols, attach))
+      .find(
+        (n) =>
+          !onPath.has(n) &&
+          !deadEnds.includes(n) &&
+          neighbors(rows, cols, n).every(
+            (m) => m === attach || (!onPath.has(m) && !deadEnds.includes(m)),
+          ),
+      );
+    if (spot !== undefined) {
+      deadEnds.push(spot);
+    }
+  }
+
+  const others = pool.filter((v) => v !== target);
+  const cells: (V | null)[] = range(0, size - 1).map((i) =>
+    i === start || i === goal
+      ? null
+      : path.includes(i) || deadEnds.includes(i)
+        ? target
+        : rng.pick(others),
+  );
+
+  // kartais apverčiama: 🐜 dešinėje / kelias „aukštyn kojom“ — kad nebūtų vis tas pats vaizdas
+  const flipH = rng.int(0, 1) === 1;
+  const flipV = rng.int(0, 1) === 1;
+  const map = (i: number) => {
+    const r = Math.floor(i / cols);
+    const c = i % cols;
+    return (flipV ? rows - 1 - r : r) * cols + (flipH ? cols - 1 - c : c);
+  };
+  const placed: (V | null)[] = Array.from({ length: size }, () => null);
+  cells.forEach((v, i) => {
+    placed[map(i)] = v;
+  });
+
+  return {
+    interaction: {
+      kind: 'gridPath' as const,
+      rows,
+      cols,
+      cells: placed,
+      start: map(start),
+      goal: map(goal),
+      target,
+    },
+    solution: { kind: 'path' as const, cells: path.map(map) },
+    variety: `${target}:${placed.join(',')}`,
+  };
+}
+
 export const numberMaze: Generator = {
   id: ID,
   skillId: 'number-recognition',
@@ -122,57 +198,12 @@ export const numberMaze: Generator = {
   generate(seed, level: Level) {
     const rng = createRng(seed);
     const p = levelParams(LEVELS, level, ID);
-    const { rows, cols } = p;
-    const size = rows * cols;
     const target = rng.int(p.targets[0], p.targets[1]);
-    const { start, goal, path } = layout(rng, p);
-    const onPath = new Set([start, goal, ...path]);
-
-    // aklavietės: šalia kelio, liečia tik vieną kelio langelį, ne šalia starto / tikslo
-    const deadEnds: number[] = [];
-    for (const attach of rng.shuffle(path.slice(1, -1))) {
-      if (deadEnds.length >= p.deadEnds) {
-        break;
-      }
-      const spot = rng
-        .shuffle(neighbors(rows, cols, attach))
-        .find(
-          (n) =>
-            !onPath.has(n) &&
-            !deadEnds.includes(n) &&
-            neighbors(rows, cols, n).every(
-              (m) => m === attach || (!onPath.has(m) && !deadEnds.includes(m)),
-            ),
-        );
-      if (spot !== undefined) {
-        deadEnds.push(spot);
-      }
-    }
-
     const near = [target - 2, target - 1, target + 1, target + 2, ...(LOOK_ALIKE[target] ?? [])];
     const pool = p.near
       ? near.filter((n) => n >= 0 && n <= 9 && n !== target)
       : range(0, 9).filter((n) => Math.abs(n - target) >= 3);
-    const cells: (number | null)[] = range(0, size - 1).map((i) =>
-      i === start || i === goal
-        ? null
-        : path.includes(i) || deadEnds.includes(i)
-          ? target
-          : rng.pick(pool),
-    );
-
-    // kartais apverčiama: 🐜 dešinėje / kelias „aukštyn kojom“ — kad nebūtų vis tas pats vaizdas
-    const flipH = rng.int(0, 1) === 1;
-    const flipV = rng.int(0, 1) === 1;
-    const map = (i: number) => {
-      const r = Math.floor(i / cols);
-      const c = i % cols;
-      return (flipV ? rows - 1 - r : r) * cols + (flipH ? cols - 1 - c : c);
-    };
-    const placed: (number | null)[] = Array.from({ length: size }, () => null);
-    cells.forEach((v, i) => {
-      placed[map(i)] = v;
-    });
+    const maze = buildMaze(rng, p, target, pool);
 
     return {
       id: `${ID}:${seed}`,
@@ -182,18 +213,8 @@ export const numberMaze: Generator = {
       seed,
       prompt: speak(prompt(target)),
       visual: { kind: 'none' },
-      interaction: {
-        kind: 'gridPath',
-        rows,
-        cols,
-        cells: placed,
-        start: map(start),
-        goal: map(goal),
-        target,
-      },
-      solution: { kind: 'path', cells: path.map(map) },
+      ...maze,
       explain: speak(EXPLAIN),
-      variety: `${target}:${placed.join(',')}`,
     };
   },
   phrases() {

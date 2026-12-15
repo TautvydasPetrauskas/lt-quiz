@@ -338,3 +338,36 @@ test('perskaityk / skiemenys / rask raidę: teisingas atsakymas sužaliuoja', as
     await expect(page.locator('[data-option-state="correct"]')).toHaveCount(1);
   }
 });
+
+test('kur padėti: ne ta vieta — daiktas grįžta; paspausk daiktą → vietą ir tempk — abu padėti', async ({
+  page,
+}) => {
+  const t = getGenerator('place-item').generate(1, 5);
+  if (t.interaction.kind !== 'place' || t.solution.kind !== 'sortToBins') {
+    throw new Error('netikėta užduotis');
+  }
+  const want = t.solution.placement;
+  const wrongSpot = t.interaction.spots.find((s) => !Object.values(want).includes(s.id))!.id;
+  await ready(page, '/dev/task?embed=1&g=place-item&l=5&s=1');
+  const tray = page.getByTestId('place-tray').locator('button');
+  const spot = (id: string) => page.locator(`[data-spot="${id}"]`);
+  await expect(tray).toHaveCount(2);
+  // pirmas daiktas → ne ta vieta: lieka padėkle
+  await tray.nth(0).click();
+  await spot(wrongSpot).click();
+  await expect(tray).toHaveCount(2);
+  await expect(page.locator('[data-placed]')).toHaveCount(0);
+  // pirmas daiktas → teisinga vieta (paspausk-paspausk)
+  await tray.nth(0).click();
+  await spot(want.i0!).click();
+  await expect(page.locator('[data-placed]')).toHaveCount(1);
+  // antras — tempiant
+  const from = (await tray.nth(0).boundingBox())!;
+  const to = (await spot(want.i1!).boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(from.x + from.width / 2 + 20, from.y + from.height / 2, { steps: 4 });
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 });
+  await page.mouse.up();
+  await expect(page.locator('[data-placed]')).toHaveCount(2);
+});

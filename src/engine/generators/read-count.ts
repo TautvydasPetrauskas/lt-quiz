@@ -18,6 +18,10 @@ import { levelParams } from './helpers';
  *  L4 tas pats mažosiomis raidėmis
  *  L5 mažosiomis, ilgi žodžiai (saldainiai / sausainiai, kiaušiniai / kamuoliai)
  * Objektų iš viso ≤ 14 (telpa telefone, taikiniai ≥ 56 px).
+ *
+ * Triukas „rinkis gausiausią grupę“ (Codex auditas 2026-12-15: tinkamų buvo vienintelė gausiausia 70–91 %):
+ * viena kita rūšis („varžovė“) turi irgi ≥ n objektų — kartais daugiau, kartais lygiai, kartais mažiau nei
+ * tinkamų. Pakeitus vien daiktavardį, tame pačiame paveiksle irgi būtų ką žymėti — reikia perskaityti žodį.
  */
 const LEVELS: Record<
   number,
@@ -69,9 +73,18 @@ export const readCount: Generator = {
       p.kinds - 1,
     );
 
-    // tinkamų daugiau nei reikia (+1–2), kitų — po 2–3; iš viso ≤ 14
+    // tinkamų daugiau nei reikia (+1–2); varžovės — irgi ≥ n; likusių — po 2–3; iš viso ≤ 14
     const targets = Math.min(n + rng.int(1, 2), N_MAX + 1);
-    const otherIds = others.flatMap((id) => Array.from({ length: rng.int(2, 3) }, () => id));
+    const [rival, ...rest2] = others;
+    // varžovė: ±1 nuo tinkamų (≈ ⅓ daugiau, ⅓ lygiai, ⅓ mažiau), bet ne mažiau nei n
+    const rivalCount = Math.max(n, Math.min(targets + rng.int(-1, 1), N_MAX + 2));
+    const room = 14 - targets - rivalCount;
+    const otherIds = [
+      ...Array.from({ length: rivalCount }, () => rival!),
+      ...rest2.flatMap((id) =>
+        Array.from({ length: Math.min(rng.int(2, 3), Math.floor(room / rest2.length)) }, () => id),
+      ),
+    ];
     const all = rng.shuffle([...Array.from({ length: targets }, () => target), ...otherIds]);
     const items = all.map((id, i) => ({
       id: `t${i}`,

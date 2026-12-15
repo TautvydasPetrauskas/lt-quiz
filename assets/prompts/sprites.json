@@ -10,9 +10,8 @@
     "file": "public/sprites/card-skaiciai.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -26,9 +25,8 @@
     "file": "public/sprites/card-sudetis-atimtis.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -42,9 +40,8 @@
     "file": "public/sprites/card-formos-desningumai.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -58,9 +55,8 @@
     "file": "public/sprites/card-misrus.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -74,9 +70,8 @@
     "file": "public/sprites/card-kartojimas.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -90,9 +85,8 @@
     "file": "public/sprites/card-piesti.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -106,9 +100,8 @@
     "file": "public/sprites/card-raides.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -122,9 +115,23 @@
     "file": "public/sprites/card-rask-raide.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
+    }
+  },
+  {
+    "id": "card-raidziu-labirintas",
+    "kind": "card",
+    "title": "Raidžių labirintas",
+    "subject": "a cute ant walking along a path of colorful wooden toy blocks toward a picnic basket",
+    "prompt": "a cute ant walking along a path of colorful wooden toy blocks toward a picnic basket. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-raidziu-labirintas.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -138,9 +145,8 @@
     "file": "public/sprites/card-pirmoji-raide.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -154,9 +160,8 @@
     "file": "public/sprites/card-skiemenys.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated as only two colorful wooden blocks joined like train cars, without animals, people, faces, windows or passengers, and without halo or glow."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -170,9 +175,8 @@
     "file": "public/sprites/card-sudek-zodi.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -186,9 +190,8 @@
     "file": "public/sprites/card-perskaityk.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with the whole book and all cover corners and page edges visible, with transparent margins."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -202,9 +205,23 @@
     "file": "public/sprites/card-skaityk-paspausk.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
+    }
+  },
+  {
+    "id": "card-kur-padeti",
+    "kind": "card",
+    "title": "Kur padėti?",
+    "subject": "a small wooden chair with a red ball on the seat and a teddy bear under it",
+    "prompt": "a small wooden chair with a red ball on the seat and a teddy bear under it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kur-padeti.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -218,9 +235,8 @@
     "file": "public/sprites/card-kur-suklydo.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -234,9 +250,8 @@
     "file": "public/sprites/card-kas-po-ko.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -250,9 +265,8 @@
     "file": "public/sprites/card-laikrodis.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -266,9 +280,8 @@
     "file": "public/sprites/card-varlyte.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with only the frog, dotted jumping arc and three stepping stones; no pond, water, lily pads or flowers."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -282,9 +295,8 @@
     "file": "public/sprites/card-poros.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -298,9 +310,8 @@
     "file": "public/sprites/card-parduotuve.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -314,9 +325,8 @@
     "file": "public/sprites/card-ka-nupirksi.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -330,9 +340,8 @@
     "file": "public/sprites/card-sujunk-taskus.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with one yellow pencil and a five-point star drawn with thick dark-blue lines connecting five red dots. Hollow transparent center; no yellow lines, speckles or particles."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -346,9 +355,8 @@
     "file": "public/sprites/card-labirintas.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -362,9 +370,8 @@
     "file": "public/sprites/card-idek-tiek.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -378,9 +385,8 @@
     "file": "public/sprites/card-kelintas.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with exactly three wagons and animal passengers with open eyes and closed smiling mouths; no visible teeth."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -394,9 +400,8 @@
     "file": "public/sprites/card-meskiukai.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -410,9 +415,8 @@
     "file": "public/sprites/card-seselis.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -426,9 +430,8 @@
     "file": "public/sprites/card-uzdaviniai.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -442,9 +445,8 @@
     "file": "public/sprites/card-kiek-bus.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with the entire basket, hand and sleeve visible, with transparent margin below the basket."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -458,9 +460,8 @@
     "file": "public/sprites/apple.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -474,9 +475,8 @@
     "file": "public/sprites/pear.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -490,9 +490,8 @@
     "file": "public/sprites/banana.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -506,9 +505,8 @@
     "file": "public/sprites/strawberry.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -522,9 +520,8 @@
     "file": "public/sprites/cat.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -538,9 +535,8 @@
     "file": "public/sprites/dog.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -554,9 +550,8 @@
     "file": "public/sprites/duck.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -570,9 +565,8 @@
     "file": "public/sprites/fish.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -586,9 +580,8 @@
     "file": "public/sprites/ladybug.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -602,9 +595,8 @@
     "file": "public/sprites/ball.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -618,9 +610,8 @@
     "file": "public/sprites/balloon.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -634,9 +625,8 @@
     "file": "public/sprites/car.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -650,9 +640,8 @@
     "file": "public/sprites/star.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -666,9 +655,8 @@
     "file": "public/sprites/flower.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -682,9 +670,8 @@
     "file": "public/sprites/mushroom.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -698,9 +685,8 @@
     "file": "public/sprites/leaf.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -714,9 +700,8 @@
     "file": "public/sprites/lollipop.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -730,9 +715,8 @@
     "file": "public/sprites/cupcake.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -746,9 +730,8 @@
     "file": "public/sprites/cookie.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -762,9 +745,8 @@
     "file": "public/sprites/candy.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated without halo or glow."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -778,9 +760,8 @@
     "file": "public/sprites/croissant.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -794,9 +775,8 @@
     "file": "public/sprites/teddy.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with transparent margin below the feet."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -810,9 +790,8 @@
     "file": "public/sprites/bed.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated without halo or glow."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -826,9 +805,8 @@
     "file": "public/sprites/chair.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -842,9 +820,8 @@
     "file": "public/sprites/bowl.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -858,9 +835,8 @@
     "file": "public/sprites/frog.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -874,9 +850,8 @@
     "file": "public/sprites/alarm.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -890,9 +865,8 @@
     "file": "public/sprites/kindergarten.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -906,9 +880,8 @@
     "file": "public/sprites/egg.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -922,9 +895,8 @@
     "file": "public/sprites/hatchling.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with transparent margin below the complete eggshell."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -938,9 +910,8 @@
     "file": "public/sprites/chick.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -954,9 +925,8 @@
     "file": "public/sprites/hen.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -970,9 +940,8 @@
     "file": "public/sprites/baby.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with transparent margin below the feet."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -986,9 +955,8 @@
     "file": "public/sprites/girl.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1002,9 +970,8 @@
     "file": "public/sprites/mom.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated with clearly adult body proportions, shoulder-length hair without hairbands or bows, teal blouse and dark blue trousers, to distinguish her from the six-year-old girl."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1018,9 +985,8 @@
     "file": "public/sprites/grandma.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1034,9 +1000,8 @@
     "file": "public/sprites/spring.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1050,9 +1015,8 @@
     "file": "public/sprites/summer.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1066,9 +1030,8 @@
     "file": "public/sprites/autumn.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1082,9 +1045,8 @@
     "file": "public/sprites/winter.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1098,9 +1060,8 @@
     "file": "public/sprites/seed.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1114,9 +1075,8 @@
     "file": "public/sprites/sprout.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1130,9 +1090,8 @@
     "file": "public/sprites/sunflower.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1146,9 +1105,8 @@
     "file": "public/sprites/cloud.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1162,9 +1120,8 @@
     "file": "public/sprites/rain.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1178,9 +1135,8 @@
     "file": "public/sprites/rainbow.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated without halo or glow, with a strong dark outline."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1194,9 +1150,8 @@
     "file": "public/sprites/pie.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1210,9 +1165,8 @@
     "file": "public/sprites/wheat.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1226,9 +1180,8 @@
     "file": "public/sprites/bread.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved. Regenerated without halo or glow, with a strong dark outline."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   },
   {
@@ -1242,9 +1195,8 @@
     "file": "public/sprites/sandwich.webp",
     "status": "generated",
     "generation": {
-      "model": "image_gen (built-in; exact model/version not exposed)",
-      "date": "2026-12-14",
-      "notes": "Generated using the built-in image_gen tool with transparent_background=true; model version and seed are not exposed. Raw PNG normalized to 1024x1024 with alpha preserved."
+      "model": "codex",
+      "date": "2026-12-15"
     }
   }
 ]
