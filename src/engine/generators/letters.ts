@@ -473,3 +473,103 @@ export const findSyllable: Generator = {
     return CONSONANTS.flatMap((c) => vowels.map((v) => findSyllablePrompt(c + v)));
   },
 };
+
+// ─── Trūkstama raidė ──────────────────────────────────────────────────────────
+
+/**
+ * Pratybų „Įrašyk L raidę į tuščią vietą: _AŠAS, PI_IS“ (founderio pavyzdys `examples/06`, išsirinko 2026-12-14).
+ * Paveikslėlis + žodis su □ (KA□Ė); balsas pasako žodį — vaikas klauso garsų ir randa trūkstamą raidę
+ * (įtempia į □ arba paspaudžia). Kad nebūtų triuko „visada pirma raidė“: nuo L2 — bet kuri vieta.
+ *  L1 trumpi žodžiai (≤ 5 raidės), trūksta PIRMOS raidės, 3 variantai, DIDŽIOSIOS
+ *  L2 trumpi žodžiai, bet kuri vieta, 3 variantai
+ *  L3 žodžiai iki 7 raidžių, bet kuri vieta, 4 variantai su panašiomis (E/Ė, S/Š)
+ *  L4 tas pats mažosiomis
+ *  L5 ilgi žodžiai mažosiomis, raidė žodžio viduryje, 4 variantai su panašiomis (b/d, i/į/y)
+ */
+const GAP_LEVELS: Record<
+  number,
+  {
+    maxLen: number;
+    minLen: number;
+    first: boolean;
+    options: number;
+    lookalike: boolean;
+    lower: boolean;
+  }
+> = {
+  1: { minLen: 3, maxLen: 5, first: true, options: 3, lookalike: false, lower: false },
+  2: { minLen: 3, maxLen: 5, first: false, options: 3, lookalike: false, lower: false },
+  3: { minLen: 3, maxLen: 7, first: false, options: 4, lookalike: true, lower: false },
+  4: { minLen: 3, maxLen: 7, first: false, options: 4, lookalike: true, lower: true },
+  5: { minLen: 6, maxLen: 99, first: false, options: 4, lookalike: true, lower: true },
+};
+
+export const gapPrompt = (word: string) => `Kokios raidės trūksta? ${capitalize(word)}.`;
+
+export const missingLetter: Generator = {
+  id: 'missing-letter',
+  skillId: 'letters',
+  title: 'Trūkstama raidė',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(GAP_LEVELS, level, this.id);
+    const words = READ_WORDS.filter((w) => w.word.length >= p.minLen && w.word.length <= p.maxLen);
+    const w = rng.pick(words);
+    const show = p.lower ? (s: string) => s : upper;
+    // slepiama raidė — aiškiai girdima: ne balsė šalia kitos balsės (ŽI□MA, MOČI□TĖ — „ie“, „iu“ dvibalsiai,
+    // „i“ po č negirdima); L5 — ne pirma raidė (tai jau „Kokia raide prasideda?“)
+    const vowel = (c: string | undefined) => !!c && 'aąeęėiįyouųū'.includes(c);
+    const clear = (i: number) =>
+      !!letterOf(w.word[i]!) &&
+      !(vowel(w.word[i]) && (vowel(w.word[i - 1]) || vowel(w.word[i + 1])));
+    const positions = p.first
+      ? [0]
+      : Array.from({ length: w.word.length }, (_, i) => i).filter(
+          (i) => clear(i) && (level < 5 || i > 0),
+        );
+    const at = rng.pick(positions);
+    const target = show(w.word[at]!);
+    const pool = LETTERS.slice(0, 20).map((l) => show(l.lower));
+    // klaidinanti raidė neturi sudaryti kito tikro žodžio (vienintelis teisingas atsakymas)
+    const makes = (c: string) =>
+      READ_WORDS.some(
+        (x) => x.word === w.word.slice(0, at) + c.toLowerCase() + w.word.slice(at + 1),
+      );
+    // nosinės (ą, ę, į, ų) skamba kaip ilgosios — iš klausos neatskiriama (VASARA / VĄSARA), tad ne variantai
+    const nasal = (c: string) => 'ąęįų'.includes(c.toLowerCase());
+    const others = letterDistractors(
+      rng,
+      target,
+      pool.filter((c) => !makes(c) && !nasal(c)),
+      p.options + 2,
+      p.lookalike,
+    )
+      .filter((c) => !makes(c) && !nasal(c))
+      .slice(0, p.options - 1);
+    const options = toOptions(rng.shuffle([target, ...others]).map(letterItem));
+    const correct = options.find((o) => o.item.kind === 'letter' && o.item.value === target)!;
+    const text = show(w.word);
+    return {
+      id: `${this.id}:${seed}`,
+      generatorId: this.id,
+      skillId: this.skillId,
+      level,
+      seed,
+      prompt: speak(gapPrompt(w.word)),
+      variety: w.word,
+      visual: {
+        kind: 'gapWord',
+        picture: { kind: 'sprite', sprite: w.sprite },
+        before: text.slice(0, at),
+        after: text.slice(at + 1),
+      },
+      interaction: { kind: 'dragToSlot', options },
+      solution: { kind: 'dragToSlot', optionId: correct.id },
+      explain: speak(readExplain(w.word)),
+    };
+  },
+  phrases() {
+    return READ_WORDS.flatMap((w) => [gapPrompt(w.word), readExplain(w.word)]);
+  },
+};

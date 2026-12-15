@@ -2,7 +2,7 @@
 
 > Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
 
-Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **0** paveikslėlių **vieno stiliaus**:
+Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **1** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
 
 ## Kaip daryti
@@ -29,5 +29,10 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
 - Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
 
-## Sąrašas (0)
+## Sąrašas (1)
 
+## Temų kortelės
+
+- [ ] `card-trukstama-raide` (Trūkstama raidė) → `assets/raw/card-trukstama-raide.png`
+  - prompt: a row of blank colorful wooden toy blocks with one block missing in the middle, a cute cat holding the missing block. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped

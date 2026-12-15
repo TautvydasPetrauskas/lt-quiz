@@ -91,6 +91,24 @@ export function VisualView({
           {v.text}
         </span>
       );
+    case 'gapWord':
+      // „Trūkstama raidė“: paveikslėlis + žodis su □ (KA□Ė) — □ ta pati numetimo vieta kaip lygtyje
+      return (
+        <div className="flex flex-col items-center gap-4 md:gap-8 short:flex-row short:gap-6">
+          <ItemView
+            item={v.picture}
+            className="size-40 max-[380px]:size-28 md:size-44 short:size-28"
+          />
+          <span
+            className="flex items-center gap-1 rounded-card border-chunky border-line bg-surface px-4 py-3 text-5xl font-black tracking-widest text-ink max-[380px]:px-2 max-[380px]:text-4xl md:gap-2 md:px-8 md:py-5 md:text-7xl short:py-1 short:text-4xl"
+            data-testid="gap-word"
+          >
+            {v.before ? <span>{v.before}</span> : null}
+            {slot}
+            {v.after ? <span>{v.after}</span> : null}
+          </span>
+        </div>
+      );
     case 'compare':
     case 'none':
       return null;

@@ -150,6 +150,17 @@
     }
   },
   {
+    "id": "card-trukstama-raide",
+    "kind": "card",
+    "title": "Trūkstama raidė",
+    "subject": "a row of blank colorful wooden toy blocks with one block missing in the middle, a cute cat holding the missing block",
+    "prompt": "a row of blank colorful wooden toy blocks with one block missing in the middle, a cute cat holding the missing block. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-trukstama-raide.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-skiemenys",
     "kind": "card",
     "title": "Skiemenys",

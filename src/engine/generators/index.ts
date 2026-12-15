@@ -7,7 +7,14 @@ import { connectDots } from './connect-dots';
 import { countObjects } from './count-objects';
 import { findNumber } from './find-number';
 import { letterMaze } from './letter-maze';
-import { buildWord, findLetter, findSyllable, firstLetter, readWord } from './letters';
+import {
+  buildWord,
+  findLetter,
+  findSyllable,
+  firstLetter,
+  missingLetter,
+  readWord,
+} from './letters';
 import { matchSame, oddOneOut } from './logic';
 import { makeCount } from './make-count';
 import { missingInSet } from './missing-in-set';
@@ -66,6 +73,7 @@ export const GENERATORS: Generator[] = [
   sizeOrder,
   findLetter,
   letterMaze,
+  missingLetter,
   firstLetter,
   findSyllable,
   readWord,

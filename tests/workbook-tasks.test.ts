@@ -174,3 +174,45 @@ describe('Kur padėti? (erdvė)', () => {
     }
   });
 });
+
+describe('Trūkstama raidė: vienintelis teisingas, girdima raidė, ne visada ta pati vieta', () => {
+  const vowel = (c: string) => c !== '' && 'aąeęėiįyouųū'.includes(c);
+  it.each(LEVELS)('lygis %i', (level) => {
+    const firstCount = { first: 0, all: 0 };
+    for (const seed of SEEDS) {
+      const t = getGenerator('missing-letter').generate(seed, level);
+      if (t.visual.kind !== 'gapWord' || t.interaction.kind !== 'dragToSlot') {
+        throw new Error('netikėta');
+      }
+      const v = t.visual;
+      const sol = t.solution.kind === 'dragToSlot' ? t.solution.optionId : '';
+      const answer = t.interaction.options.find((o) => o.id === sol)!.item;
+      const letters = t.interaction.options.map((o) =>
+        o.item.kind === 'letter' ? o.item.value : '',
+      );
+      const full = `${v.before}${answer.kind === 'letter' ? answer.value : '?'}${v.after}`;
+      // žodis su teisinga raide = balso pasakytas žodis
+      expect(t.prompt.text.toLowerCase()).toContain(full.toLowerCase());
+      // kitos raidės nesudaro kito žodžio su tuo pačiu paveikslėliu ir nesutampa
+      expect(new Set(letters).size).toBe(letters.length);
+      expect(letters.length).toBe(level <= 2 ? 3 : 4);
+      // nosinės ausimi neatskiriamos (VASARA / VĄSARA)
+      expect(letters.some((c) => 'ąęįųĄĘĮŲ'.includes(c))).toBe(false);
+      // ne balsė šalia balsės (dvibalsiai)
+      const prev = v.before.at(-1)?.toLowerCase() ?? '';
+      const next = v.after[0]?.toLowerCase() ?? '';
+      const ch = full[v.before.length]!.toLowerCase();
+      expect(vowel(ch) && (vowel(prev) || vowel(next))).toBe(false);
+      firstCount.all++;
+      if (!v.before) {
+        firstCount.first++;
+      }
+    }
+    if (level === 1) {
+      expect(firstCount.first).toBe(firstCount.all);
+    } else {
+      // nuo L2 — ne „visada pirma raidė“
+      expect(firstCount.first / firstCount.all).toBeLessThan(0.4);
+    }
+  });
+});

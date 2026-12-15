@@ -19,6 +19,8 @@ export const CARD_IMAGES: Record<string, string> = {
   'raidziu-labirintas':
     'a cute ant walking along a path of colorful wooden toy blocks toward a picnic basket',
   'pirmoji-raide': 'a cute cat sitting next to colorful wooden toy blocks',
+  'trukstama-raide':
+    'a row of blank colorful wooden toy blocks with one block missing in the middle, a cute cat holding the missing block',
   skiemenys: 'two colorful wooden toy blocks side by side, joined like train cars',
   'sudek-zodi': 'two colorful puzzle pieces joining together next to a cute cat',
   perskaityk: 'an open colorful picture book with a cute cat on the page',
