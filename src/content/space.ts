@@ -12,6 +12,8 @@ export type Furniture = {
   sprite: SpriteId;
   gen: string;
   ins: string;
+  /** skaitymui — trumpas žodis be mažybinės priesagos: „KATĖ ANT LOVOS“, „ŠUO PO KĖDE“ */
+  read: { gen: string; ins: string };
   on: { x: number; y: number };
   /** `s` — padėto daikto dydis (dalis baldo): po lovyte vietos mažai */
   under: { x: number; y: number; s: number };
@@ -22,6 +24,7 @@ export const FURNITURE: Furniture[] = [
     sprite: 'chair',
     gen: 'kėdutės',
     ins: 'kėdute',
+    read: { gen: 'kėdės', ins: 'kėde' },
     on: { x: 0.64, y: 0.34 },
     under: { x: 0.52, y: 0.75, s: 0.32 },
   },
@@ -29,6 +32,7 @@ export const FURNITURE: Furniture[] = [
     sprite: 'bed',
     gen: 'lovytės',
     ins: 'lovyte',
+    read: { gen: 'lovos', ins: 'lova' },
     on: { x: 0.62, y: 0.3 },
     under: { x: 0.5, y: 0.75, s: 0.26 },
   },

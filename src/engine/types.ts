@@ -36,7 +36,9 @@ export type Item =
   /** Raidė (šriftu, kaip skaičius): „A“, „m“ */
   | { kind: 'letter'; value: string }
   /** Rodyklinis laikrodis (SVG): `hour` 1–12, `minute` 0–55 (kas 5). */
-  | { kind: 'clock'; hour: number; minute: number };
+  | { kind: 'clock'; hour: number; minute: number }
+  /** Maža scena: baldas ir daiktas ant jo / po juo („Trumpi sakiniai“: KATĖ ANT LOVOS). */
+  | { kind: 'scene'; furniture: SpriteId; item: SpriteId; rel: 'on' | 'under' };
 
 export type Visual =
   /** N vienodų objektų grupė (skaičiavimas). layout padeda UI: eilė / „kauliukas“ / išbarstyta. */

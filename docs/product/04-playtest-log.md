@@ -58,6 +58,7 @@ Kiekvienas žaidimas — įrašas. Stebėti **ką daro**, ne ką sako. Nepadėti
 
 - **🪑 Kur padėti?** Ar supranta „po“ ir „šalia“ be demonstracijos? Ar tempia, ar spaudžia? Ar po lovyte padėtas daiktas atrodo „po“ (lindi iš po antklodės)? ★★★ „kairėje nuo“ — ar žino kairę/dešinę?
 - **🐜 Raidžių labirintas** — ar ★★★ panašios raidės (E/Ė) neerzina.
+- **🛏️ Trumpi sakiniai** — ar skaito visą sakinį, ar tik pirmą žodį? Ar atskiria „ANT“ ir „PO“ raštu?
 - **💧 Trūkstama raidė** — ar išgirsta raidę žodžio viduryje (VIŠ□A → T)? Ar ne per sunku be „kaip žodyje …“?
 - **Lygiai** — ar po 10 nebėra staigaus šuolio (★★★★ dabar iki 15).
 - **Perskaityk ir paspausk** — kitos rūšies irgi daug: ar skaito daiktavardį, ar spėlioja (Codex: pakeisti tik daiktavardį ir žiūrėti, ar pakeičia rūšį).

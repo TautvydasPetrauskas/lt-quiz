@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Coin } from '@/components/Coin';
 import { ItemView } from '@/components/ItemView';
 import type { Task } from '@/engine/types';
+import { cn } from '@/lib/cn';
 
 import { ScatterField } from '../interactions/ScatterField';
 import { itemSize } from '../layout';
@@ -85,7 +86,13 @@ export function VisualView({
       // skaitymui — didelės raidės, plačiai (vaikas veda pirštu po raidę)
       return (
         <span
-          className="rounded-card border-chunky border-line bg-surface px-6 py-3 text-5xl font-black tracking-widest text-ink md:px-10 md:py-5 md:text-7xl short:py-1 short:text-4xl"
+          className={cn(
+            'rounded-card border-chunky border-line bg-surface px-6 py-3 font-black text-ink md:px-10 md:py-5 short:py-1',
+            // sakinys („MEŠKIUKAS ANT KĖDĖS“) — mažiau tarpų, kad ilgas žodis tilptų 320–375 px telefone
+            v.text.includes(' ')
+              ? 'max-w-full px-4 text-center text-4xl tracking-wide max-[380px]:text-3xl md:text-6xl short:text-3xl'
+              : 'text-5xl tracking-widest md:text-7xl short:text-4xl',
+          )}
           data-testid="read-word"
         >
           {v.text}

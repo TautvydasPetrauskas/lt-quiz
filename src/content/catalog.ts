@@ -133,6 +133,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['skiemenys', 'find-syllable', 'Skiemenys', '🔡'],
   ['sudek-zodi', 'build-word', 'Sudėk žodį', '🧱'],
   ['perskaityk', 'read-word', 'Perskaityk', '📖'],
+  ['trumpi-sakiniai', 'read-sentence', 'Trumpi sakiniai', '🛏️'],
   ['skaityk-paspausk', 'read-count', 'Perskaityk ir paspausk', '🍄'],
   // iš pratybų (2026-12-13, founderis: „kaip pratybose“) — pirmos, kad iškart matytųsi
   ['kur-suklydo', 'pattern-error', 'Kur suklydo?', '🔍'],
@@ -205,6 +206,7 @@ export const CATEGORIES = [
       'skiemenys',
       'sudek-zodi',
       'perskaityk',
+      'trumpi-sakiniai',
       'skaityk-paspausk',
     ],
   },

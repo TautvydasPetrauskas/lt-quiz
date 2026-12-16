@@ -28,6 +28,7 @@ import { patternError } from './pattern-error';
 import { patterns } from './patterns';
 import { placeItem } from './place-item';
 import { readCount } from './read-count';
+import { readSentence } from './read-sentence';
 import { shop, shopAfford } from './real-life';
 import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
@@ -78,6 +79,7 @@ export const GENERATORS: Generator[] = [
   findSyllable,
   readWord,
   buildWord,
+  readSentence,
   readCount,
 ];
 

@@ -216,3 +216,31 @@ describe('Trūkstama raidė: vienintelis teisingas, girdima raidė, ne visada ta
     }
   });
 });
+
+describe('Trumpi sakiniai: be triuko „panašiausias į kitus“', () => {
+  it.each(LEVELS)('lygis %i', (level) => {
+    let majority = 0;
+    for (const seed of SEEDS) {
+      const t = getGenerator('read-sentence').generate(seed, level);
+      if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+        throw new Error('netikėta');
+      }
+      const sol = t.solution.optionId;
+      const scenes = t.interaction.options.map((o) => (o.item.kind === 'scene' ? o.item : null)!);
+      expect(new Set(scenes.map((s) => JSON.stringify(s))).size).toBe(scenes.length);
+      // „triukas“: kiekviename požymyje rinktis dažniausią reikšmę — ar tai visada teisingas?
+      const score = (s: (typeof scenes)[number]) =>
+        (['furniture', 'item', 'rel'] as const).reduce(
+          (n, k) => n + scenes.filter((x) => x[k] === s[k]).length,
+          0,
+        );
+      const best = Math.max(...scenes.map(score));
+      const ans = scenes[t.interaction.options.findIndex((o) => o.id === sol)]!;
+      if (score(ans) === best && scenes.filter((s) => score(s) === best).length === 1) {
+        majority++;
+      }
+    }
+    // L1 — skiriasi tik daiktas (visi vienodai „panašūs“); kitur triukas turi neveikti dažnai
+    expect(majority / SEEDS.length).toBeLessThan(0.5);
+  });
+});

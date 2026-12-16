@@ -17,7 +17,9 @@ const fmtItem = (i: Item): string =>
         ? `🕒${i.hour}:${String(i.minute).padStart(2, '0')}`
         : i.kind === 'letter'
           ? `„${i.value}“`
-          : `<${i.color} ${i.shape}>`;
+          : i.kind === 'scene'
+            ? `[${i.item} ${i.rel === 'on' ? 'ant' : 'po'} ${i.furniture}]`
+            : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
   switch (v.kind) {

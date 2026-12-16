@@ -3,6 +3,7 @@ import { cn } from '@/lib/cn';
 
 import { ClockFace } from './ClockFace';
 import { NumberTile } from './NumberTile';
+import { SceneView } from './SceneView';
 import { Shape } from './Shape';
 import { Sprite } from './Sprite';
 
@@ -59,5 +60,14 @@ export function ItemView({ item, className }: { item: Item; className?: string }
       );
     case 'clock':
       return <ClockFace hour={item.hour} minute={item.minute} className={className} />;
+    case 'scene':
+      return (
+        <SceneView
+          furniture={item.furniture}
+          item={item.item}
+          rel={item.rel}
+          className={className}
+        />
+      );
   }
 }
