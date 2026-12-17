@@ -15,7 +15,8 @@ import { preloadTask } from '@/lib/preload';
 /**
  * Sesijos eiga (architecture.md → „Sesijos eiga“):
  *   užduotis → atsakymas → checkAnswer → teisingai: pagyrimas, progresas, kita užduotis
- *                                      → klaida: „bandyk dar“, po 3 klaidų — pagalba, kuri dingsta po teisingo žingsnio
+ *                                      → klaida: „bandyk dar“, po 2 klaidų — tarpinė pagalba (dešimtukas),
+ *                                        po 3 klaidų — pagalba, kuri dingsta po teisingo žingsnio
  *   po `length` užduočių → pabaiga.
  * Kita užduotis generuojama tik po atsakymo — kad lygis reaguotų iškart.
  */
@@ -25,6 +26,12 @@ import { preloadTask } from '@/lib/preload';
  * dar 3 klaidų (founderis 2026-11-29: „neįdomu, kai viską parodys“ — anksčiau po 2 klaidų likdavo iki galo).
  */
 export const HINT_AFTER_MISTAKES = 3;
+/**
+ * Tarpinė pagalba — po 2 klaidų šioje užduotyje (auditas 2026-12-15: „pagalba prieš parodant atsakymą“):
+ * sudėtyje / atimtyje be paveikslėlių lygybė parodoma dešimtukuose (`engine/help.ts`), vaikas suskaičiuoja pats;
+ * lieka iki užduoties pabaigos. Teisingas paryškinamas tik po 3 (`HINT_AFTER_MISTAKES`). Balsas — tas pats „bandyk dar“.
+ */
+export const HELP_AFTER_MISTAKES = 2;
 /**
  * Saugiklis, jei garsas „pakibtų“ (pvz. nedekoduojamas failas). Įprastai laukiam, kol balsas
  * pasakys pagyrimą + paaiškinimą iki galo — anksčiau 3,5 s riba nukirsdavo paaiškinimą.
@@ -249,6 +256,7 @@ export function useSession(topicId: string) {
   return {
     state,
     hint: (state?.misses ?? 0) >= HINT_AFTER_MISTAKES,
+    help: (state?.mistakes ?? 0) >= HELP_AFTER_MISTAKES,
     answer,
     step,
     /** „teisingai“ būsenoje — pereinam iškart (paspaudus ekraną arba ▶) */

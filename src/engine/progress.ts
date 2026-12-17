@@ -1,6 +1,7 @@
 import {
   applyLevelChange,
   initialSkillState,
+  pooledLevelChange,
   sessionLevelChange,
   type SkillState,
   stumbled,
@@ -75,10 +76,27 @@ export function loadProgress(store: KeyValueStore): ProgressV1 {
   }
   try {
     const data = JSON.parse(raw) as ProgressV1;
-    return data?.v === 1 ? data : emptyProgress();
+    return data?.v === 1 ? migrate(data) : emptyProgress();
   } catch {
     return emptyProgress();
   }
+}
+
+/**
+ * Seni v1 duomenys lieka galioti: naujesni laukai (`played`, `types`, `skills.*.pooled`) neprivalomi.
+ * Sugadintas `pooled` (ne masyvas) išmetamas — kaupiama iš naujo, lygis nepaliečiamas.
+ */
+function migrate(p: ProgressV1): ProgressV1 {
+  const skills: Record<string, SkillState> = {};
+  for (const [id, s] of Object.entries(p.skills ?? {})) {
+    if (s.pooled && !Array.isArray(s.pooled.firstTries)) {
+      const { pooled: _bad, ...rest } = s;
+      skills[id] = rest;
+    } else {
+      skills[id] = s;
+    }
+  }
+  return { ...p, skills };
 }
 
 export function saveProgress(store: KeyValueStore, p: ProgressV1): void {
@@ -120,7 +138,9 @@ export function recordAttempt(
 export type SessionResult = { skillId: string; firstTry: boolean };
 
 /**
- * Sesijos pabaiga: kiekvienam sesijos įgūdžiui pritaikomas lygio pokytis (`sessionLevelChange`).
+ * Sesijos pabaiga: kiekvienam sesijos įgūdžiui pritaikomas lygio pokytis.
+ *  - visa sesija vieno įgūdžio → iš šios sesijos (`sessionLevelChange`), kaupimas išvalomas;
+ *  - keli įgūdžiai (mišri) → kaupiama per sesijas (`pooledLevelChange`, difficulty.ts).
  * Grąžina naują progresą ir įgūdžius, kurių lygis pakilo („Kitas lygis!“).
  */
 export function recordSessionDone(
@@ -129,15 +149,19 @@ export function recordSessionDone(
 ): { progress: ProgressV1; leveledUp: string[] } {
   const skills = { ...p.skills };
   const leveledUp: string[] = [];
-  for (const skillId of new Set(results.map((r) => r.skillId))) {
-    const mine = results.filter((r) => r.skillId === skillId);
-    const change = sessionLevelChange(
-      mine.length,
-      mine.filter((r) => r.firstTry).length,
-      stumbled(mine.map((r) => r.firstTry)),
-    );
+  const skillIds = new Set(results.map((r) => r.skillId));
+  for (const skillId of skillIds) {
+    const tries = results.filter((r) => r.skillId === skillId).map((r) => r.firstTry);
     const prev = skills[skillId] ?? initialSkillState();
-    const next = applyLevelChange(prev, change);
+    const { change, pooled } =
+      skillIds.size === 1
+        ? {
+            change: sessionLevelChange(tries.length, tries.filter(Boolean).length, stumbled(tries)),
+            pooled: undefined,
+          }
+        : pooledLevelChange(prev, tries);
+    const { pooled: _old, ...rest } = applyLevelChange(prev, change);
+    const next: SkillState = pooled ? { ...rest, pooled } : rest;
     if (next.level > prev.level) {
       leveledUp.push(skillId);
     }

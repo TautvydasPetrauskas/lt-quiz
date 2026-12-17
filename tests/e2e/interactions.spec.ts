@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { getGenerator } from '../../src/engine/generators';
-import { ready } from './layout';
+import { expectGoodLayout, ready } from './layout';
 
 /** Sąveika: tai, ką vaikas daro pirštu / pele. */
 
@@ -40,6 +40,47 @@ test('užduotis: po 3 klaidų — paryškinamas teisingas', async ({ page }) => 
   await wrongOption!.click();
   await expect(page.locator('[data-option-state="hint"]')).toHaveCount(1);
 });
+
+for (const [g, l] of [
+  ['addition', 5],
+  ['subtraction', 5],
+  ['number-bonds', 4],
+] as const) {
+  test(`${g}: po 2 klaidų — dešimtukas (atsakymas dar neparyškintas), telpa ekrane`, async ({
+    page,
+  }) => {
+    // seed su perėjimu per dešimtį (du dešimtukai) — didžiausias vaizdas
+    let seed = 1;
+    for (; seed < 200; seed++) {
+      const v = getGenerator(g).generate(seed, l).visual;
+      if (v.kind === 'equation' && !v.item && (v.op === '+' ? v.result : v.left) > 10) {
+        break;
+      }
+      if (g === 'number-bonds' && v.kind === 'equation' && !v.item) {
+        break;
+      }
+    }
+    await ready(page, `/dev/task?embed=1&g=${g}&l=${l}&s=${seed}`);
+    const options = page.locator('[data-option-state]');
+    const task = getGenerator(g).generate(seed, l);
+    const sol = task.solution;
+    const ia = task.interaction;
+    const wrongIndex =
+      ia.kind === 'dragToSlot' && sol.kind === 'dragToSlot'
+        ? ia.options.findIndex((o) => o.id !== sol.optionId)
+        : -1;
+    const wrong = options.nth(wrongIndex);
+    const help = page.getByTestId('ten-frame-help');
+    await wrong.click();
+    await expect(help).toHaveCount(0);
+    await wrong.click();
+    await expect(help).toBeVisible();
+    await expect(page.locator('[data-option-state="hint"]')).toHaveCount(0);
+    await expectGoodLayout(page, { fit: true });
+    await wrong.click();
+    await expect(page.locator('[data-option-state="hint"]')).toHaveCount(1);
+  });
+}
 
 test('sesija: kortelė → užduotis su garsiakalbiu, 🏠 grąžina', async ({ page }) => {
   await ready(page, '/temos');

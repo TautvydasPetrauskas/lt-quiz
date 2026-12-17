@@ -1,7 +1,33 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-15. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-17. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
+
+---
+
+## ⚡ Kitą kartą — trumpai (2026-12-17)
+
+**Padaryta 2026-12-17:**
+
+- 🎯 **Tikslų lenta** (lipdukai, IndexedDB) — tėvų zona → „🎯 Tikslų lenta“; vaikui pradžios ekrane atsiranda
+  mygtukas, kai yra tikslas. Tyrimas ir sprendimai — `14-tikslai.md`. Garsai sugeneruoti (108).
+- **Audito pataisos:** mišriose sesijose lygis sprendžiamas iš ≥ 6 sukauptų atsakymų per kelias sesijas;
+  **dešimtuko pagalba** po 2-os klaidos sudėties / atimties lygybėse (be paveikslėlių), atsakymas paryškinamas tik po 3-ios.
+
+**Ko reikia iš founderio (eilės tvarka):**
+
+1. **Codex — 2 kortelių paveikslėliai** („Trūkstama raidė“, „Trumpi sakiniai“). Įklijuoti Codex'ui:
+   > Atlik užduotį iš `assets/prompts/CODEX.md` — „Partija 2026-12-17“: sugeneruok visus sąrašo paveikslėlius į
+   > `assets/raw/<id>.png`, paleisk `pnpm images:import` ir `pnpm images:check`, nieko necommitink.
+   > Po to — pasakyti Claude „paveikslėliai yra“ (peržiūrės lapą ir commitins).
+2. **Sukurti pirmą tikslą su dukra** (tėvų zona → 🎯) ir pažiūrėti: ar ji supranta ＋ → lipdukas → 🎁.
+3. **Playtest** (stovi nuo 2026-12-15): Kur padėti?, Raidžių labirintas, Trūkstama raidė, Trumpi sakiniai,
+   švelnesni lygiai + naujai: ar dešimtukas padeda (ar skaičiuoja, ar vis tiek spėja), ar oranžinė/mėlyna aiškios.
+4. Atsakyti (nebūtina iškart): tikslų lenta — ar reikia vaikui klijuoti ir „vakar“ (miego tikslas ryte);
+   „Visko po truputį“ lygis dabar kyla lėčiau (~kas 4–6 sesijas) — ar gerai.
+
+**Kitas Claude darbas (be founderio):** laukia playtest'o — naujų užduočių nedarom (principas: ko vaikas nežaidžia,
+to neplečiam). Galima: 🐜/🧺 labirinte paversti sprite'ais (tas pats stilius) — kitoje Codex partijoje.
 
 ---
 
@@ -145,8 +171,9 @@ skaidom? plius kategorijos?“
 | 1 klasės modulis „Iš ko sudėtas skaičius?“ (dešimtys ir vienetai, `13-uzduoteliu-auditas.md`)                                                                                                                                                                                                                                                       | LATER — kol founderis nepasakys                                  |
 | „Ką išrinko grupė?“ (balsavimas → diagrama) — idėja iš audito; „Kiek kaladėlių?“ ❌ (matavimas atmestas 2026-12-14)                                                                                                                                                                                                                                 | idėja                                                            |
 | **Codex auditas** (`13-uzduoteliu-auditas.md`) 1–3: „Perskaityk ir paspausk“ — kita rūšis irgi ≥ n (gausiausia grupė nebeišduoda); „Ką nupirksi?“ — teisinga kaina pigiausia/vidurinė/brangiausia po ⅓; 🔁 Kartojimas — tik žaisti tipai (ir kai 1–2), prioritetas pagal tipo statistiką                                                            | ✅ 2026-12-15, su testais                                        |
-| Toliau iš audito: mišriose sesijose kaupti rezultatus per kelias sesijas; tarpinė pagalba (dešimtukas) sudėčiai                                                                                                                                                                                                                                     | ⏳ po naujų užduočių                                             |
-| Kortelių paveikslėliai naujoms užduotims                                                                                                                                                                                                                                                                                                            | ⏳ vienu paketu Codex'ui, kai bus visos (kol kas — emoji)        |
+| Toliau iš audito: mišriose sesijose kaupti rezultatus per kelias sesijas; tarpinė pagalba (dešimtukas) sudėčiai                                                                                                                                                                                                                                     | ✅ 2026-12-17, su testais                                        |
+| Kortelių paveikslėliai naujoms užduotims                                                                                                                                                                                                                                                                                                            | 🟡 2 trūksta — CODEX.md „Partija 2026-12-17“ (laukia founderio)  |
+| 🎯 **Tikslų lenta** (founderis 2026-12-17) — `14-tikslai.md`                                                                                                                                                                                                                                                                                        | ✅ 2026-12-17, garsai sugeneruoti                                |
 
 Atmesta (founderis 2026-12-14): matavimas, garso vieta žodyje, raidžių vedžiojimas.
 
@@ -262,3 +289,5 @@ pradėti nuo „Rask raidę“). Toliau: R5 vedžiojimas pirštu; sakiniai iš 2
 - [ ] Playtest'o pastabos po šių pakeitimų.
 - [ ] Pratybų nuotraukos, eiga ir centai/eurai — `09-uzduociu-planas.md` 6 skyrius.
 - [ ] Sugeneruotų 78 paveikslėlių QA programėlėje pagal `10-paveiksleliai.md`.
+- [ ] Codex „Partija 2026-12-17“ (2 kortelės) — žr. viršuje „Kitą kartą — trumpai“.
+- [ ] Tikslų lenta: išbandyti su dukra; ar reikia „vakar“ lipduko vaikui (`14-tikslai.md`).

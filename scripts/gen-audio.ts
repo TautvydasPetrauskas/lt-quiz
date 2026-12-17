@@ -16,6 +16,7 @@ import { join } from 'node:path';
 
 import { TOPIC_PHRASES } from '../src/content/catalog';
 import { DRAWING_PHRASES } from '../src/content/drawing';
+import { GOALS_PHRASES } from '../src/content/goals';
 import { GENERATORS } from '../src/engine/generators';
 import { audioKeyFor, normalizeSpeechText, UI_PHRASES } from '../src/engine/speech';
 import { trimSilence } from './tts/trim';
@@ -56,6 +57,7 @@ const phrases = [
       ...UI_PHRASES,
       ...TOPIC_PHRASES,
       ...DRAWING_PHRASES,
+      ...GOALS_PHRASES,
       ...GENERATORS.flatMap((g) => g.phrases()),
     ].map(normalizeSpeechText),
   ),
@@ -94,6 +96,7 @@ function sampleAcrossSources(n: number): string[] {
     UI_PHRASES,
     TOPIC_PHRASES,
     DRAWING_PHRASES,
+    GOALS_PHRASES,
     ...GENERATORS.map((g) => g.phrases()),
   ].map((list) => [...new Set(list.map(normalizeSpeechText))].filter((t) => missingSet.has(t)));
   const out: string[] = [];

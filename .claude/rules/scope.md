@@ -17,6 +17,8 @@ Greitesnis lygių kilimas, nauji užduočių tipai, esamų įvairinimas, tema �
 
 **Piešimas** (founderis 2026-11-28: „mažoji nori piešti“): piešimo lenta + spalvinimo knygelė — padaryta. Toliau: sujunk taškus, spalvink pagal skaičių. Eiga — `docs/product/07-kas-toliau.md`.
 
+**Tikslų lenta** (founderis 2026-12-17): tėvai nustato tikslą + prizą, vaikas klijuoja lipdukus; IndexedDB, vėliau online — `docs/product/14-tikslai.md`.
+
 ## LATER (nedaryti, kol founder nepasakė)
 
 - Login, paskyros, serveris, DB, progreso sinchronizacija tarp įrenginių → MVP.

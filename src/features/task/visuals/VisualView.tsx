@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Coin } from '@/components/Coin';
 import { ItemView } from '@/components/ItemView';
+import { tenFrameHelp } from '@/engine/help';
 import type { Task } from '@/engine/types';
 import { cn } from '@/lib/cn';
 
@@ -22,8 +23,11 @@ export function VisualView({
   task,
   slot,
   celebrate = false,
+  help = false,
 }: {
   task: Task;
+  /** po 2 klaidų — tarpinė pagalba (dešimtukas lygybei, `engine/help.ts`) */
+  help?: boolean;
   slot?: ReactNode;
   /** teisingai atsakyta — prasminga animacija (skaičiavimas, sudėtis) */
   celebrate?: boolean;
@@ -55,7 +59,14 @@ export function VisualView({
         />
       );
     case 'equation':
-      return <Equation v={v} slot={slot} celebrate={celebrate} />;
+      return (
+        <Equation
+          v={v}
+          slot={slot}
+          celebrate={celebrate}
+          help={help ? tenFrameHelp(task) : undefined}
+        />
+      );
     case 'sequence':
       return <Sequence v={v} slot={slot} />;
     case 'numberLine':

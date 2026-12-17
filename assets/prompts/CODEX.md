@@ -2,6 +2,10 @@
 
 > Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
 
+## Partija 2026-12-17 (2)
+
+Šioje partijoje: `card-trukstama-raide` (Trūkstama raidė), `card-trumpi-sakiniai` (Trumpi sakiniai). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+
 Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **2** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
 

@@ -1,0 +1,102 @@
+import { expect, type Page, test } from '@playwright/test';
+
+import { addDays, createGoal, dayKey, type Goal, markDay } from '../../src/engine/goals';
+import { expectGoodLayout, ready } from './layout';
+
+/** Tikslų lenta: tėvai sukuria, vaikas klijuoja; išdėstymas visuose įrenginiuose. */
+
+async function seed(page: Page, goals: Goal[]) {
+  await page.goto('/');
+  await page.evaluate(
+    (list) =>
+      new Promise<void>((resolve, reject) => {
+        const req = indexedDB.open('uzduoteles', 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains('goals')) {
+            req.result.createObjectStore('goals', { keyPath: 'id' });
+          }
+        };
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const tx = req.result.transaction('goals', 'readwrite');
+          const st = tx.objectStore('goals');
+          st.clear();
+          for (const g of list) {
+            st.put(g);
+          }
+          tx.oncomplete = () => {
+            req.result.close();
+            resolve();
+          };
+        };
+      }),
+    goals,
+  );
+}
+
+const today = dayKey(new Date());
+
+function goal(id: string, days: number, marked: number, prize = true): Goal {
+  let g = createGoal(
+    {
+      id,
+      templateId: 'bedtime',
+      title: 'Eiti miegoti laiku',
+      icon: '🛏️',
+      days,
+      prize: prize ? { id: 'icecream', icon: '🍦', title: 'Ledai' } : null,
+    },
+    addDays(today, -30),
+    Date.now() - 1000,
+  );
+  for (let i = 0; i < marked; i++) {
+    g = markDay(g, addDays(today, -(i + 1) * 2), 'heart', Date.now());
+  }
+  return g;
+}
+
+test('tikslai: vaikas priklijuoja lipduką, antrą kartą šiandien — 🌙', async ({ page }) => {
+  await seed(page, [goal('a', 5, 2)]);
+  await ready(page, '/');
+  await page.getByRole('button', { name: 'Mano tikslai' }).click();
+  await expect(page).toHaveURL(/\/tikslai/);
+  await expectGoodLayout(page, { fit: true });
+
+  await page.getByRole('button', { name: 'Uždėti lipduką' }).click();
+  await expect(page.getByRole('region', { name: 'Pasirink lipduką' })).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+  await page.getByRole('button', { name: 'Vienaragis!' }).click();
+  await expect(page.getByRole('region', { name: 'Pasirink lipduką' })).toBeHidden();
+  await expect(page.getByLabel('Vienaragis!')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Rytoj' })).toBeVisible();
+
+  // išlieka perkrovus (IndexedDB)
+  await page.reload();
+  await expect(page.getByLabel('Vienaragis!')).toBeVisible();
+  await expect(page.getByText('3 iš 5')).toBeVisible();
+});
+
+test('tikslai: ilga lenta (21) ir trys tikslai telpa', async ({ page }) => {
+  await seed(page, [goal('a', 21, 12), goal('b', 7, 6, false), goal('c', 3, 3)]);
+  await ready(page, '/');
+  await expectGoodLayout(page, { fit: true, targets: false });
+  await ready(page, '/tikslai');
+  await expectGoodLayout(page, { fit: true });
+  for (const name of ['Eiti miegoti laiku']) {
+    await expect(page.getByRole('button', { name }).first()).toBeVisible();
+  }
+});
+
+test('tikslai: tėvai sukuria tikslą su prizu', async ({ page }) => {
+  await seed(page, []);
+  await ready(page, '/tevams/tikslai');
+  await page.getByRole('button', { name: /Naujas tikslas/ }).click();
+  await page.getByRole('button', { name: /Išsivalyti dantukus/ }).click();
+  await page.getByRole('button', { name: /Kinas/ }).click();
+  await page.getByRole('button', { name: 'Sukurti tikslą' }).click();
+  await expect(page.getByText('0 iš 7 lipdukų')).toBeVisible();
+  await expectGoodLayout(page, { targets: false });
+
+  await ready(page, '/');
+  await expect(page.getByRole('button', { name: 'Mano tikslai' })).toContainText('0/7');
+});

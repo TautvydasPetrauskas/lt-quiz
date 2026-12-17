@@ -7,7 +7,7 @@ import { checkAnswer } from '@/engine/check';
 import { GENERATORS, getGenerator } from '@/engine/generators';
 import type { Level } from '@/engine/types';
 import { SessionHeader } from '@/features/session/SessionHeader';
-import { HINT_AFTER_MISTAKES } from '@/features/session/useSession';
+import { HELP_AFTER_MISTAKES, HINT_AFTER_MISTAKES } from '@/features/session/useSession';
 import { TaskView } from '@/features/task/TaskView';
 import { audio } from '@/lib/audio';
 
@@ -85,6 +85,7 @@ export function DevTask() {
         task={task}
         phase={cur.correct ? 'correct' : 'task'}
         hint={cur.misses >= HINT_AFTER_MISTAKES}
+        help={cur.mistakes >= HELP_AFTER_MISTAKES}
         wrongTick={cur.mistakes}
         onAnswer={(a) => {
           const ok = checkAnswer(task, a).correct;

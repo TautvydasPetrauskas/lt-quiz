@@ -33,6 +33,11 @@ type Entry = {
 };
 
 const root = process.cwd();
+/**
+ * Dabartinė partija Codex'ui — visi `todo` (failo dar nėra). Paruošus naują partiją, pakeisti datą:
+ * ji matosi CODEX.md viršuje, kad founderis Codex'ui galėtų duoti vieną eilutę.
+ */
+const BATCH = '2026-12-17';
 const style: Style = JSON.parse(readFileSync(join(root, 'assets/prompts/style.json'), 'utf8'));
 const outPath = join(root, 'assets/prompts/sprites.json');
 const existing: Record<string, Entry> = existsSync(outPath)
@@ -119,9 +124,14 @@ function codexBrief(all: Entry[]): string {
         `${i === 0 || rank(todo[i - 1]!) !== rank(e) ? `\n## ${groups[rank(e)]}\n\n` : ''}- [ ] \`${e.id}\` (${e.title}) → \`assets/raw/${e.id}.png\`\n  - prompt: ${e.prompt}\n  - negative: ${e.negativePrompt}`,
     )
     .join('\n');
+  const ids = todo.map((e) => `\`${e.id}\` (${e.title})`).join(', ');
   return `# Codex: sugeneruok programėlės paveikslėlius
 
 > Sugeneruota \`pnpm images:prompts\` — netaisyti rankomis. Stilius: \`${style.id}\` (\`assets/prompts/style.json\`).
+
+## Partija ${BATCH} (${todo.length})
+
+${todo.length ? `Šioje partijoje: ${ids}. Prompt'ai — skyriuje „Sąrašas“ žemiau.` : 'Šiuo metu generuoti nieko nereikia.'}
 
 Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **${todo.length}** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.

@@ -13,35 +13,10 @@ import { audio } from '@/lib/audio';
 import { cn } from '@/lib/cn';
 
 import type { TaskViewProps } from '../types';
+import { TenFrame } from '../visuals/TenFrame';
 
 type Props = TaskViewProps & { ia: Extract<Interaction, { kind: 'pairs' }> };
 type Card = Props['ia']['cards'][number];
-
-/**
- * Dešimtukas (iki 5 — penketukas): langeliai per visą kortelę, taškai — dideli žetonai su kontūru,
- * kad iš toli matytųsi, kiek (founderis 2026-12-14: „šlykštus, viską pagražinti“ — buvo maži taškeliai).
- */
-function TenFrame({ value, size }: { value: number; size: 5 | 10 }) {
-  return (
-    <span
-      className={cn(
-        'grid size-full grid-cols-5 gap-1 rounded-tile bg-muted p-1.5 md:gap-1.5 md:p-2',
-        size === 5 ? 'grid-rows-1' : 'grid-rows-2',
-      )}
-    >
-      {Array.from({ length: size }, (_, i) => (
-        <span
-          key={i}
-          className="flex aspect-square items-center justify-center self-center rounded-full bg-surface"
-        >
-          {i < value ? (
-            <span className="size-[80%] rounded-full border-2 border-line bg-primary" />
-          ) : null}
-        </span>
-      ))}
-    </span>
-  );
-}
 
 /**
  * „Rask poras“: kortelės (taškai dešimtuke arba skaičius). Paspaudi vieną — pažymima, paspaudi kitą:

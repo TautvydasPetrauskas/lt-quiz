@@ -6,6 +6,7 @@ import { NumberTile } from '@/components/NumberTile';
 import { Pressable } from '@/components/Pressable';
 import { Shape } from '@/components/Shape';
 import { Sprite } from '@/components/Sprite';
+import { GoalsChip } from '@/features/goals/GoalsChip';
 import { ParentGate } from '@/features/parent/ParentGate';
 import { audio } from '@/lib/audio';
 
@@ -38,6 +39,8 @@ export function HomeScreen() {
       >
         ▶ Žaisti
       </Pressable>
+
+      <GoalsChip />
 
       <ParentGate className="absolute right-4 bottom-4" />
     </main>

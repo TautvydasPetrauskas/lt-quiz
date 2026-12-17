@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 
-import { Fade, Merge } from '@/components/motion';
+import { Appear, Fade, Merge } from '@/components/motion';
 import { NumberTile } from '@/components/NumberTile';
+import type { FrameCell } from '@/engine/help';
 import type { Visual } from '@/engine/types';
 
 import { ItemGroup } from './ItemGroup';
+import { TenFrameHelp } from './TenFrame';
 
 type Eq = Extract<Visual, { kind: 'equation' }>;
 
@@ -44,9 +46,12 @@ export function Equation({
   v,
   slot,
   celebrate = false,
+  help,
 }: {
   v: Eq;
   slot: ReactNode;
+  /** po 2 klaidų — lygybė dešimtukuose po skaičiais (tik be paveikslėlių) */
+  help?: readonly FrameCell[];
   /** teisingai: sudėtyje su objektais abi grupės „susijungia“ (Merge), ženklas tarp jų išnyksta */
   celebrate?: boolean;
 }) {
@@ -68,7 +73,16 @@ export function Equation({
   );
 
   if (!v.item || v.hidden === 'left' || (v.hidden === 'right' && v.op === '-')) {
-    return numbers;
+    return help ? (
+      <div className="flex flex-col items-center gap-4 md:gap-gutter short:gap-2">
+        {numbers}
+        <Appear>
+          <TenFrameHelp cells={help} />
+        </Appear>
+      </div>
+    ) : (
+      numbers
+    );
   }
 
   // „Kiek trūksta“ su paveikslėliais: 🌸 + □ = 🌸🌸🌸🌸🌸

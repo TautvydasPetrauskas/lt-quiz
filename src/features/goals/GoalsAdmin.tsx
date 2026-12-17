@@ -1,0 +1,448 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+
+import { Pressable } from '@/components/Pressable';
+import {
+  CUSTOM_ICONS,
+  CUSTOM_PRIZE_ICONS,
+  GOAL_TEMPLATES,
+  type GoalTemplate,
+  PRIZES,
+  stickerById,
+} from '@/content/goals';
+import {
+  addDays,
+  canAddGoal,
+  createGoal,
+  DAY_OPTIONS,
+  daysBetween,
+  DEFAULT_DAYS,
+  type Goal,
+  isComplete,
+  markDay,
+  MAX_ACTIVE,
+  parseDay,
+  stickerCount,
+  unmarkDay,
+  visibleGoals,
+} from '@/engine/goals';
+import { cn } from '@/lib/cn';
+
+import { goalActions, newGoalId, today, useGoals } from './store';
+
+const WEEKDAYS = ['Sk', 'Pr', 'An', 'Tr', 'Kt', 'Pn', 'Št'];
+/** Tėvų pataisymams rodoma ne daugiau dienų atgal (senesnės lentos — tik paskutinės). */
+const MAX_DAYS_SHOWN = 42;
+
+/** Tėvų zona: sukurti tikslą, pataisyti pamirštas dienas, paslėpti įvykdytą. Suaugusiems — įprastas tekstas. */
+export function GoalsAdmin() {
+  const router = useRouter();
+  const { goals, loaded } = useGoals();
+  const [creating, setCreating] = useState(false);
+  const active = visibleGoals(goals);
+  const archived = goals.filter((g) => g.archived).toSorted((a, b) => b.createdAt - a.createdAt);
+
+  if (!loaded) {
+    return <main className="min-h-full" />;
+  }
+
+  return (
+    <main className="mx-auto flex max-w-3xl flex-col gap-8 p-6 text-base">
+      <header className="flex items-center justify-between gap-4">
+        <h1 className="text-3xl font-black">Tikslų lenta</h1>
+        <Pressable size="adult" tapSound={false} onClick={() => router.push('/tevams')}>
+          ← Atgal
+        </Pressable>
+      </header>
+
+      <details className="rounded-xl bg-surface px-4 py-3 text-sm">
+        <summary className="cursor-pointer font-bold">
+          Kaip lipdukai veikia geriausiai (trumpai)
+        </summary>
+        <ul className="mt-2 flex list-disc flex-col gap-1 pl-5">
+          <li>
+            <b>Vienas aiškus tikslas</b>, pasakytas teigiamai: „eiti miegoti laiku“, ne
+            „nesiginčyti“. Geriausia 1, daugiausia {MAX_ACTIVE}.
+          </li>
+          <li>
+            <b>Trumpai:</b> 4–6 m. vaikui 5–7 lipdukai iki prizo. Pirmas lipdukas — jau pirmą dieną.
+            Pavyko — kitą kartą ilgesnė lenta.
+          </li>
+          <li>
+            <b>Ne „iš eilės“:</b> skaičiuojami kartai, kai pavyko. Nepavyko — nieko neatimam, rytoj
+            nauja diena.
+          </li>
+          <li>
+            <b>Iškart ir kartu:</b> lipduką vaikas klijuoja pats, kai pavyko, o jūs pasakote, ką
+            būtent padarė („Išsivalei dantukus pats!“). Balsas tai irgi pasako.
+          </li>
+          <li>
+            <b>Prizas</b> — geriau kartu praleistas laikas (parkas, kepam kartu) nei daiktas.
+            Lipdukų nenaudokite tam, ką vaikas ir taip mėgsta daryti (piešti, skaityti) — gali
+            dingti noras.
+          </li>
+          <li>
+            <b>Šlapinimasis naktį:</b> vaikas to nevaldo, todėl gydytojų gairės (NICE) pataria
+            apdovanoti ne „sausą naktį“, o tai, ką gali padaryti: <b>prieš miegą — į tualetą</b>,{' '}
+            <b>dieną gerti vandens</b>. Jei šlapinasi dažnai ir vaikui ≥ 5 m. — pasitarkite su
+            gydytoju.
+          </li>
+        </ul>
+      </details>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-black">
+          Aktyvūs ({active.length}/{MAX_ACTIVE})
+        </h2>
+        {active.length === 0 && !creating && (
+          <p className="text-ink-soft">
+            Tikslų dar nėra. Sukūrus — pradžios ekrane po „Žaisti“ atsiras tikslo mygtukas.
+          </p>
+        )}
+        {active.map((g) => (
+          <GoalCard key={g.id} goal={g} />
+        ))}
+        {creating ? (
+          <NewGoalForm onDone={() => setCreating(false)} />
+        ) : canAddGoal(goals) ? (
+          <Pressable
+            size="adult"
+            tone="primary"
+            tapSound={false}
+            className="self-start"
+            onClick={() => setCreating(true)}
+          >
+            ＋ Naujas tikslas
+          </Pressable>
+        ) : (
+          <p className="text-sm text-ink-soft">
+            Daugiau nei {MAX_ACTIVE} tikslai vienu metu — per daug. Paslėpkite įvykdytą.
+          </p>
+        )}
+      </section>
+
+      {archived.length > 0 && (
+        <details className="flex flex-col gap-2">
+          <summary className="cursor-pointer text-xl font-black">
+            Įvykdyti / paslėpti ({archived.length})
+          </summary>
+          <ul className="mt-3 flex flex-col gap-2">
+            {archived.map((g) => (
+              <li
+                key={g.id}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface px-4 py-2"
+              >
+                <span>
+                  {g.icon} <b>{g.title}</b> · {stickerCount(g)}/{g.days}
+                  {g.prize && ` · ${g.prize.icon} ${g.prize.title}`}
+                </span>
+                <span className="flex gap-1">
+                  <Pressable
+                    size="adult"
+                    tapSound={false}
+                    disabled={!canAddGoal(goals)}
+                    onClick={() => goalActions.save({ ...g, archived: false })}
+                  >
+                    Grąžinti
+                  </Pressable>
+                  <DeleteButton id={g.id} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </main>
+  );
+}
+
+function GoalCard({ goal }: { goal: Goal }) {
+  const day = today();
+  const done = isComplete(goal);
+  const span = Math.min(MAX_DAYS_SHOWN, Math.max(0, daysBetween(goal.startDay, day)) + 1);
+  const days = Array.from({ length: span }, (_, i) => addDays(day, i - span + 1));
+
+  return (
+    <article className="flex flex-col gap-3 rounded-xl bg-surface p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div className="text-lg font-black">
+            {goal.icon} {goal.title}
+          </div>
+          <div className="text-sm text-ink-soft">
+            {stickerCount(goal)} iš {goal.days} lipdukų
+            {goal.prize ? ` · prizas: ${goal.prize.icon} ${goal.prize.title}` : ' · be prizo'}
+            {done && ' · ✅ įvykdyta!'}
+          </div>
+        </div>
+        <span className="flex gap-1">
+          {done && (
+            <Pressable
+              size="adult"
+              tone="correct"
+              tapSound={false}
+              onClick={() => goalActions.save({ ...goal, archived: true })}
+            >
+              Prizas įteiktas — paslėpti
+            </Pressable>
+          )}
+          <DeleteButton id={goal.id} />
+        </span>
+      </div>
+      <div>
+        <div className="mb-1 text-sm text-ink-soft">
+          Pataisyti dieną (pamiršo / per klaidą): paspauskite.
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {days.map((d) => {
+            const mark = goal.marks[d];
+            const date = parseDay(d);
+            return (
+              <button
+                key={d}
+                type="button"
+                aria-pressed={Boolean(mark)}
+                aria-label={`${d}${mark ? ' — yra lipdukas' : ''}`}
+                disabled={!mark && done}
+                className={cn(
+                  'flex min-h-12 w-12 flex-col items-center justify-center rounded-lg border-2 text-xs leading-tight',
+                  mark ? 'border-line bg-hint' : 'border-dashed border-muted-deep',
+                  d === day && 'outline-2 outline-primary',
+                  !mark && done && 'opacity-40',
+                )}
+                onClick={() =>
+                  goalActions.save(
+                    mark ? unmarkDay(goal, d) : markDay(goal, d, 'heart', Date.now()),
+                  )
+                }
+              >
+                <span>{WEEKDAYS[date.getDay()]}</span>
+                <span className="font-bold">{mark ? stickerById(mark).emoji : date.getDate()}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function DeleteButton({ id }: { id: string }) {
+  const [confirm, setConfirm] = useState(false);
+  return confirm ? (
+    <>
+      <Pressable
+        size="adult"
+        tone="primary"
+        tapSound={false}
+        onClick={() => goalActions.remove(id)}
+      >
+        Taip, ištrinti
+      </Pressable>
+      <Pressable size="adult" tapSound={false} onClick={() => setConfirm(false)}>
+        Ne
+      </Pressable>
+    </>
+  ) : (
+    <Pressable size="adult" tapSound={false} onClick={() => setConfirm(true)}>
+      Ištrinti…
+    </Pressable>
+  );
+}
+
+type PrizeChoice = { kind: 'none' } | { kind: 'preset'; id: string } | { kind: 'custom' };
+
+function NewGoalForm({ onDone }: { onDone: () => void }) {
+  const [template, setTemplate] = useState<GoalTemplate | null | undefined>(undefined);
+  const [title, setTitle] = useState('');
+  const [icon, setIcon] = useState<string>(CUSTOM_ICONS[0]);
+  const [days, setDays] = useState(DEFAULT_DAYS);
+  const [prize, setPrize] = useState<PrizeChoice>({ kind: 'none' });
+  const [prizeTitle, setPrizeTitle] = useState('');
+  const [prizeIcon, setPrizeIcon] = useState<string>(CUSTOM_PRIZE_ICONS[0]);
+
+  // 1 žingsnis — šablonas arba savas
+  if (template === undefined) {
+    return (
+      <div className="flex flex-col gap-3 rounded-xl border-2 border-dashed border-muted-deep p-4">
+        <div className="font-bold">Koks tikslas?</div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {GOAL_TEMPLATES.map((t) => (
+            <Pressable
+              key={t.id}
+              size="adult"
+              tapSound={false}
+              className="justify-start gap-2 text-left"
+              onClick={() => {
+                setTemplate(t);
+                setTitle(t.title);
+                setIcon(t.icon);
+                setDays(t.days);
+              }}
+            >
+              <span className="text-2xl">{t.icon}</span> {t.title}
+            </Pressable>
+          ))}
+          <Pressable
+            size="adult"
+            tapSound={false}
+            className="justify-start gap-2"
+            onClick={() => setTemplate(null)}
+          >
+            <span className="text-2xl">✏️</span> Savas tikslas…
+          </Pressable>
+        </div>
+        <Pressable size="adult" tapSound={false} className="self-start" onClick={onDone}>
+          Atšaukti
+        </Pressable>
+      </div>
+    );
+  }
+
+  const valid =
+    title.trim().length > 0 && (prize.kind !== 'custom' || prizeTitle.trim().length > 0);
+
+  const submit = () => {
+    const preset = prize.kind === 'preset' ? PRIZES.find((p) => p.id === prize.id) : undefined;
+    goalActions.save(
+      createGoal(
+        {
+          id: newGoalId(),
+          templateId: template?.id ?? null,
+          title,
+          icon,
+          days,
+          prize: preset
+            ? { id: preset.id, icon: preset.icon, title: preset.title }
+            : prize.kind === 'custom'
+              ? { id: null, icon: prizeIcon, title: prizeTitle.trim() }
+              : null,
+        },
+        today(),
+        Date.now(),
+      ),
+    );
+    onDone();
+  };
+
+  return (
+    <div className="flex flex-col gap-4 rounded-xl border-2 border-dashed border-muted-deep p-4">
+      <label className="flex flex-col gap-1">
+        <span className="font-bold">Tikslas</span>
+        <input
+          className="rounded-lg border-2 border-line bg-surface px-3 py-2 select-text"
+          value={title}
+          maxLength={60}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="pvz. Sausa naktis"
+        />
+        {template === null && (
+          <span className="text-sm text-ink-soft">
+            Savo tikslo balsas nepasakys (tik „Tavo tikslas“) — vaikas atpažins iš ikonos.
+          </span>
+        )}
+      </label>
+
+      {template === null && (
+        <ChoiceRow label="Ikona">
+          {CUSTOM_ICONS.map((i) => (
+            <Chip key={i} active={icon === i} onClick={() => setIcon(i)}>
+              <span className="text-2xl">{i}</span>
+            </Chip>
+          ))}
+        </ChoiceRow>
+      )}
+
+      <ChoiceRow label="Kiek lipdukų iki tikslo">
+        {DAY_OPTIONS.map((n) => (
+          <Chip key={n} active={days === n} onClick={() => setDays(n)}>
+            {n}
+          </Chip>
+        ))}
+      </ChoiceRow>
+
+      <ChoiceRow label="Prizas (nebūtina)">
+        <Chip active={prize.kind === 'none'} onClick={() => setPrize({ kind: 'none' })}>
+          Be prizo 🏆
+        </Chip>
+        {PRIZES.map((p) => (
+          <Chip
+            key={p.id}
+            active={prize.kind === 'preset' && prize.id === p.id}
+            onClick={() => setPrize({ kind: 'preset', id: p.id })}
+          >
+            {p.icon} {p.title}
+          </Chip>
+        ))}
+        <Chip active={prize.kind === 'custom'} onClick={() => setPrize({ kind: 'custom' })}>
+          ✏️ Savas…
+        </Chip>
+      </ChoiceRow>
+
+      {prize.kind === 'custom' && (
+        <div className="flex flex-col gap-2">
+          <input
+            className="rounded-lg border-2 border-line bg-surface px-3 py-2 select-text"
+            value={prizeTitle}
+            maxLength={40}
+            onChange={(e) => setPrizeTitle(e.target.value)}
+            placeholder="pvz. Važiuojam pas močiutę"
+          />
+          <div className="flex flex-wrap gap-1">
+            {CUSTOM_PRIZE_ICONS.map((i) => (
+              <Chip key={i} active={prizeIcon === i} onClick={() => setPrizeIcon(i)}>
+                <span className="text-2xl">{i}</span>
+              </Chip>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="flex gap-2">
+        <Pressable size="adult" tone="primary" tapSound={false} disabled={!valid} onClick={submit}>
+          Sukurti tikslą
+        </Pressable>
+        <Pressable size="adult" tapSound={false} onClick={() => setTemplate(undefined)}>
+          ← Kitas tikslas
+        </Pressable>
+        <Pressable size="adult" tapSound={false} onClick={onDone}>
+          Atšaukti
+        </Pressable>
+      </div>
+    </div>
+  );
+}
+
+function ChoiceRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="font-bold">{label}</span>
+      <div className="flex flex-wrap gap-1">{children}</div>
+    </div>
+  );
+}
+
+function Chip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <Pressable
+      size="adult"
+      tone={active ? 'primary' : 'surface'}
+      tapSound={false}
+      aria-pressed={active}
+      className={cn('min-w-12', !active && 'shadow-none')}
+      onClick={onClick}
+    >
+      {children}
+    </Pressable>
+  );
+}

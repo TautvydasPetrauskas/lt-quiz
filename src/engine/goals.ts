@@ -1,0 +1,200 @@
+/**
+ * Tikslų lipdukų lenta — gryna logika (be React, be IndexedDB).
+ *
+ * Kaip veikia (tyrimas — docs/product/14-tikslai.md):
+ * - Tikslas = surinkti N lipdukų (ne „N dienų iš eilės“). Praleista diena nieko neatima — jokių serijų,
+ *   jokių raudonų ✕ (CDC, NICE: lipdukų niekada neatimam).
+ * - Vienas lipdukas per dieną kiekvienam tikslui. Lipdukas priklijuojamas prie tos dienos (data po juo).
+ * - Vaikas klijuoja tik šiandienos lipduką; pamirštas dienas pataiso tėvai tėvų zonoje.
+ * - Daugiausia MAX_ACTIVE aktyvių tikslų (4–7 m. vaikui geriausia 1, daugiausia 3).
+ */
+
+/** Vietinė data „YYYY-MM-DD“ (ne UTC — kad vidurnaktis būtų vaiko vidurnaktis). */
+export type DayKey = string;
+
+export type Goal = {
+  v: 1;
+  id: string;
+  /** šablonas (`content/goals.ts`) — iš jo balsas ir pagyrimas; null — savas tikslas */
+  templateId: string | null;
+  /** tėvams (ekrane mažai); vaikui — ikona + balsas */
+  title: string;
+  icon: string;
+  /** kiek lipdukų iki tikslo */
+  days: number;
+  /** prizas (nebūtinas): šablonas iš `content/goals.ts` arba savas tekstas */
+  prize: { id: string | null; icon: string; title: string } | null;
+  startDay: DayKey;
+  /** diena → lipduko id */
+  marks: Record<DayKey, string>;
+  createdAt: number;
+  /** kada surinktas paskutinis lipdukas */
+  completedAt: number | null;
+  /** tėvai paslėpė (prizas įteiktas / nebeaktualu) — vaikas nebemato */
+  archived: boolean;
+};
+
+export const MAX_ACTIVE = 3;
+/** Tyrimas: 4–5 m. ~5 lipdukai iki prizo; ilgesni — tik po pirmos sėkmės. */
+export const DAY_OPTIONS = [3, 5, 7, 10, 14, 21] as const;
+export const DEFAULT_DAYS = 5;
+export const MAX_DAYS = 30;
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+export function dayKey(d: Date): DayKey {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+export function parseDay(key: DayKey): Date {
+  const [y = 1970, m = 1, d = 1] = key.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+export function addDays(key: DayKey, n: number): DayKey {
+  const d = parseDay(key);
+  d.setDate(d.getDate() + n);
+  return dayKey(d);
+}
+
+/** Dienų skirtumas b − a (vasaros laiko perėjimas neiškreipia — apvalinama). */
+export function daysBetween(a: DayKey, b: DayKey): number {
+  return Math.round((parseDay(b).getTime() - parseDay(a).getTime()) / 86_400_000);
+}
+
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+export type NewGoalInput = {
+  id: string;
+  templateId: string | null;
+  title: string;
+  icon: string;
+  days: number;
+  prize: Goal['prize'];
+};
+
+export function createGoal(input: NewGoalInput, today: DayKey, now: number): Goal {
+  return {
+    v: 1,
+    ...input,
+    title: input.title.trim(),
+    days: clampDays(input.days),
+    startDay: today,
+    marks: {},
+    createdAt: now,
+    completedAt: null,
+    archived: false,
+  };
+}
+
+export function clampDays(n: number): number {
+  return Math.min(MAX_DAYS, Math.max(1, Math.round(Number.isFinite(n) ? n : DEFAULT_DAYS)));
+}
+
+/** Lipdukai chronologine tvarka (lentoje — iš eilės, kaip klijuota). */
+export function stickers(goal: Goal): { day: DayKey; sticker: string }[] {
+  return Object.entries(goal.marks)
+    .toSorted(([a], [b]) => a.localeCompare(b))
+    .map(([day, sticker]) => ({ day, sticker }));
+}
+
+export const stickerCount = (goal: Goal) => Math.min(Object.keys(goal.marks).length, goal.days);
+export const remaining = (goal: Goal) => Math.max(0, goal.days - stickerCount(goal));
+export const isComplete = (goal: Goal) => stickerCount(goal) >= goal.days;
+
+/** Pusiaukelė — mažas šventimas ilgesnėse lentose (≥ 6 lipdukai). */
+export const halfway = (goal: Goal): number | null =>
+  goal.days >= 6 ? Math.ceil(goal.days / 2) : null;
+
+export type TodayState = 'can-mark' | 'marked-today' | 'complete';
+
+export function todayState(goal: Goal, today: DayKey): TodayState {
+  if (isComplete(goal)) {
+    return 'complete';
+  }
+  return goal.marks[today] ? 'marked-today' : 'can-mark';
+}
+
+/**
+ * Priklijuoti lipduką dienai. Tos dienos lipdukas pakeičiamas (vaikas persigalvojo);
+ * pilnoje lentoje naujos dienos nebepridedamos. Grąžina naują objektą (senas nekeičiamas).
+ */
+export function markDay(goal: Goal, day: DayKey, sticker: string, now: number): Goal {
+  if (!DAY_RE.test(day) || (isComplete(goal) && !goal.marks[day])) {
+    return goal;
+  }
+  const next: Goal = { ...goal, marks: { ...goal.marks, [day]: sticker } };
+  if (isComplete(next) && next.completedAt === null) {
+    next.completedAt = now;
+  }
+  return next;
+}
+
+/** Tik tėvų zonoje (pataisyti klaidą). Vaiko kelyje lipdukų niekas neatima. */
+export function unmarkDay(goal: Goal, day: DayKey): Goal {
+  if (!(day in goal.marks)) {
+    return goal;
+  }
+  const marks = { ...goal.marks };
+  delete marks[day];
+  const next: Goal = { ...goal, marks };
+  if (!isComplete(next)) {
+    next.completedAt = null;
+  }
+  return next;
+}
+
+/** Ką mato vaikas: neišarchyvuoti, naujausi pirmi. */
+export const visibleGoals = (goals: readonly Goal[]) =>
+  goals.filter((g) => !g.archived).toSorted((a, b) => b.createdAt - a.createdAt);
+
+export const canAddGoal = (goals: readonly Goal[]) => visibleGoals(goals).length < MAX_ACTIVE;
+
+/** Duomenys iš IndexedDB — nepasitikim: sugadintas įrašas praleidžiamas, ne klaida vaikui. */
+export function sanitizeGoal(raw: unknown): Goal | null {
+  if (!raw || typeof raw !== 'object') {
+    return null;
+  }
+  const g = raw as Partial<Goal>;
+  if (
+    g.v !== 1 ||
+    typeof g.id !== 'string' ||
+    typeof g.title !== 'string' ||
+    typeof g.icon !== 'string' ||
+    typeof g.startDay !== 'string' ||
+    !DAY_RE.test(g.startDay)
+  ) {
+    return null;
+  }
+  const marks: Record<DayKey, string> = {};
+  if (g.marks && typeof g.marks === 'object') {
+    for (const [day, s] of Object.entries(g.marks)) {
+      if (DAY_RE.test(day) && typeof s === 'string') {
+        marks[day] = s;
+      }
+    }
+  }
+  const prize =
+    g.prize && typeof g.prize === 'object' && typeof g.prize.icon === 'string'
+      ? {
+          id: typeof g.prize.id === 'string' ? g.prize.id : null,
+          icon: g.prize.icon,
+          title: typeof g.prize.title === 'string' ? g.prize.title : '',
+        }
+      : null;
+
+  return {
+    v: 1,
+    id: g.id,
+    templateId: typeof g.templateId === 'string' ? g.templateId : null,
+    title: g.title,
+    icon: g.icon,
+    days: clampDays(Number(g.days)),
+    prize,
+    startDay: g.startDay,
+    marks,
+    createdAt: typeof g.createdAt === 'number' ? g.createdAt : 0,
+    completedAt: typeof g.completedAt === 'number' ? g.completedAt : null,
+    archived: g.archived === true,
+  };
+}

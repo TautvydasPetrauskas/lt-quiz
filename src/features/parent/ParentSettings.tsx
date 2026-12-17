@@ -37,6 +37,18 @@ export function ParentSettings() {
         </Pressable>
       </header>
 
+      <Section
+        title="Tikslai ir lipdukai"
+        note="Pvz. „eiti miegoti laiku“ 7 kartus → prizas. Vaikas kas dieną pats priklijuoja lipduką."
+      >
+        <Link
+          href="/tevams/tikslai"
+          className="self-start rounded-xl border-chunky border-line bg-surface px-4 py-3 font-bold shadow-press-sm"
+        >
+          🎯 Tikslų lenta →
+        </Link>
+      </Section>
+
       <Section title="Sesija">
         <Row label="Užduočių sesijoje">
           {SESSION_LENGTHS.map((n) => (
@@ -85,6 +97,12 @@ export function ParentSettings() {
           <li>
             <b>Aukštyn:</b> ≥ 75 % užduočių teisingai iš pirmo karto (pvz. 6 iš 8) — vienu lygiu,
             vaikas pamato „⬆️ Kitas lygis!“.
+          </li>
+          <li>
+            <b>Mišriose sesijose</b> („Visko po truputį“, temų kortelės, Kartojimas) vienam įgūdžiui
+            tenka tik 1–3 užduotys, todėl rezultatai <b>kaupiami per kelias sesijas</b>: lygis
+            keičiasi, kai to įgūdžio susikaupia ≥ 6 atsakymai (tos pačios taisyklės: ≥ 75 % / ≤ 40
+            %).
           </li>
           <li>
             <b>Žemyn:</b> ≤ 40 % (pvz. 3 iš 8) — vienu lygiu. Jei per sesiją suklysta 2 kartus iš

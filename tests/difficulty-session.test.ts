@@ -3,16 +3,20 @@ import { describe, expect, it } from 'vitest';
 import { NEW_TOPICS, sessionIntro, TOPIC_GENERATORS, TOPICS } from '@/content/catalog';
 import {
   initialSkillState,
+  POOL_MAX,
+  POOL_MIN,
   sessionLevel,
   sessionLevelChange,
   stumbled,
   updateSkill,
 } from '@/engine/difficulty';
 import { GENERATORS, getGenerator } from '@/engine/generators';
+import { tenFrameHelp } from '@/engine/help';
 import {
   emptyProgress,
   loadProgress,
   memoryStore,
+  type ProgressV1,
   recordAttempt,
   recordSessionDone,
   saveProgress,
@@ -92,7 +96,7 @@ describe('adaptyvus lygis — keičiasi tik sesijos pabaigoje (founderis 2026-11
     r = recordSessionDone(emptyProgress(), results('money', [false, false, false, true]));
     expect(r.progress.skills.money?.level).toBe(1);
   });
-  it('mišri sesija: kiekvienas įgūdis vertinamas atskirai', () => {
+  it('mišri sesija: kiekvienas įgūdis atskirai; 2 iš 2 dar nekelia — kaupiama', () => {
     const r = recordSessionDone(emptyProgress(), [
       { skillId: 'counting', firstTry: true },
       { skillId: 'counting', firstTry: true },
@@ -100,10 +104,200 @@ describe('adaptyvus lygis — keičiasi tik sesijos pabaigoje (founderis 2026-11
       { skillId: 'shapes', firstTry: false },
       { skillId: 'logic', firstTry: true },
     ]);
-    expect(r.progress.skills.counting?.level).toBe(2);
-    expect(r.progress.skills.shapes?.level).toBe(1);
-    expect(r.progress.skills.logic?.level).toBe(1);
-    expect(r.leveledUp).toEqual(['counting']);
+    expect(r.progress.skills.counting?.level).toBe(1);
+    expect(r.progress.skills.counting?.pooled).toEqual({ level: 1, firstTries: [true, true] });
+    expect(r.progress.skills.shapes?.level).toBe(1); // suklupo — −1 (jau 1)
+    expect(r.progress.skills.shapes?.pooled).toBeUndefined();
+    expect(r.progress.skills.logic?.pooled?.firstTries).toEqual([true]);
+    expect(r.leveledUp).toEqual([]);
+  });
+});
+
+describe('mišrios sesijos kaupia rezultatus per kelias sesijas (auditas 2026-12-15)', () => {
+  /** Viena mišri sesija: `skillId` gauna `oks`, kitas įgūdis — užpildas (kad sesija būtų mišri). */
+  const mixed = (p: ProgressV1, skillId: string, oks: boolean[]) =>
+    recordSessionDone(p, [
+      ...oks.map((firstTry) => ({ skillId, firstTry })),
+      { skillId: 'filler', firstTry: true },
+    ]);
+
+  it(`po 1 užduotį per sesiją: lygis kyla tik sukaupus ${POOL_MIN}`, () => {
+    let p = emptyProgress();
+    for (let i = 1; i < POOL_MIN; i++) {
+      const r = mixed(p, 'addition', [true]);
+      p = r.progress;
+      expect(p.skills.addition?.level).toBe(1);
+      expect(r.leveledUp).not.toContain('addition');
+    }
+    const r = mixed(p, 'addition', [true]);
+    expect(r.progress.skills.addition?.level).toBe(2);
+    expect(r.leveledUp).toContain('addition');
+    expect(r.progress.skills.addition?.pooled).toBeUndefined(); // naujas lygis — kaupiama iš naujo
+  });
+  it('sukaupus: ≥ 75 % → +1, ≤ 40 % → −1, tarp — lieka ir kaupiama toliau (paskutiniai 8)', () => {
+    const start = (level: 2 | 3): ProgressV1 => ({
+      ...emptyProgress(),
+      skills: { addition: initialSkillState(level) },
+    });
+    // 5 iš 6 → +1
+    let p = start(2);
+    for (const oks of [
+      [true, true],
+      [true, false],
+      [true, true],
+    ]) {
+      p = mixed(p, 'addition', oks).progress;
+    }
+    expect(p.skills.addition?.level).toBe(3);
+    // 2 iš 6 (be dviejų klaidų iš eilės sesijoje) → −1
+    p = start(3);
+    for (const oks of [[false, true], [false, true], [false], [false]]) {
+      p = mixed(p, 'addition', oks).progress;
+    }
+    expect(p.skills.addition?.level).toBe(2);
+    // 4 iš 6 → lieka, kaupiama; ne daugiau kaip POOL_MAX
+    p = start(3);
+    for (const oks of [[true, false], [true, false], [true, false], [true, false], [true]]) {
+      p = mixed(p, 'addition', oks).progress;
+      expect(p.skills.addition?.level).toBe(3);
+    }
+    expect(p.skills.addition?.pooled?.firstTries.length).toBe(POOL_MAX);
+  });
+  it('suklupus (2 klaidos iš eilės) mišrioje sesijoje — −1 iškart, kaip anksčiau', () => {
+    const p: ProgressV1 = { ...emptyProgress(), skills: { addition: initialSkillState(3) } };
+    const r = mixed(p, 'addition', [false, false]);
+    expect(r.progress.skills.addition?.level).toBe(2);
+  });
+  it('vieno įgūdžio sesija — kaip anksčiau, iš tos sesijos; kaupimas išvalomas', () => {
+    let p = mixed(emptyProgress(), 'addition', [true, true]).progress;
+    expect(p.skills.addition?.pooled?.firstTries).toHaveLength(2);
+    const r = recordSessionDone(
+      p,
+      Array.from({ length: 8 }, () => ({ skillId: 'addition', firstTry: true })),
+    );
+    expect(r.progress.skills.addition?.level).toBe(2);
+    expect(r.progress.skills.addition?.pooled).toBeUndefined();
+    p = r.progress;
+    // vieno įgūdžio sesija be lygio pokyčio irgi išvalo (sprendimas priimtas)
+    p = mixed(p, 'addition', [true]).progress;
+    p = recordSessionDone(
+      p,
+      [true, false, true, false].map((firstTry) => ({ skillId: 'addition', firstTry })),
+    ).progress;
+    expect(p.skills.addition?.pooled).toBeUndefined();
+  });
+  it('kito lygio sukaupti (pvz. tėvai pakeitė lygį) — neskaičiuojami', () => {
+    const p = {
+      ...emptyProgress(),
+      skills: {
+        addition: {
+          ...initialSkillState(3),
+          pooled: { level: 2 as const, firstTries: [true, true, true, true, true] },
+        },
+      },
+    };
+    const r = mixed(p, 'addition', [true]);
+    expect(r.progress.skills.addition?.level).toBe(3);
+    expect(r.progress.skills.addition?.pooled).toEqual({ level: 3, firstTries: [true] });
+  });
+  it('seni išsaugoti duomenys (be `pooled`, `types`, `played`) — užsikrauna ir kaupia', () => {
+    const store = memoryStore();
+    store.set(
+      'uzduoteles:progress',
+      JSON.stringify({
+        v: 1,
+        skills: {
+          addition: {
+            level: 2,
+            streakCorrect: 0,
+            streakWrong: 0,
+            totalAttempts: 12,
+            totalCorrectFirstTry: 9,
+          },
+          money: {
+            level: 1,
+            streakCorrect: 0,
+            streakWrong: 0,
+            totalAttempts: 1,
+            totalCorrectFirstTry: 1,
+            pooled: { level: 1, firstTries: 'blogai' },
+          },
+        },
+        stars: 9,
+        sessionsCompleted: 2,
+        createdAt: '2026-11-28T10:00:00.000Z',
+      }),
+    );
+    const p = loadProgress(store);
+    expect(p.skills.addition?.level).toBe(2);
+    expect(p.skills.money?.pooled).toBeUndefined();
+    const r = mixed(p, 'addition', [true]);
+    expect(r.progress.skills.addition?.pooled).toEqual({ level: 2, firstTries: [true] });
+    saveProgress(store, r.progress);
+    expect(loadProgress(store).skills.addition?.pooled?.firstTries).toEqual([true]);
+  });
+});
+
+describe('dešimtukas — tarpinė pagalba sudėčiai / atimčiai', () => {
+  const count = (cells: string[] | undefined, c: string) => cells?.filter((x) => x === c).length;
+  it('8 + 5: 8 užpildyti, 5 kita spalva, du dešimtukai; atsakymo skaičius nerodomas', () => {
+    const t = getGenerator('addition').generate(1, 5);
+    const task: Task = {
+      ...t,
+      visual: { kind: 'equation', left: 8, op: '+', right: 5, result: 13, hidden: 'result' },
+    };
+    const cells = tenFrameHelp(task);
+    expect(cells).toHaveLength(13);
+    expect(cells?.slice(0, 8).every((c) => c === 'first')).toBe(true);
+    expect(count(cells, 'second')).toBe(5);
+  });
+  it('kiek trūksta / atimtis: tušti langeliai ir perbraukti', () => {
+    const base = getGenerator('addition').generate(1, 3);
+    const eq = (
+      op: '+' | '-',
+      left: number,
+      right: number,
+      result: number,
+      hidden: 'result' | 'right' | 'left',
+    ) => tenFrameHelp({ ...base, visual: { kind: 'equation', left, op, right, result, hidden } });
+    expect(eq('+', 3, 5, 8, 'right')).toEqual([...Array(3).fill('first'), ...Array(5).fill('gap')]);
+    expect(eq('-', 13, 5, 8, 'result')).toEqual([
+      ...Array(8).fill('first'),
+      ...Array(5).fill('gone'),
+    ]);
+    expect(eq('-', 9, 4, 5, 'right')).toEqual([
+      ...Array(5).fill('first'),
+      ...Array(4).fill('gone'),
+    ]);
+  });
+  it('visoms sudėties / atimties užduotims be paveikslėlių — yra ir sutampa su lygybe; su paveikslėliais — ne', () => {
+    for (const id of ['addition', 'subtraction', 'number-bonds', 'word-problems']) {
+      const g = getGenerator(id);
+      for (const level of g.levels) {
+        for (let seed = 1; seed < 200; seed++) {
+          const t = g.generate(seed, level);
+          const v = t.visual;
+          const cells = tenFrameHelp(t);
+          if (v.kind !== 'equation' || v.item) {
+            expect(cells).toBeUndefined();
+            continue;
+          }
+          expect(cells).toBeDefined();
+          const big = v.op === '+' ? v.result : v.left;
+          expect(cells).toHaveLength(big);
+          const kept = count(cells, 'first')! + count(cells, 'second')!;
+          expect(kept).toBe(
+            v.op === '+'
+              ? v.hidden === 'result'
+                ? v.result
+                : v.hidden === 'right'
+                  ? v.left
+                  : v.right
+              : v.result,
+          );
+        }
+      }
+    }
   });
 });
 

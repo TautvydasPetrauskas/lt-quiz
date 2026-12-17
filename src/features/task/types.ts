@@ -7,6 +7,11 @@ export type TaskViewProps = {
   phase: 'task' | 'correct';
   /** po 3 klaidų — paryškinti teisingą variantą */
   hint: boolean;
+  /**
+   * po 2 klaidų — tarpinė pagalba (sudėtyje / atimtyje be paveikslėlių — dešimtukas, `engine/help.ts`);
+   * atsakymas nerodomas, tik vaizdas suskaičiuoti
+   */
+  help?: boolean;
   /** didėja po kiekvienos klaidos (klaidingo varianto „sudrebėjimui“) */
   wrongTick: number;
   /** pilnas atsakymas → true, jei teisingas (checkAnswer sesijoje) */
