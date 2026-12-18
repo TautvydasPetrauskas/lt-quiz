@@ -17,6 +17,7 @@ import {
 } from './letters';
 import { matchSame, oddOneOut } from './logic';
 import { makeCount } from './make-count';
+import { mirror } from './mirror';
 import { missingInSet } from './missing-in-set';
 import { numberNeighbors } from './neighbors';
 import { numberBonds } from './number-bonds';
@@ -71,6 +72,7 @@ export const GENERATORS: Generator[] = [
   oddOneOut,
   shadowMatch,
   placeItem,
+  mirror,
   sizeOrder,
   findLetter,
   letterMaze,

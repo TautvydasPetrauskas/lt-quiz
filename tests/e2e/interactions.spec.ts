@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 
+import { mirrorFillCells } from '../../src/engine/check';
 import { getGenerator } from '../../src/engine/generators';
 import { expectGoodLayout, ready } from './layout';
 
@@ -411,4 +412,61 @@ test('kur padėti: ne ta vieta — daiktas grįžta; paspausk daiktą → vietą
   await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 });
   await page.mouse.up();
   await expect(page.locator('[data-placed]')).toHaveCount(2);
+});
+
+test('simetrija: ne tas langelis sudreba, po 3 klaidų — pagalba; veidrodžiu — viskas nusidažo', async ({
+  page,
+}) => {
+  const t = getGenerator('mirror').generate(1, 3);
+  if (t.interaction.kind !== 'mirror' || t.solution.kind !== 'mirror') {
+    throw new Error('netikėta užduotis');
+  }
+  const ia = t.interaction;
+  const sol = t.solution.cells;
+  const fill = mirrorFillCells(ia);
+  await ready(page, '/dev/task?embed=1&g=mirror&l=3&s=1');
+  const cell = (i: number) => page.locator(`[data-cell="${i}"]`);
+  const empty = fill.find((i) => sol[i] === null)!;
+  await cell(empty).click();
+  await expect(cell(empty)).toHaveAttribute('data-option-state', 'wrong');
+  await cell(empty).click();
+  await expect(page.locator('[data-option-state="hint"]')).toHaveCount(0);
+  await cell(empty).click();
+  await expect(page.locator('[data-option-state="hint"]')).toHaveCount(1);
+  const want = fill.filter((i) => sol[i] !== null);
+  for (const i of want) {
+    await page.locator(`[data-testid="palette"] [data-color="${sol[i]}"]`).click();
+    await cell(i).click();
+  }
+  await expect(page.locator('[data-cell][data-option-state="correct"]')).toHaveCount(want.length);
+  await expect(cell(empty)).toBeDisabled();
+});
+
+test('simetrija kubeliai: ne tos spalvos kubelis nekrenta; pastačius veidrodžiu — baigta', async ({
+  page,
+}) => {
+  const t = getGenerator('mirror').generate(1, 4);
+  if (t.interaction.kind !== 'mirror' || t.solution.kind !== 'mirror' || !t.interaction.cubes) {
+    throw new Error('netikėta užduotis');
+  }
+  const ia = t.interaction;
+  const sol = t.solution.cells;
+  await ready(page, '/dev/task?embed=1&g=mirror&l=4&s=1');
+  const cols = [...new Set(mirrorFillCells(ia).map((i) => i % ia.cols))];
+  const column = (c: number) => page.locator(`[data-col="${c}"]`);
+  const swatch = (c: string) => page.locator(`[data-testid="palette"] [data-color="${c}"]`);
+  const bottom = (c: number) => sol[(ia.rows - 1) * ia.cols + c]!;
+  // ne ta spalva apačioje — kubelis nenukrenta
+  await swatch(ia.colors.find((x) => x !== bottom(cols[0]!))!).click();
+  await column(cols[0]!).click();
+  await expect(column(cols[0]!)).toHaveAttribute('data-cubes', '0');
+  for (const c of cols) {
+    for (let r = ia.rows - 1; r >= 0 && sol[r * ia.cols + c] !== null; r--) {
+      await swatch(sol[r * ia.cols + c]!).click();
+      await column(c).click();
+    }
+    const h = Array.from({ length: ia.rows }, (_, r) => sol[r * ia.cols + c]).filter(Boolean);
+    await expect(column(c)).toHaveAttribute('data-cubes', String(h.length));
+  }
+  await expect(column(cols[0]!)).toBeDisabled();
 });
