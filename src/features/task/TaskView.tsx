@@ -14,6 +14,7 @@ import { GridPathTask } from './interactions/GridPathTask';
 import { HopTask } from './interactions/HopTask';
 import { MakeCountTask } from './interactions/MakeCountTask';
 import { MemoryTask } from './interactions/MemoryTask';
+import { MirrorTask } from './interactions/MirrorTask';
 import { MultiSelectTask } from './interactions/MultiSelectTask';
 import { OrderSlotsTask } from './interactions/OrderSlotsTask';
 import { PairsTask } from './interactions/PairsTask';
@@ -77,6 +78,8 @@ export function TaskView(props: TaskViewProps) {
           <PlaceTask {...props} ia={ia} />
         ) : ia.kind === 'hop' ? (
           <HopTask {...props} ia={ia} />
+        ) : ia.kind === 'mirror' ? (
+          <MirrorTask {...props} ia={ia} />
         ) : v.kind !== 'scatter' ? (
           <Unsupported />
         ) : ia.kind === 'multiSelect' ? (

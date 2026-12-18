@@ -1,3 +1,5 @@
+import type { ColorId } from '@/content/sprites';
+
 import type { Answer, CheckResult, Task } from './types';
 
 /**
@@ -46,6 +48,17 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
       return { correct: answer.kind === 'makeCount' && answer.count === sol.count };
     case 'hop':
       return { correct: answer.kind === 'hop' && answer.value === sol.value };
+    case 'mirror': {
+      if (answer.kind !== 'mirror' || task.interaction.kind !== 'mirror') {
+        return { correct: false };
+      }
+      const fill = mirrorFillCells(task.interaction);
+      const ok = fill.filter((i) => (answer.cells[i] ?? null) === sol.cells[i]).length;
+      return {
+        correct: ok === fill.length && answer.cells.length === sol.cells.length,
+        partial: ok / fill.length,
+      };
+    }
     case 'pairs': {
       if (answer.kind !== 'pairs' || task.interaction.kind !== 'pairs') {
         return { correct: false };
@@ -154,4 +167,71 @@ export function pairStep(task: Task, a: string, b: string): boolean {
   const va = ia.cards.find((c) => c.id === a)?.value;
   const vb = ia.cards.find((c) => c.id === b)?.value;
   return va !== undefined && vb !== undefined && va + vb === ia.target;
+}
+
+type MirrorIa = Extract<Task['interaction'], { kind: 'mirror' }>;
+
+/** Veidrodinis langelis per ašį. */
+export function mirrorIndex(ia: MirrorIa, i: number): number {
+  const r = Math.floor(i / ia.cols);
+  const c = i % ia.cols;
+  return ia.axis === 'vertical' ? r * ia.cols + (ia.cols - 1 - c) : (ia.rows - 1 - r) * ia.cols + c;
+}
+
+/** Ar langelis toje pusėje, kurią spalvina vaikas (ne pavyzdinėje). */
+export function inMirrorFill(ia: MirrorIa, i: number): boolean {
+  const first =
+    ia.axis === 'vertical' ? i % ia.cols < ia.cols / 2 : Math.floor(i / ia.cols) < ia.rows / 2;
+  return ia.given === 'first' ? !first : first;
+}
+
+/** Visi spalvinamos pusės langeliai. */
+export const mirrorFillCells = (ia: MirrorIa): number[] =>
+  Array.from({ length: ia.rows * ia.cols }, (_, i) => i).filter((i) => inMirrorFill(ia, i));
+
+/**
+ * Simetrijos žingsnis: ar langelis `cell` spalvinamoje pusėje turi būti spalvos `color` (veidrodis pavyzdžio).
+ * UI naudoja kiekvienam paspaudimui — neteisingas nenusidažo (sudreba).
+ */
+export function mirrorStep(task: Task, cell: number, color: ColorId): boolean {
+  const ia = task.interaction;
+  const sol = task.solution;
+  return (
+    ia.kind === 'mirror' &&
+    sol.kind === 'mirror' &&
+    inMirrorFill(ia, cell) &&
+    sol.cells[cell] === color
+  );
+}
+
+/** Ar jau nuspalvinta viskas, ko reikia (tada UI atiduoda atsakymą `checkAnswer`). */
+export function mirrorDone(task: Task, painted: readonly (ColorId | null)[]): boolean {
+  const ia = task.interaction;
+  const sol = task.solution;
+  return (
+    ia.kind === 'mirror' &&
+    sol.kind === 'mirror' &&
+    mirrorFillCells(ia).every((i) => (painted[i] ?? null) === sol.cells[i])
+  );
+}
+
+/**
+ * Kubeliai: kur nukris kubelis, paspaudus stulpelį `col` — žemiausias tuščias langelis (-1 — stulpelis pilnas
+ * arba ne spalvinamoje pusėje).
+ */
+export function cubeLanding(
+  ia: MirrorIa,
+  painted: readonly (ColorId | null)[],
+  col: number,
+): number {
+  for (let r = ia.rows - 1; r >= 0; r--) {
+    const i = r * ia.cols + col;
+    if (!inMirrorFill(ia, i)) {
+      return -1;
+    }
+    if ((painted[i] ?? null) === null) {
+      return i;
+    }
+  }
+  return -1;
 }

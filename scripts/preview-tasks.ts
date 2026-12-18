@@ -117,6 +117,20 @@ const fmtAnswer = (t: Task): string => {
       .join(' ');
     return `${line}   → ${t.explain?.text ?? ''}`;
   }
+  if (s.kind === 'mirror' && t.interaction.kind === 'mirror') {
+    const m = t.interaction;
+    const ch = (c: string | null, given: boolean) =>
+      c === null ? (given ? ' .' : ' _') : given ? ` ${c[0]!.toUpperCase()}` : ` ${c[0]}`;
+    const rows = Array.from({ length: m.rows }, (_, r) =>
+      Array.from({ length: m.cols }, (_, c) => {
+        const i = r * m.cols + c;
+        const bar = m.axis === 'vertical' && c === m.cols / 2 ? ' ┆' : '';
+        return bar + ch(s.cells[i] ?? null, m.cells[i] !== null || s.cells[i] === null);
+      }).join(''),
+    );
+    const head = `${m.cubes ? 'kubeliai' : m.axis} pavyzdys=${m.given} paletė=${m.colors.join('/')}`;
+    return `${head} → ${t.explain?.text ?? ''}\n      ${rows.join('\n      ')}`;
+  }
   if (s.kind === 'makeCount') {
     return `įdėti ${s.count}`;
   }

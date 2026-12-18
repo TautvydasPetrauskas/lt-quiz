@@ -178,6 +178,23 @@ export type Interaction =
       spots: { id: string; rel: SpotRel; ref: string }[];
       items: { id: string; item: Item }[];
     }
+  /**
+   * Simetrija: tinklelis `rows`×`cols` (langeliai eilutėmis), ašis per vidurį (`axis`: vertikali — pusės kairė /
+   * dešinė, horizontali — viršus / apačia). `cells` — pavyzdinė pusė nuspalvinta (`given`: 'first' — kairė / viršus,
+   * 'second' — dešinė / apačia), kita pusė tuščia (null). Vaikas spalvina tuščią pusę veidrodžiu: pasirenka spalvą iš
+   * `colors` (viena — paletės nėra) ir spaudžia langelį. `cubes` — kubeliai krenta į stulpelio apačią (bokštai,
+   * ašis vertikali): spaudžiamas stulpelis.
+   */
+  | {
+      kind: 'mirror';
+      rows: number;
+      cols: number;
+      axis: 'vertical' | 'horizontal';
+      given: 'first' | 'second';
+      cells: (ColorId | null)[];
+      colors: ColorId[];
+      cubes: boolean;
+    }
   | MemoryInteraction;
 
 /**
@@ -212,7 +229,9 @@ export type Answer =
   /** rask poras: sujungtų kortelių id poros */
   | { kind: 'pairs'; pairs: [string, string][] }
   /** varlytė: paspaustas skaičius tiesėje */
-  | { kind: 'hop'; value: number };
+  | { kind: 'hop'; value: number }
+  /** simetrija: visas tinklelis, kaip nuspalvintas (pavyzdinė pusė + vaiko) */
+  | { kind: 'mirror'; cells: (ColorId | null)[] };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -230,7 +249,9 @@ export type Solution =
   | { kind: 'pay'; price: number }
   /** visos poros, kurių suma `target`; `pairs` — kiek jų turi būti (kortelės be poros lieka) */
   | { kind: 'pairs'; target: number; pairs: number }
-  | { kind: 'hop'; value: number };
+  | { kind: 'hop'; value: number }
+  /** simetrija: visas veidrodinis paveikslėlis (abi pusės) */
+  | { kind: 'mirror'; cells: (ColorId | null)[] };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

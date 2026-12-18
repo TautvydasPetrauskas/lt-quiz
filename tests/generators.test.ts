@@ -3,8 +3,23 @@ import { describe, expect, it } from 'vitest';
 import { CARD_IMAGES } from '@/content/card-images';
 import { NEW_TOPICS, TOPICS } from '@/content/catalog';
 import { DOT_PICTURES, minDotDistance } from '@/content/dots';
-import { COLORS, SHAPES, SPRITE_IDS, SPRITES } from '@/content/sprites';
-import { checkAnswer, pairStep } from '@/engine/check';
+import { COLOR_IDS, COLORS, SHAPES, SPRITE_IDS, SPRITES } from '@/content/sprites';
+import {
+  PICTURES_MONO,
+  PICTURES_SMALL,
+  PICTURES_TOP_BOTTOM,
+  PICTURES_TWO,
+} from '@/content/symmetry';
+import {
+  checkAnswer,
+  cubeLanding,
+  inMirrorFill,
+  mirrorDone,
+  mirrorFillCells,
+  mirrorIndex,
+  mirrorStep,
+  pairStep,
+} from '@/engine/check';
 import { GENERATORS } from '@/engine/generators';
 import { addExplain, subExplain } from '@/engine/generators/arithmetic';
 import { SEQUENCE_STORIES } from '@/engine/generators/sequence-order';
@@ -52,6 +67,8 @@ const answerFromSolution = (t: Task): Answer => {
     }
     case 'hop':
       return { kind: 'hop', value: s.value };
+    case 'mirror':
+      return { kind: 'mirror', cells: s.cells };
   }
 };
 
@@ -744,5 +761,112 @@ describe('paveikslėliai', () => {
   it('kiekviena temų kortelė turi paveikslėlio aprašą (card-images.ts → 10-paveiksleliai.md)', () => {
     const missing = [...TOPICS, ...NEW_TOPICS].filter((t) => !CARD_IMAGES[t.id]).map((t) => t.id);
     expect(missing).toEqual([]);
+  });
+});
+
+describe('simetrija (mirror)', () => {
+  const gen = GENERATORS.find((g) => g.id === 'mirror')!;
+  const each = (fn: (t: Task, level: number) => void) => {
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        fn(gen.generate(seed, level), level);
+      }
+    }
+  };
+  const parts = (t: Task) => {
+    if (t.interaction.kind !== 'mirror' || t.solution.kind !== 'mirror') {
+      throw new Error('netikėta forma');
+    }
+    return { ia: t.interaction, sol: t.solution.cells };
+  };
+
+  it('sprendimas — tiksliai pavyzdžio veidrodis per ašį; pavyzdinė pusė rodoma, kita tuščia', () => {
+    each((t) => {
+      const { ia, sol } = parts(t);
+      expect(sol).toHaveLength(ia.rows * ia.cols);
+      const fill = mirrorFillCells(ia);
+      expect(fill).toHaveLength(sol.length / 2);
+      for (let i = 0; i < sol.length; i++) {
+        const m = mirrorIndex(ia, i);
+        expect(inMirrorFill(ia, m)).toBe(!inMirrorFill(ia, i));
+        // veidrodis: langelis = jo atspindys
+        expect(sol[i]).toBe(sol[m]);
+        // pavyzdinė pusė — kaip sprendime, spalvinamoji — tuščia
+        expect(ia.cells[i]).toBe(inMirrorFill(ia, i) ? null : sol[i]);
+        // vaiko pusėje žingsnis teisingas tik toje vietoje ir ta spalva, kurią rodo veidrodis
+        for (const c of COLOR_IDS) {
+          expect(mirrorStep(t, i, c)).toBe(inMirrorFill(ia, i) && ia.cells[m] === c);
+        }
+      }
+      // yra ką spalvinti ir yra tuščių langelių (ne „spalvink viską“)
+      const want = fill.filter((i) => sol[i] !== null).length;
+      expect(want).toBeGreaterThanOrEqual(2);
+      expect(fill.length - want).toBeGreaterThanOrEqual(1);
+      // paletė — lygiai tos spalvos, kurių reikia
+      expect(new Set(ia.colors)).toEqual(new Set(sol.filter((c) => c !== null)));
+      expect(mirrorDone(t, sol)).toBe(true);
+      expect(mirrorDone(t, ia.cells)).toBe(false);
+    });
+  });
+
+  it('kopija (ne veidrodis) atmetama, kai pusė nesimetriška pati sau', () => {
+    let asymmetric = 0;
+    each((t) => {
+      const { ia, sol } = parts(t);
+      // perkeliam pavyzdį į kitą pusę NEapversdami
+      const half = ia.axis === 'vertical' ? ia.cols / 2 : (ia.rows / 2) * ia.cols;
+      const copy = ia.cells.map((c, i) =>
+        inMirrorFill(ia, i) ? (ia.cells[ia.given === 'first' ? i - half : i + half] ?? null) : c,
+      );
+      if (copy.some((c, i) => c !== sol[i])) {
+        asymmetric++;
+        expect(checkAnswer(t, { kind: 'mirror', cells: copy }).correct).toBe(false);
+      }
+    });
+    // dauguma užduočių — veidrodis ≠ kopija (reikia galvoti apie kryptį)
+    expect(asymmetric).toBeGreaterThan(SEEDS.length * gen.levels.length * 0.6);
+  });
+
+  it('kubeliai: bokštai stovi (be tarpų), skirtingi; statant iš apačios gaunamas veidrodis', () => {
+    let cubes = 0;
+    each((t, level) => {
+      const { ia, sol } = parts(t);
+      expect(ia.cubes).toBe(level === 4 || (level === 5 && ia.axis === 'vertical'));
+      if (!ia.cubes) {
+        return;
+      }
+      cubes++;
+      const col = (c: number) => Array.from({ length: ia.rows }, (_, r) => sol[r * ia.cols + c]);
+      for (let c = 0; c < ia.cols; c++) {
+        const h = col(c).filter((x) => x !== null).length;
+        // be tarpų: viršuje tuščia, apačioje kubeliai
+        expect(col(c).every((x, r) => (x !== null) === r >= ia.rows - h)).toBe(true);
+      }
+      expect(JSON.stringify(col(0))).not.toBe(JSON.stringify(col(1)));
+      // statom: kiekviename stulpelyje kubeliai iš apačios — kaip nukristų
+      const built = [...ia.cells];
+      for (const c of mirrorFillCells(ia).map((i) => i % ia.cols)) {
+        const at = cubeLanding(ia, built, c);
+        if (at >= 0 && sol[at] !== null) {
+          expect(mirrorStep(t, at, sol[at]!)).toBe(true);
+          built[at] = sol[at]!;
+        }
+      }
+      expect(mirrorDone(t, built)).toBe(true);
+      expect(checkAnswer(t, { kind: 'mirror', cells: built }).correct).toBe(true);
+    });
+    expect(cubes).toBeGreaterThan(SEEDS.length);
+  });
+
+  it('paveikslėliai simetriški (vertikalūs — kairė ↔ dešinė, horizontalūs — viršus ↔ apačia)', () => {
+    for (const p of [...PICTURES_SMALL, ...PICTURES_MONO, ...PICTURES_TWO]) {
+      expect(new Set(p.rows.map((r) => r.length)).size).toBe(1);
+      expect(p.rows.filter((r) => r !== r.split('').toReversed().join(''))).toEqual([]);
+      expect(p.rows.length).toBeLessThanOrEqual(4);
+    }
+    for (const p of PICTURES_TOP_BOTTOM) {
+      expect(p.rows).toEqual(p.rows.toReversed());
+      expect(p.rows[0]!.length).toBeLessThanOrEqual(4);
+    }
   });
 });
