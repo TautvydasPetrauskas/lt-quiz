@@ -13,7 +13,7 @@ import {
 import { mirrorFillCells } from '../../src/engine/check';
 import { getGenerator } from '../../src/engine/generators';
 import { tangramStep } from '../../src/engine/tangram';
-import { expectGoodLayout, ready } from './layout';
+import { expectGoodLayout, ready, settle } from './layout';
 
 /** Sąveika: tai, ką vaikas daro pirštu / pele. */
 
@@ -604,6 +604,8 @@ test('dėlionė ★★★★: 🔄 pasuka figūrą — tada tinka; tempiant irgi
     const turns = ROTS.find(
       (k) => fitKey(shape, ((start + k) % 4) as TanRot) === fitKey(shape, at.rot),
     )!;
+    // ankstesnė figūra dar „prisitraukia“ (animacija) — palaukti, kitaip paspaudimas kartais pražūva
+    await settle(page);
     const tile = page.locator(`[data-piece="${pieceId}"]`);
     await tile.click();
     for (let k = 0; k < turns; k++) {
