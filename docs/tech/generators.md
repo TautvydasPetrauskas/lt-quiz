@@ -53,6 +53,14 @@ type Generator = {
 | `what-missing`     | atmintis          | none                       | memory (antklodė)             | 3 daiktai, tuščia vieta → 6 panašūs, „Kas atsirado?“                  |
 | `tangram`          | dėlionės          | none                       | tangram                       | 2–3 dalys su kontūrais → 5–7 be kontūrų, 🔄, + 1 nereikalinga         |
 
+**1 klasė** (`track: grade1`, įgūdis `place-value`, BP 1 kl. 1.1 — skaičiaus sandara; `place-value.ts`):
+
+| id            | Ką daro                                              | Interaction                   | L1 → L5                                                     |
+| ------------- | ---------------------------------------------------- | ----------------------------- | ----------------------------------------------------------- |
+| `bundle-tens` | surišk 10 pagaliukų / atrišk ryšulį                  | bundle (→ choice)             | 11–19, kiek liko → iki 99, kiek dešimčių, atrišk            |
+| `tens-ones`   | strypeliai ir kubeliai: sudėliok / perskaityk / rask | build (✓) / choice            | sudėliok 10–29 → 1–99, 34 ↔ 43, nulis (30 / 3)              |
+| `line-place`  | pažymėk skaičių tiesėje                              | markLine (✓, `hop` atsakymas) | 10–20 su 15 → tik vienas galas parašytas; 0–100 kas 10 (L4) |
+
 ## Kaip rašyti naują
 
 1. `src/engine/generators/<id>.ts` — `LEVELS` lentelė viršuje su komentarais.

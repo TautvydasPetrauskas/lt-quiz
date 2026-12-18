@@ -6,6 +6,8 @@ import { AudioButton } from '@/components/AudioButton';
 import type { Speech } from '@/engine/types';
 import { actions } from '@/features/progress/store';
 
+import { BuildTask } from './interactions/BuildTask';
+import { BundleTask } from './interactions/BundleTask';
 import { ChoiceTask } from './interactions/ChoiceTask';
 import { CompareTask } from './interactions/CompareTask';
 import { ConnectDotsTask } from './interactions/ConnectDotsTask';
@@ -13,6 +15,7 @@ import { DragToSlotTask } from './interactions/DragToSlotTask';
 import { GridPathTask } from './interactions/GridPathTask';
 import { HopTask } from './interactions/HopTask';
 import { MakeCountTask } from './interactions/MakeCountTask';
+import { MarkLineTask } from './interactions/MarkLineTask';
 import { MemoryTask } from './interactions/MemoryTask';
 import { MirrorTask } from './interactions/MirrorTask';
 import { MultiSelectTask } from './interactions/MultiSelectTask';
@@ -83,6 +86,12 @@ export function TaskView(props: TaskViewProps) {
           <HopTask {...props} ia={ia} />
         ) : ia.kind === 'mirror' ? (
           <MirrorTask {...props} ia={ia} />
+        ) : ia.kind === 'bundle' ? (
+          <BundleTask {...props} ia={ia} />
+        ) : ia.kind === 'build' ? (
+          <BuildTask {...props} ia={ia} />
+        ) : ia.kind === 'markLine' ? (
+          <MarkLineTask {...props} ia={ia} />
         ) : v.kind !== 'scatter' ? (
           <Unsupported />
         ) : ia.kind === 'multiSelect' ? (

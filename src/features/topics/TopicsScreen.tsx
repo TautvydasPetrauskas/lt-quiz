@@ -33,6 +33,7 @@ const CATEGORY_TONE: Record<CategoryId, Tone> = {
   logika: 'topic-shapes',
   gyvenimas: 'topic-mix',
   raides: 'primary',
+  klase1: 'topic-numbers',
   kita: 'topic-draw',
 };
 
@@ -82,10 +83,10 @@ export function TopicsScreen() {
       </header>
 
       {/* kategorijų skirtukai */}
-      {/* 6 skirtukai: siaurame telefone (< 400 px) — 2 eilės po 3, kad nebūtų slinkimo į šoną
+      {/* 7 skirtukai: siaurame telefone (< 480 px) — 2 eilės po 4, kad nebūtų slinkimo į šoną
           (founderis 2026-12-14: 329 px lange skirtukai išlindo) */}
       <nav
-        className="grid grid-cols-3 gap-2 min-[400px]:flex min-[400px]:justify-center min-[400px]:gap-1 sm:gap-2 md:gap-4"
+        className="grid grid-cols-4 gap-2 min-[480px]:flex min-[480px]:justify-center min-[480px]:gap-1 sm:gap-2 md:gap-3"
         aria-label="Kategorijos"
       >
         {CATEGORIES.map((c) => {
@@ -100,7 +101,7 @@ export function TopicsScreen() {
               data-category={c.id}
               onClick={() => choose(c.id)}
               className={cn(
-                'flex min-h-14 min-w-14 flex-col items-center justify-center gap-0.5 px-1 py-1 sm:min-h-16 sm:min-w-16 sm:px-2 md:min-w-28 md:px-4 md:py-2',
+                'flex min-h-14 min-w-14 flex-col items-center justify-center gap-0.5 px-1 py-1 sm:min-h-16 sm:min-w-16 sm:px-2 md:min-w-24 md:px-2 md:py-2',
                 active ? '-translate-y-1 shadow-lift' : 'opacity-80',
               )}
             >

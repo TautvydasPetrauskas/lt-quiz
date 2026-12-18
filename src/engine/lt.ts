@@ -271,3 +271,43 @@ export const SIZE_WORDS = {
 export function capitalize(s: string): string {
   return s.charAt(0).toLocaleUpperCase('lt') + s.slice(1);
 }
+
+// ─── Skaičiaus sandara (1 klasė) ─────────────────────────────────────────────
+
+/** „dešimtis“ — **moteriškoji** giminė: viena dešimtis, dvi dešimtys, penkios dešimtys, dešimt dešimčių. */
+export const DESIMTIS: NounForms = {
+  gender: 'f',
+  nomSg: 'dešimtis',
+  nomPl: 'dešimtys',
+  genPl: 'dešimčių',
+};
+/** „vienetas“ — vyriškoji giminė: vienas vienetas, du vienetai, keturiolika vienetų. */
+export const VIENETAS: NounForms = {
+  gender: 'm',
+  nomSg: 'vienetas',
+  nomPl: 'vienetai',
+  genPl: 'vienetų',
+};
+
+/** „N daiktų“ vardininku su derinimu: „dvi dešimtys“, „keturi vienetai“, „keturiolika vienetų“. 1–99. */
+export function countNom(n: number, f: NounForms): string {
+  if (!Number.isInteger(n) || n < 1 || n > 99) {
+    throw new Error(`countNom: nepalaikoma ${n} (tik 1–99)`);
+  }
+  return `${numberToWords(n, f.gender)} ${nounForCount(n, f)}`;
+}
+
+/**
+ * Skaičiaus sandara žodžiais: „Trys dešimtys ir keturi vienetai“, „Dvi dešimtys“ (be vienetų),
+ * „Trys vienetai“ (be dešimčių). Vienetų gali būti ir ≥ 10 (atrišus dešimtį: „dvi dešimtys ir keturiolika vienetų“).
+ */
+export function tensOnesWords(tens: number, ones: number): string {
+  const parts = [
+    tens > 0 ? countNom(tens, DESIMTIS) : '',
+    ones > 0 ? countNom(ones, VIENETAS) : '',
+  ].filter(Boolean);
+  if (parts.length === 0) {
+    throw new Error('tensOnesWords: 0 dešimčių ir 0 vienetų');
+  }
+  return capitalize(parts.join(' ir '));
+}

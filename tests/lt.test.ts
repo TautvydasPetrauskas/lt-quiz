@@ -3,8 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { COLORS, SPRITES } from '@/content/sprites';
 import { addition, subtraction } from '@/engine/generators/arithmetic';
 import { numberBonds } from '@/engine/generators/number-bonds';
+import { placeExplain } from '@/engine/generators/place-value';
 import {
   countAcc,
+  countNom,
+  DESIMTIS,
+  tensOnesWords,
+  VIENETAS,
   nounForCount,
   numberToWords,
   numberToWordsAcc,
@@ -198,5 +203,37 @@ describe('uždaviniai balsu ir „paspausk tiek, kiek bus“', () => {
     const tr = tapResult.phrases();
     expect(tr).toContain('Prie dviejų pridėk tris. Paspausk tiek, kiek bus.');
     expect(tr).toContain('Iš septynių atimk tris. Paspausk tiek, kiek liks.');
+  });
+});
+
+describe('skaičiaus sandara (1 klasė): „dešimtis“ — mot. g., „vienetas“ — vyr. g.', () => {
+  it.each([
+    [1, 'viena dešimtis'],
+    [2, 'dvi dešimtys'],
+    [3, 'trys dešimtys'],
+    [4, 'keturios dešimtys'],
+    [5, 'penkios dešimtys'],
+    [9, 'devynios dešimtys'],
+    [10, 'dešimt dešimčių'],
+  ] as const)('%i → %s', (n, w) => expect(countNom(n, DESIMTIS)).toBe(w));
+
+  it.each([
+    [1, 'vienas vienetas'],
+    [2, 'du vienetai'],
+    [4, 'keturi vienetai'],
+    [9, 'devyni vienetai'],
+    [10, 'dešimt vienetų'],
+    [14, 'keturiolika vienetų'],
+  ] as const)('%i → %s', (n, w) => expect(countNom(n, VIENETAS)).toBe(w));
+
+  it('sandara sakiniu: be nulio dalies, su „ir“', () => {
+    expect(tensOnesWords(3, 4)).toBe('Trys dešimtys ir keturi vienetai');
+    expect(tensOnesWords(1, 1)).toBe('Viena dešimtis ir vienas vienetas');
+    expect(tensOnesWords(2, 0)).toBe('Dvi dešimtys');
+    expect(tensOnesWords(0, 3)).toBe('Trys vienetai');
+    expect(tensOnesWords(2, 14)).toBe('Dvi dešimtys ir keturiolika vienetų');
+    expect(placeExplain(3, 4)).toBe('Trys dešimtys ir keturi vienetai – trisdešimt keturi.');
+    expect(placeExplain(4, 0)).toBe('Keturios dešimtys – keturiasdešimt.');
+    expect(placeExplain(5, 2)).toBe('Penkios dešimtys ir du vienetai – penkiasdešimt du.');
   });
 });

@@ -52,6 +52,13 @@ export const CARD_IMAGES: Record<string, string> = {
   seselis: 'a cute cat sitting next to its black silhouette shadow',
   uzdaviniai: 'a red toy car and a wrapped gift box',
   'kiek-bus': 'a hand putting one more apple into a small basket of apples',
+  // 1 klasė (2026-12-18)
+  'surisk-desimti':
+    'a bundle of ten wooden counting sticks tied with a red rubber band, a few loose sticks next to it',
+  'desimtys-vienetai':
+    'three long rods made of ten small joined blue cubes standing next to four single pink cubes',
+  'kur-tieseje':
+    'a cute green frog sitting on a simple ruler-like line with evenly spaced marks, no numbers',
 };
 
 export const cardImageSrc = (id: string) => `/sprites/card-${id}.webp`;

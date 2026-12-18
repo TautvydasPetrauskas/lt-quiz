@@ -28,6 +28,7 @@ import { ordinalPosition } from './ordinal-position';
 import { patternError } from './pattern-error';
 import { patterns } from './patterns';
 import { placeItem } from './place-item';
+import { bundleTens, linePlace, tensOnes } from './place-value';
 import { readCount } from './read-count';
 import { readSentence } from './read-sentence';
 import { shop, shopAfford } from './real-life';
@@ -89,6 +90,10 @@ export const GENERATORS: Generator[] = [
   buildWord,
   readSentence,
   readCount,
+  // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
+  bundleTens,
+  tensOnes,
+  linePlace,
 ];
 
 const byId = new Map(GENERATORS.map((g) => [g.id, g]));
