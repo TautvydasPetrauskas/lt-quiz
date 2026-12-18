@@ -24,6 +24,7 @@ import {
   remaining,
   stickerCount,
   stickers,
+  openDays,
   todayState,
   visibleGoals,
 } from '@/engine/goals';
@@ -60,7 +61,8 @@ export function GoalsScreen() {
   const list = visibleGoals(goals);
   const day = today();
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [picking, setPicking] = useState(false);
+  /** kuriai dienai renkamas lipdukas (šiandien arba vakar); null — nerenkama */
+  const [picking, setPicking] = useState<string | null>(null);
   const [justPlaced, setJustPlaced] = useState<string | null>(null);
   const [celebrate, setCelebrate] = useState(0);
   const greeted = useRef<string | null>(null);
@@ -91,15 +93,22 @@ export function GoalsScreen() {
 
   const state = todayState(goal, day);
   const placed = stickers(goal);
+  const open = openDays(goal, day);
+  // lipdukai ir tuščios „galima klijuoti“ vietos (vakar / šiandien) — chronologiškai
+  const slots: ({ day: string; sticker: string } | { day: string; open: true })[] = [
+    ...placed,
+    ...open.map((d) => ({ day: d, open: true as const })),
+  ].toSorted((a, b) => a.day.localeCompare(b.day));
   const count = stickerCount(goal);
   const half = halfway(goal);
   const long = goal.days > 10;
 
   const place = (stickerId: string) => {
-    setPicking(false);
-    const next = markDay(goal, day, stickerId, Date.now());
+    const target = picking ?? day;
+    setPicking(null);
+    const next = markDay(goal, target, stickerId, Date.now());
     goalActions.save(next);
-    setJustPlaced(day);
+    setJustPlaced(target);
     const n = stickerCount(next);
     if (n >= next.days) {
       setCelebrate((c) => c + 1);
@@ -160,7 +169,7 @@ export function GoalsScreen() {
         </p>
 
         {picking ? (
-          <StickerPicker onPick={place} onClose={() => setPicking(false)} />
+          <StickerPicker onPick={place} onClose={() => setPicking(null)} />
         ) : (
           <ol
             className={cn(
@@ -170,7 +179,41 @@ export function GoalsScreen() {
             aria-label="Lipdukai"
           >
             {Array.from({ length: goal.days }, (_, i) => {
-              const mark = placed[i];
+              const slot = slots[i];
+              if (slot && 'open' in slot) {
+                const yesterday = slot.day !== day;
+                return (
+                  <li key={`open-${slot.day}`} className="flex flex-col items-center gap-1">
+                    <Pulse active>
+                      <Pressable
+                        size="free"
+                        tone="primary"
+                        aria-label={yesterday ? 'Uždėti lipduką už vakar' : 'Uždėti lipduką'}
+                        className={cn(
+                          'rounded-full text-4xl md:text-5xl',
+                          long ? 'size-14 md:size-20' : 'size-target-sm md:size-target',
+                        )}
+                        onClick={() => {
+                          setPicking(slot.day);
+                          void audio.say(
+                            s(
+                              yesterday
+                                ? GOALS_PHRASES_UI.pickYesterday
+                                : GOALS_PHRASES_UI.pickSticker,
+                            ),
+                          );
+                        }}
+                      >
+                        ＋
+                      </Pressable>
+                    </Pulse>
+                    <span className="text-xs font-bold text-ink-soft">
+                      {yesterday ? 'vakar' : 'šiandien'}
+                    </span>
+                  </li>
+                );
+              }
+              const mark = slot;
               if (mark) {
                 const st = stickerById(mark.sticker);
                 const d = parseDay(mark.day);
@@ -196,31 +239,7 @@ export function GoalsScreen() {
                   </li>
                 );
               }
-              const isNext = i === placed.length;
-              if (isNext && state === 'can-mark') {
-                return (
-                  <li key="next" className="flex flex-col items-center gap-1">
-                    <Pulse active>
-                      <Pressable
-                        size="free"
-                        tone="primary"
-                        aria-label="Uždėti lipduką"
-                        className={cn(
-                          'rounded-full text-4xl md:text-5xl',
-                          long ? 'size-14 md:size-20' : 'size-target-sm md:size-target',
-                        )}
-                        onClick={() => {
-                          setPicking(true);
-                          void audio.say(s(GOALS_PHRASES_UI.pickSticker));
-                        }}
-                      >
-                        ＋
-                      </Pressable>
-                    </Pulse>
-                    <span className="text-xs font-bold text-ink-soft">šiandien</span>
-                  </li>
-                );
-              }
+              const isNext = i === slots.length;
               if (isNext && state === 'marked-today') {
                 return (
                   <li key="next" className="flex flex-col items-center gap-1">

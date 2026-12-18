@@ -9,6 +9,7 @@ import {
   isComplete,
   markDay,
   MAX_DAYS,
+  openDays,
   remaining,
   sanitizeGoal,
   stickerCount,
@@ -37,12 +38,17 @@ describe('tikslai', () => {
     expect(g.title).toBe('Dantukai');
     expect(todayState(g, '2026-12-17')).toBe('can-mark');
     g = markDay(g, '2026-12-17', 'heart', 2);
+    expect(openDays(g, '2026-12-17')).toEqual(['2026-12-16']); // ir už vakar
+    g = markDay(g, '2026-12-16', 'heart', 2);
     expect(todayState(g, '2026-12-17')).toBe('marked-today');
+    g = unmarkDay(g, '2026-12-16');
     g = markDay(g, '2026-12-17', 'star', 3); // persigalvojo — pakeičia, ne prideda
     expect(stickerCount(g)).toBe(1);
     g = markDay(g, '2026-12-20', 'cat', 4); // 3 dienos praleistos — vis tiek 2
     expect(stickerCount(g)).toBe(2);
     expect(remaining(g)).toBe(1);
+    // liko vienas — siūloma tik viena diena (šiandien), ne dvi
+    expect(openDays(g, '2026-12-22')).toEqual(['2026-12-22']);
   });
 
   it('pilna lenta — įvykdyta, naujų dienų nebeprideda; tėvai gali pataisyti', () => {

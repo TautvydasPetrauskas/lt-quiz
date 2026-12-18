@@ -37,9 +37,9 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
 
 ## Temų kortelės
 
-- [ ] `card-trukstama-raide` (Trūkstama raidė) → `assets/raw/card-trukstama-raide.png`
+- [x] `card-trukstama-raide` (Trūkstama raidė) → `assets/raw/card-trukstama-raide.png`
   - prompt: a row of blank colorful wooden toy blocks with one block missing in the middle, a cute cat holding the missing block. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-trumpi-sakiniai` (Trumpi sakiniai) → `assets/raw/card-trumpi-sakiniai.png`
+- [x] `card-trumpi-sakiniai` (Trumpi sakiniai) → `assets/raw/card-trumpi-sakiniai.png`
   - prompt: a cute cat sleeping on top of a small wooden bed with a blue blanket. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped

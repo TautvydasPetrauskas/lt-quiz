@@ -62,18 +62,24 @@ test('tikslai: vaikas priklijuoja lipduką, antrą kartą šiandien — 🌙', a
   await expect(page).toHaveURL(/\/tikslai/);
   await expectGoodLayout(page, { fit: true });
 
-  await page.getByRole('button', { name: 'Uždėti lipduką' }).click();
+  await page.getByRole('button', { name: 'Uždėti lipduką', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Pasirink lipduką' })).toBeVisible();
   await expectGoodLayout(page, { fit: true });
   await page.getByRole('button', { name: 'Vienaragis!' }).click();
   await expect(page.getByRole('region', { name: 'Pasirink lipduką' })).toBeHidden();
   await expect(page.getByLabel('Vienaragis!')).toBeVisible();
+
+  // vakar dar tuščia — galima ir už vakar; po to — 🌙
+  await page.getByRole('button', { name: 'Uždėti lipduką už vakar' }).click();
+  await page.getByRole('button', { name: 'Raketa!' }).click();
+  await expect(page.getByLabel('Raketa!')).toBeVisible();
+  await expect(page.getByRole('button', { name: /Uždėti lipduką/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Rytoj' })).toBeVisible();
 
   // išlieka perkrovus (IndexedDB)
   await page.reload();
   await expect(page.getByLabel('Vienaragis!')).toBeVisible();
-  await expect(page.getByText('3 iš 5')).toBeVisible();
+  await expect(page.getByText('4 iš 5')).toBeVisible();
 });
 
 test('tikslai: ilga lenta (21) ir trys tikslai telpa', async ({ page }) => {

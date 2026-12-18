@@ -6,15 +6,15 @@ Ant šaldytuvo nedėsim — bus online, kol kas IndexedDB.“
 
 ## Kaip veikia
 
-| Kas                | Kur                                                 | Kaip                                                                                                       |
-| ------------------ | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Sukurti tikslą     | Tėvų zona → **🎯 Tikslų lenta** (`/tevams/tikslai`) | 12 šablonų arba savas; kiek lipdukų (3/5/7/10/14/21); prizas: be prizo / 8 šablonų / savas tekstas + ikona |
-| Vaikas mato        | Pradžios ekranas, po „Žaisti“ — mygtukas `🛏️ 3/7`   | atsiranda **tik kai yra tikslas**; oranžinis taškas — šiandien dar galima klijuoti                         |
-| Klijuoti           | `/tikslai`                                          | kelias iš N vietų iki 🎁; paspaudi oranžinį ＋ → 12 lipdukų → priklijuota **šiandienai** (data po lipduku) |
-| Antras kartą tą d. | tas pats                                            | 🌙 „Šiandien lipdukas jau yra. Rytoj – kitas!“                                                             |
-| Pabaiga            | tas pats                                            | konfeti + „Valio! Tikslas pasiektas!“ + „Prizas – ledai!“; 🎁 virsta prizo ikona                           |
-| Pamiršo / klaida   | tėvų zona, prie tikslo — dienų juosta               | paspaudus dieną — pridedamas / nuimamas lipdukas (vaiko kelyje lipdukų niekas neatima)                     |
-| Įvykdytas          | tėvų zona → „Prizas įteiktas — paslėpti“            | paslėpti matosi „Įvykdyti / paslėpti“, galima grąžinti arba ištrinti                                       |
+| Kas                | Kur                                                 | Kaip                                                                                                                                                                                                                             |
+| ------------------ | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sukurti tikslą     | Tėvų zona → **🎯 Tikslų lenta** (`/tevams/tikslai`) | 12 šablonų arba savas; kiek lipdukų (3/5/7/10/14/21); prizas: be prizo / 8 šablonų / savas tekstas + ikona                                                                                                                       |
+| Vaikas mato        | Pradžios ekranas, po „Žaisti“ — mygtukas `🛏️ 3/7`   | atsiranda **tik kai yra tikslas**; oranžinis taškas — šiandien dar galima klijuoti                                                                                                                                               |
+| Klijuoti           | `/tikslai`                                          | kelias iš N vietų iki 🎁; paspaudi oranžinį ＋ → 12 lipdukų → priklijuota **šiandienai** (data po lipduku). **Ir už vakar** (founderis 2026-12-18): jei vakar tuščia — antras ＋ „vakar“, balsas „Lipdukas už vakar. Kokį nori?“ |
+| Antras kartą tą d. | tas pats                                            | 🌙 „Šiandien lipdukas jau yra. Rytoj – kitas!“                                                                                                                                                                                   |
+| Pabaiga            | tas pats                                            | konfeti + „Valio! Tikslas pasiektas!“ + „Prizas – ledai!“; 🎁 virsta prizo ikona                                                                                                                                                 |
+| Pamiršo / klaida   | tėvų zona, prie tikslo — dienų juosta               | paspaudus dieną — pridedamas / nuimamas lipdukas (vaiko kelyje lipdukų niekas neatima)                                                                                                                                           |
+| Įvykdytas          | tėvų zona → „Prizas įteiktas — paslėpti“            | paslėpti matosi „Įvykdyti / paslėpti“, galima grąžinti arba ištrinti                                                                                                                                                             |
 
 Balsas (Seraphina, sugeneruota): tikslo pavadinimas (šablonams), konkretus pagyrimas („Išsivalei dantukus! Šaunu!“),
 „Iki prizo liko trys lipdukai.“ (skaičiavimas!), pusiaukelė, pabaiga, prizas. Savo tikslo tekstas neįgarsinamas
@@ -58,4 +58,3 @@ NIDDK, ERIC, Kazdin; overjustification — Lepper, Greene, Nisbett 1973.
 
 - Ar mygtukas pradžios ekrane aiškus ir netrukdo „Žaisti“?
 - Ar dukrai patinka klijuoti (ar nori tempti lipduką, ne spausti)?
-- Ar reikia „vakar“ (miego tikslas pažymimas ryte) — dabar pataisoma tėvų zonoje.

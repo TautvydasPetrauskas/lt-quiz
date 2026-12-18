@@ -5,7 +5,7 @@
  * - Tikslas = surinkti N lipdukų (ne „N dienų iš eilės“). Praleista diena nieko neatima — jokių serijų,
  *   jokių raudonų ✕ (CDC, NICE: lipdukų niekada neatimam).
  * - Vienas lipdukas per dieną kiekvienam tikslui. Lipdukas priklijuojamas prie tos dienos (data po juo).
- * - Vaikas klijuoja tik šiandienos lipduką; pamirštas dienas pataiso tėvai tėvų zonoje.
+ * - Vaikas klijuoja šiandien ir už vakar (`openDays`); senesnes pamirštas dienas pataiso tėvai.
  * - Daugiausia MAX_ACTIVE aktyvių tikslų (4–7 m. vaikui geriausia 1, daugiausia 3).
  */
 
@@ -108,11 +108,21 @@ export const halfway = (goal: Goal): number | null =>
 
 export type TodayState = 'can-mark' | 'marked-today' | 'complete';
 
+/**
+ * Kurioms dienoms vaikas gali klijuoti: šiandien ir **vakar** (founderis 2026-12-18 — pvz. „miegoti laiku“
+ * pažymima ryte). Tik tuščios dienos ir ne daugiau, nei liko iki tikslo. Senesnes — pataiso tėvai.
+ */
+export function openDays(goal: Goal, today: DayKey): DayKey[] {
+  const left = remaining(goal);
+  // liko vienas — siūlom šiandieną (vakar tada — tėvų zonoje)
+  return left === 0 ? [] : [addDays(today, -1), today].filter((d) => !goal.marks[d]).slice(-left);
+}
+
 export function todayState(goal: Goal, today: DayKey): TodayState {
   if (isComplete(goal)) {
     return 'complete';
   }
-  return goal.marks[today] ? 'marked-today' : 'can-mark';
+  return openDays(goal, today).length > 0 ? 'can-mark' : 'marked-today';
 }
 
 /**

@@ -187,6 +187,7 @@ export const GOALS_PHRASES_UI = {
   pick: 'Kurį tikslą žiūrim?',
   tapSlot: 'Pavyko šiandien? Paspausk ir uždėk lipduką!',
   pickSticker: 'Kokį lipduką nori?',
+  pickYesterday: 'Lipdukas už vakar. Kokį nori?',
   already: 'Šiandien lipdukas jau yra. Rytoj – kitas!',
   halfway: 'Jau pusė kelio!',
   done: 'Valio! Tikslas pasiektas!',
