@@ -19,7 +19,9 @@ const fmtItem = (i: Item): string =>
           ? `„${i.value}“`
           : i.kind === 'scene'
             ? `[${i.item} ${i.rel === 'on' ? 'ant' : 'po'} ${i.furniture}]`
-            : `<${i.color} ${i.shape}>`;
+            : i.kind === 'blocks'
+              ? `[${'▮'.repeat(i.tens)}${'▪'.repeat(i.ones)}]`
+              : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
   switch (v.kind) {
@@ -52,6 +54,13 @@ const fmtVisual = (v: Visual): string => {
 
 const fmtAnswer = (t: Task): string => {
   const s = t.solution;
+  if (t.interaction.kind === 'bundle' && s.kind === 'choice') {
+    const b = t.interaction;
+    const opts = b.options
+      .map((o) => (o.id === s.optionId ? `✔${fmtItem(o.item)}` : fmtItem(o.item)))
+      .join('  ');
+    return `${b.action === 'tie' ? 'surišk' : 'atrišk'}: ${b.bundles}×ryšulys + ${b.loose} pav.   ${opts}   → ${t.explain?.text ?? ''}`;
+  }
   if (s.kind === 'choice' || s.kind === 'dragToSlot') {
     const opts =
       t.interaction.kind === 'choice' || t.interaction.kind === 'dragToSlot'
@@ -102,6 +111,16 @@ const fmtAnswer = (t: Task): string => {
       .map((n) => (n === h.start ? `🐸${n}` : n === s.value ? `[${n}]` : `${n}`))
       .join(' ');
     return `${line}   → ${t.explain?.text ?? ''}`;
+  }
+  if (s.kind === 'build') {
+    return `sudėlioti ${s.tens} str. + ${s.ones} kub.   → ${t.explain?.text ?? ''}`;
+  }
+  if (s.kind === 'hop' && t.interaction.kind === 'markLine') {
+    const m = t.interaction;
+    const line = Array.from({ length: 11 }, (_, i) => m.from + i * m.step)
+      .map((n) => (n === s.value ? `[·]` : m.labels.includes(n) ? `${n}` : '|'))
+      .join(' ');
+    return `${line}   → ${s.value}`;
   }
   if (s.kind === 'makeCount') {
     return `įdėti ${s.count}`;

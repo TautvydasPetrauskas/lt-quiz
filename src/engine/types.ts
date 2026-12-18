@@ -38,7 +38,9 @@ export type Item =
   /** Rodyklinis laikrodis (SVG): `hour` 1–12, `minute` 0–55 (kas 5). */
   | { kind: 'clock'; hour: number; minute: number }
   /** Maža scena: baldas ir daiktas ant jo / po juo („Trumpi sakiniai“: KATĖ ANT LOVOS). */
-  | { kind: 'scene'; furniture: SpriteId; item: SpriteId; rel: 'on' | 'under' };
+  | { kind: 'scene'; furniture: SpriteId; item: SpriteId; rel: 'on' | 'under' }
+  /** Skaičius iš dešimčių strypelių ir vienetų kubelių (SVG, 1 klasė): 34 = 3 strypeliai + 4 kubeliai. */
+  | { kind: 'blocks'; tens: number; ones: number };
 
 export type Visual =
   /** N vienodų objektų grupė (skaičiavimas). layout padeda UI: eilė / „kauliukas“ / išbarstyta. */
@@ -166,7 +168,23 @@ export type Interaction =
       furniture: { id: string; sprite: SpriteId }[];
       spots: { id: string; rel: SpotRel; ref: string }[];
       items: { id: string; item: Item }[];
-    };
+    }
+  /**
+   * „Surišk dešimtį“: `bundles` jau surištų dešimčių ir `loose` pavienių pagaliukų. `action: 'tie'` — vaikas
+   * spaudžia krūvelę, kol 10 pagaliukų atsiduria gumytėje (susiriša); `'untie'` — paspaudžia ryšulį, jis
+   * išsiriša į 10 pavienių. Tik tada atsiranda variantai (`options`) — atsakymas kaip `choice`.
+   */
+  | { kind: 'bundle'; bundles: number; loose: number; action: 'tie' | 'untie'; options: Option[] }
+  /**
+   * „Sudėliok skaičių“: vaikas deda dešimčių strypelius ir vienetų kubelius (po ≤ 9), ✓ — atsakymas.
+   * `target` rodomas skaitmenimis ir pasakomas balsu.
+   */
+  | { kind: 'build'; target: number }
+  /**
+   * Skaičių tiesė `from`…`to` kas `step`; skaičiai parašyti tik ties `labels`. Vaikas paspaudžia (ar tempia)
+   * tiesėje — žymeklis prilimpa prie artimiausio brūkšnelio, ✓ — atsakymas (`hop`: pažymėtas skaičius).
+   */
+  | { kind: 'markLine'; from: number; to: number; step: number; labels: number[] };
 
 export type SpotRel = 'on' | 'under' | 'left' | 'right' | 'between';
 
@@ -184,8 +202,10 @@ export type Answer =
   | { kind: 'pay'; coins: number[] }
   /** rask poras: sujungtų kortelių id poros */
   | { kind: 'pairs'; pairs: [string, string][] }
-  /** varlytė: paspaustas skaičius tiesėje */
-  | { kind: 'hop'; value: number };
+  /** varlytė / „Kur skaičių tiesėje?“: paspaustas (pažymėtas) skaičius tiesėje */
+  | { kind: 'hop'; value: number }
+  /** sudėliok skaičių: kiek padėta dešimčių ir vienetų */
+  | { kind: 'build'; tens: number; ones: number };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -203,7 +223,9 @@ export type Solution =
   | { kind: 'pay'; price: number }
   /** visos poros, kurių suma `target`; `pairs` — kiek jų turi būti (kortelės be poros lieka) */
   | { kind: 'pairs'; target: number; pairs: number }
-  | { kind: 'hop'; value: number };
+  | { kind: 'hop'; value: number }
+  /** lygiai tiek dešimčių ir vienetų (2 dešimtys + 14 vienetų netinka — vienetų ≤ 9) */
+  | { kind: 'build'; tens: number; ones: number };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 
@@ -253,7 +275,7 @@ export type Generator = {
 
 /**
  * Track leidžia vėliau pridėti mokyklos programą (pvz. „6 klasė pagal BP“) be architektūros keitimo.
- * v1 turi tik `preschool`.
+ * `grade1` — 1 klasė pagal LT 1–4 kl. matematikos BP (pirmas modulis „Iš ko sudėtas skaičius?“, 2026-12-18).
  */
 export type TrackId = 'preschool' | 'grade1' | 'grade6';
 

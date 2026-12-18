@@ -1,5 +1,5 @@
 import { speak } from '@/engine/speech';
-import type { Skill, Speech, Topic } from '@/engine/types';
+import type { Skill, Speech, Topic, TrackId } from '@/engine/types';
 
 /**
  * Temos ir įgūdžiai. Vaikas renkasi TEMĄ (didelė kortelė su paveikslėliu),
@@ -94,6 +94,21 @@ export const SKILLS: Skill[] = [
   { id: 'letters', track: 'preschool', topicId: 'raides', title: 'Raidės', order: 1 },
   { id: 'syllables', track: 'preschool', topicId: 'raides', title: 'Skiemenys', order: 2 },
   { id: 'reading', track: 'preschool', topicId: 'raides', title: 'Skaitymas', order: 3 },
+  // 1 klasė (founderis 2026-12-18: „toliau — kiti lygiai“) — pirmas modulis „Iš ko sudėtas skaičius?“,
+  // 13-uzduoteliu-auditas.md „Pirmos klasės pradžia“. Trys kortelės (GRADE1_TOPICS), vienas įgūdis.
+  {
+    id: 'place-value',
+    track: 'grade1',
+    topicId: 'klase1',
+    title: 'Dešimtys ir vienetai',
+    order: 1,
+    curriculumRef: {
+      source: 'LT pradinio ugdymo matematikos BP (1–4 kl.)',
+      version: '2025-10 išklotinė',
+      code: '1 kl. 1.1 — skaičiai iki 100, skaičiaus sandara',
+      url: 'https://emokykla.lt/upload/files/2025/10/02/matematikos-bp-1-4-kl-savokos-zymenys-formules.pdf',
+    },
+  },
 ];
 
 /**
@@ -153,10 +168,14 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['seselis', 'shadow-match', 'Kieno šešėlis?', '👤'],
   ['uzdaviniai', 'word-problems', 'Uždaviniai', '🚗'],
   ['kiek-bus', 'tap-result', 'Kiek bus?', '➕'],
-].map(([id, generatorId, title, emoji], i) => ({
+  // 1 klasė (2026-12-18) — „Iš ko sudėtas skaičius?“: pagaliukai → strypeliai ir kubeliai → tiesė
+  ['surisk-desimti', 'bundle-tens', 'Surišk dešimtį', '🥢', 'grade1'],
+  ['desimtys-vienetai', 'tens-ones', 'Dešimtys ir vienetai', '🟦', 'grade1'],
+  ['kur-tieseje', 'line-place', 'Kur skaičius tiesėje?', '📏', 'grade1'],
+].map(([id, generatorId, title, emoji, track], i) => ({
   id: id!,
   generatorId: generatorId!,
-  track: 'preschool',
+  track: (track ?? 'preschool') as TrackId,
   title: title!,
   icon: `emoji:${emoji}`,
   order: i,
@@ -211,6 +230,13 @@ export const CATEGORIES = [
     ],
   },
   {
+    // 1 klasė — atskirai, kad priešmokyklinukas netyčia nepatektų (ir „Visko po truputį“ jų neima)
+    id: 'klase1',
+    title: 'Pirma klasė',
+    emoji: '🎒',
+    cards: ['surisk-desimti', 'desimtys-vienetai', 'kur-tieseje'],
+  },
+  {
     id: 'kita',
     title: 'Piešti ir kartoti',
     emoji: '🎨',
@@ -230,7 +256,7 @@ export const TOPIC_GENERATORS: Record<string, string[]> = Object.fromEntries(
 
 export const skillsForTopic = (topicId: string) =>
   topicId === 'misrus'
-    ? SKILLS
+    ? SKILLS.filter((s) => s.track === 'preschool')
     : SKILLS.filter((s) => s.topicId === topicId).toSorted((a, b) => a.order - b.order);
 
 export const getTopic = (topicId: string): Topic | undefined =>

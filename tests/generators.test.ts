@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 import { CARD_IMAGES } from '@/content/card-images';
-import { NEW_TOPICS, TOPICS } from '@/content/catalog';
+import { NEW_TOPICS, SKILLS, skillsForTopic, TOPICS } from '@/content/catalog';
 import { DOT_PICTURES, minDotDistance } from '@/content/dots';
 import { COLORS, SHAPES, SPRITE_IDS, SPRITES } from '@/content/sprites';
 import { checkAnswer, pairStep } from '@/engine/check';
 import { GENERATORS } from '@/engine/generators';
 import { addExplain, subExplain } from '@/engine/generators/arithmetic';
+import { digitSwap } from '@/engine/generators/place-value';
 import { SEQUENCE_STORIES } from '@/engine/generators/sequence-order';
-import { hourWord } from '@/engine/lt';
+import { hourWord, numberToWords } from '@/engine/lt';
 import { audioKeyFor } from '@/engine/speech';
 import type { Answer, Item, Task } from '@/engine/types';
 
@@ -52,6 +53,8 @@ const answerFromSolution = (t: Task): Answer => {
     }
     case 'hop':
       return { kind: 'hop', value: s.value };
+    case 'build':
+      return { kind: 'build', tens: s.tens, ones: s.ones };
   }
 };
 
@@ -744,5 +747,175 @@ describe('paveikslėliai', () => {
   it('kiekviena temų kortelė turi paveikslėlio aprašą (card-images.ts → 10-paveiksleliai.md)', () => {
     const missing = [...TOPICS, ...NEW_TOPICS].filter((t) => !CARD_IMAGES[t.id]).map((t) => t.id);
     expect(missing).toEqual([]);
+  });
+});
+
+describe('1 klasė: skaičiaus sandara', () => {
+  const each = (id: string, fn: (t: Task) => void) => {
+    const gen = GENERATORS.find((g) => g.id === id)!;
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        fn(gen.generate(seed, level));
+      }
+    }
+  };
+  const chosen = (t: Task) => {
+    const opts =
+      t.interaction.kind === 'choice' || t.interaction.kind === 'bundle'
+        ? t.interaction.options
+        : [];
+    const id = t.solution.kind === 'choice' ? t.solution.optionId : '';
+    return opts.find((o) => o.id === id)!.item;
+  };
+  const value = (i: Item) =>
+    i.kind === 'number' ? i.value : i.kind === 'blocks' ? i.tens * 10 + i.ones : NaN;
+
+  it('bundle-tens: surišama / atrišama lygiai viena dešimtis; atsakymas atitinka klausimą', () => {
+    each('bundle-tens', (t) => {
+      if (t.interaction.kind !== 'bundle') {
+        throw new Error('netikėta forma');
+      }
+      const { bundles, loose, action, options } = t.interaction;
+      const total = bundles * 10 + loose;
+      expect(total).toBeLessThanOrEqual(99);
+      if (action === 'tie') {
+        expect(loose).toBeGreaterThanOrEqual(10);
+        expect(loose).toBeLessThanOrEqual(19);
+      } else {
+        expect(bundles).toBeGreaterThanOrEqual(2);
+        expect(loose).toBeLessThanOrEqual(9);
+      }
+      const tens = action === 'tie' ? bundles + 1 : bundles - 1;
+      const ones = action === 'tie' ? loose - 10 : loose + 10;
+      expect(tens * 10 + ones).toBe(total); // skaičius nesikeičia
+      const want = t.prompt.text.includes('iš viso')
+        ? total
+        : t.prompt.text.includes('dešimčių')
+          ? tens
+          : ones;
+      expect(value(chosen(t))).toBe(want);
+      expect(t.explain?.text.endsWith(`– ${numberToWords(total)}.`)).toBe(true);
+      // 3 skirtingi skaičiai, neigiamų nėra
+      const vals = options.map((o) => value(o.item));
+      expect(new Set(vals).size).toBe(3);
+      expect(Math.min(...vals)).toBeGreaterThanOrEqual(0);
+      // klaidingas atmetamas
+      const bad = options.find((o) => value(o.item) !== want)!;
+      expect(checkAnswer(t, { kind: 'choice', optionId: bad.id }).correct).toBe(false);
+    });
+  });
+
+  it('bundle-tens „kiek iš viso?“: tarp klaidingų — sukeisti skaitmenys arba pamirštas nulis', () => {
+    let withSwap = 0;
+    let asked = 0;
+    each('bundle-tens', (t) => {
+      if (t.interaction.kind !== 'bundle' || !t.prompt.text.includes('iš viso')) {
+        return;
+      }
+      asked++;
+      const swap = digitSwap(value(chosen(t)));
+      if (swap !== null && t.interaction.options.some((o) => value(o.item) === swap)) {
+        withSwap++;
+      }
+    });
+    expect(withSwap / asked).toBeGreaterThan(0.85);
+  });
+
+  it('tens-ones: sudėliok — sprendimas = skaitmenys; 2 dešimtys + 14 vienetų netinka', () => {
+    each('tens-ones', (t) => {
+      if (t.interaction.kind === 'build' && t.solution.kind === 'build') {
+        const n = t.interaction.target;
+        const s = t.solution;
+        expect(s).toEqual({ kind: 'build', tens: Math.floor(n / 10), ones: n % 10 });
+        expect(n).toBeGreaterThanOrEqual(1);
+        expect(n).toBeLessThanOrEqual(99);
+        expect(checkAnswer(t, { kind: 'build', tens: s.ones, ones: s.tens }).correct).toBe(
+          s.ones === s.tens,
+        );
+        if (s.tens > 0) {
+          expect(
+            checkAnswer(t, { kind: 'build', tens: s.tens - 1, ones: s.ones + 10 }).correct,
+          ).toBe(false);
+        }
+        expect(t.prompt.text).toBe(`Sudėliok skaičių ${numberToWords(n)}.`);
+        return;
+      }
+      if (t.interaction.kind !== 'choice' || t.visual.kind !== 'group') {
+        throw new Error('netikėta forma');
+      }
+      const opts = t.interaction.options.map((o) => value(o.item));
+      expect(new Set(opts).size).toBe(opts.length);
+      const shown = t.visual.item;
+      if (shown.kind === 'blocks') {
+        // „Koks čia skaičius?“: paveikslėlis → skaičius
+        expect(value(chosen(t))).toBe(value(shown));
+        expect(shown.ones).toBeLessThanOrEqual(9);
+        expect(t.interaction.options.every((o) => o.item.kind === 'number')).toBe(true);
+      } else if (shown.kind === 'number') {
+        // „Kur skaičius 34?“: skaičius → paveikslėlis; telpa telefone (≤ 5 strypelių ir kubelių)
+        expect(value(chosen(t))).toBe(shown.value);
+        for (const o of t.interaction.options) {
+          if (o.item.kind !== 'blocks') {
+            throw new Error('variantas ne paveikslėlis');
+          }
+          expect(o.item.tens).toBeLessThanOrEqual(5);
+          expect(o.item.ones).toBeLessThanOrEqual(5);
+        }
+      } else {
+        throw new Error('netikėtas vaizdas');
+      }
+    });
+  });
+
+  it('tens-ones: nulio vieta — būna 30 ir 3; sukeisti skaitmenys (34 ↔ 43) visada tarp variantų', () => {
+    const gen = GENERATORS.find((g) => g.id === 'tens-ones')!;
+    const numbers = new Set<number>();
+    let swapShown = 0;
+    let swappable = 0;
+    for (const seed of SEEDS) {
+      const t = gen.generate(seed, 5);
+      const n = t.interaction.kind === 'build' ? t.interaction.target : value(chosen(t));
+      numbers.add(n);
+      const swap = digitSwap(n);
+      const fits = swap !== null && Math.floor(swap / 10) <= 5 && swap % 10 <= 5;
+      if (t.interaction.kind === 'choice' && fits) {
+        swappable++;
+        swapShown += t.interaction.options.some((o) => value(o.item) === swap) ? 1 : 0;
+      }
+    }
+    expect([...numbers].some((n) => n < 10)).toBe(true);
+    expect([...numbers].some((n) => n >= 10 && n % 10 === 0)).toBe(true);
+    expect(swappable).toBeGreaterThan(0);
+    expect(swapShown).toBe(swappable);
+  });
+
+  it('line-place: atsakymas tiesėje, ne galuose, ne parašytas; ne tas brūkšnelis atmetamas', () => {
+    each('line-place', (t) => {
+      if (t.interaction.kind !== 'markLine' || t.solution.kind !== 'hop') {
+        throw new Error('netikėta forma');
+      }
+      const { from, to, step, labels } = t.interaction;
+      const v = t.solution.value;
+      expect(to - from).toBe(10 * step);
+      expect((v - from) % step).toBe(0);
+      expect(v).toBeGreaterThan(from);
+      expect(v).toBeLessThan(to);
+      expect(labels).not.toContain(v);
+      expect(labels.length).toBeGreaterThanOrEqual(1);
+      expect(labels.every((l) => l >= from && l <= to && (l - from) % step === 0)).toBe(true);
+      expect(to).toBeLessThanOrEqual(100);
+      expect(t.prompt.text).toBe(`Pažymėk tiesėje skaičių ${numberToWords(v)}.`);
+      expect(checkAnswer(t, { kind: 'hop', value: v + step }).correct).toBe(false);
+    });
+  });
+
+  it('1 klasės kortelės — track grade1, BP nuoroda; „Visko po truputį“ jų neima', () => {
+    const skill = SKILLS.find((s) => s.id === 'place-value')!;
+    expect(skill.track).toBe('grade1');
+    expect(skill.curriculumRef?.url).toMatch(/^https:\/\/emokykla\.lt\//);
+    for (const id of ['bundle-tens', 'tens-ones', 'line-place']) {
+      expect(NEW_TOPICS.find((c) => c.generatorId === id)?.track).toBe('grade1');
+    }
+    expect(skillsForTopic('misrus').some((s) => s.track !== 'preschool')).toBe(false);
   });
 });

@@ -46,6 +46,10 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
       return { correct: answer.kind === 'makeCount' && answer.count === sol.count };
     case 'hop':
       return { correct: answer.kind === 'hop' && answer.value === sol.value };
+    case 'build':
+      return {
+        correct: answer.kind === 'build' && answer.tens === sol.tens && answer.ones === sol.ones,
+      };
     case 'pairs': {
       if (answer.kind !== 'pairs' || task.interaction.kind !== 'pairs') {
         return { correct: false };

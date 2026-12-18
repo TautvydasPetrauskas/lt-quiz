@@ -3,6 +3,7 @@ import { cn } from '@/lib/cn';
 
 import { ClockFace } from './ClockFace';
 import { NumberTile } from './NumberTile';
+import { Blocks } from './PlaceValue';
 import { SceneView } from './SceneView';
 import { Shape } from './Shape';
 import { Sprite } from './Sprite';
@@ -69,5 +70,7 @@ export function ItemView({ item, className }: { item: Item; className?: string }
           className={className}
         />
       );
+    case 'blocks':
+      return <Blocks tens={item.tens} ones={item.ones} className={className} />;
   }
 }

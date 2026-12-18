@@ -49,6 +49,14 @@ type Generator = {
 | `make-count`       | skaičiavimas      | none                       | makeCount (✓)       | 1–3 į 5 vietas → 8–12 į 12 vietų                            |
 | `shadow-match`     | logika            | group (silhouette)         | choice              | 3 skirtingų kategorijų → 5 tos pačios kategorijos           |
 
+**1 klasė** (`track: grade1`, įgūdis `place-value`, BP 1 kl. 1.1 — skaičiaus sandara; `place-value.ts`):
+
+| id            | Ką daro                                              | Interaction                   | L1 → L5                                                     |
+| ------------- | ---------------------------------------------------- | ----------------------------- | ----------------------------------------------------------- |
+| `bundle-tens` | surišk 10 pagaliukų / atrišk ryšulį                  | bundle (→ choice)             | 11–19, kiek liko → iki 99, kiek dešimčių, atrišk            |
+| `tens-ones`   | strypeliai ir kubeliai: sudėliok / perskaityk / rask | build (✓) / choice            | sudėliok 10–29 → 1–99, 34 ↔ 43, nulis (30 / 3)              |
+| `line-place`  | pažymėk skaičių tiesėje                              | markLine (✓, `hop` atsakymas) | 10–20 su 15 → tik vienas galas parašytas; 0–100 kas 10 (L4) |
+
 ## Kaip rašyti naują
 
 1. `src/engine/generators/<id>.ts` — `LEVELS` lentelė viršuje su komentarais.

@@ -135,10 +135,13 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
                     : // scena („KATĖ ANT LOVOS“): 4 plytelės 2×2 turi tilpti telefone gulsčiai
                       o.item.kind === 'scene'
                       ? 'size-24 md:size-40 short:size-20'
-                      : // skiemuo („MA“) — mažesnis šriftas, kad tilptų plytelėje
-                        o.item.kind === 'letter' && o.item.value.length > 1
-                        ? 'size-auto px-1 text-5xl md:size-auto md:text-7xl short:size-auto short:text-4xl'
-                        : undefined
+                      : // strypeliai ir kubeliai — aukštis fiksuotas, plotis pagal kiekį
+                        o.item.kind === 'blocks'
+                        ? 'size-auto h-20 md:size-auto md:h-32 short:size-auto short:h-20'
+                        : // skiemuo („MA“) — mažesnis šriftas, kad tilptų plytelėje
+                          o.item.kind === 'letter' && o.item.value.length > 1
+                          ? 'size-auto px-1 text-5xl md:size-auto md:text-7xl short:size-auto short:text-4xl'
+                          : undefined
             }
           />
         ))}

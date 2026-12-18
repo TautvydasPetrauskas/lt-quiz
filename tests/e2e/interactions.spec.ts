@@ -412,3 +412,73 @@ test('kur padėti: ne ta vieta — daiktas grįžta; paspausk daiktą → vietą
   await page.mouse.up();
   await expect(page.locator('[data-placed]')).toHaveCount(2);
 });
+
+test('surišk dešimtį: variantai užrakinti, kol nesurišta; 10 paspaudimų → ryšulys, teisingas sužaliuoja', async ({
+  page,
+}) => {
+  const t = getGenerator('bundle-tens').generate(1, 3);
+  if (t.interaction.kind !== 'bundle' || t.solution.kind !== 'choice') {
+    throw new Error('netikėta užduotis');
+  }
+  const ia = t.interaction;
+  const sol = t.solution;
+  const idx = ia.options.findIndex((o) => o.id === sol.optionId);
+  await ready(page, '/dev/task?embed=1&g=bundle-tens&l=3&s=1');
+  const options = page.locator('[data-option-state]');
+  await expect(options.first()).toBeDisabled();
+  for (let i = 0; i < 10; i++) {
+    await page.getByTestId('pile').click();
+  }
+  await expect(page.getByTestId('pile')).toHaveAttribute('data-count', String(ia.loose - 10));
+  await expect(page.getByTestId('bundles').locator('svg')).toHaveCount(ia.bundles + 1);
+  await expect(options.first()).toBeEnabled();
+  await options.nth(idx).click();
+  await expect(page.locator('[data-option-state="correct"]')).toHaveCount(1);
+});
+
+test('sudėliok skaičių: ne tiek → ✓ sudreba; paspaudus kilimėlį nuimama; teisingai — žalia', async ({
+  page,
+}) => {
+  const t = getGenerator('tens-ones').generate(1, 1);
+  if (t.solution.kind !== 'build') {
+    throw new Error('netikėta užduotis');
+  }
+  const { tens, ones } = t.solution;
+  await ready(page, '/dev/task?embed=1&g=tens-ones&l=1&s=1');
+  for (let i = 0; i < tens + 1; i++) {
+    await page.getByTestId('add-ten').click();
+  }
+  for (let i = 0; i < ones; i++) {
+    await page.getByTestId('add-one').click();
+  }
+  await page.getByTestId('select-done').click();
+  await expect(page.getByTestId('mat-tens')).toHaveAttribute('data-count', String(tens + 1));
+  await page.getByTestId('mat-tens').click();
+  await expect(page.getByTestId('mat-tens')).toHaveAttribute('data-count', String(tens));
+  await page.getByTestId('select-done').click();
+  await expect(page.getByTestId('select-done')).toBeDisabled();
+});
+
+test('kur skaičius tiesėje: paspaudus tiesę varlytė nušoka ant brūkšnelio; teisingai — skaičius', async ({
+  page,
+}) => {
+  const t = getGenerator('line-place').generate(1, 2);
+  if (t.interaction.kind !== 'markLine' || t.solution.kind !== 'hop') {
+    throw new Error('netikėta užduotis');
+  }
+  const { from, step } = t.interaction;
+  const k = (t.solution.value - from) / step;
+  await ready(page, '/dev/task?embed=1&g=line-place&l=2&s=1');
+  const box = (await page.getByTestId('mark-line').boundingBox())!;
+  // brūkšnelis k — 7 % + k × 8,6 % pločio (MarkLineTask EDGE)
+  const x = (i: number) => box.x + box.width * ((7 + (i * 86) / 10) / 100);
+  const wrong = k === 1 ? 2 : k - 1;
+  await page.mouse.click(x(wrong), box.y + box.height * 0.66);
+  await expect(page.getByTestId('frog')).toHaveAttribute('data-value', String(from + wrong * step));
+  await page.getByTestId('select-done').click();
+  await expect(page.getByTestId('select-done')).toBeEnabled();
+  await page.mouse.click(x(k), box.y + box.height * 0.66);
+  await expect(page.getByTestId('frog')).toHaveAttribute('data-value', String(t.solution.value));
+  await page.getByTestId('select-done').click();
+  await expect(page.getByTestId('select-done')).toBeDisabled();
+});
