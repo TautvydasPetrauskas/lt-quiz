@@ -50,6 +50,8 @@ export const SKILLS: Skill[] = [
   { id: 'number-order', track: 'preschool', topicId: 'skaiciai', title: 'Skaičių eilė', order: 4 },
   // laikrodis (2026-12-08, G5) — iš gyvenimo
   { id: 'time', track: 'preschool', topicId: 'skaiciai', title: 'Laikrodis', order: 5 },
+  // savaitės dienos (2026-12-14, G9) — pirma-dienis = 1 … sekma-dienis = 7, todėl prie skaičių
+  { id: 'weekdays', track: 'preschool', topicId: 'skaiciai', title: 'Savaitės dienos', order: 6 },
   { id: 'addition', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Sudėtis', order: 1 },
   { id: 'subtraction', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Atimtis', order: 2 },
   {
@@ -88,6 +90,8 @@ export const SKILLS: Skill[] = [
   { id: 'sizes', track: 'preschool', topicId: 'formos-desningumai', title: 'Dydžiai', order: 5 },
   // „Kur padėti?“ — ant, po, šalia, kairėje, dešinėje, tarp (founderis 2026-12-14 „Erdvė“)
   { id: 'space', track: 'preschool', topicId: 'formos-desningumai', title: 'Erdvė', order: 6 },
+  // „Kas dingo?“ — atmintis (founderis 2026-12-14)
+  { id: 'memory', track: 'preschool', topicId: 'formos-desningumai', title: 'Atmintis', order: 7 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -138,8 +142,10 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   // iš pratybų (2026-12-13, founderis: „kaip pratybose“) — pirmos, kad iškart matytųsi
   ['kur-suklydo', 'pattern-error', 'Kur suklydo?', '🔍'],
   ['kur-padeti', 'place-item', 'Kur padėti?', '🪑'],
+  ['kas-dingo', 'what-missing', 'Kas dingo?', '🙈'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
+  ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
   ['laikrodis', 'clock', 'Laikrodis', '🕒'],
   ['varlyte', 'number-line-hop', 'Varlytė šokinėja', '🐸'],
   ['poros', 'number-pairs', 'Rask poras', '🔟'],
@@ -184,13 +190,13 @@ export const CATEGORIES = [
     id: 'logika',
     title: 'Logika ir formos',
     emoji: '🧩',
-    cards: ['formos-desningumai', 'kur-padeti', 'kur-suklydo', 'seselis', 'meskiukai'],
+    cards: ['formos-desningumai', 'kur-padeti', 'kur-suklydo', 'seselis', 'meskiukai', 'kas-dingo'],
   },
   {
     id: 'gyvenimas',
     title: 'Iš gyvenimo',
     emoji: '🛒',
-    cards: ['parduotuve', 'ka-nupirksi', 'laikrodis', 'kas-po-ko'],
+    cards: ['parduotuve', 'ka-nupirksi', 'laikrodis', 'kas-po-ko', 'savaites-dienos'],
   },
   {
     id: 'raides',

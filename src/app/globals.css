@@ -57,6 +57,18 @@
   --color-topic-draw: #ffb84d; /* „Piešti“ — ne sesija, atskira kortelė */
   --color-topic-draw-deep: #e0901a;
 
+  /* savaitės dienos (vaivorykštės tvarka, kiekviena diena visada ta pati spalva) — „Savaitės dienos“ */
+  --color-day-1: #e5484d;
+  --color-day-2: #f76b15;
+  --color-day-3: #f5c518;
+  --color-day-4: #30a46c;
+  --color-day-5: #5cb8ff;
+  --color-day-6: #3e63dd;
+  --color-day-7: #8e4ec6;
+  /* antklodė „Kas dingo?“ */
+  --color-blanket: #7ec8e3;
+  --color-blanket-deep: #4a9fc2;
+
   /* užduočių figūrų spalvos — src/content/sprites.ts COLORS (vienas šaltinis su engine) */
 
   /* ── Tipografija ─────────────────────────────────────── */

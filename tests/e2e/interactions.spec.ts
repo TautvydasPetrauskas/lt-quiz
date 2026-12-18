@@ -412,3 +412,48 @@ test('kur padėti: ne ta vieta — daiktas grįžta; paspausk daiktą → vietą
   await page.mouse.up();
   await expect(page.locator('[data-placed]')).toHaveCount(2);
 });
+
+test('savaitės dienos: paspaustas vagonėlis pažymimas, ✓ ne ta diena — sudreba; teisinga → žalia', async ({
+  page,
+}) => {
+  const t = getGenerator('weekdays').generate(1, 1);
+  if (t.solution.kind !== 'choice') {
+    throw new Error('netikėta užduotis');
+  }
+  const right = Number(t.solution.optionId.slice(1));
+  const wrong = right === 0 ? 1 : 0;
+  await ready(page, '/dev/task?embed=1&g=weekdays&l=1&s=1');
+  await expect(page.getByTestId('week-marker')).toHaveCount(1);
+  const cars = page.getByTestId('week').locator('[data-option-state]');
+  await expect(cars).toHaveCount(7);
+  const done = page.getByTestId('week-done');
+  await expect(done).toBeDisabled();
+  await cars.nth(wrong).click();
+  await expect(cars.nth(wrong)).toHaveAttribute('data-option-state', 'selected');
+  await done.click();
+  await expect(cars.nth(wrong)).toHaveAttribute('data-option-state', 'wrong');
+  await cars.nth(right).click();
+  await done.click();
+  await expect(cars.nth(right)).toHaveAttribute('data-option-state', 'correct');
+});
+
+test('kas dingo: uždenk → antklodė → atidenk → dingęs daiktas tarp variantų', async ({ page }) => {
+  await ready(page, '/dev/task?embed=1&g=what-missing&l=1&s=1');
+  await expect(page.getByTestId('memory-options')).toHaveCount(0);
+  await page.getByTestId('memory-cover').click();
+  await expect(page.getByTestId('memory-blanket')).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+  await page.getByTestId('memory-blanket').click();
+  await expect(page.getByTestId('memory-gap')).toHaveCount(1);
+  await expect(page.getByText('Kas dingo?')).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+  const options = page.getByTestId('memory-options').locator('[data-option-state]');
+  await expect(options).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    await options.nth(i).click();
+    if ((await page.locator('[data-option-state="correct"]').count()) > 0) {
+      break;
+    }
+  }
+  await expect(page.locator('[data-option-state="correct"]')).toHaveCount(1);
+});

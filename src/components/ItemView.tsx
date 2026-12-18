@@ -2,6 +2,7 @@ import type { Item } from '@/engine/types';
 import { cn } from '@/lib/cn';
 
 import { ClockFace } from './ClockFace';
+import { DayCar } from './DayCar';
 import { NumberTile } from './NumberTile';
 import { SceneView } from './SceneView';
 import { Shape } from './Shape';
@@ -60,6 +61,8 @@ export function ItemView({ item, className }: { item: Item; className?: string }
       );
     case 'clock':
       return <ClockFace hour={item.hour} minute={item.minute} className={className} />;
+    case 'day':
+      return <DayCar day={item.day} number={item.number} className={className} />;
     case 'scene':
       return (
         <SceneView

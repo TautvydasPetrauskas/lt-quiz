@@ -185,7 +185,12 @@ export function useSession(topicId: string) {
     // 2-a klaida: pagalba — užduotis perskaitoma dar kartą, renderis paryškina teisingą
     void audio.sayAll([
       say(TRY_AGAIN),
-      misses === HINT_AFTER_MISTAKES ? cur.task.prompt : undefined,
+      misses === HINT_AFTER_MISTAKES
+        ? // „Kas dingo?“ — atidengus klausimas jau kitas („Įsimink…“ nebetinka)
+          cur.task.interaction.kind === 'memory'
+          ? cur.task.interaction.ask
+          : cur.task.prompt
+        : undefined,
     ]);
   }, [commit]);
 

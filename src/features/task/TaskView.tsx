@@ -1,6 +1,9 @@
 'use client';
 
+import { useState } from 'react';
+
 import { AudioButton } from '@/components/AudioButton';
+import type { Speech } from '@/engine/types';
 import { actions } from '@/features/progress/store';
 
 import { ChoiceTask } from './interactions/ChoiceTask';
@@ -10,6 +13,7 @@ import { DragToSlotTask } from './interactions/DragToSlotTask';
 import { GridPathTask } from './interactions/GridPathTask';
 import { HopTask } from './interactions/HopTask';
 import { MakeCountTask } from './interactions/MakeCountTask';
+import { MemoryTask } from './interactions/MemoryTask';
 import { MultiSelectTask } from './interactions/MultiSelectTask';
 import { OrderSlotsTask } from './interactions/OrderSlotsTask';
 import { PairsTask } from './interactions/PairsTask';
@@ -17,6 +21,7 @@ import { PayTask } from './interactions/PayTask';
 import { PlaceTask } from './interactions/PlaceTask';
 import { SelectCountTask } from './interactions/SelectCountTask';
 import { SortToBinsTask } from './interactions/SortToBinsTask';
+import { WeekTask } from './interactions/WeekTask';
 import type { TaskViewProps } from './types';
 
 /**
@@ -27,6 +32,10 @@ export function TaskView(props: TaskViewProps) {
   const { task } = props;
   const ia = task.interaction;
   const v = task.visual;
+  // užduoties eigoje klausimas gali pasikeisti („Kas dingo?“ atidengus) — tada 🔊 ir tekstas rodo jį
+  const [changed, setChanged] = useState<{ id: string; speech: Speech } | null>(null);
+  const promptNow = changed?.id === task.id ? changed.speech : task.prompt;
+  const setPromptNow = (speech: Speech) => setChanged({ id: task.id, speech });
 
   return (
     <div className="flex min-h-0 flex-1 flex-col items-stretch gap-6 md:gap-8 short:gap-2">
@@ -34,16 +43,20 @@ export function TaskView(props: TaskViewProps) {
           Užduotims be vaizdo didelis 🔊 yra ekrano centre — antro nerodom. */}
       <div className="flex items-center justify-center gap-3 md:gap-4 short:gap-2">
         {!(ia.kind === 'choice' && v.kind === 'none' && !ia.layout) && (
-          <AudioButton speech={task.prompt} beforeSay={() => actions.ensureSoundOn()} />
+          <AudioButton speech={promptNow} beforeSay={() => actions.ensureSoundOn()} />
         )}
         <p className="text-xl font-bold text-ink-soft md:text-3xl short:text-base">
-          {task.prompt.text}
+          {promptNow.text}
         </p>
       </div>
       {/* žemame ekrane (telefonas gulsčiai) — vaizdas kairėje, variantai dešinėje */}
       <div className="flex min-h-0 flex-1 flex-col gap-6 md:gap-8 short:flex-row short:items-center short:gap-4">
         {ia.kind === 'choice' && v.kind === 'compare' ? (
           <CompareTask {...props} v={v} />
+        ) : ia.kind === 'choice' && ia.layout === 'week' ? (
+          <WeekTask {...props} ia={ia} />
+        ) : ia.kind === 'memory' ? (
+          <MemoryTask {...props} ia={ia} onPrompt={setPromptNow} />
         ) : ia.kind === 'choice' ? (
           <ChoiceTask {...props} ia={ia} />
         ) : ia.kind === 'dragToSlot' ? (

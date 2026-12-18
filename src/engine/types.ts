@@ -38,7 +38,12 @@ export type Item =
   /** Rodyklinis laikrodis (SVG): `hour` 1–12, `minute` 0–55 (kas 5). */
   | { kind: 'clock'; hour: number; minute: number }
   /** Maža scena: baldas ir daiktas ant jo / po juo („Trumpi sakiniai“: KATĖ ANT LOVOS). */
-  | { kind: 'scene'; furniture: SpriteId; item: SpriteId; rel: 'on' | 'under' };
+  | { kind: 'scene'; furniture: SpriteId; item: SpriteId; rel: 'on' | 'under' }
+  /**
+   * Savaitės diena — spalvotas vagonėlis („Savaitės dienos“). `day` 0 = pirmadienis … 6 = sekmadienis.
+   * `number` — rodyti eilės skaičių 1–7 (pirma-dienis = 1); be jo — tik spalva (vaikas skaičiuoja vietas).
+   */
+  | { kind: 'day'; day: number; number: boolean };
 
 export type Visual =
   /** N vienodų objektų grupė (skaičiavimas). layout padeda UI: eilė / „kauliukas“ / išbarstyta. */
@@ -90,8 +95,14 @@ export type Interaction =
       kind: 'choice';
       options: Option[];
       /** `strip` — variantai patys yra eilė (dėsningumas „Kur suklydo?“), tankiai, be atskiro vaizdo */
-      layout?: 'train' | 'strip';
+      layout?: 'train' | 'strip' | 'week';
       engineSide?: 'left' | 'right';
+      /**
+       * `week` — savaitės juosta (variantai — 7 dienos iš eilės nuo pirmadienio): paspaudus dieną balsas pasako
+       * jos pavadinimą ir ji pažymima, ✓ — atsakymas (vaikas neskaito, bet gali „paklausyti“ kiekvienos dienos).
+       * `marked` — dienos, apie kurią klausiama, variantas (rodyklė virš jos), žemiems lygiams.
+       */
+      marked?: string;
     }
   /** Pažymėk visus teisingus (iš `visual.scatter`). */
   | { kind: 'multiSelect'; targetIds: string[] }
@@ -166,7 +177,23 @@ export type Interaction =
       furniture: { id: string; sprite: SpriteId }[];
       spots: { id: string; rel: SpotRel; ref: string }[];
       items: { id: string; item: Item }[];
-    };
+    }
+  | MemoryInteraction;
+
+/**
+ * „Kas dingo?“ — vaikas žiūri į `before`, pats paspaudžia „uždenk“ (antklodė; laikmačio nėra), paspaudžia
+ * antklodę — atsidengia `after`. `missing`: vieno daikto nebėra (`null` — tuščia jo vieta žemuose lygiuose),
+ * atsakymas — iš `options` apačioje. `added`: atsirado naujas — paspausti jį tarp `after`. `ask` — balsas
+ * atidengus („Kas dingo?“). Sprendimas — `choice` (option id).
+ */
+export type MemoryInteraction = {
+  kind: 'memory';
+  before: Item[];
+  after: (Option | null)[];
+  mode: 'missing' | 'added';
+  options: Option[];
+  ask: Speech;
+};
 
 export type SpotRel = 'on' | 'under' | 'left' | 'right' | 'between';
 

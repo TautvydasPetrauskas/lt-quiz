@@ -19,7 +19,11 @@ const fmtItem = (i: Item): string =>
           ? `„${i.value}“`
           : i.kind === 'scene'
             ? `[${i.item} ${i.rel === 'on' ? 'ant' : 'po'} ${i.furniture}]`
-            : `<${i.color} ${i.shape}>`;
+            : i.kind === 'day'
+              ? i.number
+                ? `(${i.day + 1})`
+                : `(${'PATKPŠS'[i.day]})`
+              : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
   switch (v.kind) {
@@ -52,6 +56,16 @@ const fmtVisual = (v: Visual): string => {
 
 const fmtAnswer = (t: Task): string => {
   const s = t.solution;
+  if (s.kind === 'choice' && t.interaction.kind === 'memory') {
+    const m = t.interaction;
+    const after = m.after
+      .map((o) => (o ? (o.id === s.optionId ? `✔${fmtItem(o.item)}` : fmtItem(o.item)) : '□'))
+      .join(' ');
+    const opts = m.options
+      .map((o) => (o.id === s.optionId ? `✔${fmtItem(o.item)}` : fmtItem(o.item)))
+      .join(' ');
+    return `${m.before.map(fmtItem).join(' ')}  ⟶ 🙈 ⟶  ${after}   🔊 ${m.ask.text} ${opts}`;
+  }
   if (s.kind === 'choice' || s.kind === 'dragToSlot') {
     const opts =
       t.interaction.kind === 'choice' || t.interaction.kind === 'dragToSlot'

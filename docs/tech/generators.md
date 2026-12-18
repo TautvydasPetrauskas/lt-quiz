@@ -48,6 +48,8 @@ type Generator = {
 | `connect-dots`     | skaičių eilė      | none                       | connectDots         | 4–5 taškai nuo 1 → 9–12 taškų nuo 2–9 (≤ 20)                |
 | `make-count`       | skaičiavimas      | none                       | makeCount (✓)       | 1–3 į 5 vietas → 8–12 į 12 vietų                            |
 | `shadow-match`     | logika            | group (silhouette)         | choice              | 3 skirtingų kategorijų → 5 tos pačios kategorijos           |
+| `weekdays`         | savaitės dienos   | none                       | choice `week` + ✓   | rodyklė, po/prieš → be skaičių, poryt/užvakar/tarp          |
+| `what-missing`     | atmintis          | none                       | memory (antklodė)   | 3 daiktai, tuščia vieta → 6 panašūs, „Kas atsirado?“        |
 
 ## Kaip rašyti naują
 

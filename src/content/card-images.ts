@@ -30,6 +30,10 @@ export const CARD_IMAGES: Record<string, string> = {
   'kur-suklydo': 'a row of colorful toy blocks with a magnifying glass over one odd block',
   'kas-po-ko': 'three little picture cards in a row: an egg, a hatching chick, a fluffy chick',
   laikrodis: 'a cheerful round red alarm clock with two bells on top',
+  'savaites-dienos':
+    'a cute toy train with seven small wagons in rainbow colors (red, orange, yellow, green, light blue, blue, purple), no numbers or letters',
+  'kas-dingo':
+    'a cute cat lifting the corner of a blue blanket, peeking at a ball, an apple and a teddy bear underneath',
   varlyte: 'a cute green frog jumping in an arc over round stepping stones',
   poros: 'two playing cards with dots leaning on each other like friends',
   parduotuve:

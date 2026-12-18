@@ -1,5 +1,6 @@
 import { isSpriteMissing, markSpriteMissing, spriteSrc } from '@/components/Sprite';
 import type { SpriteId } from '@/content/sprites';
+import { dayNameSpeech } from '@/engine/generators/weekdays';
 import type { Item, Task } from '@/engine/types';
 
 import { audio } from './audio';
@@ -36,6 +37,18 @@ export function taskAssets(task: Task): { audioKeys: string[]; sprites: SpriteId
   const ia = task.interaction;
   if (ia.kind === 'choice' || ia.kind === 'dragToSlot') {
     items.push(...ia.options.map((o) => o.item));
+  }
+  if (ia.kind === 'memory') {
+    audioKeys.push(ia.ask.audioKey);
+    items.push(...ia.before, ...ia.after.map((o) => o?.item), ...ia.options.map((o) => o.item));
+  }
+  if (ia.kind === 'choice' && ia.layout === 'week') {
+    // paspaudus vagonėlį balsas pasako dieną
+    for (const o of ia.options) {
+      if (o.item.kind === 'day') {
+        audioKeys.push(dayNameSpeech(o.item.day).audioKey);
+      }
+    }
   }
   if (ia.kind === 'sortToBins') {
     for (const b of ia.bins) {

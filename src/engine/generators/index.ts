@@ -33,6 +33,8 @@ import { shop, shopAfford } from './real-life';
 import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
+import { weekdays } from './weekdays';
+import { whatMissing } from './what-missing';
 import { tapResult, wordProblems } from './word-problems';
 
 /**
@@ -61,6 +63,7 @@ export const GENERATORS: Generator[] = [
   shop,
   shopAfford,
   sequenceOrder,
+  weekdays,
   patterns,
   patternError,
   findShapes,
@@ -70,6 +73,7 @@ export const GENERATORS: Generator[] = [
   matchSame,
   oddOneOut,
   shadowMatch,
+  whatMissing,
   placeItem,
   sizeOrder,
   findLetter,
