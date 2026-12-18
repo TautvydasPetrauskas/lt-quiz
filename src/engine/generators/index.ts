@@ -34,6 +34,7 @@ import { shop, shopAfford } from './real-life';
 import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
+import { tangram } from './tangram';
 import { weekdays } from './weekdays';
 import { whatMissing } from './what-missing';
 import { tapResult, wordProblems } from './word-problems';
@@ -77,6 +78,7 @@ export const GENERATORS: Generator[] = [
   whatMissing,
   placeItem,
   mirror,
+  tangram,
   sizeOrder,
   findLetter,
   letterMaze,

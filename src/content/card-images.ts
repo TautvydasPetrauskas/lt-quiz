@@ -29,6 +29,8 @@ export const CARD_IMAGES: Record<string, string> = {
   'kur-padeti': 'a small wooden chair with a red ball on the seat and a teddy bear under it',
   simetrija:
     'a cute butterfly with perfectly matching left and right wings next to two small towers of colorful toy cubes',
+  delione:
+    'a simple toy house built from flat colorful wooden shapes: a red triangle roof on a blue square, a green triangle lying next to it',
   'kur-suklydo': 'a row of colorful toy blocks with a magnifying glass over one odd block',
   'kas-po-ko': 'three little picture cards in a row: an egg, a hatching chick, a fluffy chick',
   laikrodis: 'a cheerful round red alarm clock with two bells on top',

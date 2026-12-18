@@ -1,4 +1,5 @@
 import type { ColorId, ShapeId, SpriteId } from '@/content/sprites';
+import type { TanRot, TanShape } from '@/content/tangram';
 
 /**
  * Pagrindinis kontraktas tarp engine ir UI.
@@ -195,6 +196,21 @@ export type Interaction =
       colors: ColorId[];
       cubes: boolean;
     }
+  /**
+   * „Dėlionė iš figūrų“: siluetas `w`×`h` vienetų iš vietų (`slots`, kiekviena — figūra su pasukimu ir vieta;
+   * `lined` — ar matomas jos kontūras). Vaikas tempia figūrą (`pieces`, pradinis pasukimas `rot`) į vietą arba
+   * paspaudžia figūrą → vietą; `rotate` — yra 🔄 mygtukas (pasuka pažymėtą figūrą 90°). Figūra tinka į vietą,
+   * kai ji visa silueto viduje ir likusias dar galima sudėti (`tangramStep`) — tinka ir kitoks nei vietų sudėliojimas;
+   * lieka figūrų, kurios niekur netinka (★★★★★).
+   */
+  | {
+      kind: 'tangram';
+      w: number;
+      h: number;
+      slots: { id: string; shape: TanShape; rot: TanRot; x: number; y: number; lined: boolean }[];
+      pieces: { id: string; shape: TanShape; rot: TanRot; color: ColorId }[];
+      rotate: boolean;
+    }
   | MemoryInteraction;
 
 /**
@@ -211,6 +227,9 @@ export type MemoryInteraction = {
   options: Option[];
   ask: Speech;
 };
+
+/** dėlionė: figūra → kur (kairysis viršutinis kampas, vienetais) ir kaip pasukta */
+export type TanPlacement = Record<string, { x: number; y: number; rot: TanRot }>;
 
 export type SpotRel = 'on' | 'under' | 'left' | 'right' | 'between';
 
@@ -231,7 +250,9 @@ export type Answer =
   /** varlytė: paspaustas skaičius tiesėje */
   | { kind: 'hop'; value: number }
   /** simetrija: visas tinklelis, kaip nuspalvintas (pavyzdinė pusė + vaiko) */
-  | { kind: 'mirror'; cells: (ColorId | null)[] };
+  | { kind: 'mirror'; cells: (ColorId | null)[] }
+  /** dėlionė: figūra → vieta ir kaip pasukta */
+  | { kind: 'tangram'; placement: TanPlacement };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -251,7 +272,9 @@ export type Solution =
   | { kind: 'pairs'; target: number; pairs: number }
   | { kind: 'hop'; value: number }
   /** simetrija: visas veidrodinis paveikslėlis (abi pusės) */
-  | { kind: 'mirror'; cells: (ColorId | null)[] };
+  | { kind: 'mirror'; cells: (ColorId | null)[] }
+  /** vienas teisingas sudėliojimas (pagal vietas; pagalbai); priimamas bet kuris, tiksliai uždengiantis siluetą */
+  | { kind: 'tangram'; placement: TanPlacement };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

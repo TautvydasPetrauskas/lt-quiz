@@ -100,6 +100,8 @@ export const SKILLS: Skill[] = [
     title: 'Simetrija',
     order: 8,
   },
+  // „Dėlionė iš figūrų“ (tangramas) — founderis 2026-12-14 patvirtino, 2026-12-18 „go on“
+  { id: 'puzzles', track: 'preschool', topicId: 'formos-desningumai', title: 'Dėlionės', order: 9 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -152,6 +154,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kur-padeti', 'place-item', 'Kur padėti?', '🪑'],
   ['kas-dingo', 'what-missing', 'Kas dingo?', '🙈'],
   ['simetrija', 'mirror', 'Simetrija', '🦋'],
+  ['delione', 'tangram', 'Dėlionė iš figūrų', '🧩'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -202,6 +205,7 @@ export const CATEGORIES = [
     cards: [
       'formos-desningumai',
       'kur-padeti',
+      'delione',
       'kur-suklydo',
       'simetrija',
       'seselis',

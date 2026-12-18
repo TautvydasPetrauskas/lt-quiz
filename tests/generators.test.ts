@@ -69,6 +69,8 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'hop', value: s.value };
     case 'mirror':
       return { kind: 'mirror', cells: s.cells };
+    case 'tangram':
+      return { kind: 'tangram', placement: s.placement };
   }
 };
 

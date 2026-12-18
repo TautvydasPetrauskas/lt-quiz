@@ -1,7 +1,18 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
+import {
+  allPlacements,
+  centroid,
+  distanceToPolygon,
+  fitKey,
+  placedPoints,
+  shapeSize,
+  type TanRot,
+  type TanShape,
+} from '../../src/content/tangram';
 import { mirrorFillCells } from '../../src/engine/check';
 import { getGenerator } from '../../src/engine/generators';
+import { tangramStep } from '../../src/engine/tangram';
 import { expectGoodLayout, ready } from './layout';
 
 /** Sąveika: tai, ką vaikas daro pirštu / pele. */
@@ -514,4 +525,105 @@ test('simetrija kubeliai: ne tos spalvos kubelis nekrenta; pastačius veidrodži
     await expect(column(c)).toHaveAttribute('data-cubes', String(h.length));
   }
   await expect(column(cols[0]!)).toBeDisabled();
+});
+
+/** Dėlionė: taškas silueto vienetais → ekrano koordinatės (iš `viewBox`). */
+async function boardPoint(page: Page, [bx, by]: readonly [number, number]) {
+  const board = page.getByTestId('tangram-board');
+  const box = (await board.boundingBox())!;
+  const [minX, minY, vw, vh] = (await board.getAttribute('viewBox'))!.split(' ').map(Number);
+  return {
+    x: box.x + ((bx - minX!) / vw!) * box.width,
+    y: box.y + ((by - minY!) / vh!) * box.height,
+  };
+}
+type At = { x: number; y: number; rot: TanRot };
+/** paspausti figūros padėties „svorio centre“ (trikampio — viduje) */
+const tapAt = async (page: Page, shape: TanShape, at: At) => {
+  const p = await boardPoint(page, centroid(placedPoints(shape, at.rot, at.x, at.y)));
+  await page.mouse.click(p.x, p.y);
+};
+const ROTS: TanRot[] = [0, 1, 2, 3];
+
+test('dėlionė: netinkama figūra lieka padėkle; paspausk figūrą → vietą — sudėliota', async ({
+  page,
+}) => {
+  const t = getGenerator('tangram').generate(1, 1);
+  if (t.interaction.kind !== 'tangram' || t.solution.kind !== 'tangram') {
+    throw new Error('netikėta užduotis');
+  }
+  const ia = t.interaction;
+  const sol = t.solution.placement;
+  const shapeOf = (id: string) => ia.pieces.find((p) => p.id === id)!.shape;
+  await ready(page, '/dev/task?embed=1&g=tangram&l=1&s=1');
+  const placed = page.locator('[data-placed]');
+  const piece = (id: string) => page.locator(`[data-piece="${id}"]`);
+  // figūra ten, kur kita (jokia jos padėtis, dengianti tą tašką, netinka) — lieka padėkle
+  const bad = ia.pieces
+    .flatMap((p) => Object.entries(sol).map(([id, at]) => [p, shapeOf(id), at] as const))
+    .find(([p, shape, at]) => {
+      const pt = centroid(placedPoints(shape, at.rot, at.x, at.y));
+      return !allPlacements(p.shape, ia.w, ia.h).some(
+        (q) =>
+          fitKey(p.shape, q.rot) === fitKey(p.shape, p.rot) &&
+          distanceToPolygon(pt, placedPoints(p.shape, q.rot, q.x, q.y)) <= 0.2 &&
+          tangramStep(t, {}, p.id, q),
+      );
+    });
+  expect(bad).toBeDefined();
+  await piece(bad![0].id).click();
+  await tapAt(page, bad![1], bad![2]);
+  await expect(placed).toHaveCount(0);
+  await expect(piece(bad![0].id)).toBeVisible();
+  // visos: paspausk figūrą → paspausk vietą
+  let n = 0;
+  for (const [pieceId, at] of Object.entries(sol)) {
+    await piece(pieceId).click();
+    await tapAt(page, shapeOf(pieceId), at);
+    await expect(placed).toHaveCount(++n);
+  }
+  await expect(page.locator('[data-piece]')).toHaveCount(0);
+});
+
+test('dėlionė ★★★★: 🔄 pasuka figūrą — tada tinka; tempiant irgi prisitraukia', async ({
+  page,
+}) => {
+  const seed = 2;
+  const t = getGenerator('tangram').generate(seed, 4);
+  if (t.interaction.kind !== 'tangram' || t.solution.kind !== 'tangram') {
+    throw new Error('netikėta užduotis');
+  }
+  const ia = t.interaction;
+  await ready(page, `/dev/task?embed=1&g=tangram&l=4&s=${seed}`);
+  const placed = page.locator('[data-placed]');
+  let n = 0;
+  let rotated = 0;
+  for (const [pieceId, at] of Object.entries(t.solution.placement)) {
+    const { shape, rot: start } = ia.pieces.find((x) => x.id === pieceId)!;
+    // kiek kartų spausti 🔄, kad figūra būtų pasukta kaip reikia
+    const turns = ROTS.find(
+      (k) => fitKey(shape, ((start + k) % 4) as TanRot) === fitKey(shape, at.rot),
+    )!;
+    const tile = page.locator(`[data-piece="${pieceId}"]`);
+    await tile.click();
+    for (let k = 0; k < turns; k++) {
+      await page.getByTestId('tangram-rotate').click();
+    }
+    rotated += turns;
+    if (n === 0) {
+      // pirmąją — tempiant (paleidžiama, kai figūros centras virš vietos centro)
+      const size = shapeSize(shape, at.rot);
+      const from = (await tile.boundingBox())!;
+      const to = await boardPoint(page, [at.x + size.w / 2, at.y + size.h / 2]);
+      await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(from.x + from.width / 2 + 20, from.y + from.height / 2, { steps: 4 });
+      await page.mouse.move(to.x, to.y, { steps: 12 });
+      await page.mouse.up();
+    } else {
+      await tapAt(page, shape, at);
+    }
+    await expect(placed).toHaveCount(++n);
+  }
+  expect(rotated).toBeGreaterThan(0);
 });

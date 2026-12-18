@@ -110,6 +110,11 @@ const fmtAnswer = (t: Task): string => {
     );
     return `\n      ${rows.join('\n      ')}`;
   }
+  if (s.kind === 'tangram' && t.interaction.kind === 'tangram') {
+    const ia = t.interaction;
+    const lined = ia.slots.filter((sl) => sl.lined).length;
+    return `${t.variety} ${ia.w}×${ia.h}: ${ia.slots.map((sl) => `${sl.shape}${sl.rot}`).join(' ')} | kontūrų ${lined} | figūros ${ia.pieces.map((p) => `${p.shape}${p.rot}${s.placement[p.id] ? '' : '(lieka)'}`).join(' ')}`;
+  }
   if (s.kind === 'hop' && t.interaction.kind === 'hop') {
     const h = t.interaction;
     const line = Array.from({ length: h.to - h.from + 1 }, (_, i) => h.from + i)

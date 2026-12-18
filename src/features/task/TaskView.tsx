@@ -22,6 +22,7 @@ import { PayTask } from './interactions/PayTask';
 import { PlaceTask } from './interactions/PlaceTask';
 import { SelectCountTask } from './interactions/SelectCountTask';
 import { SortToBinsTask } from './interactions/SortToBinsTask';
+import { TangramTask } from './interactions/TangramTask';
 import { WeekTask } from './interactions/WeekTask';
 import type { TaskViewProps } from './types';
 
@@ -76,6 +77,8 @@ export function TaskView(props: TaskViewProps) {
           <PairsTask {...props} ia={ia} />
         ) : ia.kind === 'place' ? (
           <PlaceTask {...props} ia={ia} />
+        ) : ia.kind === 'tangram' ? (
+          <TangramTask {...props} ia={ia} />
         ) : ia.kind === 'hop' ? (
           <HopTask {...props} ia={ia} />
         ) : ia.kind === 'mirror' ? (

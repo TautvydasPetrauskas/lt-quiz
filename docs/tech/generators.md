@@ -51,6 +51,7 @@ type Generator = {
 | `mirror`           | simetrija         | none                       | mirror (langeliai / kubeliai) | 4×4 viena spalva → 6×4 dvi spalvos → kubelių bokštai, viršus ↔ apačia |
 | `weekdays`         | savaitės dienos   | none                       | choice `week` + ✓             | rodyklė, po/prieš → be skaičių, poryt/užvakar/tarp                    |
 | `what-missing`     | atmintis          | none                       | memory (antklodė)             | 3 daiktai, tuščia vieta → 6 panašūs, „Kas atsirado?“                  |
+| `tangram`          | dėlionės          | none                       | tangram                       | 2–3 dalys su kontūrais → 5–7 be kontūrų, 🔄, + 1 nereikalinga         |
 
 ## Kaip rašyti naują
 
