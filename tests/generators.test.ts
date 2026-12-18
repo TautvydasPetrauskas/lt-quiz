@@ -52,6 +52,8 @@ const answerFromSolution = (t: Task): Answer => {
     }
     case 'hop':
       return { kind: 'hop', value: s.value };
+    case 'tangram':
+      return { kind: 'tangram', placement: s.placement };
   }
 };
 

@@ -1,4 +1,5 @@
 import type { ColorId, ShapeId, SpriteId } from '@/content/sprites';
+import type { TanRot, TanShape } from '@/content/tangram';
 
 /**
  * Pagrindinis kontraktas tarp engine ir UI.
@@ -166,7 +167,25 @@ export type Interaction =
       furniture: { id: string; sprite: SpriteId }[];
       spots: { id: string; rel: SpotRel; ref: string }[];
       items: { id: string; item: Item }[];
+    }
+  /**
+   * „Dėlionė iš figūrų“: siluetas `w`×`h` vienetų iš vietų (`slots`, kiekviena — figūra su pasukimu ir vieta;
+   * `lined` — ar matomas jos kontūras). Vaikas tempia figūrą (`pieces`, pradinis pasukimas `rot`) į vietą arba
+   * paspaudžia figūrą → vietą; `rotate` — yra 🔄 mygtukas (pasuka pažymėtą figūrą 90°). Figūra tinka į vietą,
+   * kai ji visa silueto viduje ir likusias dar galima sudėti (`tangramStep`) — tinka ir kitoks nei vietų sudėliojimas;
+   * lieka figūrų, kurios niekur netinka (★★★★★).
+   */
+  | {
+      kind: 'tangram';
+      w: number;
+      h: number;
+      slots: { id: string; shape: TanShape; rot: TanRot; x: number; y: number; lined: boolean }[];
+      pieces: { id: string; shape: TanShape; rot: TanRot; color: ColorId }[];
+      rotate: boolean;
     };
+
+/** dėlionė: figūra → kur (kairysis viršutinis kampas, vienetais) ir kaip pasukta */
+export type TanPlacement = Record<string, { x: number; y: number; rot: TanRot }>;
 
 export type SpotRel = 'on' | 'under' | 'left' | 'right' | 'between';
 
@@ -185,7 +204,9 @@ export type Answer =
   /** rask poras: sujungtų kortelių id poros */
   | { kind: 'pairs'; pairs: [string, string][] }
   /** varlytė: paspaustas skaičius tiesėje */
-  | { kind: 'hop'; value: number };
+  | { kind: 'hop'; value: number }
+  /** dėlionė: figūra → vieta ir kaip pasukta */
+  | { kind: 'tangram'; placement: TanPlacement };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -203,7 +224,9 @@ export type Solution =
   | { kind: 'pay'; price: number }
   /** visos poros, kurių suma `target`; `pairs` — kiek jų turi būti (kortelės be poros lieka) */
   | { kind: 'pairs'; target: number; pairs: number }
-  | { kind: 'hop'; value: number };
+  | { kind: 'hop'; value: number }
+  /** vienas teisingas sudėliojimas (pagal vietas; pagalbai); priimamas bet kuris, tiksliai uždengiantis siluetą */
+  | { kind: 'tangram'; placement: TanPlacement };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

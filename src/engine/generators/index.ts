@@ -33,6 +33,7 @@ import { shop, shopAfford } from './real-life';
 import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
+import { tangram } from './tangram';
 import { tapResult, wordProblems } from './word-problems';
 
 /**
@@ -71,6 +72,7 @@ export const GENERATORS: Generator[] = [
   oddOneOut,
   shadowMatch,
   placeItem,
+  tangram,
   sizeOrder,
   findLetter,
   letterMaze,

@@ -88,6 +88,8 @@ export const SKILLS: Skill[] = [
   { id: 'sizes', track: 'preschool', topicId: 'formos-desningumai', title: 'Dydžiai', order: 5 },
   // „Kur padėti?“ — ant, po, šalia, kairėje, dešinėje, tarp (founderis 2026-12-14 „Erdvė“)
   { id: 'space', track: 'preschool', topicId: 'formos-desningumai', title: 'Erdvė', order: 6 },
+  // „Dėlionė iš figūrų“ (tangramas) — founderis 2026-12-14 patvirtino, 2026-12-18 „go on“
+  { id: 'puzzles', track: 'preschool', topicId: 'formos-desningumai', title: 'Dėlionės', order: 7 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -138,6 +140,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   // iš pratybų (2026-12-13, founderis: „kaip pratybose“) — pirmos, kad iškart matytųsi
   ['kur-suklydo', 'pattern-error', 'Kur suklydo?', '🔍'],
   ['kur-padeti', 'place-item', 'Kur padėti?', '🪑'],
+  ['delione', 'tangram', 'Dėlionė iš figūrų', '🧩'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['laikrodis', 'clock', 'Laikrodis', '🕒'],
@@ -184,7 +187,7 @@ export const CATEGORIES = [
     id: 'logika',
     title: 'Logika ir formos',
     emoji: '🧩',
-    cards: ['formos-desningumai', 'kur-padeti', 'kur-suklydo', 'seselis', 'meskiukai'],
+    cards: ['formos-desningumai', 'kur-padeti', 'delione', 'kur-suklydo', 'seselis', 'meskiukai'],
   },
   {
     id: 'gyvenimas',

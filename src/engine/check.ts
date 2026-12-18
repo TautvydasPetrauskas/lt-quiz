@@ -1,3 +1,4 @@
+import { tangramDone } from './tangram';
 import type { Answer, CheckResult, Task } from './types';
 
 /**
@@ -46,6 +47,8 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
       return { correct: answer.kind === 'makeCount' && answer.count === sol.count };
     case 'hop':
       return { correct: answer.kind === 'hop' && answer.value === sol.value };
+    case 'tangram':
+      return { correct: answer.kind === 'tangram' && tangramDone(task, answer.placement) };
     case 'pairs': {
       if (answer.kind !== 'pairs' || task.interaction.kind !== 'pairs') {
         return { correct: false };
