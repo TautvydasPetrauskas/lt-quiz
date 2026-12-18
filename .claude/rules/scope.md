@@ -24,7 +24,7 @@ Greitesnis lygių kilimas, nauji užduočių tipai, esamų įvairinimas, tema �
 - Login, paskyros, serveris, DB, progreso sinchronizacija tarp įrenginių → MVP.
 - Mokėjimai.
 - Kiti dalykai (pasaulio pažinimas ir pan.). **Išimtis:** raidės ir skaitymo pradmenys — founderio patvirtinta 2026-11-28, eiga ir atviri klausimai `docs/product/05-task-expansion.md` (daryti tik po atsakymų į tuos klausimus).
-- Mokyklos programa (pvz. 6 kl.) — architektūra paruošta (`track`, `curriculumRef`), turinio nėra.
+- Mokyklos programa (pvz. 6 kl.) — architektūra paruošta (`track`, `curriculumRef`). **1 klasė pradėta** (founderis 2026-12-18: „kitus lygius“) — modulis „Iš ko sudėtas skaičius?“; toliau plėsti tik po playtest'o.
 - Native app / PWA offline.
 - Maskotas su Rive, gamifikacija (XP, streaks, lygiai su pavadinimais), lyderių lentelės.
 - AI generuojamos užduotys runtime.

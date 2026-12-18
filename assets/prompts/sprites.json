@@ -255,6 +255,28 @@
     }
   },
   {
+    "id": "card-simetrija",
+    "kind": "card",
+    "title": "Simetrija",
+    "subject": "a cute butterfly with perfectly matching left and right wings next to two small towers of colorful toy cubes",
+    "prompt": "a cute butterfly with perfectly matching left and right wings next to two small towers of colorful toy cubes. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-simetrija.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-delione",
+    "kind": "card",
+    "title": "Dėlionė iš figūrų",
+    "subject": "a simple toy house built from flat colorful wooden shapes: a red triangle roof on a blue square, a green triangle lying next to it",
+    "prompt": "a simple toy house built from flat colorful wooden shapes: a red triangle roof on a blue square, a green triangle lying next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-delione.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-kur-suklydo",
     "kind": "card",
     "title": "Kur suklydo?",
@@ -298,6 +320,28 @@
       "model": "codex",
       "date": "2026-12-15"
     }
+  },
+  {
+    "id": "card-savaites-dienos",
+    "kind": "card",
+    "title": "Savaitės dienos",
+    "subject": "a cute toy train with seven small wagons in rainbow colors (red, orange, yellow, green, light blue, blue, purple), no numbers or letters",
+    "prompt": "a cute toy train with seven small wagons in rainbow colors (red, orange, yellow, green, light blue, blue, purple), no numbers or letters. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-savaites-dienos.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-kas-dingo",
+    "kind": "card",
+    "title": "Kas dingo?",
+    "subject": "a cute cat lifting the corner of a blue blanket, peeking at a ball, an apple and a teddy bear underneath",
+    "prompt": "a cute cat lifting the corner of a blue blanket, peeking at a ball, an apple and a teddy bear underneath. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kas-dingo.webp",
+    "status": "todo"
   },
   {
     "id": "card-varlyte",
@@ -478,6 +522,39 @@
       "model": "codex",
       "date": "2026-12-15"
     }
+  },
+  {
+    "id": "card-surisk-desimti",
+    "kind": "card",
+    "title": "Surišk dešimtį",
+    "subject": "a bundle of ten wooden counting sticks tied with a red rubber band, a few loose sticks next to it",
+    "prompt": "a bundle of ten wooden counting sticks tied with a red rubber band, a few loose sticks next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-surisk-desimti.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-desimtys-vienetai",
+    "kind": "card",
+    "title": "Dešimtys ir vienetai",
+    "subject": "three long rods made of ten small joined blue cubes standing next to four single pink cubes",
+    "prompt": "three long rods made of ten small joined blue cubes standing next to four single pink cubes. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-desimtys-vienetai.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-kur-tieseje",
+    "kind": "card",
+    "title": "Kur skaičius tiesėje?",
+    "subject": "a cute green frog sitting on a simple ruler-like line with evenly spaced marks, no numbers",
+    "prompt": "a cute green frog sitting on a simple ruler-like line with evenly spaced marks, no numbers. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kur-tieseje.webp",
+    "status": "todo"
   },
   {
     "id": "apple",

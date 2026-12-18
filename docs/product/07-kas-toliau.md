@@ -1,29 +1,43 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-17. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-18. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ---
 
-## ⚡ Kitą kartą — trumpai (2026-12-17)
+## ⚡ Kitą kartą — trumpai (2026-12-18)
 
-**Padaryta 2026-12-17:**
+**Padaryta 2026-12-18** (founderis: „dirbk toliau, kitus lygius“ — 4 agentai lygiagrečiai):
 
-- 🎯 **Tikslų lenta** (lipdukai, IndexedDB) — tėvų zona → „🎯 Tikslų lenta“; vaikui pradžios ekrane atsiranda
-  mygtukas, kai yra tikslas. Tyrimas ir sprendimai — `14-tikslai.md`. Garsai sugeneruoti (108).
-- **Audito pataisos:** mišriose sesijose lygis sprendžiamas iš ≥ 6 sukauptų atsakymų per kelias sesijas;
-  **dešimtuko pagalba** po 2-os klaidos sudėties / atimties lygybėse (be paveikslėlių), atsakymas paryškinamas tik po 3-ios.
+| Kortelė                               | Skirtukas        | Esmė                                                                                                                     |
+| ------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| 📅 Savaitės dienos                    | Iš gyvenimo      | 7 spalvoti vagonėliai (Pr kairėje); paspaudus — balsas pasako dieną; ✓. ★ rodyklė → ★★★★★ be skaičių, poryt/užvakar/tarp |
+| 🙈 Kas dingo?                         | Logika ir formos | be laikmačio: vaikas pats uždengia antklode, atidengia; ★ 3 daiktai → ★★★★★ 6 panašūs, „Kas atsirado?“                   |
+| 🦋 Simetrija                          | Logika ir formos | nuspalvink kitą pusę veidrodžiu; ★★★ 2 spalvos; ★★★★ kubelių bokštai; ★★★★★ ašis skersai                                 |
+| 🧩 Dėlionė iš figūrų                  | Logika ir formos | tangramas: 18 siluetų; ★ su kontūrais → ★★★★ 🔄 pasukti → ★★★★★ be kontūrų + nereikalinga dalis                          |
+| 🎒 **Pirma klasė** (naujas skirtukas) | —                | Surišk dešimtį (pagaliukai) · Dešimtys ir vienetai (34 vs 43, nulis) · Kur skaičius tiesėje? (iki 100)                   |
 
-**Ko reikia iš founderio (eilės tvarka):**
+Garsai sugeneruoti (688). Tėvų zonoje — ir „Pirma klasė“ lygiai. Ankstesnės partijos 2 kortelės (Trūkstama raidė,
+Trumpi sakiniai) — peržiūrėtos, geros.
 
-1. **Peržiūrėti korteles „Trūkstama raidė“ ir „Trumpi sakiniai“ programėlėje.** 2026-12-18 abi iliustracijos importuotos. `pnpm images:check` patikrino 82/82 be klaidų.
-2. **Sukurti pirmą tikslą su dukra** (tėvų zona → 🎯) ir pažiūrėti: ar ji supranta ＋ → lipdukas → 🎁.
-3. **Playtest** (stovi nuo 2026-12-15): Kur padėti?, Raidžių labirintas, Trūkstama raidė, Trumpi sakiniai,
-   švelnesni lygiai + naujai: ar dešimtukas padeda (ar skaičiuoja, ar vis tiek spėja), ar oranžinė/mėlyna aiškios.
-4. Atsakyti (nebūtina iškart): „Visko po truputį“ lygis dabar kyla lėčiau (~kas 4–6 sesijas) — ar gerai.
+**Ko reikia iš founderio:**
 
-**Kitas Claude darbas (be founderio):** laukia playtest'o — naujų užduočių nedarom (principas: ko vaikas nežaidžia,
-to neplečiam). Galima: 🐜/🧺 labirinte paversti sprite'ais (tas pats stilius) — kitoje Codex partijoje.
+1. **Codex — 7 kortelių paveikslėliai** (naujos kortelės). Įklijuoti Codex'ui:
+   > Atlik užduotį iš `assets/prompts/CODEX.md` — „Partija 2026-12-18“: sugeneruok visus sąrašo paveikslėlius į
+   > `assets/raw/<id>.png`, paleisk `pnpm images:import` ir `pnpm images:check`, nieko necommitink.
+   > Po to — Claude: „paveikslėliai yra“ (peržiūrės ir commitins).
+2. **Playtest** — dabar labai daug neišbandyta: Kur padėti?, Raidžių labirintas, Trūkstama raidė, Trumpi sakiniai,
+   dešimtukas, tikslų lenta + šios 5 naujos kortelės. Klausimai — žemiau.
+3. Sprendimas: „Savaitės dienos“ ★★★★★ „surikiuok savaitę“ — nepadaryta (be skaitymo tampa 1–7 rikiavimu). Reikia?
+
+**Playtest klausimai (naujos):**
+
+- Savaitės dienos: ar randa „paspausk — išgirsi“? ar ✓ ne per sunkus žingsnis? ★ su rodykle — ar ne „visada kaimynas“?
+- Kas dingo?: ar uždengti → atidengti smagu, ne nuobodu?
+- Simetrija: ar aišku, kurią pusę spalvinti? telefone stačiai paveikslėlis pasuktas — gerai? kubeliai — spausti stulpelį ar tempti?
+- Dėlionė: ar 🔄 aiškus be paaiškinimo? ar atpažįsta katę/paukštį/šunį? ★★★★★ figūra „telpa, bet atmetama“ — ne per sunku?
+- Pirma klasė: 10 paspaudimų surišti — smagu ar nuobodu? „Atrišk vieną dešimtį“, „Sudėliok skaičių“ — aišku?
+- „Visko po truputį“ dabar tik priešmokyklinės užduotys (1 klasė ten nemaišoma).
 
 ---
 
@@ -163,8 +177,8 @@ skaidom? plius kategorijos?“
 | 💧 **Trūkstama raidė** (Raidės skirtukas, founderis 2026-12-15 „toliau“): paveikslėlis + žodis su □ (VIŠ□A), balsas pasako žodį, vaikas įtempia/paspaudžia raidę. ★ pirma raidė → ★★ bet kuri → ★★★ + panašios → ★★★★ mažosios → ★★★★★ ilgi žodžiai. Neslepiama raidė dvibalsyje (ŽI□MA), nosinės ne variantai (VĄSARA skamba kaip VASARA)          | ✅ 2026-12-15, garsai sugeneruoti, kortelės paveikslėlis — Codex |
 | 🛏️ **Trumpi sakiniai** (Raidės skirtukas): parašyta „KATĖ ANT LOVOS“ — vaikas perskaito ir paspaudžia tinkamą sceną (balsas sakinio nesako). ★ skiriasi daiktas → ★★ + ANT/PO → ★★★ ANT/PO + baldas → ★★★★ 4 deriniai → ★★★★★ mažosiomis, daiktai ta pačia raide. Variantų požymiai subalansuoti — „panašiausias į kitus“ triukas neveikia (testas) | ✅ 2026-12-15, garsai sugeneruoti, kortelės paveikslėlis — Codex |
 | **⏸ Stop — playtest su dukra** (founderis 2026-12-15 „ok“ po Codex audito): žiūrėti Kur padėti?, Raidžių labirintą, švelnesnius lygius, Perskaityk ir paspausk, Ką nupirksi?                                                                                                                                                                        | ⏳ dabar                                                         |
-| Savaitės dienos, Atmintis „kas dingo?“, Simetrija + kubeliai, Tangramas                                                                                                                                                                                                                                                                             | ⏸ tik pagal playtest'o rezultatus                                |
-| 1 klasės modulis „Iš ko sudėtas skaičius?“ (dešimtys ir vienetai, `13-uzduoteliu-auditas.md`)                                                                                                                                                                                                                                                       | LATER — kol founderis nepasakys                                  |
+| ✅ 2026-12-18 Savaitės dienos, Atmintis „kas dingo?“, Simetrija + kubeliai, Tangramas (Dėlionė)                                                                                                                                                                                                                                                     | ✅ 2026-12-18, laukia playtest'o                                 |
+| ✅ 2026-12-18 1 klasės modulis „Iš ko sudėtas skaičius?“ (skirtukas „Pirma klasė“)                                                                                                                                                                                                                                                                  | ✅ founderis 2026-12-18 „kitus lygius“                           |
 | „Ką išrinko grupė?“ (balsavimas → diagrama) — idėja iš audito; „Kiek kaladėlių?“ ❌ (matavimas atmestas 2026-12-14)                                                                                                                                                                                                                                 | idėja                                                            |
 | **Codex auditas** (`13-uzduoteliu-auditas.md`) 1–3: „Perskaityk ir paspausk“ — kita rūšis irgi ≥ n (gausiausia grupė nebeišduoda); „Ką nupirksi?“ — teisinga kaina pigiausia/vidurinė/brangiausia po ⅓; 🔁 Kartojimas — tik žaisti tipai (ir kai 1–2), prioritetas pagal tipo statistiką                                                            | ✅ 2026-12-15, su testais                                        |
 | Toliau iš audito: mišriose sesijose kaupti rezultatus per kelias sesijas; tarpinė pagalba (dešimtukas) sudėčiai                                                                                                                                                                                                                                     | ✅ 2026-12-17, su testais                                        |

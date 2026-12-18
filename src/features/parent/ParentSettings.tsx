@@ -13,6 +13,15 @@ import { actions, useAppState } from '@/features/progress/store';
 import { cn } from '@/lib/cn';
 import { ADVANCE_OPTIONS, SESSION_LENGTHS } from '@/lib/storage';
 
+/** Tėvų zonos grupės: temos + 1 klasės įgūdžiai (jų tema — ne iš TOPICS, o atskiras skirtukas). */
+const SKILL_GROUPS = [
+  ...TOPICS.filter((t) => SKILLS.some((s) => s.topicId === t.id)).map((t) => ({
+    id: t.id,
+    title: t.title,
+  })),
+  ...(SKILLS.some((s) => s.topicId === 'klase1') ? [{ id: 'klase1', title: 'Pirma klasė' }] : []),
+];
+
 const LEVELS = Array.from(
   { length: MAX_LEVEL - MIN_LEVEL + 1 },
   (_, i) => (MIN_LEVEL + i) as Level,
@@ -172,7 +181,7 @@ export function ParentSettings() {
             ))}
           </div>
         </div>
-        {TOPICS.filter((t) => SKILLS.some((s) => s.topicId === t.id)).map((topic) => (
+        {SKILL_GROUPS.map((topic) => (
           <div key={topic.id} className="flex flex-col gap-2">
             <h3 className="font-bold text-ink-soft">{topic.title}</h3>
             {SKILLS.filter((s) => s.topicId === topic.id).map((skill) => {
