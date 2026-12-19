@@ -143,6 +143,50 @@ test('tėvų zona: be vartų — į pradžią; iš vaiko lentos „atgal“ neve
   await expect(page.getByRole('heading', { name: 'Tikslų lenta' })).toHaveCount(0);
 });
 
+// auditas 2026-12-19: pasukus telefoną dešinė piešinio dalis išlįsdavo už drobės — dabar piešinys sumažinamas
+test('lenta: pasukus ekraną piešinys telpa visas', async ({ page }) => {
+  // plati drobė → siaura: linija dešinėje plačios drobės pusėje anksčiau visai pradingdavo
+  await page.setViewportSize({ width: 1180, height: 700 });
+  await ready(page, '/piesti/lenta');
+  const box = (await page.locator('canvas').boundingBox())!;
+  const y = box.y + box.height / 2;
+  const x0 = box.x + box.width * 0.6;
+  await page.mouse.move(x0, y);
+  await page.mouse.down();
+  for (let i = 1; i <= 20; i++) {
+    await page.mouse.move(x0 + (box.width * 0.35 * i) / 20, y);
+  }
+  await page.mouse.up();
+
+  const span = () =>
+    page.locator('canvas').evaluate((c: HTMLCanvasElement) => {
+      const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+      let min = c.width;
+      let max = -1;
+      for (let i = 3; i < d.length; i += 4) {
+        if (d[i]! > 0) {
+          const x = ((i - 3) / 4) % c.width;
+          min = Math.min(min, x);
+          max = Math.max(max, x);
+        }
+      }
+      return { min: min / c.width, max: max / c.width };
+    });
+  const before = await span();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(300);
+  const after = await span();
+  // matoma visa linija: prasideda apie drobės vidurį, baigiasi prie dešinio krašto
+  expect(after.max).toBeGreaterThan(0.8);
+  expect(after.min).toBeGreaterThan(0.3);
+  expect(after.min).toBeLessThan(0.75);
+  await page.setViewportSize({ width: 1180, height: 700 });
+  await page.waitForTimeout(300);
+  const back = await span();
+  expect(Math.abs(back.min - before.min)).toBeLessThan(0.02);
+  expect(Math.abs(back.max - before.max)).toBeLessThan(0.02);
+});
+
 test('lenta: piešiu → atšaukti → tuščia; spalvų langas atsidaro ir užsidaro', async ({ page }) => {
   await ready(page, '/piesti/lenta');
   const undo = page.getByRole('button', { name: 'Atšaukti' });

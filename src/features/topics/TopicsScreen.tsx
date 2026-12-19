@@ -71,6 +71,9 @@ export function TopicsScreen() {
   };
 
   const category = CATEGORIES.find((c) => c.id === cat) ?? CATEGORIES[0];
+  // daug kortelių (Raidės 10, Logika 8) — telefone po 3 (gulsčiai po 5), kad tilptų be slinkimo
+  // (auditas 2026-12-18/19: temų ekraną telefone reikėjo slinkti)
+  const many = category.cards.length > 4;
   // ✨ — atskiro tipo kortelė, kurios vaikas dar nežaidė (founderis 2026-12-18: „kur šitie, nerandu?“).
   // Tik jau žaidusiam: naujam vaikui viskas nauja — ženklas ant visų kortelių būtų triukšmas (auditas).
   const played = Object.keys(progress.types ?? {}).length > 0;
@@ -78,7 +81,7 @@ export function TopicsScreen() {
     loaded && played && (TOPIC_GENERATORS[id]?.every((g) => !progress.types?.[g]) ?? false);
 
   return (
-    <main className="flex min-h-full flex-col gap-gutter-sm p-3 sm:p-4 md:gap-gutter md:p-8">
+    <main className="flex min-h-full flex-col gap-gutter-sm p-3 sm:p-4 md:gap-gutter md:p-8 short:gap-2 short:p-2">
       <header className="flex items-center justify-between">
         <StarCount value={loaded ? progress.stars : null} />
         <div className="flex items-center gap-gutter-sm">
@@ -123,7 +126,10 @@ export function TopicsScreen() {
       <div
         key={cat}
         data-testid="cards"
-        className="grid flex-1 auto-rows-fr grid-cols-2 gap-gutter-sm md:grid-cols-3 md:gap-gutter"
+        className={cn(
+          'grid flex-1 auto-rows-fr gap-gutter-sm md:grid-cols-3 md:gap-gutter',
+          many ? 'grid-cols-3 md:grid-cols-4 lg:grid-cols-5 short:grid-cols-5' : 'grid-cols-2',
+        )}
       >
         {category.cards.map((id) => {
           if (id === 'piesti') {
@@ -133,7 +139,10 @@ export function TopicsScreen() {
                 key={id}
                 size="card"
                 tone="topic-draw"
-                className="min-h-32 flex-col gap-2 text-center md:min-h-44"
+                className={cn(
+                  'flex-col gap-2 text-center md:min-h-44',
+                  many ? CARD_MANY : 'min-h-32',
+                )}
                 onClick={() => router.push('/piesti')}
               >
                 <CardImage
@@ -144,7 +153,9 @@ export function TopicsScreen() {
                     </span>
                   }
                 />
-                <span className="text-base font-extrabold sm:text-xl md:text-2xl">Piešti</span>
+                <span className={cn('font-extrabold md:text-2xl', many ? TEXT_MANY : TEXT)}>
+                  Piešti
+                </span>
               </Pressable>
             );
           }
@@ -157,13 +168,22 @@ export function TopicsScreen() {
               key={id}
               size="card"
               tone={TONE[topic.icon] ?? 'surface'}
-              className="min-h-32 flex-col gap-2 text-center md:min-h-44"
+              className={cn(
+                'flex-col gap-2 text-center md:min-h-44',
+                many ? CARD_MANY : 'min-h-32',
+              )}
               // temos pavadinimą pasako sesijos ekranas prieš pirmą užduotį (kad balsai nesusikirstų)
               onClick={() => router.push(`/sesija/${topic.id}`)}
             >
-              <CardImage id={topic.id} fallback={<TopicIcon icon={topic.icon} />} />
+              <CardImage
+                id={topic.id}
+                fallback={<TopicIcon icon={topic.icon} />}
+                className={many ? IMG_MANY : undefined}
+              />
               {/* tekstas — tėvams; vaikas atpažįsta iš paveikslėlio ir išgirsta balsu */}
-              <span className="text-base font-extrabold sm:text-xl md:text-2xl">{topic.title}</span>
+              <span className={cn('font-extrabold md:text-2xl', many ? TEXT_MANY : TEXT)}>
+                {topic.title}
+              </span>
               {isNew(id) && (
                 // be teksto (🆕 Apple šriftu — angliškas „NEW“) ir be aria-label — nekeičia mygtuko pavadinimo
                 <span
@@ -181,6 +201,12 @@ export function TopicsScreen() {
     </main>
   );
 }
+
+const TEXT = 'text-base sm:text-xl';
+/** kai kortelių daug — telefone mažesnės (taikinys vis tiek ≥ 90 px) */
+const CARD_MANY = 'min-h-0 gap-1 p-2 sm:p-4 short:p-1 md:min-h-40';
+const IMG_MANY = 'size-12 sm:size-20 short:size-12 md:size-24';
+const TEXT_MANY = 'text-sm leading-tight sm:text-lg short:text-sm md:text-xl';
 
 /** Skirtuke yra dar nežaistų kortelių. */
 const NewDot = () => (

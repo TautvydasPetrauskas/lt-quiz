@@ -50,6 +50,38 @@ const visibleOps = (ops: BoardOp[]): (Stroke | StickerOp)[] => {
   return ops.slice(last + 1) as (Stroke | StickerOp)[];
 };
 
+/**
+ * Kiek sumažinti visą piešinį, kad tilptų drobėje (≤ 1). Taškai saugomi drobės pikseliais, todėl pasukus
+ * telefoną (drobė siauresnė) dešinė piešinio dalis išlįsdavo už krašto (auditas 2026-12-19). Dabar piešinys
+ * proporcingai sumažinamas, pasukus atgal — vėl 1.
+ */
+function fitScale(ops: (Stroke | StickerOp)[], w: number, h: number): number {
+  let maxX = 0;
+  let maxY = 0;
+  for (const o of ops) {
+    if ('sticker' in o) {
+      maxX = Math.max(maxX, o.x);
+      maxY = Math.max(maxY, o.y);
+      continue;
+    }
+    for (let i = 0; i < o.pts.length; i += 2) {
+      maxX = Math.max(maxX, o.pts[i]!);
+      maxY = Math.max(maxY, o.pts[i + 1]!);
+    }
+  }
+  if (w <= 0 || h <= 0) {
+    return 1;
+  }
+  return Math.min(1, maxX > 0 ? w / maxX : 1, maxY > 0 ? h / maxY : 1);
+}
+
+/** Ekrano taškas → piešinio koordinatės; už drobės krašto (pirštas nuslydo) — prie krašto. */
+function toBoard(x: number, y: number, r: DOMRect, s: number): [number, number] {
+  const cx = Math.min(Math.max(x - r.left, 0), r.width);
+  const cy = Math.min(Math.max(y - r.top, 0), r.height);
+  return [Math.round((cx / s) * 10) / 10, Math.round((cy / s) * 10) / 10];
+}
+
 function drawSticker(ctx: CanvasRenderingContext2D, s: StickerOp) {
   ctx.globalCompositeOperation = 'source-over';
   ctx.font = `${s.size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
@@ -117,6 +149,8 @@ export function DrawBoardScreen() {
   const [ops, setOps] = useState<BoardOp[]>([]);
   const opsRef = useRef<BoardOp[]>([]);
   const current = useRef<{ id: number; stroke: Stroke } | null>(null);
+  /** piešinio mastelis ekrane (`fitScale`); nauji taškai įrašomi piešinio koordinatėmis (÷ scale) */
+  const scaleRef = useRef(1);
   // Įrankio „žymeklis“ ant drobės (kempinė, teptuko dydis, lipdukas) — judinamas tiesiogiai per transform,
   // be React render'io kiekvienam judesiui (60 fps).
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -139,7 +173,8 @@ export function DrawBoardScreen() {
     const dpr = window.devicePixelRatio || 1;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, c.width, c.height);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const k = dpr * scaleRef.current;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
     for (const o of visibleOps(opsRef.current)) {
       drawOp(ctx, o);
     }
@@ -181,6 +216,7 @@ export function DrawBoardScreen() {
       const dpr = window.devicePixelRatio || 1;
       c.width = Math.round(box.clientWidth * dpr);
       c.height = Math.round(box.clientHeight * dpr);
+      scaleRef.current = fitScale(visibleOps(opsRef.current), box.clientWidth, box.clientHeight);
       redraw();
     });
     ro.observe(box);
@@ -189,7 +225,7 @@ export function DrawBoardScreen() {
 
   const pos = (e: React.PointerEvent) => {
     const r = canvasRef.current!.getBoundingClientRect();
-    return [Math.round((e.clientX - r.left) * 10) / 10, Math.round((e.clientY - r.top) * 10) / 10];
+    return toBoard(e.clientX, e.clientY, r, scaleRef.current);
   };
 
   const onDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -239,10 +275,7 @@ export function DrawBoardScreen() {
     const from = cur.stroke.pts.length;
     const r = canvasRef.current!.getBoundingClientRect();
     for (const ev of events) {
-      cur.stroke.pts.push(
-        Math.round((ev.clientX - r.left) * 10) / 10,
-        Math.round((ev.clientY - r.top) * 10) / 10,
-      );
+      cur.stroke.pts.push(...toBoard(ev.clientX, ev.clientY, r, scaleRef.current));
     }
     if (ctx) {
       drawStroke(ctx, cur.stroke, from);
@@ -269,6 +302,7 @@ export function DrawBoardScreen() {
   const clear = () => {
     if (visibleOps(opsRef.current).length) {
       commit([...opsRef.current, { clear: true }]);
+      scaleRef.current = 1; // tuščia drobė — vėl tikras dydis
       redraw();
     }
   };
