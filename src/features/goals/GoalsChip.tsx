@@ -3,45 +3,45 @@
 import { useRouter } from 'next/navigation';
 
 import { Pressable } from '@/components/Pressable';
+import { Sprite } from '@/components/Sprite';
 import { stickerCount, todayState, visibleGoals } from '@/engine/goals';
 import { audio } from '@/lib/audio';
-import { cn } from '@/lib/cn';
 
-import { today, useGoals } from './store';
+import { useGoals, useToday } from './store';
 
-/**
- * Pradžios ekrane: tikslų lenta — tik jei tėvai sukūrė tikslą (kitaip vaiko kelyje nieko naujo).
- * Ikona + lipdukai skaičiumi; jei šiandien dar galima klijuoti — oranžinis taškas.
- */
-export function GoalsChip({ className }: { className?: string }) {
+export function GoalsChip() {
   const router = useRouter();
-  const { goals, loaded } = useGoals();
+  const { goals } = useGoals();
   const list = visibleGoals(goals);
-  if (!loaded || list.length === 0) {
-    return null;
-  }
-  const day = today();
+
+  const day = useToday();
   const waiting = list.some((g) => todayState(g, day) === 'can-mark');
 
   return (
     <Pressable
       size="card"
       aria-label="Mano tikslai"
-      className={cn('gap-4 px-6 py-3 text-2xl md:text-3xl', className)}
+      className="flex-col gap-1 bg-hint p-2 text-lg md:text-2xl short:flex-row"
       onClick={() => {
         audio.unlock();
         void audio.preloadSfx();
         router.push('/tikslai');
       }}
     >
-      {list.map((g) => (
-        <span key={g.id} className="flex items-center gap-1">
-          <span aria-hidden>{g.icon}</span>
-          <span className="tabular-nums">
-            {stickerCount(g)}/{g.days}
+      <Sprite id="rainbow" className="size-16 md:size-20 short:size-14" />
+      <span className="flex flex-col items-center">
+        Tikslų lenta
+        {list.length > 0 && (
+          <span className="flex flex-wrap justify-center gap-x-2 text-sm md:text-base">
+            {list.map((g) => (
+              <span key={g.id}>
+                {g.icon}
+                {stickerCount(g)}/{g.days}
+              </span>
+            ))}
           </span>
-        </span>
-      ))}
+        )}
+      </span>
       {waiting && (
         <span
           className="absolute -top-2 -right-2 size-6 rounded-full border-chunky border-line bg-primary"

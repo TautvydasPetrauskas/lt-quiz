@@ -11,6 +11,7 @@ import {
   type GoalTemplate,
   PRIZES,
   stickerById,
+  templateById,
 } from '@/content/goals';
 import {
   addDays,
@@ -19,6 +20,7 @@ import {
   DAY_OPTIONS,
   daysBetween,
   DEFAULT_DAYS,
+  editGoal,
   type Goal,
   isComplete,
   markDay,
@@ -28,9 +30,11 @@ import {
   unmarkDay,
   visibleGoals,
 } from '@/engine/goals';
+import { useParentGuard } from '@/features/parent/unlock';
 import { cn } from '@/lib/cn';
 
-import { goalActions, newGoalId, today, useGoals } from './store';
+import { SaveWarning } from './SaveWarning';
+import { goalActions, newGoalId, today, useGoals, useToday } from './store';
 
 const WEEKDAYS = ['Sk', 'Pr', 'An', 'Tr', 'Kt', 'Pn', 'Št'];
 /** Tėvų pataisymams rodoma ne daugiau dienų atgal (senesnės lentos — tik paskutinės). */
@@ -41,21 +45,28 @@ export function GoalsAdmin() {
   const router = useRouter();
   const { goals, loaded } = useGoals();
   const [creating, setCreating] = useState(false);
+  const allowed = useParentGuard();
   const active = visibleGoals(goals);
   const archived = goals.filter((g) => g.archived).toSorted((a, b) => b.createdAt - a.createdAt);
 
-  if (!loaded) {
+  if (!loaded || !allowed) {
     return <main className="min-h-full" />;
   }
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-8 p-6 text-base">
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-black">Tikslų lenta</h1>
         <Pressable size="adult" tapSound={false} onClick={() => router.push('/tevams')}>
           ← Atgal
         </Pressable>
       </header>
+      <SaveWarning />
+      {active.length > 0 && (
+        <Pressable size="adult" tone="hint" onClick={() => router.push('/tikslai')}>
+          Atverti vaiko lentą →
+        </Pressable>
+      )}
 
       <details className="rounded-xl bg-surface px-4 py-3 text-sm">
         <summary className="cursor-pointer font-bold">
@@ -98,14 +109,14 @@ export function GoalsAdmin() {
         </h2>
         {active.length === 0 && !creating && (
           <p className="text-ink-soft">
-            Tikslų dar nėra. Sukūrus — pradžios ekrane po „Žaisti“ atsiras tikslo mygtukas.
+            Sukurkite pirmą tikslą. Vaikas jį ras pradžios ekrane paspaudęs „Tikslų lenta“.
           </p>
         )}
         {active.map((g) => (
           <GoalCard key={g.id} goal={g} />
         ))}
         {creating ? (
-          <NewGoalForm onDone={() => setCreating(false)} />
+          <GoalForm onDone={() => setCreating(false)} />
         ) : canAddGoal(goals) ? (
           <Pressable
             size="adult"
@@ -138,15 +149,19 @@ export function GoalsAdmin() {
                   {g.icon} <b>{g.title}</b> · {stickerCount(g)}/{g.days}
                   {g.prize && ` · ${g.prize.icon} ${g.prize.title}`}
                 </span>
-                <span className="flex gap-1">
-                  <Pressable
-                    size="adult"
-                    tapSound={false}
-                    disabled={!canAddGoal(goals)}
-                    onClick={() => goalActions.save({ ...g, archived: false })}
-                  >
-                    Grąžinti
-                  </Pressable>
+                <span className="flex flex-wrap gap-1">
+                  {isComplete(g) ? (
+                    <RepeatButton goal={g} disabled={!canAddGoal(goals)} />
+                  ) : (
+                    <Pressable
+                      size="adult"
+                      tapSound={false}
+                      disabled={!canAddGoal(goals)}
+                      onClick={() => goalActions.save({ ...g, archived: false })}
+                    >
+                      Grąžinti
+                    </Pressable>
+                  )}
                   <DeleteButton id={g.id} />
                 </span>
               </li>
@@ -159,10 +174,15 @@ export function GoalsAdmin() {
 }
 
 function GoalCard({ goal }: { goal: Goal }) {
-  const day = today();
+  const day = useToday();
   const done = isComplete(goal);
   const span = Math.min(MAX_DAYS_SHOWN, Math.max(0, daysBetween(goal.startDay, day)) + 1);
   const days = Array.from({ length: span }, (_, i) => addDays(day, i - span + 1));
+  const [editing, setEditing] = useState(false);
+
+  if (editing) {
+    return <GoalForm editing={goal} onDone={() => setEditing(false)} />;
+  }
 
   return (
     <article className="flex flex-col gap-3 rounded-xl bg-surface p-4">
@@ -177,7 +197,7 @@ function GoalCard({ goal }: { goal: Goal }) {
             {done && ' · ✅ įvykdyta!'}
           </div>
         </div>
-        <span className="flex gap-1">
+        <span className="flex flex-wrap gap-1">
           {done && (
             <Pressable
               size="adult"
@@ -188,6 +208,10 @@ function GoalCard({ goal }: { goal: Goal }) {
               Prizas įteiktas — paslėpti
             </Pressable>
           )}
+          {done && <RepeatButton goal={goal} />}
+          <Pressable size="adult" tapSound={false} onClick={() => setEditing(true)}>
+            ✏️ Keisti
+          </Pressable>
           <DeleteButton id={goal.id} />
         </span>
       </div>
@@ -229,6 +253,39 @@ function GoalCard({ goal }: { goal: Goal }) {
   );
 }
 
+/**
+ * Įvykdytą tikslą — iš naujo: senas paslepiamas (lieka archyve), sukuriamas toks pat su tuščia lenta
+ * (auditas 2026-12-18: „Grąžinti“ atkurdavo pilną lentą, pakartoti nebuvo kaip).
+ */
+function RepeatButton({ goal, disabled }: { goal: Goal; disabled?: boolean }) {
+  return (
+    <Pressable
+      size="adult"
+      tapSound={false}
+      disabled={disabled}
+      onClick={() => {
+        goalActions.save({ ...goal, archived: true });
+        goalActions.save(
+          createGoal(
+            {
+              id: newGoalId(),
+              templateId: goal.templateId,
+              title: goal.title,
+              icon: goal.icon,
+              days: goal.days,
+              prize: goal.prize,
+            },
+            today(),
+            Date.now(),
+          ),
+        );
+      }}
+    >
+      🔁 Dar kartą
+    </Pressable>
+  );
+}
+
 function DeleteButton({ id }: { id: string }) {
   const [confirm, setConfirm] = useState(false);
   return confirm ? (
@@ -254,14 +311,25 @@ function DeleteButton({ id }: { id: string }) {
 
 type PrizeChoice = { kind: 'none' } | { kind: 'preset'; id: string } | { kind: 'custom' };
 
-function NewGoalForm({ onDone }: { onDone: () => void }) {
-  const [template, setTemplate] = useState<GoalTemplate | null | undefined>(undefined);
-  const [title, setTitle] = useState('');
-  const [icon, setIcon] = useState<string>(CUSTOM_ICONS[0]);
-  const [days, setDays] = useState(DEFAULT_DAYS);
-  const [prize, setPrize] = useState<PrizeChoice>({ kind: 'none' });
-  const [prizeTitle, setPrizeTitle] = useState('');
-  const [prizeIcon, setPrizeIcon] = useState<string>(CUSTOM_PRIZE_ICONS[0]);
+const prizeChoice = (prize: Goal['prize']): PrizeChoice =>
+  !prize ? { kind: 'none' } : prize.id ? { kind: 'preset', id: prize.id } : { kind: 'custom' };
+
+/** Naujas tikslas arba esamo keitimas (`editing`) — lipdukai ir pradžios diena lieka. */
+function GoalForm({ onDone, editing }: { onDone: () => void; editing?: Goal }) {
+  const [template, setTemplate] = useState<GoalTemplate | null | undefined>(
+    editing ? (templateById(editing.templateId) ?? null) : undefined,
+  );
+  const [title, setTitle] = useState(editing?.title ?? '');
+  const [icon, setIcon] = useState<string>(editing?.icon ?? CUSTOM_ICONS[0]);
+  const [days, setDays] = useState(editing?.days ?? DEFAULT_DAYS);
+  const [prize, setPrize] = useState<PrizeChoice>(prizeChoice(editing?.prize ?? null));
+  const [prizeTitle, setPrizeTitle] = useState(
+    editing?.prize && !editing.prize.id ? editing.prize.title : '',
+  );
+  const [prizeIcon, setPrizeIcon] = useState<string>(
+    editing?.prize && !editing.prize.id ? editing.prize.icon : CUSTOM_PRIZE_ICONS[0],
+  );
+  const placed = editing ? Object.keys(editing.marks).length : 0;
 
   // 1 žingsnis — šablonas arba savas
   if (template === undefined) {
@@ -303,26 +371,27 @@ function NewGoalForm({ onDone }: { onDone: () => void }) {
 
   const valid =
     title.trim().length > 0 && (prize.kind !== 'custom' || prizeTitle.trim().length > 0);
+  const keepsTemplate =
+    template !== null && template !== undefined && title.trim() === template.title;
 
   const submit = () => {
     const preset = prize.kind === 'preset' ? PRIZES.find((p) => p.id === prize.id) : undefined;
+    const fields = {
+      // pervadintas šablonas — nebe šablonas: balsas sakytų seną tekstą („dantukai“; auditas 2026-12-18)
+      templateId: keepsTemplate ? template.id : null,
+      title,
+      icon,
+      days,
+      prize: preset
+        ? { id: preset.id, icon: preset.icon, title: preset.title }
+        : prize.kind === 'custom'
+          ? { id: null, icon: prizeIcon, title: prizeTitle.trim() }
+          : null,
+    };
     goalActions.save(
-      createGoal(
-        {
-          id: newGoalId(),
-          templateId: template?.id ?? null,
-          title,
-          icon,
-          days,
-          prize: preset
-            ? { id: preset.id, icon: preset.icon, title: preset.title }
-            : prize.kind === 'custom'
-              ? { id: null, icon: prizeIcon, title: prizeTitle.trim() }
-              : null,
-        },
-        today(),
-        Date.now(),
-      ),
+      editing
+        ? editGoal(editing, fields, Date.now())
+        : createGoal({ id: newGoalId(), ...fields }, today(), Date.now()),
     );
     onDone();
   };
@@ -336,27 +405,23 @@ function NewGoalForm({ onDone }: { onDone: () => void }) {
           value={title}
           maxLength={60}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="pvz. Sausa naktis"
+          placeholder="pvz. Pasikabinti striukę"
         />
-        {template === null && (
+        {!keepsTemplate && (
           <span className="text-sm text-ink-soft">
-            Savo tikslo balsas nepasakys (tik „Tavo tikslas“) — vaikas atpažins iš ikonos.
+            {template
+              ? 'Pakeitus pavadinimą balsas sakys tik „Tavo tikslas“ (šablono balsas tinka tik jo tekstui).'
+              : 'Savo tikslo balsas nepasakys (tik „Tavo tikslas“) — vaikas atpažins iš ikonos.'}
           </span>
         )}
       </label>
 
-      {template === null && (
-        <ChoiceRow label="Ikona">
-          {CUSTOM_ICONS.map((i) => (
-            <Chip key={i} active={icon === i} onClick={() => setIcon(i)}>
-              <span className="text-2xl">{i}</span>
-            </Chip>
-          ))}
-        </ChoiceRow>
-      )}
+      <ChoiceRow label="Ikona">
+        <EmojiPicker options={CUSTOM_ICONS} value={icon} onChange={setIcon} />
+      </ChoiceRow>
 
       <ChoiceRow label="Kiek lipdukų iki tikslo">
-        {DAY_OPTIONS.map((n) => (
+        {DAY_OPTIONS.filter((n) => n >= placed || n === days).map((n) => (
           <Chip key={n} active={days === n} onClick={() => setDays(n)}>
             {n}
           </Chip>
@@ -391,22 +456,20 @@ function NewGoalForm({ onDone }: { onDone: () => void }) {
             placeholder="pvz. Važiuojam pas močiutę"
           />
           <div className="flex flex-wrap gap-1">
-            {CUSTOM_PRIZE_ICONS.map((i) => (
-              <Chip key={i} active={prizeIcon === i} onClick={() => setPrizeIcon(i)}>
-                <span className="text-2xl">{i}</span>
-              </Chip>
-            ))}
+            <EmojiPicker options={CUSTOM_PRIZE_ICONS} value={prizeIcon} onChange={setPrizeIcon} />
           </div>
         </div>
       )}
 
       <div className="flex gap-2">
         <Pressable size="adult" tone="primary" tapSound={false} disabled={!valid} onClick={submit}>
-          Sukurti tikslą
+          {editing ? 'Išsaugoti' : 'Sukurti tikslą'}
         </Pressable>
-        <Pressable size="adult" tapSound={false} onClick={() => setTemplate(undefined)}>
-          ← Kitas tikslas
-        </Pressable>
+        {!editing && (
+          <Pressable size="adult" tapSound={false} onClick={() => setTemplate(undefined)}>
+            ← Kitas tikslas
+          </Pressable>
+        )}
         <Pressable size="adult" tapSound={false} onClick={onDone}>
           Atšaukti
         </Pressable>
@@ -444,5 +507,49 @@ function Chip({
     >
       {children}
     </Pressable>
+  );
+}
+
+/** Pirmas „simbolis“ (emoji su modifikatoriais — vienas grafemas). */
+const firstGrapheme = (s: string) =>
+  [...new Intl.Segmenter('lt', { granularity: 'grapheme' }).segment(s.trim())][0]?.segment ?? '';
+
+/**
+ * Ikonų pasirinkimas: paruoštas sąrašas + laukelis „savas“ — tėvai įveda bet kurį emoji
+ * (telefone/planšetėje — emoji klaviatūra, Mac — Ctrl+Cmd+Tarpas).
+ */
+function EmojiPicker({
+  options,
+  value,
+  onChange,
+}: {
+  options: readonly string[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const own = options.includes(value) ? '' : value;
+  return (
+    <>
+      {options.map((i) => (
+        <Chip key={i} active={value === i} onClick={() => onChange(i)}>
+          <span className="text-2xl">{i}</span>
+        </Chip>
+      ))}
+      <label className="flex items-center gap-2 rounded-lg border-2 border-dashed border-muted-deep px-2">
+        <span className="text-sm text-ink-soft">savas:</span>
+        <input
+          className="w-16 rounded-lg border-2 border-line bg-surface px-2 py-1 text-center text-2xl select-text"
+          value={own}
+          aria-label="Savas emoji"
+          placeholder="😀"
+          onChange={(e) => {
+            const g = firstGrapheme(e.target.value);
+            if (g) {
+              onChange(g);
+            }
+          }}
+        />
+      </label>
+    </>
   );
 }

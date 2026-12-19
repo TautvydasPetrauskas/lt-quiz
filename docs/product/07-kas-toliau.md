@@ -1,31 +1,83 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-18. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-19. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ---
 
+## 🔎 2026-12-19 — 17 dok. („Produkto kryptis ir nauji žaidimai“) patikra
+
+Kiekvienas konkretus 17 dok. teiginys patikrintas kode / matuojant. **Strategija (iškyla, miestelis, 30 veiklų) —
+nedaryta, laukia founderio sprendimo** (scope.md: ne v1 → klausti).
+
+| Teiginys                                                                 | Būsena                        | Kas padaryta                                                                                                         |
+| ------------------------------------------------------------------------ | ----------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Skaičių užduotyse teisingas dažniausiai vidurinis variantas              | ✅ atkartota → pataisyta      | 5 variantai: buvo 79–89 % vidurinis, dabar ~20 %; iš 4 — teisingas dabar būna ir kraštinis. `numberOptions` + testas |
+| „Kur suklydo?“ L4 — klaida visada vienintelis kitoks elementas           | ✅ atkartota → pataisyta      | L4 100 % → 39 %, L5 68 % → 24 %, L3 50 % → 31 %: klaida dažniausiai kitas jau esamas elementas. Testas               |
+| Laikrodis — abu kaimynai ±1 → vidurinis                                  | ✅ pataisyta                  | imamas tik vienas ±1                                                                                                 |
+| Tėvų redagavimas pasiekiamas „atgal“ be vartų                            | ✅ atkartota → pataisyta      | `/tevams*` be atrakinimo → pradžia; vaiko ekrane užrakinama. E2E testas                                              |
+| Nauja diena lentoje tik perkrovus                                        | ✅ atkartota kode → pataisyta | `useToday()`: po vidurnakčio ir grįžus į programėlę                                                                  |
+| Du skirtukai — liko tik paskutinis lipdukas                              | ✅ matyti kode → pataisyta    | po įrašymo kiti skirtukai perkrauna iš IndexedDB (BroadcastChannel) ir grįžus į skirtuką                             |
+| Sesijos pabaiga 844×390 — mygtukai žemiau ekrano                         | ✅ atkartota → pataisyta      | `short:` išdėstymas; `/dev/done` + E2E testas (8 ir 12 ⭐ + „Kitas lygis“)                                           |
+| 320 px — 22 iš 230 užduočių netelpa                                      | sąmoninga                     | `playwright.config.ts`: užduotys nuo 360 px (320 px telefonų nebėra) — nekeista                                      |
+| Pasukus telefoną piešinio dešinė dalis dingsta                           | matyti kode, P2               | linijos saugomos ekrano pikseliais; nedingsta, grįžta pasukus atgal. Nedaryta                                        |
+| „Rask skiemenį ma“ / „Kokios raidės trūksta? Grybas.“ — ekrane atsakymas | atkartota, **klausimas**      | founderis 12-18 sąmoningai rodo „Rask raidę M“ — žr. klausimus žemiau                                                |
+
+**30 idėjų sutikrinimas su ankstesniais sprendimais** — anksčiau atmestos **išmestos iš 17 dok.** (founderis 2026-12-19: „kas atmesta — mesk lauk“): „Po lygiai“ (= „Padalink“, išmesta
+2026-11-30), „Sulčių baras“, „Kambario planas“ (matavimas — „mesk lauk“ 12-14), „Garsų detektyvas“ (garso vieta
+žodyje — atmesta 12-14), „Raidės takas“ (vedžiojimas — atmesta 12-14), „Pristatyk siuntą“ / „Dingęs laiškas“ (ilgos
+balso užuominos su „tarp / ne / prieš“ — kaip „Bokštelis“, išmestas 12-13; erdvė jau yra „Kur padėti?“). Gamta, muzika,
+emocijos — LATER (scope.md „kiti dalykai“).
+
+**Klausimai founderiui:**
+
+1. Iškyla (keli žingsniai vienoje scenoje) — ar daryti prototipą? Tai nauja kryptis, ne v1.
+2. Ar ekrano tekste slėpti atsakymą („Rask skiemenį 🔊“, „Kokios raidės trūksta?“ be žodžio)? Skaitantis vaikas
+   dabar tiesiog nukopijuoja.
+
 ## ⚡ Kitą kartą — trumpai (2026-12-18)
+
+**Vakare 2026-12-18 (founderio pastabos):**
+
+- **Pagal Claude auditą (16-claude-tyrimo-uzklausa.md) pataisyta:** nepavykus įrašyti lipduko — įspėjimas tėvams
+  (lentoje ir tėvų zonoje) + prašoma nevalyti saugyklos; pervadintas šablonas tampa savu tikslu (balsas nebesako
+  „dantukai“); „vakar“ — baltas ＋, 🌙 tik „rytoj“; šiandien jau yra, vakar tuščia → „Pavyko vakar? …“; tikslų
+  pavadinimai matomi ir telefone; „🔁 Dar kartą“ įvykdytam tikslui; ✨ vietoj „NEW“ ir tik jau žaidusiam;
+  pradžios ekranas telpa iPad gulsčiai; 21 lipduko lenta telpa iPhone SE.
+- **Liko iš audito (nedaryta):** lentos atsiradimas ~3 s dev režime (patikrinti production); 🏠 sesijoje veda į
+  temas, kitur į pradžią; temų ekraną telefone reikia slinkti; kartojimas be istorijos; vidurnakčio atvejis;
+  ~~lentos kompozicija B~~ — ✅ padaryta 2026-12-18 (founderis: „sudėtinga!“): vienas didelis „＋ Šiandien“, mažesnis
+  „＋ Už vakar“, 🌙 „Rytoj – kitas!“, įvykdyta — „Prizas: …“; žemiau mažų lipdukų kelias, prizas su „2 iš 5“;
+  be datų ir be atskiros juostos; gulsčiai — du stulpeliai.
+
+- 🗑 Ištrinta „Surišk dešimtį“ ir „Dešimtys ir vienetai“ („nesąmonė“). „Pirma klasė“ lieka su varlyte („Kur skaičius tiesėje?“).
+- 🎯 **Tikslų lenta** pradžios ekrane matoma visada, su užrašu „Tikslų lenta“; be tikslo — paaiškinimas, kur jį sukurti tėvams.
+  Lentos viduje — didelis tikslo pavadinimas, „Lipdukų: 2 iš 5“, prizas.
+- Tėvų zonoje ikonų daug daugiau (48 tikslui, 36 prizui) + laukelis „savas“ — bet kuris emoji.
+- 🆕 ant kortelių, kurių vaikas dar nežaidė; taškas ant skirtuko, kuriame tokių yra.
+- 🔤 Raidės: ekrane „Rask raidę M“, balsas sako **garsą** („mmm“, „sss“; sprogstamieji — „tė“, „kė“; Ą Į Y Ū — „nosinė a“ ir pan.).
+  **Perklausyti:** ar garsai skamba gerai (ypač „mmm“, „rrr“, „vvv“, „jė“) — blogus pataisysim `src/content/letters.ts` `sound`.
 
 **Padaryta 2026-12-18** (founderis: „dirbk toliau, kitus lygius“ — 4 agentai lygiagrečiai):
 
-| Kortelė                               | Skirtukas        | Esmė                                                                                                                     |
-| ------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 📅 Savaitės dienos                    | Iš gyvenimo      | 7 spalvoti vagonėliai (Pr kairėje); paspaudus — balsas pasako dieną; ✓. ★ rodyklė → ★★★★★ be skaičių, poryt/užvakar/tarp |
-| 🙈 Kas dingo?                         | Logika ir formos | be laikmačio: vaikas pats uždengia antklode, atidengia; ★ 3 daiktai → ★★★★★ 6 panašūs, „Kas atsirado?“                   |
-| 🦋 Simetrija                          | Logika ir formos | nuspalvink kitą pusę veidrodžiu; ★★★ 2 spalvos; ★★★★ kubelių bokštai; ★★★★★ ašis skersai                                 |
-| 🧩 Dėlionė iš figūrų                  | Logika ir formos | tangramas: 18 siluetų; ★ su kontūrais → ★★★★ 🔄 pasukti → ★★★★★ be kontūrų + nereikalinga dalis                          |
-| 🎒 **Pirma klasė** (naujas skirtukas) | —                | Surišk dešimtį (pagaliukai) · Dešimtys ir vienetai (34 vs 43, nulis) · Kur skaičius tiesėje? (iki 100)                   |
+| Kortelė                               | Skirtukas        | Esmė                                                                                                                                 |
+| ------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 📅 Savaitės dienos                    | Iš gyvenimo      | 7 spalvoti vagonėliai (Pr kairėje); paspaudus — balsas pasako dieną; ✓. ★ rodyklė → ★★★★★ be skaičių, poryt/užvakar/tarp             |
+| 🙈 Kas dingo?                         | Logika ir formos | be laikmačio: vaikas pats uždengia antklode, atidengia; ★ 3 daiktai → ★★★★★ 6 panašūs, „Kas atsirado?“                               |
+| 🦋 Simetrija                          | Logika ir formos | nuspalvink kitą pusę veidrodžiu; ★★★ 2 spalvos; ★★★★ kubelių bokštai; ★★★★★ ašis skersai                                             |
+| 🧩 Dėlionė iš figūrų                  | Logika ir formos | tangramas: 18 siluetų; ★ su kontūrais → ★★★★ 🔄 pasukti → ★★★★★ be kontūrų + nereikalinga dalis                                      |
+| 🎒 **Pirma klasė** (naujas skirtukas) | —                | Kur skaičius tiesėje? (varlytė, iki 100). ~~Surišk dešimtį~~, ~~Dešimtys ir vienetai~~ — ištrinta 2026-12-18 (founderis: „nesąmonė“) |
 
 Garsai sugeneruoti (688). Tėvų zonoje — ir „Pirma klasė“ lygiai. Ankstesnės partijos 2 kortelės (Trūkstama raidė,
 Trumpi sakiniai) — peržiūrėtos, geros.
 
 **Ko reikia iš founderio:**
 
-1. **Codex — 7 kortelių paveikslėliai** (naujos kortelės). Įklijuoti Codex'ui:
-   > Atlik užduotį iš `assets/prompts/CODEX.md` — „Partija 2026-12-18“: sugeneruok visus sąrašo paveikslėlius į
-   > `assets/raw/<id>.png`, paleisk `pnpm images:import` ir `pnpm images:check`, nieko necommitink.
-   > Po to — Claude: „paveikslėliai yra“ (peržiūrės ir commitins).
+1. **Codex — 2026-12-18 partija sugeneruota:** visi 7 pradinio sąrašo PNG yra `assets/raw/` (1024×1024, su alfa).
+   Penkios aktyvios kortelės importuotos į `public/sprites/`. Darbo metu iš katalogo pašalintos `card-surisk-desimti`
+   ir `card-desimtys-vienetai`; jų PNG taip pat išsaugoti pagal pradinę užduotį.
+   Partijos peržiūra su esamo stiliaus pavyzdžiais — `.cache/partija-2026-12-18.png`.
+   Toliau — Claude peržiūra ir founderio QA programėlėje; Codex commitų nekūrė.
 2. **Playtest** — dabar labai daug neišbandyta: Kur padėti?, Raidžių labirintas, Trūkstama raidė, Trumpi sakiniai,
    dešimtukas, tikslų lenta + šios 5 naujos kortelės. Klausimai — žemiau.
 3. Sprendimas: „Savaitės dienos“ ★★★★★ „surikiuok savaitę“ — nepadaryta (be skaitymo tampa 1–7 rikiavimu). Reikia?
@@ -33,10 +85,10 @@ Trumpi sakiniai) — peržiūrėtos, geros.
 **Playtest klausimai (naujos):**
 
 - Savaitės dienos: ar randa „paspausk — išgirsi“? ar ✓ ne per sunkus žingsnis? ★ su rodykle — ar ne „visada kaimynas“?
-- Kas dingo?: ar uždengti → atidengti smagu, ne nuobodu?
+- ✅ Kas dingo?, Simetrija, Dėlionė — patiko (2026-12-18); dėlionė „lengvoka, bet ok“ — stebėti aukštesnius lygius.
 - Simetrija: ar aišku, kurią pusę spalvinti? telefone stačiai paveikslėlis pasuktas — gerai? kubeliai — spausti stulpelį ar tempti?
 - Dėlionė: ar 🔄 aiškus be paaiškinimo? ar atpažįsta katę/paukštį/šunį? ★★★★★ figūra „telpa, bet atmetama“ — ne per sunku?
-- Pirma klasė: 10 paspaudimų surišti — smagu ar nuobodu? „Atrišk vieną dešimtį“, „Sudėliok skaičių“ — aišku?
+- Pirma klasė: varlytė ant tiesės — aišku, kur spausti?
 - „Visko po truputį“ dabar tik priešmokyklinės užduotys (1 klasė ten nemaišoma).
 
 ---

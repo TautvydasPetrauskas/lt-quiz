@@ -36,7 +36,8 @@ export function DrawHub() {
     <main className="flex min-h-full flex-col gap-gutter-sm p-4 md:gap-gutter md:p-8">
       <header className="flex items-center justify-end gap-gutter-sm">
         <SoundToggle />
-        <HomeButton />
+        {/* „Piešti“ dabar pasiekiama ir iš pradžios ekrano — 🏠 grįžta į pradžią (founderis 2026-12-18) */}
+        <HomeButton href="/" />
       </header>
       <div className="grid grid-cols-2 gap-gutter-sm sm:grid-cols-3 md:gap-gutter lg:grid-cols-4">
         <Pressable

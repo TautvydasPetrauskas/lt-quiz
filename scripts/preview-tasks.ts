@@ -23,9 +23,7 @@ const fmtItem = (i: Item): string =>
               ? i.number
                 ? `(${i.day + 1})`
                 : `(${'PATKPŠS'[i.day]})`
-              : i.kind === 'blocks'
-                ? `[${'▮'.repeat(i.tens)}${'▪'.repeat(i.ones)}]`
-                : `<${i.color} ${i.shape}>`;
+              : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
   switch (v.kind) {
@@ -67,13 +65,6 @@ const fmtAnswer = (t: Task): string => {
       .map((o) => (o.id === s.optionId ? `✔${fmtItem(o.item)}` : fmtItem(o.item)))
       .join(' ');
     return `${m.before.map(fmtItem).join(' ')}  ⟶ 🙈 ⟶  ${after}   🔊 ${m.ask.text} ${opts}`;
-  }
-  if (t.interaction.kind === 'bundle' && s.kind === 'choice') {
-    const b = t.interaction;
-    const opts = b.options
-      .map((o) => (o.id === s.optionId ? `✔${fmtItem(o.item)}` : fmtItem(o.item)))
-      .join('  ');
-    return `${b.action === 'tie' ? 'surišk' : 'atrišk'}: ${b.bundles}×ryšulys + ${b.loose} pav.   ${opts}   → ${t.explain?.text ?? ''}`;
   }
   if (s.kind === 'choice' || s.kind === 'dragToSlot') {
     const opts =
@@ -144,9 +135,6 @@ const fmtAnswer = (t: Task): string => {
     );
     const head = `${m.cubes ? 'kubeliai' : m.axis} pavyzdys=${m.given} paletė=${m.colors.join('/')}`;
     return `${head} → ${t.explain?.text ?? ''}\n      ${rows.join('\n      ')}`;
-  }
-  if (s.kind === 'build') {
-    return `sudėlioti ${s.tens} str. + ${s.ones} kub.   → ${t.explain?.text ?? ''}`;
   }
   if (s.kind === 'hop' && t.interaction.kind === 'markLine') {
     const m = t.interaction;

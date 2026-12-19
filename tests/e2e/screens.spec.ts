@@ -52,6 +52,15 @@ for (const topic of NEW_TOPICS) {
   });
 }
 
+// auditas 2026-12-19: 12 žvaigždučių + „Kitas lygis“ telefone gulsčiai — mygtukai buvo žemiau ekrano
+for (const stars of [8, 12]) {
+  test(`sesijos pabaiga: ${stars} žvaigždučių, kitas lygis`, async ({ page }) => {
+    await ready(page, `/dev/done?stars=${stars}&up=1`);
+    await expect(page.getByRole('button', { name: 'Dar kartą' })).toBeVisible();
+    await expectGoodLayout(page, { fit: true });
+  });
+}
+
 test('piešti: pasirinkimas', async ({ page }) => {
   await ready(page, '/piesti');
   await expect(page.getByRole('button', { name: 'Piešimo lenta' })).toBeVisible();

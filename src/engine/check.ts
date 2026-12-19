@@ -62,10 +62,6 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
     }
     case 'tangram':
       return { correct: answer.kind === 'tangram' && tangramDone(task, answer.placement) };
-    case 'build':
-      return {
-        correct: answer.kind === 'build' && answer.tens === sol.tens && answer.ones === sol.ones,
-      };
     case 'pairs': {
       if (answer.kind !== 'pairs' || task.interaction.kind !== 'pairs') {
         return { correct: false };

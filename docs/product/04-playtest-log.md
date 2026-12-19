@@ -18,6 +18,13 @@ Kiekvienas žaidimas — įrašas. Stebėti **ką daro**, ne ką sako. Nepadėti
 
 <!-- įrašai žemiau -->
 
+### 2026-12-18 — dukra ir founderis — localhost (naujos kortelės)
+
+- **Kas patiko:** 🙈 Kas dingo?, 🦋 Simetrija, 🧩 Dėlionė.
+- **Dėlionė — „atrodo lengvoka, bet ok“** → P2: nekeičiam; stebėti, ar lygis kyla (★★★★ 🔄, ★★★★★ be kontūrų). Jei ir aukštesni lygiai lengvi — daugiau dalių / panašių figūrų.
+- **Ištrinta tą pačią dieną:** „Surišk dešimtį“, „Dešimtys ir vienetai“ („nesąmonė“); lieka varlytė „Kur skaičius tiesėje?“.
+- Dar neišbandyta: Savaitės dienos, varlytė, tikslų lenta su dukra, raidžių garsai („mmm“).
+
 ### 2026-11-28 — dukra, 4–5 m. — localhost (founderio pastebėjimai)
 
 - **Temos / lygiai:** visos temos, beveik vien L1 (lygis kildavo per lėtai)

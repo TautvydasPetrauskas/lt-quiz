@@ -44,9 +44,7 @@ export type Item =
    * Savaitės diena — spalvotas vagonėlis („Savaitės dienos“). `day` 0 = pirmadienis … 6 = sekmadienis.
    * `number` — rodyti eilės skaičių 1–7 (pirma-dienis = 1); be jo — tik spalva (vaikas skaičiuoja vietas).
    */
-  | { kind: 'day'; day: number; number: boolean }
-  /** Skaičius iš dešimčių strypelių ir vienetų kubelių (SVG, 1 klasė): 34 = 3 strypeliai + 4 kubeliai. */
-  | { kind: 'blocks'; tens: number; ones: number };
+  | { kind: 'day'; day: number; number: boolean };
 
 export type Visual =
   /** N vienodų objektų grupė (skaičiavimas). layout padeda UI: eilė / „kauliukas“ / išbarstyta. */
@@ -214,17 +212,6 @@ export type Interaction =
       rotate: boolean;
     }
   /**
-   * „Surišk dešimtį“: `bundles` jau surištų dešimčių ir `loose` pavienių pagaliukų. `action: 'tie'` — vaikas
-   * spaudžia krūvelę, kol 10 pagaliukų atsiduria gumytėje (susiriša); `'untie'` — paspaudžia ryšulį, jis
-   * išsiriša į 10 pavienių. Tik tada atsiranda variantai (`options`) — atsakymas kaip `choice`.
-   */
-  | { kind: 'bundle'; bundles: number; loose: number; action: 'tie' | 'untie'; options: Option[] }
-  /**
-   * „Sudėliok skaičių“: vaikas deda dešimčių strypelius ir vienetų kubelius (po ≤ 9), ✓ — atsakymas.
-   * `target` rodomas skaitmenimis ir pasakomas balsu.
-   */
-  | { kind: 'build'; target: number }
-  /**
    * Skaičių tiesė `from`…`to` kas `step`; skaičiai parašyti tik ties `labels`. Vaikas paspaudžia (ar tempia)
    * tiesėje — žymeklis prilimpa prie artimiausio brūkšnelio, ✓ — atsakymas (`hop`: pažymėtas skaičius).
    */
@@ -270,9 +257,7 @@ export type Answer =
   /** dėlionė: figūra → vieta ir kaip pasukta */
   | { kind: 'tangram'; placement: TanPlacement }
   /** varlytė / „Kur skaičių tiesėje?“: paspaustas (pažymėtas) skaičius tiesėje */
-  | { kind: 'hop'; value: number }
-  /** sudėliok skaičių: kiek padėta dešimčių ir vienetų */
-  | { kind: 'build'; tens: number; ones: number };
+  | { kind: 'hop'; value: number };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -294,9 +279,7 @@ export type Solution =
   /** simetrija: visas veidrodinis paveikslėlis (abi pusės) */
   | { kind: 'mirror'; cells: (ColorId | null)[] }
   /** vienas teisingas sudėliojimas (pagal vietas; pagalbai); priimamas bet kuris, tiksliai uždengiantis siluetą */
-  | { kind: 'tangram'; placement: TanPlacement }
-  /** lygiai tiek dešimčių ir vienetų (2 dešimtys + 14 vienetų netinka — vienetų ≤ 9) */
-  | { kind: 'build'; tens: number; ones: number };
+  | { kind: 'tangram'; placement: TanPlacement };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

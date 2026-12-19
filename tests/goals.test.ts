@@ -6,6 +6,7 @@ import {
   createGoal,
   dayKey,
   daysBetween,
+  editGoal,
   isComplete,
   markDay,
   MAX_DAYS,
@@ -26,6 +27,21 @@ const base = (days = 3) =>
   );
 
 describe('tikslai', () => {
+  it('redagavimas: ikona/prizas keičiasi, lipdukai lieka, lenta ne trumpesnė nei priklijuota', () => {
+    let g = markDay(markDay(base(5), '2026-12-17', 'heart', 2), '2026-12-18', 'star', 3);
+    const edit = { templateId: null, title: ' Sausa lova ', icon: '🛏️', days: 5, prize: null };
+    const e = editGoal(g, { ...edit, prize: { id: 'icecream', icon: '🍦', title: 'Ledai' } }, 9);
+    expect(e).toMatchObject({ id: 'g1', title: 'Sausa lova', icon: '🛏️', startDay: '2026-12-17' });
+    expect(e.marks).toEqual(g.marks);
+    expect(e.prize?.icon).toBe('🍦');
+    expect(editGoal(g, { ...edit, days: 1 }, 9).days).toBe(2);
+    g = editGoal(g, { ...edit, days: 2 }, 9);
+    expect(isComplete(g)).toBe(true);
+    expect(g.completedAt).toBe(9);
+    g = editGoal(g, { ...edit, days: 7 }, 10);
+    expect(g.completedAt).toBeNull();
+  });
+
   it('datos — vietinės, per mėnesio ir metų ribą', () => {
     expect(dayKey(new Date(2026, 0, 5))).toBe('2026-01-05');
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
@@ -38,10 +54,11 @@ describe('tikslai', () => {
     expect(g.title).toBe('Dantukai');
     expect(todayState(g, '2026-12-17')).toBe('can-mark');
     g = markDay(g, '2026-12-17', 'heart', 2);
-    expect(openDays(g, '2026-12-17')).toEqual(['2026-12-16']); // ir už vakar
-    g = markDay(g, '2026-12-16', 'heart', 2);
+    // tikslas sukurtas šiandien — „vakar“ nesiūloma (tikslo tada dar nebuvo)
+    expect(openDays(g, '2026-12-17')).toEqual([]);
     expect(todayState(g, '2026-12-17')).toBe('marked-today');
-    g = unmarkDay(g, '2026-12-16');
+    // kitą dieną pamiršo — siūloma ir už vakar
+    expect(openDays(base(3), '2026-12-18')).toEqual(['2026-12-17', '2026-12-18']);
     g = markDay(g, '2026-12-17', 'star', 3); // persigalvojo — pakeičia, ne prideda
     expect(stickerCount(g)).toBe(1);
     g = markDay(g, '2026-12-20', 'cat', 4); // 3 dienos praleistos — vis tiek 2

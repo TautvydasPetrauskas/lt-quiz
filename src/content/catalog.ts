@@ -109,7 +109,7 @@ export const SKILLS: Skill[] = [
   { id: 'syllables', track: 'preschool', topicId: 'raides', title: 'Skiemenys', order: 2 },
   { id: 'reading', track: 'preschool', topicId: 'raides', title: 'Skaitymas', order: 3 },
   // 1 klasė (founderis 2026-12-18: „toliau — kiti lygiai“) — pirmas modulis „Iš ko sudėtas skaičius?“,
-  // 13-uzduoteliu-auditas.md „Pirmos klasės pradžia“. Trys kortelės (GRADE1_TOPICS), vienas įgūdis.
+  // 13-uzduoteliu-auditas.md „Pirmos klasės pradžia“. Liko „Kur skaičius tiesėje?“ (kitos dvi ištrintos 2026-12-18).
   {
     id: 'place-value',
     track: 'grade1',
@@ -187,8 +187,6 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['uzdaviniai', 'word-problems', 'Uždaviniai', '🚗'],
   ['kiek-bus', 'tap-result', 'Kiek bus?', '➕'],
   // 1 klasė (2026-12-18) — „Iš ko sudėtas skaičius?“: pagaliukai → strypeliai ir kubeliai → tiesė
-  ['surisk-desimti', 'bundle-tens', 'Surišk dešimtį', '🥢', 'grade1'],
-  ['desimtys-vienetai', 'tens-ones', 'Dešimtys ir vienetai', '🟦', 'grade1'],
   ['kur-tieseje', 'line-place', 'Kur skaičius tiesėje?', '📏', 'grade1'],
 ].map(([id, generatorId, title, emoji, track], i) => ({
   id: id!,
@@ -261,7 +259,7 @@ export const CATEGORIES = [
     id: 'klase1',
     title: 'Pirma klasė',
     emoji: '🎒',
-    cards: ['surisk-desimti', 'desimtys-vienetai', 'kur-tieseje'],
+    cards: ['kur-tieseje'],
   },
   {
     id: 'kita',

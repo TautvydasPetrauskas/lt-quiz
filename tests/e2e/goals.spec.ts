@@ -106,3 +106,18 @@ test('tikslai: tėvai sukuria tikslą su prizu', async ({ page }) => {
   await ready(page, '/');
   await expect(page.getByRole('button', { name: 'Mano tikslai' })).toContainText('0/7');
 });
+
+// founderis 2026-12-19: „noriu pakeisti iš žvaigždės į lovą ir neina“; prizas rodomas tikru vaizdu, ne 🎁
+test('tikslai: tėvai keičia tikslą, lipdukai lieka', async ({ page }) => {
+  await seed(page, [{ ...goal('e', 5, 3), templateId: null, title: 'Sausa lova', icon: '⭐' }]);
+  await ready(page, '/tevams/tikslai');
+  await page.getByRole('button', { name: /Keisti/ }).click();
+  await page.getByRole('button', { name: '🛏️', exact: true }).click();
+  await page.getByRole('button', { name: /Kinas/ }).click();
+  await page.getByRole('button', { name: 'Išsaugoti' }).click();
+  await expect(page.getByText('🛏️ Sausa lova')).toBeVisible();
+  await expect(page.getByText('3 iš 5 lipdukų · prizas: 🎬 Kinas')).toBeVisible();
+
+  await ready(page, '/tikslai');
+  await expect(page.getByRole('button', { name: 'Kinas' })).toHaveText('🎬');
+});

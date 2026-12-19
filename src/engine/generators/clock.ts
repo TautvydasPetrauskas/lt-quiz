@@ -62,10 +62,20 @@ function options(rng: Rng, correct: Item, wrong: Item[]): { options: Option[]; c
 
 /** Skaičių variantai valandai (1–12 ratu), teisingas + 2 tipiškos klaidos. */
 function hourOptions(rng: Rng, correct: number, near: number[]) {
+  // tik vienas iš ±1 kaimynų — abu kartu → teisingas visada vidurinis (auditas 2026-12-19);
   // atsarginiai ±2 — jei tipiškos klaidos sutampa (pvz. +1 val.: „dabar“ = atsakymas − 1)
-  const values = [
-    ...new Set([correct, ...rng.shuffle(near.map(wrap)), wrap(correct + 2), wrap(correct - 2)]),
-  ].slice(0, 3);
+  const adjacent = new Set([wrap(correct + 1), wrap(correct - 1)]);
+  let adjTaken = false;
+  const wrong = rng.shuffle(near.map(wrap)).filter((v) => {
+    if (!adjacent.has(v)) {
+      return true;
+    }
+    const keep = !adjTaken;
+    adjTaken = true;
+    return keep;
+  });
+  const fallback = rng.shuffle([wrap(correct + 2), wrap(correct - 2)]);
+  const values = [...new Set([correct, ...wrong, ...fallback])].slice(0, 3);
   const all = rng.shuffle(values);
   const opts = all.map((v, i) => ({ id: `o${i}`, item: num(v) }));
   return { options: opts, correctId: opts[all.indexOf(correct)]!.id };

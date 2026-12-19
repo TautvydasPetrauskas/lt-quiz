@@ -47,16 +47,13 @@ export function VisualView({
               ? 'size-44 md:size-64 short:size-40'
               : v.item.kind === 'letter'
                 ? 'text-9xl md:text-[12rem] short:text-8xl'
-                : // strypeliai ir kubeliai (1 klasė) — aukštis, plotis pagal kiekį
-                  v.item.kind === 'blocks'
-                  ? 'h-36 max-[380px]:h-32 md:h-56 short:h-36'
-                  : v.item.kind === 'number' && v.count === 1
-                    ? 'text-8xl md:text-9xl short:text-7xl'
-                    : // vienas paveikslėlis (šešėlis, „Rask tokį patį“, „Kokia raide prasideda?“) — didelis,
-                      // ne mažas daiktelis tuščio ekrano viduryje (founderis 2026-12-14: „pagražinti“)
-                      v.count === 1
-                      ? 'size-32 md:size-52 short:size-28'
-                      : undefined
+                : v.item.kind === 'number' && v.count === 1
+                  ? 'text-8xl md:text-9xl short:text-7xl'
+                  : // vienas paveikslėlis (šešėlis, „Rask tokį patį“, „Kokia raide prasideda?“) — didelis,
+                    // ne mažas daiktelis tuščio ekrano viduryje (founderis 2026-12-14: „pagražinti“)
+                    v.count === 1
+                    ? 'size-32 md:size-52 short:size-28'
+                    : undefined
           }
           // skaičiukai (1, 2, 3…) — tik skaičiavimui; šešėlis / „Rask tokį patį“ — vienas paveikslėlis, ne kiekis
           // (founderis 2026-11-29: „kam tas skaičiukas?“)

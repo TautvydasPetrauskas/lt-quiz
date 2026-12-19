@@ -1,3 +1,11 @@
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { TOPIC_PHRASES } from '../src/content/catalog';
+import { DRAWING_PHRASES } from '../src/content/drawing';
+import { GOALS_PHRASES } from '../src/content/goals';
+import { GENERATORS } from '../src/engine/generators';
+import { audioKeyFor, normalizeSpeechText, UI_PHRASES } from '../src/engine/speech';
 /**
  * Sugeneruoja visų frazių MP3 failus iš anksto.
  *
@@ -11,14 +19,7 @@
  * Rezultatas: public/audio/<audioKey>.mp3 + public/audio/manifest.json (key → tekstas, tiekėjas, data).
  * Manifest commitinamas — matosi, kuo sugeneruota kiekviena frazė.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-
-import { TOPIC_PHRASES } from '../src/content/catalog';
-import { DRAWING_PHRASES } from '../src/content/drawing';
-import { GOALS_PHRASES } from '../src/content/goals';
-import { GENERATORS } from '../src/engine/generators';
-import { audioKeyFor, normalizeSpeechText, UI_PHRASES } from '../src/engine/speech';
+import { ttsLetters } from './tts/letters';
 import { trimSilence } from './tts/trim';
 
 try {
@@ -151,7 +152,8 @@ const queue = [...todo];
 async function worker() {
   for (let text = queue.shift(); text !== undefined; text = queue.shift()) {
     const key = audioKeyFor(text);
-    const bytes = trimSilence(await provider.synthesize(text));
+    // raidės ekrane („raidę M“) → garsas balsui („raidę mmm“)
+    const bytes = trimSilence(await provider.synthesize(ttsLetters(text)));
     writeFileSync(join(OUT, `${key}.mp3`), bytes);
     manifest[key] = {
       text,

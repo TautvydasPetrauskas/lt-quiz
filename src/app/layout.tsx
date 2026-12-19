@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 
 import { HydrationMark } from '@/components/HydrationMark';
 import { MotionProvider } from '@/components/motion';
+import { ParentAutoLock } from '@/features/parent/unlock';
 
 export const metadata: Metadata = {
   title: 'Užduotėlės',
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <MotionProvider>{children}</MotionProvider>
         <HydrationMark />
+        <ParentAutoLock />
       </body>
     </html>
   );

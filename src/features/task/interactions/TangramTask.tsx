@@ -160,6 +160,14 @@ export function TangramTask({ task, ia, phase, hint, onAnswer, onStep }: Props) 
   const dragged = ia.pieces.find((p) => p.id === dragging);
   const vars = { '--w': ia.w + 2 * PAD, '--h': ia.h + 2 * PAD } as CSSProperties;
 
+  // padėklo kvadratas — didžiausios figūros didesnė kraštinė (pasukus w ↔ h, tad max nesikeičia)
+  const trayBox = Math.max(
+    ...ia.pieces.map((p) => {
+      const { w, h } = shapeSize(p.shape, p.rot);
+      return Math.max(w, h);
+    }),
+  );
+
   return (
     <DndContext
       sensors={sensors}
@@ -269,6 +277,8 @@ export function TangramTask({ task, ia, phase, hint, onAnswer, onStep }: Props) 
           className="flex max-w-full flex-wrap items-center justify-center gap-3 md:gap-5 short:max-w-[60vw] short:gap-2"
           data-testid="tangram-tray"
         >
+          {/* visi padėklo mygtukai vienodo dydžio (founderis 2026-12-18): kvadratas pagal didžiausią figūrą,
+              figūros tuo pačiu masteliu — dydžių skirtumas matosi */}
           {unplaced.map((p) => (
             <Draggable key={p.id} id={p.id} disabled={done}>
               <Shake tick={wrong.get(p.id) ?? 0}>
@@ -282,7 +292,13 @@ export function TangramTask({ task, ia, phase, hint, onAnswer, onStep }: Props) 
                     onClick={() => setPicked((s) => (s === p.id ? null : p.id))}
                     className={cn(p.id === selected && '-translate-y-2 shadow-lift')}
                   >
-                    <PieceSvg shape={p.shape} rot={rots[p.id]!} color={p.color} scale="tray" />
+                    <PieceSvg
+                      shape={p.shape}
+                      rot={rots[p.id]!}
+                      color={p.color}
+                      scale="tray"
+                      box={trayBox}
+                    />
                   </Pressable>
                 </Pulse>
               </Shake>
@@ -320,26 +336,33 @@ export function TangramTask({ task, ia, phase, hint, onAnswer, onStep }: Props) 
   );
 }
 
-/** Figūra: padėkle — `--t` mastelis, tempiant — tikras (kaip siluete). */
+/**
+ * Figūra: padėkle — `--t` mastelis, tempiant — tikras (kaip siluete).
+ * `box` — padėkle figūra centruojama kvadrate `box×box` vienetų (visi mygtukai vienodi).
+ */
 function PieceSvg({
   shape,
   rot,
   color,
   scale,
+  box,
 }: {
   shape: TanShape;
   rot: TanRot;
   color: keyof typeof COLORS;
   scale: 'tray' | 'board';
+  box?: number;
 }) {
   const { w, h } = shapeSize(shape, rot);
   const unit = scale === 'tray' ? 'var(--t)' : 'var(--u)';
+  const bw = box ?? w;
+  const bh = box ?? h;
   return (
     <svg
-      viewBox={`${-PAD} ${-PAD} ${w + 2 * PAD} ${h + 2 * PAD}`}
+      viewBox={`${-PAD - (bw - w) / 2} ${-PAD - (bh - h) / 2} ${bw + 2 * PAD} ${bh + 2 * PAD}`}
       style={{
-        width: `calc(${unit} * ${w + 2 * PAD})`,
-        height: `calc(${unit} * ${h + 2 * PAD})`,
+        width: `calc(${unit} * ${bw + 2 * PAD})`,
+        height: `calc(${unit} * ${bh + 2 * PAD})`,
       }}
       className="overflow-visible"
       aria-hidden

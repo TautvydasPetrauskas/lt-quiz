@@ -44,11 +44,6 @@
   --color-wrong-mark: #e5484d; /* atimties ✕ (perbrauktas objektas) */
   --color-coin-copper: #d98a4e; /* 1, 2, 5 ct monetos */
   --color-coin-gold: #f2c94c; /* 10, 20, 50 ct monetos */
-  /* 1 klasė — skaičiaus sandara (PlaceValue.tsx) */
-  --color-stick: #f0c27a; /* skaičiavimo pagaliukas */
-  --color-band: #e5484d; /* gumytė ant dešimties ryšulio */
-  --color-rod: #5cb8ff; /* dešimties strypelis */
-  --color-cube: #ff9f6b; /* vieneto kubelis */
 
   /* temų kortelės */
   --color-topic-numbers: #5cb8ff;
@@ -142,4 +137,18 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+@theme {
+  --color-hill: #c9ec98;
+  --color-grass: #a7e1a3;
+  --color-sky: #c5eeff;
+}
+.meadow {
+  background: linear-gradient(var(--color-sky), var(--color-paper) 80%);
+}
+.wordmark {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.13em var(--color-surface);
+  filter: drop-shadow(0 0.055em 0 var(--color-blanket));
 }

@@ -45,7 +45,9 @@ describe('Rask raidę', () => {
       const a = answer(t);
       expect(a.kind).toBe('letter');
       const l = letterOf(a.kind === 'letter' ? a.value : '')!;
-      expect(t.prompt.text).toContain(`raidę ${l.name}, kaip žodyje ${l.word}`);
+      expect(t.prompt.text).toContain(
+        `raidę ${a.kind === 'letter' ? a.value : ''}, kaip žodyje ${l.word}`,
+      );
       // L4–5 mažosios, kitur didžiosios
       expect(a.kind === 'letter' && a.value === (level >= 4 ? l.lower : l.upper)).toBe(true);
       const vals = options(t).map((o) => (o.item.kind === 'letter' ? o.item.value : ''));
@@ -182,5 +184,20 @@ describe('Sudėk žodį', () => {
     // pirmas skiemuo kairėje maždaug pusę kartų, ne visada ir ne niekada
     expect(firstLeftOfSecond / SEEDS.length).toBeGreaterThan(0.25);
     expect(firstLeftOfSecond / SEEDS.length).toBeLessThan(0.75);
+  });
+});
+
+describe('balsui — raidės garsas, ne pavadinimas', () => {
+  it('ekrane raidė, TTS — garsas (M → mmm, m → mmm, T → tė); kiti žodžiai nekeičiami', async () => {
+    const { ttsLetters } = await import('../scripts/tts/letters');
+    expect(ttsLetters('Rask raidę M, kaip žodyje mama.')).toBe('Rask raidę mmm, kaip žodyje mama.');
+    expect(ttsLetters('Rask mažąją raidę m, kaip žodyje mama.')).toBe(
+      'Rask mažąją raidę mmm, kaip žodyje mama.',
+    );
+    expect(ttsLetters('Tėtis prasideda raide T.')).toBe('Tėtis prasideda raide tė.');
+    expect(ttsLetters('Kas prasideda raide Ą?')).toBe('Kas prasideda raide nosinė a?');
+    expect(ttsLetters('Kokia raide prasideda žodis mama?')).toBe(
+      'Kokia raide prasideda žodis mama?',
+    );
   });
 });

@@ -27,7 +27,7 @@ const LEVELS: Record<number, P> = {
 };
 
 export const letterMazePrompt = (l: Letter, lower: boolean) =>
-  `Padėk skruzdėlytei nueiti iki pintinės. Spausk tik ${lower ? 'mažąją ' : ''}raidę ${l.name}, kaip žodyje ${l.word}.`;
+  `Padėk skruzdėlytei nueiti iki pintinės. Spausk tik ${lower ? 'mažąją ' : ''}raidę ${lower ? l.lower : l.upper}, kaip žodyje ${l.word}.`;
 
 export const letterMaze: Generator = {
   id: ID,

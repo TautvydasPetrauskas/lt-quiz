@@ -22,6 +22,8 @@ export function OrderSlotsTask({ task, ia, phase, hint, onAnswer, onStep }: Prop
   const [placed, setPlaced] = useState<string[]>([]);
   const [wrong, addWrong] = useWrongIds();
   const sol = task.solution;
+  /** kuriame žingsnyje (placed.length) variantas paskutinį kartą buvo klaidingas */
+  const [wrongAt, setWrongAt] = useState<ReadonlyMap<string, number>>(() => new Map());
   const order = sol.kind === 'order' ? sol.ids : [];
   const nextId = order[placed.length];
   const byId = new Map(ia.options.map((o) => [o.id, o]));
@@ -34,6 +36,7 @@ export function OrderSlotsTask({ task, ia, phase, hint, onAnswer, onStep }: Prop
     onStep(ok);
     if (!ok) {
       addWrong(id);
+      setWrongAt((m) => new Map(m).set(id, placed.length));
       return;
     }
     const next = [...placed, id];
@@ -43,8 +46,10 @@ export function OrderSlotsTask({ task, ia, phase, hint, onAnswer, onStep }: Prop
     }
   };
 
+  // pilkas tik dabartiniam žingsniui: per anksti paspaustas skiemuo (KAS prieš KIU) vėliau reikalingas —
+  // po teisingo žingsnio vėl atrodo kaip visi (founderis 2026-12-18: „lyg nebūtų galima rinktis“)
   const stateOf = (id: string): TileState =>
-    hint && id === nextId ? 'hint' : wrong.has(id) ? 'wrong' : 'idle';
+    hint && id === nextId ? 'hint' : wrongAt.get(id) === placed.length ? 'wrong' : 'idle';
   // skiemenys („Sudėk žodį“) — tekstas, plotis pagal skiemenį; kitur — kvadratiniai paveikslėliai
   const syllables = ia.options.some((o) => o.item.kind === 'letter');
   // size-auto: plotis pagal skiemenį (KRIAU), ne kvadratas — kitaip raidės išlenda

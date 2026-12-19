@@ -13,6 +13,8 @@ import { actions, useAppState } from '@/features/progress/store';
 import { cn } from '@/lib/cn';
 import { ADVANCE_OPTIONS, SESSION_LENGTHS } from '@/lib/storage';
 
+import { useParentGuard } from './unlock';
+
 /** Tėvų zonos grupės: temos + 1 klasės įgūdžiai (jų tema — ne iš TOPICS, o atskiras skirtukas). */
 const SKILL_GROUPS = [
   ...TOPICS.filter((t) => SKILLS.some((s) => s.topicId === t.id)).map((t) => ({
@@ -32,8 +34,9 @@ export function ParentSettings() {
   const router = useRouter();
   const { progress, settings, loaded } = useAppState();
   const [confirmReset, setConfirmReset] = useState(false);
+  const allowed = useParentGuard();
 
-  if (!loaded) {
+  if (!loaded || !allowed) {
     return <main className="min-h-full" />;
   }
 

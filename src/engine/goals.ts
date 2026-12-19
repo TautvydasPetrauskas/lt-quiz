@@ -114,8 +114,11 @@ export type TodayState = 'can-mark' | 'marked-today' | 'complete';
  */
 export function openDays(goal: Goal, today: DayKey): DayKey[] {
   const left = remaining(goal);
-  // liko vienas — siūlom šiandieną (vakar tada — tėvų zonoje)
-  return left === 0 ? [] : [addDays(today, -1), today].filter((d) => !goal.marks[d]).slice(-left);
+  // liko vienas — siūlom šiandieną (vakar tada — tėvų zonoje). Vakar — tik jei tikslas jau tada buvo
+  // (founderis 2026-12-18: „sukuriu tikslą, ir iškart vakar diena yra“)
+  return left === 0
+    ? []
+    : [addDays(today, -1), today].filter((d) => d >= goal.startDay && !goal.marks[d]).slice(-left);
 }
 
 export function todayState(goal: Goal, today: DayKey): TodayState {
@@ -137,6 +140,19 @@ export function markDay(goal: Goal, day: DayKey, sticker: string, now: number): 
   if (isComplete(next) && next.completedAt === null) {
     next.completedAt = now;
   }
+  return next;
+}
+
+export type GoalEdit = Pick<Goal, 'templateId' | 'title' | 'icon' | 'days' | 'prize'>;
+
+/**
+ * Tėvai keičia esamą tikslą (founderis 2026-12-19: „noriu pakeisti iš žvaigždės į lovą ir neina“).
+ * Lipdukai lieka; lentos ilgis ne trumpesnis nei jau priklijuota; įvykdymas perskaičiuojamas.
+ */
+export function editGoal(goal: Goal, edit: GoalEdit, now: number): Goal {
+  const days = Math.max(edit.days, Object.keys(goal.marks).length, 1);
+  const next: Goal = { ...goal, ...edit, title: edit.title.trim() || goal.title, days };
+  next.completedAt = isComplete(next) ? (goal.completedAt ?? now) : null;
   return next;
 }
 

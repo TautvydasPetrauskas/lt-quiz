@@ -2,8 +2,8 @@ import type { SpriteId } from './sprites';
 
 /**
  * Raidės ir skaitymas (founderis 2026-12-13, atsakymai į `07-kas-toliau.md` 3 skyriaus klausimus):
- *  - balsas sako **ir pavadinimą, ir garsą** — garsas per pavyzdinį žodį („raidę em, kaip žodyje mama“):
- *    pavienio priebalsio TTS taisyklingai neištaria, o žodžio pradžia skamba tiksliai;
+ *  - balsas sako **garsą** ir pavyzdinį žodį („raidę mmm, kaip žodyje mama“; founderis 2026-12-18 — ne „em“),
+ *    ekrane — pati raidė („Rask raidę M“);
  *  - **didžiosios ir mažosios** (mažosios — aukštesniuose lygiuose);
  *  - **dažniausios pirmiausia** (iš jų greitai sudaromi žodžiai), Š Ž Č Ė Ū … — vėliau;
  *  - šriftas — Nunito (kaip visa programa).
@@ -16,41 +16,53 @@ export type Letter = {
   name: string;
   /** pavyzdinis žodis (vardininkas) — balse „kaip žodyje …“ */
   word: string;
+  /**
+   * Kaip balsas taria raidę užduotyje — **garsas**, ne pavadinimas (founderis 2026-12-18: „tegul sako M garsą“).
+   * Ekrane rašoma pati raidė („Rask raidę M“), o `scripts/tts/letters.ts` prieš TTS pakeičia ją šiuo užrašu.
+   * Tęsiami priebalsiai — „mmm“, sprogstamieji — su trumpu ė („tė“); Ą Į Y Ū — pavadinimu (garsu nesiskiria nuo A I).
+   */
+  sound: string;
 };
 
 /** Mokymo tvarka: dažniausios ir lengviausios pirmiausia. `LETTERS.slice(0, n)` — lygio raidės. */
 export const LETTERS: Letter[] = [
-  ['A', 'a', 'a', 'antis'],
-  ['M', 'm', 'em', 'mama'],
-  ['O', 'o', 'o', 'obuolys'],
-  ['S', 's', 'es', 'saulė'],
-  ['T', 't', 'tė', 'tėtis'],
-  ['L', 'l', 'el', 'lapas'],
-  ['I', 'i', 'i', 'indas'],
-  ['U', 'u', 'u', 'uodas'],
-  ['E', 'e', 'e', 'eglė'],
-  ['R', 'r', 'er', 'ranka'],
-  ['K', 'k', 'ka', 'katė'],
-  ['P', 'p', 'pė', 'pelė'],
-  ['N', 'n', 'en', 'namas'],
-  ['D', 'd', 'dė', 'debesis'],
-  ['V', 'v', 'vė', 'vilkas'],
-  ['J', 'j', 'jot', 'jūra'],
-  ['G', 'g', 'gė', 'grybas'],
-  ['B', 'b', 'bė', 'bitė'],
-  ['Ž', 'ž', 'žė', 'žuvis'],
-  ['Š', 'š', 'eš', 'šuo'],
-  ['Z', 'z', 'zė', 'zuikis'],
-  ['Č', 'č', 'čė', 'česnakas'],
-  ['C', 'c', 'cė', 'citrina'],
-  ['Ė', 'ė', 'ė', 'ėriukas'],
-  ['Ū', 'ū', 'ilgoji u', 'ūsai'],
-  ['Y', 'y', 'ilgoji i', 'yla'],
-  ['Į', 'į', 'nosinė i', 'įrankis'],
-  ['Ą', 'ą', 'nosinė a', 'ąsotis'],
-  ['H', 'h', 'ha', 'hipopotamas'],
-  ['F', 'f', 'ef', 'flamingas'],
-].map(([upper, lower, name, word]) => ({ upper: upper!, lower: lower!, name: name!, word: word! }));
+  ['A', 'a', 'a', 'antis', 'a'],
+  ['M', 'm', 'em', 'mama', 'mmm'],
+  ['O', 'o', 'o', 'obuolys', 'o'],
+  ['S', 's', 'es', 'saulė', 'sss'],
+  ['T', 't', 'tė', 'tėtis', 'tė'],
+  ['L', 'l', 'el', 'lapas', 'lll'],
+  ['I', 'i', 'i', 'indas', 'i'],
+  ['U', 'u', 'u', 'uodas', 'u'],
+  ['E', 'e', 'e', 'eglė', 'e'],
+  ['R', 'r', 'er', 'ranka', 'rrr'],
+  ['K', 'k', 'ka', 'katė', 'kė'],
+  ['P', 'p', 'pė', 'pelė', 'pė'],
+  ['N', 'n', 'en', 'namas', 'nnn'],
+  ['D', 'd', 'dė', 'debesis', 'dė'],
+  ['V', 'v', 'vė', 'vilkas', 'vvv'],
+  ['J', 'j', 'jot', 'jūra', 'jė'],
+  ['G', 'g', 'gė', 'grybas', 'gė'],
+  ['B', 'b', 'bė', 'bitė', 'bė'],
+  ['Ž', 'ž', 'žė', 'žuvis', 'žžž'],
+  ['Š', 'š', 'eš', 'šuo', 'ššš'],
+  ['Z', 'z', 'zė', 'zuikis', 'zzz'],
+  ['Č', 'č', 'čė', 'česnakas', 'čė'],
+  ['C', 'c', 'cė', 'citrina', 'cė'],
+  ['Ė', 'ė', 'ė', 'ėriukas', 'ė'],
+  ['Ū', 'ū', 'ilgoji u', 'ūsai', 'ilgoji u'],
+  ['Y', 'y', 'ilgoji i', 'yla', 'ilgoji i'],
+  ['Į', 'į', 'nosinė i', 'įrankis', 'nosinė i'],
+  ['Ą', 'ą', 'nosinė a', 'ąsotis', 'nosinė a'],
+  ['H', 'h', 'ha', 'hipopotamas', 'hhh'],
+  ['F', 'f', 'ef', 'flamingas', 'fff'],
+].map(([upper, lower, name, word, sound]) => ({
+  upper: upper!,
+  lower: lower!,
+  name: name!,
+  word: word!,
+  sound: sound!,
+}));
 
 /**
  * Panašios raidės — klaidinantys variantai aukštesniuose lygiuose (tikėtinos klaidos, `generators.md`):

@@ -73,7 +73,7 @@ const FIND_LEVELS: Record<
 };
 
 export const findLetterPrompt = (l: Letter, lower: boolean) =>
-  `Rask ${lower ? 'mažąją ' : ''}raidę ${l.name}, kaip žodyje ${l.word}.`;
+  `Rask ${lower ? 'mažąją ' : ''}raidę ${lower ? l.lower : l.upper}, kaip žodyje ${l.word}.`;
 
 export const findLetter: Generator = {
   id: 'find-letter',
@@ -129,8 +129,8 @@ const FIRST_LEVELS: Record<
 
 export const firstLetterPrompt = (word: string) => `Kokia raide prasideda žodis ${word}?`;
 export const firstLetterExplain = (word: string) =>
-  `${capitalize(word)} prasideda raide ${letterOf(word[0]!)!.name}.`;
-export const startsWithPrompt = (l: Letter) => `Kas prasideda raide ${l.name}?`;
+  `${capitalize(word)} prasideda raide ${letterOf(word[0]!)!.upper}.`;
+export const startsWithPrompt = (l: Letter) => `Kas prasideda raide ${l.upper}?`;
 
 export const firstLetter: Generator = {
   id: 'first-letter',

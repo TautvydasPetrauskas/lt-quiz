@@ -7,7 +7,7 @@ import { CardImage } from '@/components/CardImage';
 import { HomeButton } from '@/components/HomeButton';
 import { type pressable, Pressable } from '@/components/Pressable';
 import { StarCount } from '@/components/StarCount';
-import { CATEGORIES, type CategoryId, getTopic } from '@/content/catalog';
+import { CATEGORIES, type CategoryId, getTopic, TOPIC_GENERATORS } from '@/content/catalog';
 import { speak } from '@/engine/speech';
 import { useAppState } from '@/features/progress/store';
 import { SoundToggle } from '@/features/session/SoundToggle';
@@ -71,6 +71,11 @@ export function TopicsScreen() {
   };
 
   const category = CATEGORIES.find((c) => c.id === cat) ?? CATEGORIES[0];
+  // ✨ — atskiro tipo kortelė, kurios vaikas dar nežaidė (founderis 2026-12-18: „kur šitie, nerandu?“).
+  // Tik jau žaidusiam: naujam vaikui viskas nauja — ženklas ant visų kortelių būtų triukšmas (auditas).
+  const played = Object.keys(progress.types ?? {}).length > 0;
+  const isNew = (id: string) =>
+    loaded && played && (TOPIC_GENERATORS[id]?.every((g) => !progress.types?.[g]) ?? false);
 
   return (
     <main className="flex min-h-full flex-col gap-gutter-sm p-3 sm:p-4 md:gap-gutter md:p-8">
@@ -109,6 +114,7 @@ export function TopicsScreen() {
                 {c.emoji}
               </span>
               <span className="hidden text-sm font-extrabold md:block">{c.title}</span>
+              {c.cards.some(isNew) && <NewDot />}
             </Pressable>
           );
         })}
@@ -158,6 +164,16 @@ export function TopicsScreen() {
               <CardImage id={topic.id} fallback={<TopicIcon icon={topic.icon} />} />
               {/* tekstas — tėvams; vaikas atpažįsta iš paveikslėlio ir išgirsta balsu */}
               <span className="text-base font-extrabold sm:text-xl md:text-2xl">{topic.title}</span>
+              {isNew(id) && (
+                // be teksto (🆕 Apple šriftu — angliškas „NEW“) ir be aria-label — nekeičia mygtuko pavadinimo
+                <span
+                  data-testid="new-badge"
+                  aria-hidden
+                  className="pointer-events-none absolute -top-3 -right-3 flex size-10 items-center justify-center rounded-full border-chunky border-line bg-hint text-xl md:size-12 md:text-2xl"
+                >
+                  ✨
+                </span>
+              )}
             </Pressable>
           );
         })}
@@ -165,3 +181,12 @@ export function TopicsScreen() {
     </main>
   );
 }
+
+/** Skirtuke yra dar nežaistų kortelių. */
+const NewDot = () => (
+  <span
+    data-testid="new-dot"
+    className="pointer-events-none absolute -top-1 -right-1 size-4 rounded-full border-chunky border-line bg-primary"
+    aria-hidden
+  />
+);

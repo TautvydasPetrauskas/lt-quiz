@@ -37,24 +37,24 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
 
 ## Temų kortelės
 
-- [ ] `card-simetrija` (Simetrija) → `assets/raw/card-simetrija.png`
+- [x] `card-simetrija` (Simetrija) → `assets/raw/card-simetrija.png`
   - prompt: a cute butterfly with perfectly matching left and right wings next to two small towers of colorful toy cubes. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-delione` (Dėlionė iš figūrų) → `assets/raw/card-delione.png`
+- [x] `card-delione` (Dėlionė iš figūrų) → `assets/raw/card-delione.png`
   - prompt: a simple toy house built from flat colorful wooden shapes: a red triangle roof on a blue square, a green triangle lying next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-savaites-dienos` (Savaitės dienos) → `assets/raw/card-savaites-dienos.png`
+- [x] `card-savaites-dienos` (Savaitės dienos) → `assets/raw/card-savaites-dienos.png`
   - prompt: a cute toy train with seven small wagons in rainbow colors (red, orange, yellow, green, light blue, blue, purple), no numbers or letters. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-kas-dingo` (Kas dingo?) → `assets/raw/card-kas-dingo.png`
+- [x] `card-kas-dingo` (Kas dingo?) → `assets/raw/card-kas-dingo.png`
   - prompt: a cute cat lifting the corner of a blue blanket, peeking at a ball, an apple and a teddy bear underneath. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-surisk-desimti` (Surišk dešimtį) → `assets/raw/card-surisk-desimti.png`
+- [x] `card-surisk-desimti` (Surišk dešimtį) → `assets/raw/card-surisk-desimti.png`
   - prompt: a bundle of ten wooden counting sticks tied with a red rubber band, a few loose sticks next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-desimtys-vienetai` (Dešimtys ir vienetai) → `assets/raw/card-desimtys-vienetai.png`
+- [x] `card-desimtys-vienetai` (Dešimtys ir vienetai) → `assets/raw/card-desimtys-vienetai.png`
   - prompt: three long rods made of ten small joined blue cubes standing next to four single pink cubes. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-kur-tieseje` (Kur skaičius tiesėje?) → `assets/raw/card-kur-tieseje.png`
+- [x] `card-kur-tieseje` (Kur skaičius tiesėje?) → `assets/raw/card-kur-tieseje.png`
   - prompt: a cute green frog sitting on a simple ruler-like line with evenly spaced marks, no numbers. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped

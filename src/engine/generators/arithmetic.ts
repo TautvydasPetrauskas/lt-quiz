@@ -33,6 +33,11 @@ const SUB_LEVELS: Record<number, P> = ADD_LEVELS;
 
 /** Kiek didžiausias skaičius lygyje (variantams). */
 const MAX: Record<Kind, number> = { upTo5: 5, upTo10: 10, teens15: 15, to20: 20 };
+/**
+ * Variantų viršutinė riba: „iki 15“ atsakymai dažnai 13–15 — be +2 teisingas būtų beveik visada didžiausias
+ * variantas (auditas 2026-12-19). „Iki 5“ lieka iki 5 — mažiausiems nerodom nepažįstamų skaičių.
+ */
+const OPTIONS_MAX: Record<Kind, number> = { upTo5: 5, upTo10: 10, teens15: 17, to20: 20 };
 
 type Rng = ReturnType<typeof createRng>;
 
@@ -135,7 +140,7 @@ export const addition: Generator = {
     const item: Item | undefined = p.withSprites
       ? { kind: 'sprite', sprite: rng.pick(SPRITE_IDS) }
       : undefined;
-    const { options, correctId } = numberOptions(rng, answer, p.options, 0, MAX[p.kind]);
+    const { options, correctId } = numberOptions(rng, answer, p.options, 0, OPTIONS_MAX[p.kind]);
     return {
       id: `addition:${seed}`,
       generatorId: 'addition',
@@ -179,7 +184,7 @@ export const subtraction: Generator = {
     const item: Item | undefined = p.withSprites
       ? { kind: 'sprite', sprite: rng.pick(SUBTRACT_FRIENDLY) }
       : undefined;
-    const { options, correctId } = numberOptions(rng, answer, p.options, 0, MAX[p.kind]);
+    const { options, correctId } = numberOptions(rng, answer, p.options, 0, OPTIONS_MAX[p.kind]);
     return {
       id: `subtraction:${seed}`,
       generatorId: 'subtraction',

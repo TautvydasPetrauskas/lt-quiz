@@ -39,6 +39,7 @@ function open(): Promise<IDBDatabase | null> {
   return dbPromise;
 }
 
+/** `null` — nepavyko (nėra IndexedDB, klaida). Rašymui — ar tikrai įrašyta (tėvai turi žinoti, auditas 2026-12-18). */
 function run<T>(
   mode: IDBTransactionMode,
   fn: (store: IDBObjectStore) => IDBRequest<T>,
@@ -66,10 +67,25 @@ export async function loadGoals(): Promise<Goal[]> {
   return (rows ?? []).map(sanitizeGoal).filter((g): g is Goal => g !== null);
 }
 
-export async function putGoal(goal: Goal): Promise<void> {
-  await run('readwrite', (s) => s.put(goal));
+/** Ar įrašyta. `false` — lipdukas liks tik atmintyje (dings perkrovus) — UI perspėja tėvus. */
+export async function putGoal(goal: Goal): Promise<boolean> {
+  return (await run('readwrite', (s) => s.put(goal))) !== null;
 }
 
 export async function deleteGoal(id: string): Promise<void> {
   await run('readwrite', (s) => s.delete(id));
+}
+
+/**
+ * Paprašyti, kad naršyklė neišvalytų saugyklos (Safari išvalo nenaudojamų svetainių duomenis).
+ * Kviečiama sukūrus tikslą; jei naršyklė nepalaiko — nieko neatsitinka.
+ */
+export async function persistStorage(): Promise<void> {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.storage?.persist) {
+      await navigator.storage.persist();
+    }
+  } catch {
+    // nepalaiko — ne klaida vaikui
+  }
 }

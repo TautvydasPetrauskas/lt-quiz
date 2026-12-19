@@ -119,6 +119,30 @@ test('tėvų vartai: trumpas paspaudimas nieko, laikymas 3 s → tėvų zona', a
   await expect(page).toHaveURL(/\/tevams/);
 });
 
+// auditas 2026-12-19: iš vaiko lentos naršyklės „atgal“ grąžindavo į tikslų redagavimą be vartų
+test('tėvų zona: be vartų — į pradžią; iš vaiko lentos „atgal“ neveda į redagavimą', async ({
+  page,
+}) => {
+  await ready(page, '/');
+  await page.goto('/tevams/tikslai');
+  await expect(page).toHaveURL(/\/$/);
+
+  const gate = page.getByRole('button', { name: /Tėvams/ });
+  const box = (await gate.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(3300);
+  await page.mouse.up();
+  await expect(page.getByRole('heading', { name: 'Tėvams' })).toBeVisible();
+  await page.getByRole('link', { name: /Tikslų lenta/ }).click();
+  await expect(page.getByRole('heading', { name: 'Tikslų lenta' })).toBeVisible();
+  await page.goto('/tikslai');
+  await page.locator('main').first().waitFor();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('heading', { name: 'Tikslų lenta' })).toHaveCount(0);
+});
+
 test('lenta: piešiu → atšaukti → tuščia; spalvų langas atsidaro ir užsidaro', async ({ page }) => {
   await ready(page, '/piesti/lenta');
   const undo = page.getByRole('button', { name: 'Atšaukti' });
@@ -628,52 +652,6 @@ test('dėlionė ★★★★: 🔄 pasuka figūrą — tada tinka; tempiant irgi
     await expect(placed).toHaveCount(++n);
   }
   expect(rotated).toBeGreaterThan(0);
-});
-
-test('surišk dešimtį: variantai užrakinti, kol nesurišta; 10 paspaudimų → ryšulys, teisingas sužaliuoja', async ({
-  page,
-}) => {
-  const t = getGenerator('bundle-tens').generate(1, 3);
-  if (t.interaction.kind !== 'bundle' || t.solution.kind !== 'choice') {
-    throw new Error('netikėta užduotis');
-  }
-  const ia = t.interaction;
-  const sol = t.solution;
-  const idx = ia.options.findIndex((o) => o.id === sol.optionId);
-  await ready(page, '/dev/task?embed=1&g=bundle-tens&l=3&s=1');
-  const options = page.locator('[data-option-state]');
-  await expect(options.first()).toBeDisabled();
-  for (let i = 0; i < 10; i++) {
-    await page.getByTestId('pile').click();
-  }
-  await expect(page.getByTestId('pile')).toHaveAttribute('data-count', String(ia.loose - 10));
-  await expect(page.getByTestId('bundles').locator('svg')).toHaveCount(ia.bundles + 1);
-  await expect(options.first()).toBeEnabled();
-  await options.nth(idx).click();
-  await expect(page.locator('[data-option-state="correct"]')).toHaveCount(1);
-});
-
-test('sudėliok skaičių: ne tiek → ✓ sudreba; paspaudus kilimėlį nuimama; teisingai — žalia', async ({
-  page,
-}) => {
-  const t = getGenerator('tens-ones').generate(1, 1);
-  if (t.solution.kind !== 'build') {
-    throw new Error('netikėta užduotis');
-  }
-  const { tens, ones } = t.solution;
-  await ready(page, '/dev/task?embed=1&g=tens-ones&l=1&s=1');
-  for (let i = 0; i < tens + 1; i++) {
-    await page.getByTestId('add-ten').click();
-  }
-  for (let i = 0; i < ones; i++) {
-    await page.getByTestId('add-one').click();
-  }
-  await page.getByTestId('select-done').click();
-  await expect(page.getByTestId('mat-tens')).toHaveAttribute('data-count', String(tens + 1));
-  await page.getByTestId('mat-tens').click();
-  await expect(page.getByTestId('mat-tens')).toHaveAttribute('data-count', String(tens));
-  await page.getByTestId('select-done').click();
-  await expect(page.getByTestId('select-done')).toBeDisabled();
 });
 
 test('kur skaičius tiesėje: paspaudus tiesę varlytė nušoka ant brūkšnelio; teisingai — skaičius', async ({

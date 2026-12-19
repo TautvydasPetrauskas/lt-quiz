@@ -22,7 +22,6 @@ import {
 } from '@/engine/check';
 import { GENERATORS } from '@/engine/generators';
 import { addExplain, subExplain } from '@/engine/generators/arithmetic';
-import { digitSwap } from '@/engine/generators/place-value';
 import { SEQUENCE_STORIES } from '@/engine/generators/sequence-order';
 import { hourWord, numberToWords } from '@/engine/lt';
 import { audioKeyFor } from '@/engine/speech';
@@ -72,8 +71,6 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'mirror', cells: s.cells };
     case 'tangram':
       return { kind: 'tangram', placement: s.placement };
-    case 'build':
-      return { kind: 'build', tens: s.tens, ones: s.ones };
   }
 };
 
@@ -97,37 +94,44 @@ const numValue = (i: Item) => (i.kind === 'number' ? i.value : NaN);
 describe.each(GENERATORS.map((g) => [g.id, g] as const))('%s', (_id, gen) => {
   const phrases = new Set(gen.phrases());
 
-  it.each(gen.levels)('lygis %i: deterministinis, validus, atsakymas priimamas', (level) => {
-    for (const seed of SEEDS) {
-      const t = gen.generate(seed, level);
-      // determinizmas
-      expect(gen.generate(seed, level)).toEqual(t);
-      // tekstas yra frazių sąraše → audio bus sugeneruotas
-      expect(phrases.has(t.prompt.text), `trūksta frazės: "${t.prompt.text}"`).toBe(true);
-      if (t.explain) {
-        expect(phrases.has(t.explain.text), `trūksta frazės: "${t.explain.text}"`).toBe(true);
-      }
-      // teisingas atsakymas tikrai teisingas
-      expect(checkAnswer(t, answerFromSolution(t)).correct).toBe(true);
-
-      if (t.interaction.kind === 'choice' || t.interaction.kind === 'dragToSlot') {
-        const ids = t.interaction.options.map((o) => o.id);
-        expect(new Set(ids).size).toBe(ids.length); // unikalūs id
-        const sol = t.solution as { optionId: string };
-        expect(ids).toContain(sol.optionId);
-        // neteisingas variantas atmetamas
-        const wrong = ids.find((id) => id !== sol.optionId);
-        if (wrong) {
-          expect(checkAnswer(t, { kind: t.interaction.kind, optionId: wrong }).correct).toBe(false);
+  it.each(gen.levels)(
+    'lygis %i: deterministinis, validus, atsakymas priimamas',
+    (level) => {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        // determinizmas
+        expect(gen.generate(seed, level)).toEqual(t);
+        // tekstas yra frazių sąraše → audio bus sugeneruotas
+        expect(phrases.has(t.prompt.text), `trūksta frazės: "${t.prompt.text}"`).toBe(true);
+        if (t.explain) {
+          expect(phrases.has(t.explain.text), `trūksta frazės: "${t.explain.text}"`).toBe(true);
         }
-        // skaičių variantai unikalūs
-        const nums = t.interaction.options
-          .map((o) => numValue(o.item))
-          .filter((n) => !Number.isNaN(n));
-        expect(new Set(nums).size).toBe(nums.length);
+        // teisingas atsakymas tikrai teisingas
+        expect(checkAnswer(t, answerFromSolution(t)).correct).toBe(true);
+
+        if (t.interaction.kind === 'choice' || t.interaction.kind === 'dragToSlot') {
+          const ids = t.interaction.options.map((o) => o.id);
+          expect(new Set(ids).size).toBe(ids.length); // unikalūs id
+          const sol = t.solution as { optionId: string };
+          expect(ids).toContain(sol.optionId);
+          // neteisingas variantas atmetamas
+          const wrong = ids.find((id) => id !== sol.optionId);
+          if (wrong) {
+            expect(checkAnswer(t, { kind: t.interaction.kind, optionId: wrong }).correct).toBe(
+              false,
+            );
+          }
+          // skaičių variantai unikalūs
+          const nums = t.interaction.options
+            .map((o) => numValue(o.item))
+            .filter((n) => !Number.isNaN(n));
+          expect(new Set(nums).size).toBe(nums.length);
+        }
       }
-    }
-  });
+      // dėlionės L5 tikrinimas (ar sudėliojimas uždengia siluetą) lėtas — apkrautame kompiuteryje viršydavo 5 s
+    },
+    30_000,
+  );
 });
 
 describe('matematinis teisingumas', () => {
@@ -885,136 +889,6 @@ describe('1 klasė: skaičiaus sandara', () => {
       }
     }
   };
-  const chosen = (t: Task) => {
-    const opts =
-      t.interaction.kind === 'choice' || t.interaction.kind === 'bundle'
-        ? t.interaction.options
-        : [];
-    const id = t.solution.kind === 'choice' ? t.solution.optionId : '';
-    return opts.find((o) => o.id === id)!.item;
-  };
-  const value = (i: Item) =>
-    i.kind === 'number' ? i.value : i.kind === 'blocks' ? i.tens * 10 + i.ones : NaN;
-
-  it('bundle-tens: surišama / atrišama lygiai viena dešimtis; atsakymas atitinka klausimą', () => {
-    each('bundle-tens', (t) => {
-      if (t.interaction.kind !== 'bundle') {
-        throw new Error('netikėta forma');
-      }
-      const { bundles, loose, action, options } = t.interaction;
-      const total = bundles * 10 + loose;
-      expect(total).toBeLessThanOrEqual(99);
-      if (action === 'tie') {
-        expect(loose).toBeGreaterThanOrEqual(10);
-        expect(loose).toBeLessThanOrEqual(19);
-      } else {
-        expect(bundles).toBeGreaterThanOrEqual(2);
-        expect(loose).toBeLessThanOrEqual(9);
-      }
-      const tens = action === 'tie' ? bundles + 1 : bundles - 1;
-      const ones = action === 'tie' ? loose - 10 : loose + 10;
-      expect(tens * 10 + ones).toBe(total); // skaičius nesikeičia
-      const want = t.prompt.text.includes('iš viso')
-        ? total
-        : t.prompt.text.includes('dešimčių')
-          ? tens
-          : ones;
-      expect(value(chosen(t))).toBe(want);
-      expect(t.explain?.text.endsWith(`– ${numberToWords(total)}.`)).toBe(true);
-      // 3 skirtingi skaičiai, neigiamų nėra
-      const vals = options.map((o) => value(o.item));
-      expect(new Set(vals).size).toBe(3);
-      expect(Math.min(...vals)).toBeGreaterThanOrEqual(0);
-      // klaidingas atmetamas
-      const bad = options.find((o) => value(o.item) !== want)!;
-      expect(checkAnswer(t, { kind: 'choice', optionId: bad.id }).correct).toBe(false);
-    });
-  });
-
-  it('bundle-tens „kiek iš viso?“: tarp klaidingų — sukeisti skaitmenys arba pamirštas nulis', () => {
-    let withSwap = 0;
-    let asked = 0;
-    each('bundle-tens', (t) => {
-      if (t.interaction.kind !== 'bundle' || !t.prompt.text.includes('iš viso')) {
-        return;
-      }
-      asked++;
-      const swap = digitSwap(value(chosen(t)));
-      if (swap !== null && t.interaction.options.some((o) => value(o.item) === swap)) {
-        withSwap++;
-      }
-    });
-    expect(withSwap / asked).toBeGreaterThan(0.85);
-  });
-
-  it('tens-ones: sudėliok — sprendimas = skaitmenys; 2 dešimtys + 14 vienetų netinka', () => {
-    each('tens-ones', (t) => {
-      if (t.interaction.kind === 'build' && t.solution.kind === 'build') {
-        const n = t.interaction.target;
-        const s = t.solution;
-        expect(s).toEqual({ kind: 'build', tens: Math.floor(n / 10), ones: n % 10 });
-        expect(n).toBeGreaterThanOrEqual(1);
-        expect(n).toBeLessThanOrEqual(99);
-        expect(checkAnswer(t, { kind: 'build', tens: s.ones, ones: s.tens }).correct).toBe(
-          s.ones === s.tens,
-        );
-        if (s.tens > 0) {
-          expect(
-            checkAnswer(t, { kind: 'build', tens: s.tens - 1, ones: s.ones + 10 }).correct,
-          ).toBe(false);
-        }
-        expect(t.prompt.text).toBe(`Sudėliok skaičių ${numberToWords(n)}.`);
-        return;
-      }
-      if (t.interaction.kind !== 'choice' || t.visual.kind !== 'group') {
-        throw new Error('netikėta forma');
-      }
-      const opts = t.interaction.options.map((o) => value(o.item));
-      expect(new Set(opts).size).toBe(opts.length);
-      const shown = t.visual.item;
-      if (shown.kind === 'blocks') {
-        // „Koks čia skaičius?“: paveikslėlis → skaičius
-        expect(value(chosen(t))).toBe(value(shown));
-        expect(shown.ones).toBeLessThanOrEqual(9);
-        expect(t.interaction.options.every((o) => o.item.kind === 'number')).toBe(true);
-      } else if (shown.kind === 'number') {
-        // „Kur skaičius 34?“: skaičius → paveikslėlis; telpa telefone (≤ 5 strypelių ir kubelių)
-        expect(value(chosen(t))).toBe(shown.value);
-        for (const o of t.interaction.options) {
-          if (o.item.kind !== 'blocks') {
-            throw new Error('variantas ne paveikslėlis');
-          }
-          expect(o.item.tens).toBeLessThanOrEqual(5);
-          expect(o.item.ones).toBeLessThanOrEqual(5);
-        }
-      } else {
-        throw new Error('netikėtas vaizdas');
-      }
-    });
-  });
-
-  it('tens-ones: nulio vieta — būna 30 ir 3; sukeisti skaitmenys (34 ↔ 43) visada tarp variantų', () => {
-    const gen = GENERATORS.find((g) => g.id === 'tens-ones')!;
-    const numbers = new Set<number>();
-    let swapShown = 0;
-    let swappable = 0;
-    for (const seed of SEEDS) {
-      const t = gen.generate(seed, 5);
-      const n = t.interaction.kind === 'build' ? t.interaction.target : value(chosen(t));
-      numbers.add(n);
-      const swap = digitSwap(n);
-      const fits = swap !== null && Math.floor(swap / 10) <= 5 && swap % 10 <= 5;
-      if (t.interaction.kind === 'choice' && fits) {
-        swappable++;
-        swapShown += t.interaction.options.some((o) => value(o.item) === swap) ? 1 : 0;
-      }
-    }
-    expect([...numbers].some((n) => n < 10)).toBe(true);
-    expect([...numbers].some((n) => n >= 10 && n % 10 === 0)).toBe(true);
-    expect(swappable).toBeGreaterThan(0);
-    expect(swapShown).toBe(swappable);
-  });
-
   it('line-place: atsakymas tiesėje, ne galuose, ne parašytas; ne tas brūkšnelis atmetamas', () => {
     each('line-place', (t) => {
       if (t.interaction.kind !== 'markLine' || t.solution.kind !== 'hop') {
@@ -1039,9 +913,79 @@ describe('1 klasė: skaičiaus sandara', () => {
     const skill = SKILLS.find((s) => s.id === 'place-value')!;
     expect(skill.track).toBe('grade1');
     expect(skill.curriculumRef?.url).toMatch(/^https:\/\/emokykla\.lt\//);
-    for (const id of ['bundle-tens', 'tens-ones', 'line-place']) {
+    for (const id of ['line-place']) {
       expect(NEW_TOPICS.find((c) => c.generatorId === id)?.track).toBe('grade1');
     }
     expect(skillsForTopic('misrus').some((s) => s.track !== 'preschool')).toBe(false);
+  });
+});
+
+// auditas 2026-12-19 (17 dok.): vaikas neturi „atspėti“ neskaičiuodamas — imdamas vidurinį pagal dydį
+// variantą arba vienintelį kitokį elementą eilėje.
+describe('nėra triukų be galvojimo', () => {
+  const N = 600;
+  const seeds = Array.from({ length: N }, (_, i) => 13_000_001 + i);
+  /** generatoriai su skaitiniais variantais (`numberOptions`) */
+  const NUMERIC = [
+    'count-objects',
+    'find-number',
+    'number-neighbors',
+    'missing-in-set',
+    'addition',
+    'subtraction',
+    'number-bonds',
+    'word-problems',
+  ];
+
+  it.each(NUMERIC)('%s: teisingas ne visada vidurinis, kartais mažiausias ar didžiausias', (id) => {
+    const gen = GENERATORS.find((g) => g.id === id)!;
+    for (const level of gen.levels) {
+      let middle = 0;
+      let edge = 0;
+      for (const seed of seeds) {
+        const t = gen.generate(seed, level);
+        const ia = t.interaction;
+        const sol = t.solution;
+        if (!('options' in ia) || !('optionId' in sol)) {
+          throw new Error(`${id}: ne variantų užduotis`);
+        }
+        const values = ia.options.map((o) => (o.item.kind === 'number' ? o.item.value : NaN));
+        const correct = values[ia.options.findIndex((o) => o.id === sol.optionId)]!;
+        const sorted = values.toSorted((a, b) => a - b);
+        const rank = sorted.indexOf(correct);
+        if (sorted.length % 2 === 1 && rank === (sorted.length - 1) / 2) {
+          middle++;
+        }
+        if (rank === 0 || rank === sorted.length - 1) {
+          edge++;
+        }
+      }
+      expect(middle / N, `L${level}: vidurinis`).toBeLessThan(0.5);
+      expect(edge / N, `L${level}: kraštiniai`).toBeGreaterThan(0.2);
+    }
+  });
+
+  it('kur suklydo: klaida ne visada vienintelis kitoks elementas', () => {
+    const gen = GENERATORS.find((g) => g.id === 'pattern-error')!;
+    for (const level of gen.levels) {
+      let unique = 0;
+      for (const seed of seeds) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+          continue;
+        }
+        const opts = t.interaction.options;
+        const key = (o: (typeof opts)[number]) => JSON.stringify(o.item);
+        const counts = new Map<string, number>();
+        for (const o of opts) {
+          counts.set(key(o), (counts.get(key(o)) ?? 0) + 1);
+        }
+        const singles = opts.filter((o) => counts.get(key(o)) === 1);
+        if (singles.length === 1 && singles[0]!.id === t.solution.optionId) {
+          unique++;
+        }
+      }
+      expect(unique / N, `L${level}`).toBeLessThanOrEqual(0.45);
+    }
   });
 });

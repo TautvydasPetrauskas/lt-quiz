@@ -263,7 +263,13 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-simetrija.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-18",
+      "notes": "Built-in image_gen with transparent_background=true; exact model/version and seed not exposed. Raw PNG normalized to 1024x1024 preserving alpha. ",
+      "prompt": "a cute butterfly with perfectly matching left and right wings next to two small towers of colorful toy cubes. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nnegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput requirements: 1024×1024 square PNG with alpha."
+    }
   },
   {
     "id": "card-delione",
@@ -274,7 +280,13 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-delione.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-18",
+      "notes": "Built-in image_gen with transparent_background=true; exact model/version and seed not exposed. Raw PNG normalized to 1024x1024 preserving alpha. ",
+      "prompt": "a simple toy house built from flat colorful wooden shapes: a red triangle roof on a blue square, a green triangle lying next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nnegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput requirements: 1024×1024 square PNG with alpha."
+    }
   },
   {
     "id": "card-kur-suklydo",
@@ -330,7 +342,13 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-savaites-dienos.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-18",
+      "notes": "Built-in image_gen with transparent_background=true; exact model/version and seed not exposed. Raw PNG normalized to 1024x1024 preserving alpha. ",
+      "prompt": "a cute toy train with seven small wagons in rainbow colors (red, orange, yellow, green, light blue, blue, purple), no numbers or letters. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nnegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput requirements: 1024×1024 square PNG with alpha."
+    }
   },
   {
     "id": "card-kas-dingo",
@@ -341,7 +359,13 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kas-dingo.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-18",
+      "notes": "Built-in image_gen with transparent_background=true; exact model/version and seed not exposed. Raw PNG normalized to 1024x1024 preserving alpha. ",
+      "prompt": "a cute cat lifting the corner of a blue blanket, peeking at a ball, an apple and a teddy bear underneath. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nnegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput requirements: 1024×1024 square PNG with alpha."
+    }
   },
   {
     "id": "card-varlyte",
@@ -524,28 +548,6 @@
     }
   },
   {
-    "id": "card-surisk-desimti",
-    "kind": "card",
-    "title": "Surišk dešimtį",
-    "subject": "a bundle of ten wooden counting sticks tied with a red rubber band, a few loose sticks next to it",
-    "prompt": "a bundle of ten wooden counting sticks tied with a red rubber band, a few loose sticks next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
-    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
-    "styleId": "style-v1",
-    "file": "public/sprites/card-surisk-desimti.webp",
-    "status": "todo"
-  },
-  {
-    "id": "card-desimtys-vienetai",
-    "kind": "card",
-    "title": "Dešimtys ir vienetai",
-    "subject": "three long rods made of ten small joined blue cubes standing next to four single pink cubes",
-    "prompt": "three long rods made of ten small joined blue cubes standing next to four single pink cubes. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
-    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
-    "styleId": "style-v1",
-    "file": "public/sprites/card-desimtys-vienetai.webp",
-    "status": "todo"
-  },
-  {
     "id": "card-kur-tieseje",
     "kind": "card",
     "title": "Kur skaičius tiesėje?",
@@ -554,7 +556,13 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kur-tieseje.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-18",
+      "notes": "Built-in image_gen with transparent_background=true; exact model/version and seed not exposed. Raw PNG normalized to 1024x1024 preserving alpha. ",
+      "prompt": "a cute green frog sitting on a simple ruler-like line with evenly spaced marks, no numbers. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nnegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput requirements: 1024×1024 square PNG with alpha."
+    }
   },
   {
     "id": "apple",

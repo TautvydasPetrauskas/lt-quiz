@@ -123,6 +123,9 @@ export async function expectGoodLayout(page: Page, { fit = false, targets = true
 
 /** Palaukti, kol klientinė dalis užsikrovė (hidratacija + localStorage). */
 export async function ready(page: Page, url: string) {
+  if (url.startsWith('/tevams')) {
+    await unlockParentZone(page);
+  }
   await page.goto(url);
   await page.locator('html[data-hydrated]').waitFor({ timeout: 30_000 });
   await page.locator('main').first().waitFor();
@@ -137,4 +140,11 @@ export async function settle(page: Page) {
     { timeout: 10_000 },
   );
   await page.waitForTimeout(200);
+}
+
+/** Tėvų zona atrakinama tik per vartus (`features/parent/unlock.ts`); testams, kurie atidaro ją tiesiai. */
+export async function unlockParentZone(page: Page) {
+  await page.addInitScript(() => {
+    sessionStorage.setItem('parent-unlocked-until', String(Date.now() + 60 * 60 * 1000));
+  });
 }
