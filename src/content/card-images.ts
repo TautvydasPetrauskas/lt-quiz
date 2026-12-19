@@ -13,6 +13,8 @@ export const CARD_IMAGES: Record<string, string> = {
   misrus: 'a toy box overflowing with a star, a heart, a ball and a toy car',
   kartojimas: 'a cute owl wearing round glasses reading an open picture book',
   piesti: 'a painter palette with a brush and colorful crayons',
+  iskyla:
+    'a picnic blanket on a green meadow with a wicker basket, apples and a cookie, a cute cat and a dog sitting on it',
   // naujos užduotys (kiekviena — sava kortelė)
   raides: 'a stack of colorful wooden toy blocks next to an open picture book',
   'rask-raide': 'a magnifying glass over colorful wooden toy blocks',

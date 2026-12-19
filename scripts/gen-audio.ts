@@ -5,6 +5,7 @@ import { TOPIC_PHRASES } from '../src/content/catalog';
 import { DRAWING_PHRASES } from '../src/content/drawing';
 import { GOALS_PHRASES } from '../src/content/goals';
 import { GENERATORS } from '../src/engine/generators';
+import { PICNIC_PHRASES } from '../src/engine/picnic';
 import { audioKeyFor, normalizeSpeechText, UI_PHRASES } from '../src/engine/speech';
 /**
  * Sugeneruoja visų frazių MP3 failus iš anksto.
@@ -59,6 +60,7 @@ const phrases = [
       ...TOPIC_PHRASES,
       ...DRAWING_PHRASES,
       ...GOALS_PHRASES,
+      ...PICNIC_PHRASES,
       ...GENERATORS.flatMap((g) => g.phrases()),
     ].map(normalizeSpeechText),
   ),
@@ -98,6 +100,7 @@ function sampleAcrossSources(n: number): string[] {
     TOPIC_PHRASES,
     DRAWING_PHRASES,
     GOALS_PHRASES,
+    PICNIC_PHRASES,
     ...GENERATORS.map((g) => g.phrases()),
   ].map((list) => [...new Set(list.map(normalizeSpeechText))].filter((t) => missingSet.has(t)));
   const out: string[] = [];

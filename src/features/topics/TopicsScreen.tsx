@@ -159,6 +159,34 @@ export function TopicsScreen() {
               </Pressable>
             );
           }
+          if (id === 'iskyla') {
+            // Iškyla — nuotykis, ne užduočių sesija (prototipas, founderis 2026-12-19)
+            return (
+              <Pressable
+                key={id}
+                size="card"
+                tone="topic-mix"
+                className={cn(
+                  'flex-col gap-2 text-center md:min-h-44',
+                  many ? CARD_MANY : 'min-h-32',
+                )}
+                onClick={() => router.push('/iskyla')}
+              >
+                <CardImage
+                  id="iskyla"
+                  className={many ? IMG_MANY : undefined}
+                  fallback={
+                    <span className="text-5xl leading-none md:text-6xl" aria-hidden>
+                      🧺
+                    </span>
+                  }
+                />
+                <span className={cn('font-extrabold md:text-2xl', many ? TEXT_MANY : TEXT)}>
+                  Iškyla
+                </span>
+              </Pressable>
+            );
+          }
           const topic = getTopic(id);
           if (!topic) {
             return null;

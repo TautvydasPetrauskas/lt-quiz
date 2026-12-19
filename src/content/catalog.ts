@@ -200,7 +200,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
 /**
  * Kategorijos temų ekrane (skirtukai) — kortelių per daug vienoje krūvoje (founderis 2026-12-13: „plius kategorijos“).
  * Kaip Dino Mokyklėlė (sritys) ir mūsų 09-uzduociu-planas.md 4 skyrius. Kiekviena kortelė — lygiai vienoje
- * kategorijoje (testas tikrina). `piesti` — ne sesija, o piešimo lenta.
+ * kategorijoje (testas tikrina). `piesti` — ne sesija, o piešimo lenta; `iskyla` — nuotykis.
  */
 export const CATEGORIES = [
   {
@@ -234,7 +234,8 @@ export const CATEGORIES = [
     id: 'gyvenimas',
     title: 'Iš gyvenimo',
     emoji: '🛒',
-    cards: ['parduotuve', 'ka-nupirksi', 'laikrodis', 'kas-po-ko', 'savaites-dienos'],
+    // `iskyla` — ne sesija, o nuotykis /iskyla (prototipas, founderis 2026-12-19)
+    cards: ['iskyla', 'parduotuve', 'ka-nupirksi', 'laikrodis', 'kas-po-ko', 'savaites-dienos'],
   },
   {
     id: 'raides',

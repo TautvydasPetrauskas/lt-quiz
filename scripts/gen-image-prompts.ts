@@ -51,7 +51,11 @@ const cardStyle = style.stylePrompt.replace(
 );
 const cardNegative = style.negativePrompt.replace('multiple objects, ', '');
 const cardTitle = (id: string) =>
-  id === 'piesti' ? 'Piešti' : ([...TOPICS, ...NEW_TOPICS].find((t) => t.id === id)?.title ?? id);
+  id === 'piesti'
+    ? 'Piešti'
+    : id === 'iskyla'
+      ? 'Iškyla'
+      : ([...TOPICS, ...NEW_TOPICS].find((t) => t.id === id)?.title ?? id);
 
 const sources = [
   ...Object.entries(CARD_IMAGES).map(([id, subject]) => ({

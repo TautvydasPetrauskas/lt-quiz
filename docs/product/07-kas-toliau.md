@@ -33,7 +33,13 @@ emocijos — LATER (scope.md „kiti dalykai“).
 
 **Klausimai founderiui:**
 
-1. Iškyla — founderis 2026-12-19: „taip, mažas prototipas“ (draugai → pirkiniai už biudžetą → atvirukas) — daroma.
+1. ✅ **Iškyla — prototipas padarytas 2026-12-19** (founderis: „taip, mažas prototipas“). Kortelė 🧺 „Iškyla“
+   skirtuke „Iš gyvenimo“ → `/iskyla`: pakviesk 2 (L3+ 3) draugus → „Turi N ct. Nupirk kiekvienam draugui po
+   skanėstą. Išleisk visus pinigus.“ (tinka keli deriniai; pigiausi / brangiausi kartu niekada netinka; suklydus —
+   „Dar liko …“ / „Per brangu!“, po 3 klaidų paryškinamas vienas derinys) → atvirukas su draugais ir pirkiniais.
+   Lygis — iš „Pinigai“. Variklis `engine/picnic.ts` + testai, E2E pereina visą iškylą. Garsai sugeneruoti.
+   **Playtest:** ar pati pradeda? ar supranta „išleisk visus pinigus“? ar nori „Dar!“? Pastogė nuo lietaus ir
+   muzika — tik jei patiks. **Codex:** kortelės paveikslėlis `card-iskyla` (CODEX.md).
 2. ~~Slėpti atsakymą ekrano tekste~~ — ✅ padaryta 2026-12-19.
 
 ## ⚡ Kitą kartą — trumpai (2026-12-18)

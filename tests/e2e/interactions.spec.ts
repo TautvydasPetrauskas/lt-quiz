@@ -721,3 +721,54 @@ test('kur skaičius tiesėje: paspaudus tiesę varlytė nušoka ant brūkšnelio
   await page.getByTestId('select-done').click();
   await expect(page.getByTestId('select-done')).toBeDisabled();
 });
+
+// Iškyla (prototipas, founderis 2026-12-19): draugai → turgelis (keli tinkami deriniai) → atvirukas
+test('iškyla: pakviečia draugus, perka už visus pinigus, gauna atviruką', async ({ page }) => {
+  await ready(page, '/iskyla');
+  const friends = page.getByTestId('friend');
+  await expect(friends.first()).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+  // kiek draugų — tiek bus pirkinių; pakviečiam, kol atsiranda turgelis
+  let invited = 0;
+  while ((await page.getByTestId('snack').count()) === 0 && invited < 3) {
+    await friends.nth(invited).click();
+    invited++;
+    await page.waitForTimeout(800);
+  }
+  await expect(page.getByTestId('snack').first()).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+
+  const budget = Number((await page.getByTestId('budget').innerText()).replaceAll(/\D/g, ''));
+  const snacks = page.getByTestId('snack');
+  const prices = await snacks.evaluateAll((els) => els.map((e) => Number(e.dataset.price)));
+  const combos: number[][] = [];
+  const rec = (start: number, acc: number[]) => {
+    if (acc.length === invited) {
+      combos.push(acc);
+      return;
+    }
+    for (let i = start; i < prices.length; i++) {
+      rec(i + 1, [...acc, i]);
+    }
+  };
+  rec(0, []);
+  const sum = (c: number[]) => c.reduce((a, i) => a + prices[i]!, 0);
+  const good = combos.find((c) => sum(c) === budget)!;
+  const bad = combos.find((c) => sum(c) !== budget)!;
+  expect(good).toBeDefined();
+
+  // klaida: krepšelis lieka, galima išimti ir bandyti kitaip
+  for (const i of bad) {
+    await snacks.nth(i).click();
+  }
+  await expect(page.getByTestId('postcard')).toHaveCount(0);
+  for (const i of bad) {
+    await snacks.nth(i).click();
+  }
+  for (const i of good) {
+    await snacks.nth(i).click();
+  }
+  await expect(page.getByTestId('postcard')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Dar viena iškyla' })).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+});

@@ -82,7 +82,7 @@ describe('Sudėtis ir atimtis: skaičių laiptai (iki 5 → 10 → 10 → 15 →
 describe('Kategorijos temų ekrane', () => {
   it('kiekviena kortelė lygiai vienoje kategorijoje', () => {
     const all = CATEGORIES.flatMap((c) => [...c.cards]);
-    const expected = [...TOPICS, ...NEW_TOPICS].map((t) => t.id).concat('piesti');
+    const expected = [...TOPICS, ...NEW_TOPICS].map((t) => t.id).concat('piesti', 'iskyla');
     expect(all.toSorted()).toEqual(expected.toSorted());
   });
 });
