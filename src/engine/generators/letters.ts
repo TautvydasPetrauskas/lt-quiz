@@ -75,6 +75,9 @@ const FIND_LEVELS: Record<
 export const findLetterPrompt = (l: Letter, lower: boolean) =>
   `Rask ${lower ? 'mažąją ' : ''}raidę ${lower ? l.lower : l.upper}, kaip žodyje ${l.word}.`;
 
+/** ekrane — be raidės ir žodžio (žodis išduoda pirmą raidę) */
+export const FIND_LETTER_DISPLAY = 'Rask raidę.';
+
 export const findLetter: Generator = {
   id: 'find-letter',
   skillId: 'letters',
@@ -96,6 +99,7 @@ export const findLetter: Generator = {
       level,
       seed,
       prompt: speak(findLetterPrompt(target, p.lower)),
+      display: FIND_LETTER_DISPLAY,
       variety: target.upper,
       visual: { kind: 'none' },
       interaction: { kind: 'choice', options },
@@ -131,6 +135,8 @@ export const firstLetterPrompt = (word: string) => `Kokia raide prasideda žodis
 export const firstLetterExplain = (word: string) =>
   `${capitalize(word)} prasideda raide ${letterOf(word[0]!)!.upper}.`;
 export const startsWithPrompt = (l: Letter) => `Kas prasideda raide ${l.upper}?`;
+/** ekrane — be žodžio (paveikslėlis rodomas) */
+export const FIRST_LETTER_DISPLAY = 'Kokia raide prasideda žodis?';
 
 export const firstLetter: Generator = {
   id: 'first-letter',
@@ -188,6 +194,7 @@ export const firstLetter: Generator = {
     return {
       ...base,
       prompt: speak(firstLetterPrompt(w.word)),
+      display: FIRST_LETTER_DISPLAY,
       visual: {
         kind: 'group',
         item: { kind: 'sprite', sprite: w.sprite },
@@ -415,6 +422,7 @@ export const CONSONANTS = LETTERS.map((l) => l.lower)
   .slice(0, 17);
 
 export const findSyllablePrompt = (syl: string) => `Rask skiemenį ${syl}.`;
+export const SYLLABLE_DISPLAY = 'Rask skiemenį.';
 
 export const findSyllable: Generator = {
   id: 'find-syllable',
@@ -462,6 +470,7 @@ export const findSyllable: Generator = {
       level,
       seed,
       prompt: speak(findSyllablePrompt(target)),
+      display: SYLLABLE_DISPLAY,
       variety: target,
       visual: { kind: 'none' },
       interaction: { kind: 'choice', options },
@@ -505,6 +514,7 @@ const GAP_LEVELS: Record<
 };
 
 export const gapPrompt = (word: string) => `Kokios raidės trūksta? ${capitalize(word)}.`;
+export const GAP_DISPLAY = 'Kokios raidės trūksta?';
 
 export const missingLetter: Generator = {
   id: 'missing-letter',
@@ -557,6 +567,7 @@ export const missingLetter: Generator = {
       level,
       seed,
       prompt: speak(gapPrompt(w.word)),
+      display: GAP_DISPLAY,
       variety: w.word,
       visual: {
         kind: 'gapWord',

@@ -989,3 +989,35 @@ describe('nėra triukų be galvojimo', () => {
     }
   });
 });
+
+// founderis 2026-12-19: ekrane nerodom atsakymo („Rask skiemenį ma.“ prie MA / MO / LA) — skaitantis vaikas
+// nukopijuotų. Balsas sako kaip anksčiau.
+describe('ekrano tekstas neišduoda atsakymo', () => {
+  const seeds = Array.from({ length: 200 }, (_, i) => 7 + i * 31);
+  const words = (s: string) =>
+    s
+      .toLowerCase()
+      .split(/[^\p{L}]+/u)
+      .filter(Boolean);
+
+  it.each(GENERATORS.map((g) => [g.id, g] as const))('%s', (_id, gen) => {
+    for (const level of gen.levels) {
+      for (const seed of seeds) {
+        const t = gen.generate(seed, level);
+        const shown = words(t.display ?? t.prompt.text);
+        if (t.interaction.kind === 'choice' && t.solution.kind === 'choice') {
+          const sol = t.solution;
+          const correct = t.interaction.options.find((o) => o.id === sol.optionId)!.item;
+          if (correct.kind === 'letter') {
+            expect(shown, `${gen.id} L${level}: „${t.display ?? t.prompt.text}“`).not.toContain(
+              correct.value.toLowerCase(),
+            );
+          }
+        }
+        if (gen.id === 'missing-letter' || gen.id === 'letter-maze') {
+          expect(t.display, `${gen.id}: ekrano tekstas be žodžio / raidės`).toBeDefined();
+        }
+      }
+    }
+  });
+});

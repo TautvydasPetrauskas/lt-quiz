@@ -10,20 +10,20 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 Kiekvienas konkretus 17 dok. teiginys patikrintas kode / matuojant. **Strategija (iškyla, miestelis, 30 veiklų) —
 nedaryta, laukia founderio sprendimo** (scope.md: ne v1 → klausti).
 
-| Teiginys                                                                 | Būsena                        | Kas padaryta                                                                                                            |
-| ------------------------------------------------------------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Skaičių užduotyse teisingas dažniausiai vidurinis variantas              | ✅ atkartota → pataisyta      | 5 variantai: buvo 79–89 % vidurinis, dabar ~20 %; iš 4 — teisingas dabar būna ir kraštinis. `numberOptions` + testas    |
-| „Kur suklydo?“ L4 — klaida visada vienintelis kitoks elementas           | ✅ atkartota → pataisyta      | L4 100 % → 39 %, L5 68 % → 24 %, L3 50 % → 31 %: klaida dažniausiai kitas jau esamas elementas. Testas                  |
-| Laikrodis — abu kaimynai ±1 → vidurinis                                  | ✅ pataisyta                  | imamas tik vienas ±1                                                                                                    |
-| Tėvų redagavimas pasiekiamas „atgal“ be vartų                            | ✅ atkartota → pataisyta      | `/tevams*` be atrakinimo → pradžia; vaiko ekrane užrakinama. E2E testas                                                 |
-| Nauja diena lentoje tik perkrovus                                        | ✅ atkartota kode → pataisyta | `useToday()`: po vidurnakčio ir grįžus į programėlę                                                                     |
-| Du skirtukai — liko tik paskutinis lipdukas                              | ✅ matyti kode → pataisyta    | po įrašymo kiti skirtukai perkrauna iš IndexedDB (BroadcastChannel) ir grįžus į skirtuką                                |
-| Sesijos pabaiga 844×390 — mygtukai žemiau ekrano                         | ✅ atkartota → pataisyta      | `short:` išdėstymas; `/dev/done` + E2E testas (8 ir 12 ⭐ + „Kitas lygis“)                                              |
-| 320 px — 22 iš 230 užduočių netelpa                                      | sąmoninga                     | `playwright.config.ts`: užduotys nuo 360 px (320 px telefonų nebėra) — nekeista                                         |
-| Pasukus telefoną piešinio dešinė dalis dingsta                           | ✅ atkartota → pataisyta      | netelpantis piešinys proporcingai sumažinamas, pasukus atgal — tikras dydis. E2E testas                                 |
-| Temų ekraną telefone reikia slinkti (12-18 auditas)                      | ✅ pataisyta                  | > 4 kortelės: telefone po 3, gulsčiai po 5, iPad po 4–5. Telpa visur, išskyrus „Raidės“ (10) iPhone SE stačiai (~50 px) |
-| 🏠 sesijoje veda į temas, kitur į pradžią (12-18 auditas)                | palikta                       | sesija → temos yra „vienu lygiu atgal“, vaikas iškart renkasi kitą kortelę                                              |
-| „Rask skiemenį ma“ / „Kokios raidės trūksta? Grybas.“ — ekrane atsakymas | atkartota, **klausimas**      | founderis 12-18 sąmoningai rodo „Rask raidę M“ — žr. klausimus žemiau                                                   |
+| Teiginys                                                                 | Būsena                                   | Kas padaryta                                                                                                                                                    |
+| ------------------------------------------------------------------------ | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skaičių užduotyse teisingas dažniausiai vidurinis variantas              | ✅ atkartota → pataisyta                 | 5 variantai: buvo 79–89 % vidurinis, dabar ~20 %; iš 4 — teisingas dabar būna ir kraštinis. `numberOptions` + testas                                            |
+| „Kur suklydo?“ L4 — klaida visada vienintelis kitoks elementas           | ✅ atkartota → pataisyta                 | L4 100 % → 39 %, L5 68 % → 24 %, L3 50 % → 31 %: klaida dažniausiai kitas jau esamas elementas. Testas                                                          |
+| Laikrodis — abu kaimynai ±1 → vidurinis                                  | ✅ pataisyta                             | imamas tik vienas ±1                                                                                                                                            |
+| Tėvų redagavimas pasiekiamas „atgal“ be vartų                            | ✅ atkartota → pataisyta                 | `/tevams*` be atrakinimo → pradžia; vaiko ekrane užrakinama. E2E testas                                                                                         |
+| Nauja diena lentoje tik perkrovus                                        | ✅ atkartota kode → pataisyta            | `useToday()`: po vidurnakčio ir grįžus į programėlę                                                                                                             |
+| Du skirtukai — liko tik paskutinis lipdukas                              | ✅ matyti kode → pataisyta               | po įrašymo kiti skirtukai perkrauna iš IndexedDB (BroadcastChannel) ir grįžus į skirtuką                                                                        |
+| Sesijos pabaiga 844×390 — mygtukai žemiau ekrano                         | ✅ atkartota → pataisyta                 | `short:` išdėstymas; `/dev/done` + E2E testas (8 ir 12 ⭐ + „Kitas lygis“)                                                                                      |
+| 320 px — 22 iš 230 užduočių netelpa                                      | sąmoninga                                | `playwright.config.ts`: užduotys nuo 360 px (320 px telefonų nebėra) — nekeista                                                                                 |
+| Pasukus telefoną piešinio dešinė dalis dingsta                           | ✅ atkartota → pataisyta                 | netelpantis piešinys proporcingai sumažinamas, pasukus atgal — tikras dydis. E2E testas                                                                         |
+| Temų ekraną telefone reikia slinkti (12-18 auditas)                      | ✅ pataisyta                             | > 4 kortelės: telefone po 3, gulsčiai po 5, iPad po 4–5. Telpa visur, išskyrus „Raidės“ (10) iPhone SE stačiai (~50 px)                                         |
+| 🏠 sesijoje veda į temas, kitur į pradžią (12-18 auditas)                | palikta                                  | sesija → temos yra „vienu lygiu atgal“, vaikas iškart renkasi kitą kortelę                                                                                      |
+| „Rask skiemenį ma“ / „Kokios raidės trūksta? Grybas.“ — ekrane atsakymas | ✅ pataisyta (founderis 12-19: „slėpti“) | `Task.display`: ekrane „Rask raidę.“, „Rask skiemenį.“, „Kokios raidės trūksta?“, „Kokia raide prasideda žodis?“, labirintas be raidės; balsas toks pat. Testas |
 
 **30 idėjų sutikrinimas su ankstesniais sprendimais** — anksčiau atmestos **išmestos iš 17 dok.** (founderis 2026-12-19: „kas atmesta — mesk lauk“): „Po lygiai“ (= „Padalink“, išmesta
 2026-11-30), „Sulčių baras“, „Kambario planas“ (matavimas — „mesk lauk“ 12-14), „Garsų detektyvas“ (garso vieta
@@ -33,9 +33,8 @@ emocijos — LATER (scope.md „kiti dalykai“).
 
 **Klausimai founderiui:**
 
-1. Iškyla (keli žingsniai vienoje scenoje) — ar daryti prototipą? Tai nauja kryptis, ne v1.
-2. Ar ekrano tekste slėpti atsakymą („Rask skiemenį 🔊“, „Kokios raidės trūksta?“ be žodžio)? Skaitantis vaikas
-   dabar tiesiog nukopijuoja.
+1. Iškyla — founderis 2026-12-19: „taip, mažas prototipas“ (draugai → pirkiniai už biudžetą → atvirukas) — daroma.
+2. ~~Slėpti atsakymą ekrano tekste~~ — ✅ padaryta 2026-12-19.
 
 ## ⚡ Kitą kartą — trumpai (2026-12-18)
 

@@ -293,6 +293,11 @@ export type Task = {
   level: Level;
   seed: number;
   prompt: Speech;
+  /**
+   * Ekrano tekstas, jei kitoks nei balsas. Kai balso sakinyje yra atsakymas („Rask skiemenį ma.“), ekrane jo
+   * nerodom — skaitantis vaikas nukopijuotų (founderis 2026-12-19: „slėpti atsakymą“). Nenurodyta — `prompt.text`.
+   */
+  display?: string;
   visual: Visual;
   interaction: Interaction;
   solution: Solution;

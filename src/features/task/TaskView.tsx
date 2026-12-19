@@ -38,6 +38,8 @@ export function TaskView(props: TaskViewProps) {
   // užduoties eigoje klausimas gali pasikeisti („Kas dingo?“ atidengus) — tada 🔊 ir tekstas rodo jį
   const [changed, setChanged] = useState<{ id: string; speech: Speech } | null>(null);
   const promptNow = changed?.id === task.id ? changed.speech : task.prompt;
+  const shownText =
+    changed?.id === task.id ? changed.speech.text : (task.display ?? task.prompt.text);
   const setPromptNow = (speech: Speech) => setChanged({ id: task.id, speech });
 
   return (
@@ -48,9 +50,7 @@ export function TaskView(props: TaskViewProps) {
         {!(ia.kind === 'choice' && v.kind === 'none' && !ia.layout) && (
           <AudioButton speech={promptNow} beforeSay={() => actions.ensureSoundOn()} />
         )}
-        <p className="text-xl font-bold text-ink-soft md:text-3xl short:text-base">
-          {promptNow.text}
-        </p>
+        <p className="text-xl font-bold text-ink-soft md:text-3xl short:text-base">{shownText}</p>
       </div>
       {/* žemame ekrane (telefonas gulsčiai) — vaizdas kairėje, variantai dešinėje */}
       <div className="flex min-h-0 flex-1 flex-col gap-6 md:gap-8 short:flex-row short:items-center short:gap-4">

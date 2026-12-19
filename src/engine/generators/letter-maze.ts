@@ -54,6 +54,7 @@ export const letterMaze: Generator = {
       level,
       seed,
       prompt: speak(letterMazePrompt(target, p.lower)),
+      display: 'Padėk skruzdėlytei nueiti iki pintinės.',
       visual: { kind: 'none' },
       ...maze,
       explain: speak(MAZE_EXPLAIN),
