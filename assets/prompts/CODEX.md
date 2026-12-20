@@ -4,7 +4,7 @@
 
 ## Partija 2026-12-18 (3)
 
-Šioje partijoje: `card-kas-priekyje` (Kas priekyje?), `card-uzdek` (Uždėk vieną ant kito), `card-sniego-seniai` (Sniego seniai). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+Šioje partijoje: `card-pasaulis` (pasaulis), `card-kuno-dalys` (Kūno dalys), `card-kopijuok` (Kopijuok tinklelyje). Prompt'ai — skyriuje „Sąrašas“ žemiau.
 
 Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **3** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
@@ -37,12 +37,12 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
 
 ## Temų kortelės
 
-- [x] `card-kas-priekyje` (Kas priekyje?) → `assets/raw/card-kas-priekyje.png`
-  - prompt: a red winter hat, a blue mitten and a striped scarf lying on top of each other, overlapping. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+- [ ] `card-pasaulis` (pasaulis) → `assets/raw/card-pasaulis.png`
+  - prompt: a cute smiling globe with green continents and blue oceans, a small tree and a bird next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [x] `card-uzdek` (Uždėk vieną ant kito) → `assets/raw/card-uzdek.png`
-  - prompt: two transparent plastic cards stacked on top of each other, one with a red circle and one with a blue star. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+- [ ] `card-kuno-dalys` (Kūno dalys) → `assets/raw/card-kuno-dalys.png`
+  - prompt: a cute smiling child waving, pointing at own nose. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [x] `card-sniego-seniai` (Sniego seniai) → `assets/raw/card-sniego-seniai.png`
-  - prompt: three small cute snowmen standing in a row in the snow. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+- [ ] `card-kopijuok` (Kopijuok tinklelyje) → `assets/raw/card-kopijuok.png`
+  - prompt: two small square grids side by side, the left one with a few colored squares and the right one being colored the same way with a crayon. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped

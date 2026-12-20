@@ -24,6 +24,7 @@ import { PlaceTask } from './interactions/PlaceTask';
 import { SelectCountTask } from './interactions/SelectCountTask';
 import { SortToBinsTask } from './interactions/SortToBinsTask';
 import { TangramTask } from './interactions/TangramTask';
+import { TapPartTask } from './interactions/TapPartTask';
 import { WeekTask } from './interactions/WeekTask';
 import type { TaskViewProps } from './types';
 
@@ -86,6 +87,8 @@ export function TaskView(props: TaskViewProps) {
           <MirrorTask {...props} ia={ia} />
         ) : ia.kind === 'markLine' ? (
           <MarkLineTask {...props} ia={ia} />
+        ) : ia.kind === 'tapPart' ? (
+          <TapPartTask {...props} />
         ) : v.kind !== 'scatter' ? (
           <Unsupported />
         ) : ia.kind === 'multiSelect' ? (

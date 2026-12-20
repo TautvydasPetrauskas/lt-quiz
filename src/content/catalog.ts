@@ -119,6 +119,9 @@ export const SKILLS: Skill[] = [
     title: 'Sniego seniai',
     order: 6,
   },
+  { id: 'copy', track: 'preschool', topicId: 'formos-desningumai', title: 'Kopijuok', order: 12 },
+  // Pasaulio pažinimas (2026-12-20)
+  { id: 'body', track: 'preschool', topicId: 'pasaulis', title: 'Kūno dalys', order: 1 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -191,6 +194,9 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kas-priekyje', 'layers', 'Kas priekyje?', '🧣'],
   ['uzdek', 'overlay-cards', 'Uždėk vieną ant kito', '🪟'],
   ['sniego-seniai', 'snowman-rule', 'Sniego seniai', '⛄'],
+  ['kopijuok', 'copy-grid', 'Kopijuok tinklelyje', '🔳'],
+  // pasaulio pažinimas (2026-12-20)
+  ['kuno-dalys', 'body-parts', 'Kūno dalys', '👃'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -310,11 +316,19 @@ export const CATEGORIES = [
     ],
   },
   {
+    id: 'pasaulis',
+    title: 'Pasaulis',
+    emoji: '🌍',
+    // pasaulio pažinimas (founderis 2026-12-20) — pirma kūno dalys; toliau Lietuva, gyvūnai, medžiai
+    // mišri „Pasaulis“ kortelė — kai bus ≥ 3 tipai (kitaip sesijoje kartojasi tas pats)
+    cards: ['kuno-dalys'],
+  },
+  {
     // 1 klasė — atskirai, kad priešmokyklinukas netyčia nepatektų (ir „Visko po truputį“ jų neima)
     id: 'klase1',
     title: 'Pirma klasė',
     emoji: '🎒',
-    cards: ['kur-tieseje'],
+    cards: ['kur-tieseje', 'kopijuok'],
   },
   {
     id: 'kita',

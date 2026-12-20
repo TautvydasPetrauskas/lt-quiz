@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { BODY_REGIONS, type BodyPart } from '@/content/body';
 import { CARD_IMAGES } from '@/content/card-images';
 import { NEW_TOPICS, SKILLS, skillsForTopic, TOPICS } from '@/content/catalog';
 import { DOT_PICTURES, minDotDistance } from '@/content/dots';
@@ -71,6 +72,11 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'mirror', cells: s.cells };
     case 'tangram':
       return { kind: 'tangram', placement: s.placement };
+    case 'tapPart':
+      return {
+        kind: 'tapPart',
+        region: BODY_REGIONS.find((r) => r.parts.includes(s.part as BodyPart))!.id,
+      };
   }
 };
 

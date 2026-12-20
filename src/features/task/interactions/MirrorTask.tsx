@@ -248,22 +248,35 @@ function Half({
 
   return (
     <>
-      {axisLine && (
-        <div
-          aria-hidden
-          className={cn(
-            'flex items-center justify-center',
-            vertical ? 'w-4 self-stretch' : 'h-4 self-stretch',
-          )}
-        >
+      {axisLine &&
+        (ia.copy ? (
+          // „Kopijuok tinklelyje“: ne veidrodis — tarp pusių rodyklė „→“ (pasukus — „↓“), ne ašis
           <div
+            aria-hidden
+            data-testid="copy-arrow"
             className={cn(
-              'border-dashed border-line',
-              vertical ? 'h-full border-l-4' : 'w-full border-t-4',
+              'flex items-center justify-center text-3xl font-black text-ink-soft',
+              vertical ? 'w-4 self-stretch' : 'h-4 self-stretch',
             )}
-          />
-        </div>
-      )}
+          >
+            {vertical ? '→' : '↓'}
+          </div>
+        ) : (
+          <div
+            aria-hidden
+            className={cn(
+              'flex items-center justify-center',
+              vertical ? 'w-4 self-stretch' : 'h-4 self-stretch',
+            )}
+          >
+            <div
+              className={cn(
+                'border-dashed border-line',
+                vertical ? 'h-full border-l-4' : 'w-full border-t-4',
+              )}
+            />
+          </div>
+        ))}
       {ia.cubes ? (
         // kubeliai: stulpeliai iš apačios
         <div className="flex gap-1">

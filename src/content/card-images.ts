@@ -19,6 +19,11 @@ export const CARD_IMAGES: Record<string, string> = {
     'a red winter hat, a blue mitten and a striped scarf lying on top of each other, overlapping',
   uzdek:
     'two transparent plastic cards stacked on top of each other, one with a red circle and one with a blue star',
+  pasaulis:
+    'a cute smiling globe with green continents and blue oceans, a small tree and a bird next to it',
+  'kuno-dalys': 'a cute smiling child waving, pointing at own nose',
+  kopijuok:
+    'two small square grids side by side, the left one with a few colored squares and the right one being colored the same way with a crayon',
   'sniego-seniai': 'three small cute snowmen standing in a row in the snow',
   spalvink:
     'a coloring page of a simple apple half colored in red with a red crayon lying next to it',

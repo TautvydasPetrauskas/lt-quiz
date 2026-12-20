@@ -99,6 +99,8 @@ export type Visual =
 export type Option = { id: string; item: Item };
 
 export type Interaction =
+  /** „Kūno dalys“: didelė vaiko figūra (`content/body.ts`), spausk dalį. */
+  | { kind: 'tapPart'; figure: 'kid' }
   /**
    * Paspausk vieną teisingą. `layout: 'train'` — variantai yra traukinio vagonėliai (nesilaužia į kelias
    * eilutes, tvarka svarbi): `options[0]` — prie garvežio; `engineSide` — kurioje pusėje garvežys.
@@ -206,6 +208,11 @@ export type Interaction =
       cells: (ColorId | null)[];
       colors: ColorId[];
       cubes: boolean;
+      /**
+       * „Kopijuok tinklelyje“: ne veidrodis, o kopija — spalvinama pusė tokia pati kaip pavyzdys (UI: tarp pusių
+       * rodyklė, ne ašis). Sprendimą sudaro generatorius; UI ir `mirrorStep` tikrina tik `solution.cells`.
+       */
+      copy?: boolean;
     }
   /**
    * „Dėlionė iš figūrų“: siluetas `w`×`h` vienetų iš vietų (`slots`, kiekviena — figūra su pasukimu ir vieta;
@@ -268,7 +275,9 @@ export type Answer =
   /** dėlionė: figūra → vieta ir kaip pasukta */
   | { kind: 'tangram'; placement: TanPlacement }
   /** varlytė / „Kur skaičių tiesėje?“: paspaustas (pažymėtas) skaičius tiesėje */
-  | { kind: 'hop'; value: number };
+  | { kind: 'hop'; value: number }
+  /** kūno dalys: paspaustas figūros plotas (`content/body.ts`) */
+  | { kind: 'tapPart'; region: string };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -290,7 +299,9 @@ export type Solution =
   /** simetrija: visas veidrodinis paveikslėlis (abi pusės) */
   | { kind: 'mirror'; cells: (ColorId | null)[] }
   /** vienas teisingas sudėliojimas (pagal vietas; pagalbai); priimamas bet kuris, tiksliai uždengiantis siluetą */
-  | { kind: 'tangram'; placement: TanPlacement };
+  | { kind: 'tangram'; placement: TanPlacement }
+  /** kūno dalys: tinka bet kuris plotas, kuris yra ši dalis (abi ausys; „ranka“ — ir delnas, ir alkūnė) */
+  | { kind: 'tapPart'; part: string };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 

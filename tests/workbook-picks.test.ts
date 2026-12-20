@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { copyGrid } from '@/engine/generators/copy-grid';
 import { layers, SLOTS } from '@/engine/generators/layers';
 import { overlayCards } from '@/engine/generators/overlay';
 import { snowmanRule } from '@/engine/generators/snowmen';
@@ -91,6 +92,30 @@ describe('Sniego seniai', () => {
         const filled = men[2]!.map((n) => n ?? (ans?.kind === 'number' ? ans.value : -1));
         expect(new Set(men.slice(0, 2).map((m) => m.join())).has(filled.join())).toBe(false);
         expect(men[2]!.filter((n) => n === null)).toHaveLength(1);
+      }
+    }
+  });
+});
+
+describe('Kopijuok tinklelyje', () => {
+  it('sprendimas — tiksli pavyzdžio kopija; kiekviena paletės spalva naudojama', () => {
+    for (const level of LEVELS) {
+      for (let seed = 1; seed <= N; seed++) {
+        const t = copyGrid.generate(seed, level);
+        if (t.interaction.kind !== 'mirror' || t.solution.kind !== 'mirror') {
+          throw new Error('mirror');
+        }
+        const { rows, cols, cells, colors } = t.interaction;
+        const half = cols / 2;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < half; c++) {
+            expect(t.solution.cells[r * cols + half + c]).toBe(cells[r * cols + c]);
+            expect(cells[r * cols + half + c]).toBeNull();
+          }
+        }
+        for (const col of colors) {
+          expect(cells).toContain(col);
+        }
       }
     }
   });

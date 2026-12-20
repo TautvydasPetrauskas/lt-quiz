@@ -1,3 +1,4 @@
+import { type BodyPart, regionParts } from '@/content/body';
 import type { ColorId } from '@/content/sprites';
 
 import { tangramDone } from './tangram';
@@ -62,6 +63,11 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
     }
     case 'tangram':
       return { correct: answer.kind === 'tangram' && tangramDone(task, answer.placement) };
+    case 'tapPart':
+      return {
+        correct:
+          answer.kind === 'tapPart' && regionParts(answer.region).includes(sol.part as BodyPart),
+      };
     case 'pairs': {
       if (answer.kind !== 'pairs' || task.interaction.kind !== 'pairs') {
         return { correct: false };

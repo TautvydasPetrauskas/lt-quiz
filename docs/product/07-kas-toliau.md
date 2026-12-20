@@ -17,6 +17,17 @@ Founderis (nuotrauka „Sausa lova 3/5“): „reikia nunulinti, nes nebuvo saus
   „Prieš miegą – į tualetą“ tikslą. Sprendžiat jūs.
 - **Perklausyti:** „Nieko tokio! Pradedam iš naujo.“, „Iki bendro kepimo liko …“, „Atsirakino naujas lipdukas!“.
 
+## 🌍 2026-12-20 — Pasaulio pažinimas ir „Kopijuok tinklelyje“ (founderis: „reikia kūno dalių… Lietuva? vėliava… medžiai? koks gyvūnas“)
+
+- **Naujas skirtukas 🌍 Pasaulis** (`scope.md` atnaujintas — pasaulio pažinimas nebe LATER).
+- **👃 Kūno dalys:** didelis vaikas (SVG), „Paspausk nosį.“ — ★ akis, nosis, burna, ausis, plaukai, ranka, koja,
+  pilvas · ★★ + galva, kaklas, delnas, pėda · ★★★ kelis, alkūnė, skruostas · ★★★★ „Kuo girdime?“, „Ką apsivyniojame
+  šaliku?“ · ★★★★★ mišriai. Porinės dalys — tinka bet kuri; mažoms (nosis, alkūnė) — didesnis pataikymo plotas.
+- **🔳 Kopijuok tinklelyje** („Pirma klasė“): kairėje pavyzdys → dešinėje nuspalvink taip pat. ★ 3×3 viena spalva →
+  ★★★★★ 4×3 trys spalvos. Ne tas langelis / spalva — sudreba (kaip „Simetrija“).
+- Toliau: Lietuvos vėliava, gyvūnai, medžiai; mišri kortelė „Pasaulis“ — kai bus ≥ 3 tipai.
+- **Codex:** `card-kuno-dalys`, `card-kopijuok` (CODEX.md).
+
 ## 🧩 2026-12-20 — trys naujos užduotys iš pratybų kandidatų (founderis išsirinko visas keturias)
 
 | Kortelė                 | Skirtukas          | Esmė                                                                                                                                                                                                            |

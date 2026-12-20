@@ -1,9 +1,11 @@
 import type { Generator } from '../types';
 import { addition, subtraction } from './arithmetic';
+import { bodyParts } from './body-parts';
 import { clockGen } from './clock';
 import { compareGroups } from './compare-groups';
 import { compareNumbers } from './compare-numbers';
 import { connectDots } from './connect-dots';
+import { copyGrid } from './copy-grid';
 import { countObjects } from './count-objects';
 import { findNumber } from './find-number';
 import { layers } from './layers';
@@ -85,6 +87,9 @@ export const GENERATORS: Generator[] = [
   layers,
   overlayCards,
   snowmanRule,
+  copyGrid,
+  // pasaulio pažinimas (founderis 2026-12-20)
+  bodyParts,
   mirror,
   tangram,
   sizeOrder,
