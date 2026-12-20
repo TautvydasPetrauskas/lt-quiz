@@ -137,7 +137,7 @@ export function TopicsScreen() {
           'grid flex-1 auto-rows-fr gap-gutter-sm md:grid-cols-3 md:gap-gutter',
           // ≤ 4 kortelės gulsčiai — viena eilė (iPhone SE gulsčiai „Sudėtis“ išlįsdavo 101 px)
           many
-            ? 'grid-cols-3 md:grid-cols-4 lg:grid-cols-5 short:grid-cols-5 cramped:gap-2'
+            ? 'grid-cols-3 gap-2 md:grid-cols-4 lg:grid-cols-5 short:grid-cols-5'
             : 'grid-cols-2 short:grid-cols-4',
         )}
       >
@@ -243,7 +243,7 @@ export function TopicsScreen() {
 
 const TEXT = 'text-base sm:text-xl';
 /** kai kortelių daug — telefone mažesnės (taikinys vis tiek ≥ 90 px) */
-const CARD_MANY = 'min-h-0 gap-1 p-2 sm:p-4 short:p-1 cramped:p-1 md:min-h-40';
+const CARD_MANY = 'min-h-0 gap-1 p-1 sm:p-2 lg:p-4 short:p-1 cramped:p-1 md:min-h-40';
 const IMG_MANY = 'size-12 sm:size-20 short:size-12 cramped:size-10 md:size-24';
 const TEXT_MANY = 'text-sm leading-tight sm:text-lg short:text-sm md:text-xl';
 

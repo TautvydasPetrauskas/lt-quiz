@@ -2,11 +2,11 @@
 
 > Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
 
-## Partija 2026-12-20 (4)
+## Partija 2026-12-20 (3)
 
-Šioje partijoje: `card-pasaulis` (pasaulis), `card-kuno-dalys` (Kūno dalys), `card-kopijuok` (Kopijuok tinklelyje), `ill-kuno-dalys` (Iliustracija: Kūno dalys). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+Šioje partijoje: `card-kuno-dalys` (Kūno dalys), `card-kopijuok` (Kopijuok tinklelyje), `ill-kuno-dalys` (Iliustracija: Kūno dalys). Prompt'ai — skyriuje „Sąrašas“ žemiau.
 
-Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **4** paveikslėlių **vieno stiliaus**:
+Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **3** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
 
 ## Kaip daryti
@@ -33,13 +33,10 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
 - Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
 
-## Sąrašas (4)
+## Sąrašas (3)
 
 ## Temų kortelės
 
-- [ ] `card-pasaulis` (pasaulis) → `assets/raw/card-pasaulis.png`
-  - prompt: a cute smiling globe with green continents and blue oceans, a small tree and a bird next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 - [ ] `card-kuno-dalys` (Kūno dalys) → `assets/raw/card-kuno-dalys.png`
   - prompt: a cute smiling child waving, pointing at own nose. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
