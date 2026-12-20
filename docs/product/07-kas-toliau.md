@@ -27,7 +27,7 @@ Founderis (nuotrauka „Sausa lova 3/5“): „reikia nunulinti, nes nebuvo saus
 
 Kiekviena — **savo įgūdis** (founderis: „įjungus iškart 4 žvaigždutės???“ — buvo bendras „Logikos“ lygis): nauja
 kortelė pradeda nuo ★. ~~Kuri detalė tinka?~~ — **ištrinta** (founderis 2026-12-20: „per lengvas, galima trinti“).
-Garsai sugeneruoti. **Codex:** `card-kas-priekyje`, `card-uzdek`, `card-sniego-seniai`.
+Garsai sugeneruoti. Kortelių paveikslėliai (`card-kas-priekyje`, `card-uzdek`, `card-sniego-seniai`) — ✅ gauti, įkelti.
 
 ## 🔧 2026-12-20 — Codex patikros pastabos (`docs/design/meskiukas/README.md`) — visos 3 pataisytos
 
