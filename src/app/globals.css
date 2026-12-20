@@ -7,6 +7,15 @@
 @custom-variant md (@media (width >= 48rem) and (height >= 32.5rem));
 /* Žemas ekranas (telefonas gulsčiai): užduotis — vaizdas kairėje, variantai dešinėje */
 @custom-variant short (@media (height < 32.5rem));
+/* Žemas (iPhone SE 375×667) arba labai siauras (320 px) telefonas stačiai: temų ekrane daug kortelių — kompaktiškiau */
+@custom-variant cramped {
+  @media (width < 48rem) and (32.5rem <= height < 43rem) {
+    @slot;
+  }
+  @media (width < 22.5rem) {
+    @slot;
+  }
+}
 
 /* Telefonas (siauras stačiai ARBA žemas gulsčiai): piešime rodoma kompaktiška įrankių juosta vietoj visos paletės */
 @custom-variant compact {

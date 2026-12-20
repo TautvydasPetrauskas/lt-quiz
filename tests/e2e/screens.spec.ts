@@ -26,7 +26,8 @@ test('temos: kiekviena kategorija rodo savo korteles', async ({ page }) => {
         }),
       ).toBeVisible();
     }
-    await test.step(c.id, () => expectGoodLayout(page));
+    // telpa be slinkimo visuose įrenginiuose (2026-12-20: iPhone SE — Raidės 49 px, gulsčiai Sudėtis 101 px)
+    await test.step(c.id, () => expectGoodLayout(page, { fit: true }));
   }
 });
 
