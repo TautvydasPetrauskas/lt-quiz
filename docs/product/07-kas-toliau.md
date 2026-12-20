@@ -54,7 +54,7 @@ tas pats etapas su kitu daiktu / raide. Klaida — „Pabandyk dar kartą“, po
 Lygis — iš „Skaičiavimo“. Variklis `engine/treasure.ts` + testai, E2E visas kelias 8 įrenginiuose, garsai (53).
 
 **Playtest (Notion bandymas):** ar pati nueina ieškoti ir grįžta? kur prireikė pagalbos? ar prašo „Dar!“ kitą dieną?
-**Codex:** kortelės paveikslėlis `card-lobis` (CODEX.md / sprites.json). `card-iskyla` — ✅ gautas, įkeltas.
+Kortelių paveikslėliai `card-lobis`, `card-iskyla` — ✅ gauti, įkelti.
 
 ## 🔎 2026-12-19 — 17 dok. („Produkto kryptis ir nauji žaidimai“) patikra
 

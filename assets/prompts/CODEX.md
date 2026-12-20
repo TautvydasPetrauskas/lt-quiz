@@ -37,9 +37,9 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
 
 ## Temų kortelės
 
-- [ ] `card-spalvink` (Spalvink pagal skaičių) → `assets/raw/card-spalvink.png`
+- [x] `card-spalvink` (Spalvink pagal skaičių) → `assets/raw/card-spalvink.png`
   - prompt: a coloring page of a simple apple half colored in red with a red crayon lying next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-lobis` (Meškiuko lobis) → `assets/raw/card-lobis.png`
+- [x] `card-lobis` (Meškiuko lobis) → `assets/raw/card-lobis.png`
   - prompt: a cute teddy bear holding a magnifying glass next to a small open wooden treasure chest with a golden star inside. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
