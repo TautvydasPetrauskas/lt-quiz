@@ -79,7 +79,7 @@ emocijos — LATER (scope.md „kiti dalykai“).
   „dantukai“); „vakar“ — baltas ＋, 🌙 tik „rytoj“; šiandien jau yra, vakar tuščia → „Pavyko vakar? …“; tikslų
   pavadinimai matomi ir telefone; „🔁 Dar kartą“ įvykdytam tikslui; ✨ vietoj „NEW“ ir tik jau žaidusiam;
   pradžios ekranas telpa iPad gulsčiai; 21 lipduko lenta telpa iPhone SE.
-- **Liko iš audito (nedaryta):** lentos atsiradimas ~3 s dev režime (patikrinti production); kartojimas be istorijos;
+- **Liko iš audito (nedaryta):** ~~lentos atsiradimas ~3 s~~ — ✅ 2026-12-20 production: „＋ Šiandien“ po ~40 ms (dev ~0,7 s; lėtumas buvo tik dev režimo); kartojimas be istorijos;
   (🏠, temų slinkimas, vidurnaktis — žr. 2026-12-19 lentelę viršuje);
   ~~lentos kompozicija B~~ — ✅ padaryta 2026-12-18 (founderis: „sudėtinga!“): vienas didelis „＋ Šiandien“, mažesnis
   „＋ Už vakar“, 🌙 „Rytoj – kitas!“, įvykdyta — „Prizas: …“; žemiau mažų lipdukų kelias, prizas su „2 iš 5“;
