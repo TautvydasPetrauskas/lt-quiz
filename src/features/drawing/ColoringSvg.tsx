@@ -36,6 +36,7 @@ export function ColoringSvg({
   className,
   svgRef,
   cursor,
+  children,
 }: {
   picture: ColoringPicture;
   fills: Fills;
@@ -44,6 +45,8 @@ export function ColoringSvg({
   svgRef?: React.Ref<SVGSVGElement>;
   /** CSS cursor (pelei): kempinė trinant, spalvos lašas dažant */
   cursor?: string;
+  /** virš paveikslėlio (nepriima paspaudimų) — pvz. skaičiai „Spalvink pagal skaičių“ */
+  children?: React.ReactNode;
 }) {
   return (
     <svg
@@ -84,6 +87,7 @@ export function ColoringSvg({
         <Shape
           key={i}
           s={d}
+          data-detail={d.fill ? 'fill' : 'line'}
           fill={d.fill ? 'var(--color-line)' : 'none'}
           stroke="var(--color-line)"
           strokeWidth={STROKE}
@@ -92,6 +96,7 @@ export function ColoringSvg({
           pointerEvents="none"
         />
       ))}
+      {children && <g pointerEvents="none">{children}</g>}
     </svg>
   );
 }

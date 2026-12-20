@@ -200,11 +200,14 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
 /**
  * Nuotykiai — ne užduočių sesija, o savas ekranas (prototipai). Kortelė kategorijoje, kaip temos.
  *  - `iskyla` — founderis 2026-12-19 („taip, mažas prototipas“);
- *  - `lobis` — lobių paieška namuose (Notion 2026-12-19 „Surask namuose“).
+ *  - `lobis` — lobių paieška namuose (Notion 2026-12-19 „Surask namuose“);
+ *  - `spalvink` — spalvink pagal skaičių (ne sesija: spalvinimo paveikslėlis su skaičiais).
  */
 export const ADVENTURES: Record<string, { title: string; emoji: string; href: string }> = {
   iskyla: { title: 'Iškyla', emoji: '🧺', href: '/iskyla' },
   lobis: { title: 'Meškiuko lobis', emoji: '🗝️', href: '/lobis' },
+  // scope.md: „Piešimas… Toliau: sujunk taškus, spalvink pagal skaičių“ (2026-12-20)
+  spalvink: { title: 'Spalvink pagal skaičių', emoji: '🖍️', href: '/spalvink' },
 };
 
 /**
@@ -217,7 +220,16 @@ export const CATEGORIES = [
     id: 'skaiciai',
     title: 'Skaičiai',
     emoji: '🔢',
-    cards: ['skaiciai', 'idek-tiek', 'kelintas', 'labirintas', 'sujunk-taskus', 'varlyte', 'poros'],
+    cards: [
+      'skaiciai',
+      'idek-tiek',
+      'kelintas',
+      'labirintas',
+      'sujunk-taskus',
+      'spalvink',
+      'varlyte',
+      'poros',
+    ],
   },
   {
     id: 'sudetis',

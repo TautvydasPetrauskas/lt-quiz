@@ -807,3 +807,37 @@ test('lobis: trys etapai namuose, „Neturime“ duoda kitą daiktą, lobis rast
   await expect(page.getByRole('button', { name: 'Dar vienas lobis' })).toBeVisible();
   await expectGoodLayout(page, { fit: true });
 });
+
+// Spalvink pagal skaičių (scope.md: piešimas → „spalvink pagal skaičių“): ne ta spalva nenusidažo, visa — „Dar!“
+test('spalvink pagal skaičių: ne ta spalva netinka, visi plotai — pabaiga', async ({ page }) => {
+  await ready(page, '/spalvink');
+  const labels = page.locator('text[data-label]');
+  await expect(labels.first()).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+
+  const colors = page.getByTestId('cbn-color');
+  const clickLabel = async (id: string) => {
+    const box = (await page.locator(`text[data-label="${id}"]`).boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  };
+
+  // klaida: kita spalva — plotas lieka baltas, skaičius lieka
+  const first = labels.first();
+  const id = (await first.getAttribute('data-label'))!;
+  const n = (await first.getAttribute('data-n'))!;
+  await colors.locator(`xpath=self::*[not(@data-n="${n}")]`).first().click();
+  await clickLabel(id);
+  await expect(page.locator(`text[data-label="${id}"]`)).toBeVisible();
+
+  // teisingai — visi plotai iš eilės (kol lieka skaičių)
+  for (let guard = 0; guard < 40 && (await labels.count()) > 0; guard++) {
+    const l = labels.first();
+    const lid = (await l.getAttribute('data-label'))!;
+    await colors.and(page.locator(`[data-n="${await l.getAttribute('data-n')}"]`)).click();
+    await clickLabel(lid);
+    await expect(page.locator(`text[data-label="${lid}"]`)).toHaveCount(0);
+  }
+  await expect(page.getByTestId('cbn-done')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Dar vienas paveikslėlis' })).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+});

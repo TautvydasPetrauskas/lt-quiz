@@ -17,6 +17,17 @@ Founderis (nuotrauka „Sausa lova 3/5“): „reikia nunulinti, nes nebuvo saus
   „Prieš miegą – į tualetą“ tikslą. Sprendžiat jūs.
 - **Perklausyti:** „Nieko tokio! Pradedam iš naujo.“, „Iki bendro kepimo liko …“, „Atsirakino naujas lipdukas!“.
 
+## 🖍️ 2026-12-20 — „Spalvink pagal skaičių“ (scope.md: piešimas → toliau)
+
+Kortelė skirtuke „Skaičiai“ → `/spalvink`. 11 spalvinimo paveikslėlių (saulutė, obuolys, boružė, morka, varlytė,
+balionai, ledai, medis, namas, mašinėlė, vaivorykštė): plotuose skaičiai, apačioje legenda „● 1 ● 2 ● 3“.
+Pasirenki spalvą → spaudi plotus; ne ta spalva — plotas nenusidažo, balsas „Pažiūrėk į skaičių…“; po 3 klaidų legendoje
+pulsuoja reikiama spalva. **Skaičių–spalvų poros kaskart kitos** (ne „1 visada raudona“). Lygis — „Skaičių pažinimas“:
+★ 2–3 spalvos · ★★ iki 4 · ★★★ visi · ★★★★ dideliuose plotuose „1+2“ · ★★★★★ ir „4−1“. Skaičiai automatiškai
+dedami ten, kur visas užrašas telpa plote (neužlipa ant akių, linijų, kitų užrašų). Variklis `engine/color-by-number.ts`
+
+- testai, E2E 8 įrenginiuose. Garsai (44). **Codex:** `card-spalvink`.
+
 ## 🗝️ 2026-12-20 — „Meškiuko lobis“ (lobių paieška namuose, prototipas)
 
 Iš Notion („LT Mokymosi Quiz“ → „Lobių paieška namuose · 2026-12-19“, pavyzdys „Dingęs meškiuko lobis“).
@@ -288,7 +299,7 @@ Atmesta (founderis 2026-12-14): matavimas, garso vieta žodyje, raidžių vedži
 | 7    | Nauji tipai su nauju UI: paspausk N obuolių, kelintas eilėje, kuris didžiausias, šešėliai                            | ✅ 2026-11-29                             | žemiau „Nauji tipai“               |
 | 7b   | Sujunk taškus, surikiuok pagal dydį (□□□), įdėk tiek kiek ant stogo                                                  | ✅ 2026-11-29                             | žemiau „Nauji tipai“               |
 | 7c   | Skaičių labirintas ✅ · toliau: spalvink pagal skaičių, `subitize` (laukia atsakymo)                                 | dalinai                                   | `05-task-expansion.md` B           |
-| 8    | Piešimas + matematika: ~~sujunk taškus 1→N~~ ✅, **spalvink pagal skaičių**                                          | toliau (po playtest'o)                    | 4 skyrius                          |
+| 8    | Piešimas + matematika: ~~sujunk taškus 1→N~~ ✅, ~~spalvink pagal skaičių~~ ✅ 2026-12-20                            | ✅ laukia playtest'o                      | 4 skyrius                          |
 | 8a   | ✅ **Iš gyvenimo: Parduotuvė** (Svarstyklės ir Padalink išimtos 2026-11-30)                                          | ✅ 2026-11-29                             | `09-uzduociu-planas.md` G1         |
 | 8a2  | ~~„Rask visus būdus“~~ — ❌ išimta 2026-11-30 (founderis: „nesąmonė“)                                                | ❌                                        | `04-playtest-log.md`               |
 | 8a3  | **„Rask poras“** — dešimtukas (taškai → skaičiai), poros iki 5/7/10                                                  | ✅ 2026-11-30                             | `12-konkurentai-synthesis-dino.md` |

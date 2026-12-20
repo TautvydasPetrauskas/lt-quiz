@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { TOPIC_PHRASES } from '../src/content/catalog';
 import { DRAWING_PHRASES } from '../src/content/drawing';
 import { GOALS_PHRASES } from '../src/content/goals';
+import { CBN_PHRASES } from '../src/engine/color-by-number';
 import { GENERATORS } from '../src/engine/generators';
 import { PICNIC_PHRASES } from '../src/engine/picnic';
 import { audioKeyFor, normalizeSpeechText, UI_PHRASES } from '../src/engine/speech';
@@ -63,6 +64,7 @@ const phrases = [
       ...GOALS_PHRASES,
       ...PICNIC_PHRASES,
       ...HUNT_PHRASES,
+      ...CBN_PHRASES,
       ...GENERATORS.flatMap((g) => g.phrases()),
     ].map(normalizeSpeechText),
   ),
@@ -104,6 +106,7 @@ function sampleAcrossSources(n: number): string[] {
     GOALS_PHRASES,
     PICNIC_PHRASES,
     HUNT_PHRASES,
+    CBN_PHRASES,
     ...GENERATORS.map((g) => g.phrases()),
   ].map((list) => [...new Set(list.map(normalizeSpeechText))].filter((t) => missingSet.has(t)));
   const out: string[] = [];
