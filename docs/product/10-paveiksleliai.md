@@ -9,9 +9,9 @@
 
 | Grupė                | Iš viso | Liko sugeneruoti | Kur matosi                                     |
 | -------------------- | ------- | ---------------- | ---------------------------------------------- |
-| 1. Temų kortelės     | 46      | 3                | temų ekranas — pirmas, ką vaikas mato          |
+| 1. Temų kortelės     | 47      | 4                | temų ekranas — pirmas, ką vaikas mato          |
 | 2. Užduočių objektai | 50      | 0                | užduotyse (skaičiavimas, parduotuvė, varlytė…) |
-| **Iš viso**          | **96**  | **3**            |                                                |
+| **Iš viso**          | **97**  | **4**            |                                                |
 
 ## Kaip generuoti
 
@@ -48,56 +48,57 @@ text, letters, numbers, watermark, signature, background scenery, shadows on gro
 
 ## Suvestinė
 
-### 1. Temų kortelės (46)
+### 1. Temų kortelės (47)
 
-| #   |     | Failas                         | Kas                    |
-| --- | --- | ------------------------------ | ---------------------- |
-| 1   | 🟡  | `card-skaiciai.webp`           | Skaičiai               |
-| 2   | 🟡  | `card-sudetis-atimtis.webp`    | Sudėtis ir atimtis     |
-| 3   | 🟡  | `card-formos-desningumai.webp` | Formos ir dėsningumai  |
-| 4   | 🟡  | `card-misrus.webp`             | Visko po truputį       |
-| 5   | 🟡  | `card-kartojimas.webp`         | Kartojimas             |
-| 6   | 🟡  | `card-piesti.webp`             | Piešti                 |
-| 7   | 🟡  | `card-iskyla.webp`             | Iškyla                 |
-| 8   | 🟡  | `card-kas-priekyje.webp`       | Kas priekyje?          |
-| 9   | 🟡  | `card-uzdek.webp`              | Uždėk vieną ant kito   |
-| 10  | ⬜  | `card-pasaulis.webp`           | pasaulis               |
-| 11  | ⬜  | `card-kuno-dalys.webp`         | Kūno dalys             |
-| 12  | ⬜  | `card-kopijuok.webp`           | Kopijuok tinklelyje    |
-| 13  | 🟡  | `card-sniego-seniai.webp`      | Sniego seniai          |
-| 14  | 🟡  | `card-spalvink.webp`           | Spalvink pagal skaičių |
-| 15  | 🟡  | `card-lobis.webp`              | Meškiuko lobis         |
-| 16  | 🟡  | `card-raides.webp`             | Raidės                 |
-| 17  | 🟡  | `card-rask-raide.webp`         | Rask raidę             |
-| 18  | 🟡  | `card-raidziu-labirintas.webp` | Raidžių labirintas     |
-| 19  | 🟡  | `card-pirmoji-raide.webp`      | Kokia raide prasideda? |
-| 20  | 🟡  | `card-trukstama-raide.webp`    | Trūkstama raidė        |
-| 21  | 🟡  | `card-skiemenys.webp`          | Skiemenys              |
-| 22  | 🟡  | `card-sudek-zodi.webp`         | Sudėk žodį             |
-| 23  | 🟡  | `card-perskaityk.webp`         | Perskaityk             |
-| 24  | 🟡  | `card-trumpi-sakiniai.webp`    | Trumpi sakiniai        |
-| 25  | 🟡  | `card-skaityk-paspausk.webp`   | Perskaityk ir paspausk |
-| 26  | 🟡  | `card-kur-padeti.webp`         | Kur padėti?            |
-| 27  | 🟡  | `card-simetrija.webp`          | Simetrija              |
-| 28  | 🟡  | `card-delione.webp`            | Dėlionė iš figūrų      |
-| 29  | 🟡  | `card-kur-suklydo.webp`        | Kur suklydo?           |
-| 30  | 🟡  | `card-kas-po-ko.webp`          | Kas po ko?             |
-| 31  | 🟡  | `card-laikrodis.webp`          | Laikrodis              |
-| 32  | 🟡  | `card-savaites-dienos.webp`    | Savaitės dienos        |
-| 33  | 🟡  | `card-kas-dingo.webp`          | Kas dingo?             |
-| 34  | 🟡  | `card-varlyte.webp`            | Varlytė šokinėja       |
-| 35  | 🟡  | `card-poros.webp`              | Rask poras             |
-| 36  | 🟡  | `card-parduotuve.webp`         | Parduotuvė             |
-| 37  | 🟡  | `card-ka-nupirksi.webp`        | Ką nupirksi?           |
-| 38  | 🟡  | `card-sujunk-taskus.webp`      | Sujunk taškus          |
-| 39  | 🟡  | `card-labirintas.webp`         | Skaičių labirintas     |
-| 40  | 🟡  | `card-idek-tiek.webp`          | Įdėk tiek, kiek reikia |
-| 41  | 🟡  | `card-kelintas.webp`           | Kelintas eilėje?       |
-| 42  | 🟡  | `card-meskiukai.webp`          | Kam kuris tinka?       |
-| 43  | 🟡  | `card-seselis.webp`            | Kieno šešėlis?         |
-| 44  | 🟡  | `card-uzdaviniai.webp`         | Uždaviniai             |
-| 45  | 🟡  | `card-kiek-bus.webp`           | Kiek bus?              |
-| 46  | 🟡  | `card-kur-tieseje.webp`        | Kur skaičius tiesėje?  |
+| #   |     | Failas                         | Kas                      |
+| --- | --- | ------------------------------ | ------------------------ |
+| 1   | 🟡  | `card-skaiciai.webp`           | Skaičiai                 |
+| 2   | 🟡  | `card-sudetis-atimtis.webp`    | Sudėtis ir atimtis       |
+| 3   | 🟡  | `card-formos-desningumai.webp` | Formos ir dėsningumai    |
+| 4   | 🟡  | `card-misrus.webp`             | Visko po truputį         |
+| 5   | 🟡  | `card-kartojimas.webp`         | Kartojimas               |
+| 6   | 🟡  | `card-piesti.webp`             | Piešti                   |
+| 7   | 🟡  | `card-iskyla.webp`             | Iškyla                   |
+| 8   | 🟡  | `card-kas-priekyje.webp`       | Kas priekyje?            |
+| 9   | 🟡  | `card-uzdek.webp`              | Uždėk vieną ant kito     |
+| 10  | ⬜  | `card-pasaulis.webp`           | pasaulis                 |
+| 11  | ⬜  | `card-kuno-dalys.webp`         | Kūno dalys               |
+| 12  | ⬜  | `card-kopijuok.webp`           | Kopijuok tinklelyje      |
+| 13  | 🟡  | `card-sniego-seniai.webp`      | Sniego seniai            |
+| 14  | 🟡  | `card-spalvink.webp`           | Spalvink pagal skaičių   |
+| 15  | 🟡  | `card-lobis.webp`              | Meškiuko lobis           |
+| 16  | 🟡  | `card-raides.webp`             | Raidės                   |
+| 17  | 🟡  | `card-rask-raide.webp`         | Rask raidę               |
+| 18  | 🟡  | `card-raidziu-labirintas.webp` | Raidžių labirintas       |
+| 19  | 🟡  | `card-pirmoji-raide.webp`      | Kokia raide prasideda?   |
+| 20  | 🟡  | `card-trukstama-raide.webp`    | Trūkstama raidė          |
+| 21  | 🟡  | `card-skiemenys.webp`          | Skiemenys                |
+| 22  | 🟡  | `card-sudek-zodi.webp`         | Sudėk žodį               |
+| 23  | 🟡  | `card-perskaityk.webp`         | Perskaityk               |
+| 24  | 🟡  | `card-trumpi-sakiniai.webp`    | Trumpi sakiniai          |
+| 25  | 🟡  | `card-skaityk-paspausk.webp`   | Perskaityk ir paspausk   |
+| 26  | 🟡  | `card-kur-padeti.webp`         | Kur padėti?              |
+| 27  | 🟡  | `card-simetrija.webp`          | Simetrija                |
+| 28  | 🟡  | `card-delione.webp`            | Dėlionė iš figūrų        |
+| 29  | 🟡  | `card-kur-suklydo.webp`        | Kur suklydo?             |
+| 30  | 🟡  | `card-kas-po-ko.webp`          | Kas po ko?               |
+| 31  | 🟡  | `card-laikrodis.webp`          | Laikrodis                |
+| 32  | 🟡  | `card-savaites-dienos.webp`    | Savaitės dienos          |
+| 33  | 🟡  | `card-kas-dingo.webp`          | Kas dingo?               |
+| 34  | 🟡  | `card-varlyte.webp`            | Varlytė šokinėja         |
+| 35  | 🟡  | `card-poros.webp`              | Rask poras               |
+| 36  | 🟡  | `card-parduotuve.webp`         | Parduotuvė               |
+| 37  | 🟡  | `card-ka-nupirksi.webp`        | Ką nupirksi?             |
+| 38  | 🟡  | `card-sujunk-taskus.webp`      | Sujunk taškus            |
+| 39  | 🟡  | `card-labirintas.webp`         | Skaičių labirintas       |
+| 40  | 🟡  | `card-idek-tiek.webp`          | Įdėk tiek, kiek reikia   |
+| 41  | 🟡  | `card-kelintas.webp`           | Kelintas eilėje?         |
+| 42  | 🟡  | `card-meskiukai.webp`          | Kam kuris tinka?         |
+| 43  | 🟡  | `card-seselis.webp`            | Kieno šešėlis?           |
+| 44  | 🟡  | `card-uzdaviniai.webp`         | Uždaviniai               |
+| 45  | 🟡  | `card-kiek-bus.webp`           | Kiek bus?                |
+| 46  | 🟡  | `card-kur-tieseje.webp`        | Kur skaičius tiesėje?    |
+| 47  | ⬜  | `ill-kuno-dalys.webp`          | Iliustracija: Kūno dalys |
 
 ### 2. Užduočių objektai (50)
 
@@ -524,6 +525,14 @@ Failas: `public/sprites/card-kur-tieseje.webp`
 
 ```
 a cute green frog sitting on a simple ruler-like line with evenly spaced marks, no numbers. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 47. ⬜ `ill-kuno-dalys` — Iliustracija: Kūno dalys
+
+Failas: `public/sprites/ill-kuno-dalys.webp`
+
+```
+a cute smiling child standing straight and facing forward, full body from head to feet, arms held slightly away from the body with open palms facing forward, legs slightly apart, short brown hair, light blue short-sleeved t-shirt, blue trousers, red shoes; eyes, nose, mouth, ears, cheeks, neck, elbows, knees and feet clearly visible and separate. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
 ## 2. Užduočių objektai — prompt'ai

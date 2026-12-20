@@ -74,3 +74,13 @@ export const CARD_IMAGES: Record<string, string> = {
 };
 
 export const cardImageSrc = (id: string) => `/sprites/card-${id}.webp`;
+
+/**
+ * Didelės iliustracijos užduotims (ne kortelės, ne objektai skaičiavimui). Failas: `public/sprites/ill-<id>.webp`.
+ * „Kūno dalys“ (founderis 2026-12-20: „reikės geresnių images“): ant iliustracijos — nematomos spaudžiamos vietos
+ * (`content/body.ts` `BODY_HOTSPOTS`, sudedamos pagal sugeneruotą paveikslėlį). Kol jo nėra — piešta SVG figūra.
+ */
+export const ILLUSTRATIONS: Record<string, string> = {
+  'kuno-dalys':
+    'a cute smiling child standing straight and facing forward, full body from head to feet, arms held slightly away from the body with open palms facing forward, legs slightly apart, short brown hair, light blue short-sleeved t-shirt, blue trousers, red shoes; eyes, nose, mouth, ears, cheeks, neck, elbows, knees and feet clearly visible and separate',
+};

@@ -26,7 +26,8 @@ Founderis (nuotrauka „Sausa lova 3/5“): „reikia nunulinti, nes nebuvo saus
 - **🔳 Kopijuok tinklelyje** („Pirma klasė“): kairėje pavyzdys → dešinėje nuspalvink taip pat. ★ 3×3 viena spalva →
   ★★★★★ 4×3 trys spalvos. Ne tas langelis / spalva — sudreba (kaip „Simetrija“).
 - Toliau: Lietuvos vėliava, gyvūnai, medžiai; mišri kortelė „Pasaulis“ — kai bus ≥ 3 tipai.
-- **Codex:** `card-kuno-dalys`, `card-kopijuok` (CODEX.md).
+- **Codex:** `card-kuno-dalys`, `card-kopijuok`, **`ill-kuno-dalys`** — tikra vaiko iliustracija vietoj piešto SVG
+  (founderis: „reikės geresnių images“); gavus — spaudžiamos vietos sudedamos pagal paveikslėlį.
 
 ## 🧩 2026-12-20 — trys naujos užduotys iš pratybų kandidatų (founderis išsirinko visas keturias)
 

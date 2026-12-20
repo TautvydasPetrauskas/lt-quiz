@@ -2,11 +2,11 @@
 
 > Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
 
-## Partija 2026-12-18 (3)
+## Partija 2026-12-20 (4)
 
-Šioje partijoje: `card-pasaulis` (pasaulis), `card-kuno-dalys` (Kūno dalys), `card-kopijuok` (Kopijuok tinklelyje). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+Šioje partijoje: `card-pasaulis` (pasaulis), `card-kuno-dalys` (Kūno dalys), `card-kopijuok` (Kopijuok tinklelyje), `ill-kuno-dalys` (Iliustracija: Kūno dalys). Prompt'ai — skyriuje „Sąrašas“ žemiau.
 
-Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **3** paveikslėlių **vieno stiliaus**:
+Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **4** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
 
 ## Kaip daryti
@@ -33,7 +33,7 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
 - Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
 
-## Sąrašas (3)
+## Sąrašas (4)
 
 ## Temų kortelės
 
@@ -45,4 +45,7 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 - [ ] `card-kopijuok` (Kopijuok tinklelyje) → `assets/raw/card-kopijuok.png`
   - prompt: two small square grids side by side, the left one with a few colored squares and the right one being colored the same way with a crayon. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `ill-kuno-dalys` (Iliustracija: Kūno dalys) → `assets/raw/ill-kuno-dalys.png`
+  - prompt: a cute smiling child standing straight and facing forward, full body from head to feet, arms held slightly away from the body with open palms facing forward, legs slightly apart, short brown hair, light blue short-sleeved t-shirt, blue trousers, red shoes; eyes, nose, mouth, ears, cheeks, neck, elbows, knees and feet clearly visible and separate. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped

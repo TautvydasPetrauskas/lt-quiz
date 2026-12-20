@@ -15,13 +15,13 @@ import { ADVANCE_OPTIONS, SESSION_LENGTHS } from '@/lib/storage';
 
 import { useParentGuard } from './unlock';
 
-/** Tėvų zonos grupės: temos + 1 klasės įgūdžiai (jų tema — ne iš TOPICS, o atskiras skirtukas). */
+/** Papildomus įgūdžius grupuojame pagal turinį, kol nėra atskiros klasės programos. */
 const SKILL_GROUPS = [
   ...TOPICS.filter((t) => SKILLS.some((s) => s.topicId === t.id)).map((t) => ({
     id: t.id,
     title: t.title,
   })),
-  ...(SKILLS.some((s) => s.topicId === 'klase1') ? [{ id: 'klase1', title: 'Pirma klasė' }] : []),
+  ...(SKILLS.some((s) => s.topicId === 'klase1') ? [{ id: 'klase1', title: 'Skaičių tiesė' }] : []),
 ];
 
 const LEVELS = Array.from(

@@ -11,7 +11,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { CARD_IMAGES } from '../src/content/card-images';
+import { CARD_IMAGES, ILLUSTRATIONS } from '../src/content/card-images';
 import { ADVENTURES, NEW_TOPICS, TOPICS } from '../src/content/catalog';
 import { READ_WORDS } from '../src/content/letters';
 import { SPRITES } from '../src/content/sprites';
@@ -37,7 +37,7 @@ const root = process.cwd();
  * Dabartinė partija Codex'ui — visi `todo` (failo dar nėra). Paruošus naują partiją, pakeisti datą:
  * ji matosi CODEX.md viršuje, kad founderis Codex'ui galėtų duoti vieną eilutę.
  */
-const BATCH = '2026-12-18';
+const BATCH = '2026-12-20';
 const style: Style = JSON.parse(readFileSync(join(root, 'assets/prompts/style.json'), 'utf8'));
 const outPath = join(root, 'assets/prompts/sprites.json');
 const existing: Record<string, Entry> = existsSync(outPath)
@@ -60,6 +60,14 @@ const sources = [
     id: `card-${id}`,
     kind: 'card' as const,
     title: cardTitle(id),
+    subject,
+    prompt: `${subject}. ${cardStyle}`,
+    negativePrompt: cardNegative,
+  })),
+  ...Object.entries(ILLUSTRATIONS).map(([id, subject]) => ({
+    id: `ill-${id}`,
+    kind: 'card' as const,
+    title: `Iliustracija: ${cardTitle(id)}`,
     subject,
     prompt: `${subject}. ${cardStyle}`,
     negativePrompt: cardNegative,

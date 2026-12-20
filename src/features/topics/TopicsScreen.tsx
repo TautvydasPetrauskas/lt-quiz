@@ -40,7 +40,6 @@ const CATEGORY_TONE: Record<CategoryId, Tone> = {
   logika: 'topic-shapes',
   gyvenimas: 'topic-mix',
   raides: 'primary',
-  klase1: 'topic-numbers',
   pasaulis: 'correct',
   kita: 'topic-draw',
 };

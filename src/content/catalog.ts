@@ -255,6 +255,7 @@ export const CATEGORIES = [
       'sujunk-taskus',
       'spalvink',
       'varlyte',
+      'kur-tieseje',
       'poros',
     ],
   },
@@ -274,6 +275,7 @@ export const CATEGORIES = [
       'delione',
       'kur-suklydo',
       'simetrija',
+      'kopijuok',
       'seselis',
       'meskiukai',
       'kas-dingo',
@@ -322,13 +324,6 @@ export const CATEGORIES = [
     // pasaulio pažinimas (founderis 2026-12-20) — pirma kūno dalys; toliau Lietuva, gyvūnai, medžiai
     // mišri „Pasaulis“ kortelė — kai bus ≥ 3 tipai (kitaip sesijoje kartojasi tas pats)
     cards: ['kuno-dalys'],
-  },
-  {
-    // 1 klasė — atskirai, kad priešmokyklinukas netyčia nepatektų (ir „Visko po truputį“ jų neima)
-    id: 'klase1',
-    title: 'Pirma klasė',
-    emoji: '🎒',
-    cards: ['kur-tieseje', 'kopijuok'],
   },
   {
     id: 'kita',
