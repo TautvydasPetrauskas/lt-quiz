@@ -44,7 +44,11 @@ export type Item =
    * Savaitės diena — spalvotas vagonėlis („Savaitės dienos“). `day` 0 = pirmadienis … 6 = sekmadienis.
    * `number` — rodyti eilės skaičių 1–7 (pirma-dienis = 1); be jo — tik spalva (vaikas skaičiuoja vietas).
    */
-  | { kind: 'day'; day: number; number: boolean };
+  | { kind: 'day'; day: number; number: boolean }
+  /** Permatoma kortelė `size`×`size` su figūromis langeliuose („Uždėk vieną ant kito“). */
+  | { kind: 'card'; size: number; cells: ({ shape: ShapeId; color: ColorId } | null)[] }
+  /** Sniego senis su skaičiais (viršus → apačia); null — „?“ („Sniego seniai“). */
+  | { kind: 'snowman'; numbers: (number | null)[] };
 
 export type Visual =
   /** N vienodų objektų grupė (skaičiavimas). layout padeda UI: eilė / „kauliukas“ / išbarstyta. */
@@ -80,6 +84,13 @@ export type Visual =
   | { kind: 'word'; text: string }
   /** Žodis su trūkstama raide („Trūkstama raidė“): paveikslėlis, „KA“ □ „Ė“ */
   | { kind: 'gapWord'; picture: Item; before: string; after: string }
+  /**
+   * Krūvelė: daiktai vienas ant kito („Kas priekyje?“). `items[0]` — pačiame gale, paskutinis — priekyje.
+   * `x`, `y` — centras (dalis nuo 0 iki 1); vieta nesusieta su tvarka (kad nebūtų triuko „dešinėje = priekyje“).
+   */
+  | { kind: 'stack'; items: { sprite: SpriteId; x: number; y: number }[] }
+  /** Dvi permatomos kortelės: A + B = ? („Uždėk vieną ant kito“). */
+  | { kind: 'overlay'; a: Item; b: Item }
   /** Tik užduoties tekstas/balsas, be papildomo vaizdo (pvz. „Rask skaičių 7“). */
   | { kind: 'none' };
 

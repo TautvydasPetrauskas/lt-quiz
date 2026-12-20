@@ -4,6 +4,7 @@ import { cn } from '@/lib/cn';
 import { ClockFace } from './ClockFace';
 import { DayCar } from './DayCar';
 import { NumberTile } from './NumberTile';
+import { CardView, SnowmanView } from './PuzzleItems';
 import { SceneView } from './SceneView';
 import { Shape } from './Shape';
 import { Sprite } from './Sprite';
@@ -63,6 +64,10 @@ export function ItemView({ item, className }: { item: Item; className?: string }
       return <ClockFace hour={item.hour} minute={item.minute} className={className} />;
     case 'day':
       return <DayCar day={item.day} number={item.number} className={className} />;
+    case 'card':
+      return <CardView size={item.size} cells={item.cells} className={className} />;
+    case 'snowman':
+      return <SnowmanView numbers={item.numbers} className={className} />;
     case 'scene':
       return (
         <SceneView

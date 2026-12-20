@@ -6,6 +6,7 @@ import { compareNumbers } from './compare-numbers';
 import { connectDots } from './connect-dots';
 import { countObjects } from './count-objects';
 import { findNumber } from './find-number';
+import { layers } from './layers';
 import { letterMaze } from './letter-maze';
 import {
   buildWord,
@@ -25,6 +26,7 @@ import { numberLineHop } from './number-line-hop';
 import { numberMaze } from './number-maze';
 import { numberPairs } from './number-pairs';
 import { ordinalPosition } from './ordinal-position';
+import { overlayCards } from './overlay';
 import { patternError } from './pattern-error';
 import { patterns } from './patterns';
 import { placeItem } from './place-item';
@@ -35,6 +37,7 @@ import { shop, shopAfford } from './real-life';
 import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
+import { snowmanRule } from './snowmen';
 import { tangram } from './tangram';
 import { weekdays } from './weekdays';
 import { whatMissing } from './what-missing';
@@ -78,6 +81,10 @@ export const GENERATORS: Generator[] = [
   shadowMatch,
   whatMissing,
   placeItem,
+  // founderis 2026-12-20 išsirinko iš pratybų kandidatų
+  layers,
+  overlayCards,
+  snowmanRule,
   mirror,
   tangram,
   sizeOrder,

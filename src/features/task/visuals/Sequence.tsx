@@ -24,7 +24,12 @@ export function Sequence({ v, slot }: { v: Seq; slot: ReactNode }) {
             <ItemView
               item={it}
               className={
-                v.large ? 'size-24 md:size-40 short:size-20' : 'size-10 sm:size-12 md:size-24'
+                it.kind === 'snowman'
+                  ? // sniego senis aukštas ir siauras — skaičiai turi būti įskaitomi
+                    'h-48 w-24 max-[380px]:h-40 max-[380px]:w-20 md:h-72 md:w-36 short:h-36 short:w-18'
+                  : v.large
+                    ? 'size-24 md:size-40 short:size-20'
+                    : 'size-10 sm:size-12 md:size-24'
               }
             />
           ) : (

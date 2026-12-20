@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn';
  * Spalvos — iš content/sprites.ts COLORS (tas pats šaltinis kaip engine ir balsas).
  * Storas tamsus kontūras — kaip paveikslėlių stilius.
  */
-const PATHS: Record<ShapeId, React.ReactNode> = {
+export const SHAPE_PATHS: Record<ShapeId, React.ReactNode> = {
   circle: <circle cx="50" cy="50" r="40" />,
   square: <rect x="12" y="12" width="76" height="76" rx="6" />,
   rectangle: <rect x="5" y="24" width="90" height="52" rx="6" />,
@@ -37,7 +37,7 @@ export function Shape({ shape, color, className }: Props) {
       stroke="var(--color-line)"
       strokeWidth={5}
     >
-      {PATHS[shape]}
+      {SHAPE_PATHS[shape]}
     </svg>
   );
 }

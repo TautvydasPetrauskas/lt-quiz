@@ -17,6 +17,18 @@ Founderis (nuotrauka „Sausa lova 3/5“): „reikia nunulinti, nes nebuvo saus
   „Prieš miegą – į tualetą“ tikslą. Sprendžiat jūs.
 - **Perklausyti:** „Nieko tokio! Pradedam iš naujo.“, „Iki bendro kepimo liko …“, „Atsirakino naujas lipdukas!“.
 
+## 🧩 2026-12-20 — trys naujos užduotys iš pratybų kandidatų (founderis išsirinko visas keturias)
+
+| Kortelė                 | Skirtukas          | Esmė                                                                                                                                                                                                            |
+| ----------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🧣 Kas priekyje?        | Iš gyvenimo        | daiktai vienas ant kito (tikrai persidengia — testas): ★ 2 — kas priekyje · ★★–★★★ 3–4, priekyje / gale · ★★★★ antras nuo priekio · ★★★★★ sudėk iš eilės. Vieta ekrane nesusieta su tvarka                      |
+| 🪟 Uždėk vieną ant kito | Logika ir formos   | dvi permatomos kortelės → kas matysis? ★ 2×2 → ★★★★★ 3×3 po 3 figūras; klaidingi — tik viena kortelė, trūksta, ne toje vietoje, kita spalva                                                                     |
+| ⛄ Sniego seniai        | Sudėtis ir atimtis | trys skaičiai pagal taisyklę: ★ +1 · ★★ −1, +2 · ★★★ apačia = viršus + vidurys · ★★★★ trūksta bet kurio · ★★★★★ ir atimtis, iki 20. Taisyklė visada vienareikšmė, trečias senis nesutampa su pavyzdžiu (testai) |
+
+Kiekviena — **savo įgūdis** (founderis: „įjungus iškart 4 žvaigždutės???“ — buvo bendras „Logikos“ lygis): nauja
+kortelė pradeda nuo ★. ~~Kuri detalė tinka?~~ — **ištrinta** (founderis 2026-12-20: „per lengvas, galima trinti“).
+Garsai sugeneruoti. **Codex:** `card-kas-priekyje`, `card-uzdek`, `card-sniego-seniai`.
+
 ## 🔧 2026-12-20 — Codex patikros pastabos (`docs/design/meskiukas/README.md`) — visos 3 pataisytos
 
 1. **Iškyla:** greitai atšaukus paskutinį draugą turgus vis tiek atsidarydavo su vienu draugu → perėjimas susietas su
@@ -243,18 +255,14 @@ ar traukinukas aiškus, kai garvežys dešinėje.
 | ~~Bokštelis~~ ❌           | „Vingrybės“ 8                                             | išimta 2026-12-13 (founderis: „nesąmoningas žaidimas“) — žr. `04-playtest-log.md`                       |
 | 🔍 **Kur suklydo?**        | „Vingrybės“ 44 (Agnė dėlioja figūras), 13 (ežiukas klydo) | eilė su dėsningumu ir viena klaida — paspausk netinkamą; L4–5 skiriasi tik spalva/forma                 |
 
-**Kiti pratybų tipai — kandidatai (laukia founderio pasirinkimo):**
+**Kiti pratybų tipai — kandidatai (laukia founderio pasirinkimo):** (2026-12-20 padaryta: Kas priekyje?, Uždėk vieną ant kito, Sniego seniai; Kuri detalė tinka? — išmesta)
 
-| Idėja                                                             | Iš kur                         | Ar reikia galvoti kaskart?                  |
-| ----------------------------------------------------------------- | ------------------------------ | ------------------------------------------- |
-| **Kas priekyje?** kepurė–pirštinė–šalikas uždengia vienas kitą    | „Lipk aukštyn!“, „Vingrybės“ 9 | taip — tvarka kaskart kita                  |
-| **Domino po lygiai:** nupiešk taškų, kad abiejuose būtų po lygiai | „Vingrybės“ 16                 | taip (sudėtis 2 pusėse)                     |
-| **Kur ne po lygiai?** lapai su obuoliais ir kriaušėmis            | „Vingrybės“ 13                 | taip                                        |
-| **Kuri detalė tinka į skylę?** (pasukta / veidrodinė)             | „Vingrybės“ 79                 | taip — erdvinis mąstymas                    |
-| **Uždėk vieną ant kito** — kas matysis?                           | „Vingrybės“ 82                 | taip (6–7 m.)                               |
-| **Sniego seniai:** skaičiai pagal taisyklę (1 · 4 · 2 → ?)        | „Vingrybės“ 43                 | taip (7 m.)                                 |
-| **Termometrai:** šilta ar šalta                                   | „Lipk aukštyn!“                | ⚠️ ne — po 2 kartų aišku (kaip svarstyklės) |
-| **Kopijuok tinklelyje**                                           | `examples/02`                  | taip, bet didelis UI darbas                 |
+| Idėja                                                             | Iš kur          | Ar reikia galvoti kaskart?                  |
+| ----------------------------------------------------------------- | --------------- | ------------------------------------------- |
+| **Domino po lygiai:** nupiešk taškų, kad abiejuose būtų po lygiai | „Vingrybės“ 16  | taip (sudėtis 2 pusėse)                     |
+| **Kur ne po lygiai?** lapai su obuoliais ir kriaušėmis            | „Vingrybės“ 13  | taip                                        |
+| **Termometrai:** šilta ar šalta                                   | „Lipk aukštyn!“ | ⚠️ ne — po 2 kartų aišku (kaip svarstyklės) |
+| **Kopijuok tinklelyje**                                           | `examples/02`   | taip, bet didelis UI darbas                 |
 
 ## ✅ Struktūra: skaičių laiptai, amžius, kategorijos (2026-12-13)
 

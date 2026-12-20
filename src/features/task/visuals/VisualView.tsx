@@ -12,6 +12,7 @@ import { Equation } from './Equation';
 import { ItemGroup } from './ItemGroup';
 import { NumberLine } from './NumberLine';
 import { Sequence } from './Sequence';
+import { Stack } from './Stack';
 
 /**
  * Neinteraktyvūs vaizdai. `slot` — □ vieta (dragToSlot ją padaro „numetimo“ tikslu).
@@ -127,6 +128,17 @@ export function VisualView({
             {slot}
             {v.after ? <span>{v.after}</span> : null}
           </span>
+        </div>
+      );
+    case 'stack':
+      return <Stack items={v.items} compact={task.interaction.kind === 'orderSlots'} />;
+    case 'overlay':
+      // dvi permatomos kortelės: A + B = ?
+      return (
+        <div className="flex items-center gap-2 md:gap-4" data-testid="overlay">
+          <ItemView item={v.a} className="size-28 max-[380px]:size-24 md:size-44 short:size-24" />
+          <span className="text-4xl font-black md:text-6xl short:text-3xl">+</span>
+          <ItemView item={v.b} className="size-28 max-[380px]:size-24 md:size-44 short:size-24" />
         </div>
       );
     case 'compare':

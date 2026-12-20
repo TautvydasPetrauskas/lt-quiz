@@ -15,6 +15,11 @@ export const CARD_IMAGES: Record<string, string> = {
   piesti: 'a painter palette with a brush and colorful crayons',
   iskyla:
     'a picnic blanket on a green meadow with a wicker basket, apples and a cookie, a cute cat and a dog sitting on it',
+  'kas-priekyje':
+    'a red winter hat, a blue mitten and a striped scarf lying on top of each other, overlapping',
+  uzdek:
+    'two transparent plastic cards stacked on top of each other, one with a red circle and one with a blue star',
+  'sniego-seniai': 'three small cute snowmen standing in a row in the snow',
   spalvink:
     'a coloring page of a simple apple half colored in red with a red crayon lying next to it',
   lobis:

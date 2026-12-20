@@ -132,13 +132,16 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
                   ? 'size-14 md:size-20 short:size-9'
                   : o.item.kind === 'clock'
                     ? 'size-24 md:size-40 short:size-24'
-                    : // scena („KATĖ ANT LOVOS“): 4 plytelės 2×2 turi tilpti telefone gulsčiai
-                      o.item.kind === 'scene'
-                      ? 'size-24 md:size-40 short:size-20'
-                      : // skiemuo („MA“) — mažesnis šriftas, kad tilptų plytelėje
-                        o.item.kind === 'letter' && o.item.value.length > 1
-                        ? 'size-auto px-1 text-5xl md:size-auto md:text-7xl short:size-auto short:text-4xl'
-                        : undefined
+                    : // kortelė — kad figūros aiškiai matytųsi
+                      o.item.kind === 'card'
+                      ? 'size-20 max-[380px]:size-16 md:size-32 short:size-20'
+                      : // scena („KATĖ ANT LOVOS“): 4 plytelės 2×2 turi tilpti telefone gulsčiai
+                        o.item.kind === 'scene'
+                        ? 'size-24 md:size-40 short:size-20'
+                        : // skiemuo („MA“) — mažesnis šriftas, kad tilptų plytelėje
+                          o.item.kind === 'letter' && o.item.value.length > 1
+                          ? 'size-auto px-1 text-5xl md:size-auto md:text-7xl short:size-auto short:text-4xl'
+                          : undefined
             }
           />
         ))}

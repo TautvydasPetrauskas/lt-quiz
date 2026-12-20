@@ -23,7 +23,11 @@ const fmtItem = (i: Item): string =>
               ? i.number
                 ? `(${i.day + 1})`
                 : `(${'PATKPŠS'[i.day]})`
-              : `<${i.color} ${i.shape}>`;
+              : i.kind === 'card'
+                ? `kortelė[${i.cells.map((c) => (c ? c.shape[0] : '·')).join('')}]`
+                : i.kind === 'snowman'
+                  ? `☃(${i.numbers.map((n) => n ?? '?').join('/')})`
+                  : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
   switch (v.kind) {
@@ -49,6 +53,10 @@ const fmtVisual = (v: Visual): string => {
       return `žodis: ${v.text}`;
     case 'gapWord':
       return `žodis: ${v.before}□${v.after}`;
+    case 'stack':
+      return `krūvelė (galas → priekis): ${v.items.map((x) => x.sprite).join(' ')}`;
+    case 'overlay':
+      return `${fmtItem(v.a)} + ${fmtItem(v.b)} = ?`;
     case 'none':
       return '—';
   }

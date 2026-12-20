@@ -102,6 +102,23 @@ export const SKILLS: Skill[] = [
   },
   // „Dėlionė iš figūrų“ (tangramas) — founderis 2026-12-14 patvirtino, 2026-12-18 „go on“
   { id: 'puzzles', track: 'preschool', topicId: 'formos-desningumai', title: 'Dėlionės', order: 9 },
+  // Pratybų kandidatai (founderis 2026-12-20) — kiekviena savo įgūdis: nauja kortelė pradeda nuo ★, ne nuo
+  // jau pakilusio bendro „Logikos“ lygio (founderis: „įjungus iškart 4 žvaigždutės???“)
+  {
+    id: 'layers',
+    track: 'preschool',
+    topicId: 'formos-desningumai',
+    title: 'Kas priekyje',
+    order: 10,
+  },
+  { id: 'overlay', track: 'preschool', topicId: 'formos-desningumai', title: 'Uždėk', order: 11 },
+  {
+    id: 'snowmen',
+    track: 'preschool',
+    topicId: 'sudetis-atimtis',
+    title: 'Sniego seniai',
+    order: 6,
+  },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -170,6 +187,10 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kas-dingo', 'what-missing', 'Kas dingo?', '🙈'],
   ['simetrija', 'mirror', 'Simetrija', '🦋'],
   ['delione', 'tangram', 'Dėlionė iš figūrų', '🧩'],
+  // pratybų kandidatai — founderis 2026-12-20 išsirinko visus keturis
+  ['kas-priekyje', 'layers', 'Kas priekyje?', '🧣'],
+  ['uzdek', 'overlay-cards', 'Uždėk vieną ant kito', '🪟'],
+  ['sniego-seniai', 'snowman-rule', 'Sniego seniai', '⛄'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -235,7 +256,7 @@ export const CATEGORIES = [
     id: 'sudetis',
     title: 'Sudėtis ir atimtis',
     emoji: '➕',
-    cards: ['sudetis-atimtis', 'kiek-bus', 'uzdaviniai'],
+    cards: ['sudetis-atimtis', 'kiek-bus', 'uzdaviniai', 'sniego-seniai'],
   },
   {
     id: 'logika',
@@ -250,6 +271,7 @@ export const CATEGORIES = [
       'seselis',
       'meskiukai',
       'kas-dingo',
+      'uzdek',
     ],
   },
   {
@@ -265,6 +287,8 @@ export const CATEGORIES = [
       'laikrodis',
       'kas-po-ko',
       'savaites-dienos',
+      // daiktai vienas ant kito — kaip kasdien (logikoje telefone netilpo)
+      'kas-priekyje',
     ],
   },
   {
