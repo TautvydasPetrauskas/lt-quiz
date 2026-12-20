@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { AudioButton } from '@/components/AudioButton';
 import { HomeButton } from '@/components/HomeButton';
@@ -74,9 +74,14 @@ function Hunt({ seed, level, onAgain }: { seed: number; level: Level; onAgain: (
   const done = index >= stages.length;
   const stage = stages[Math.min(index, stages.length - 1)]!;
   const prompt = done ? SAY.done : phase === 'find' ? stage.find : stage.ask;
+  /**
+   * Etapas, kurio instrukciją jau paleido teisingas atsakymas kartu su pagyrimu — efektas jos nekartoja,
+   * kitaip naujas `say` nukirstų „Radai lobio dalį!“ (Codex patikra 2026-12-20).
+   */
+  const announced = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!audio.unlocked) {
+    if (!audio.unlocked || (phase === 'find' && announced.current === index)) {
       return;
     }
     if (done) {
@@ -103,6 +108,7 @@ function Hunt({ seed, level, onAgain }: { seed: number; level: Level; onAgain: (
     audio.unlock();
     const next = createStage(stage.kind, seed + 101 * (swaps + 1) + index, level, stage.thing);
     setStages(stages.map((s, i) => (i === index ? next : s)));
+    announced.current = null; // naują daiktą efektas turi pasakyti
     setSwaps((n) => n + 1);
   };
 
@@ -113,10 +119,17 @@ function Hunt({ seed, level, onAgain }: { seed: number; level: Level; onAgain: (
       setWrong(null);
       setMistakes(0);
       const last = index === stages.length - 1;
+      // pagyrimas + kita užduotis (ar pabaiga) — viena seka
+      announced.current = index + 1;
       if (!last) {
-        void audio.sayAll([speak(PRAISE[index % PRAISE.length]!), SAY.piece]);
+        void audio.sayAll([
+          speak(PRAISE[index % PRAISE.length]!),
+          SAY.piece,
+          stages[index + 1]!.find,
+        ]);
       } else {
         audio.sfx('fanfare');
+        void audio.say(SAY.done);
       }
       setIndex(index + 1);
       setPhase('find');
@@ -198,21 +211,19 @@ function Hunt({ seed, level, onAgain }: { seed: number; level: Level; onAgain: (
           <FindVisual v={stage.findVisual} />
           <div className="flex flex-col items-center gap-3">
             <Pulse active>
-              <Pressable size="hero" tone="primary" onClick={found} aria-label="Radau">
+              <Pressable size="hero" tone="primary" onClick={found}>
                 ✓ {stage.kind === 'place' ? 'Padėjau!' : 'Radau!'}
               </Pressable>
             </Pulse>
-            {stage.kind !== 'place' && (
-              <Pressable
-                size="free"
-                tone="surface"
-                className="min-h-14 rounded-full px-5 text-lg font-bold"
-                onClick={swap}
-                aria-label="Neturime"
-              >
-                Neturime – kitą
-              </Pressable>
-            )}
+            {/* ir vietos etape: namuose gali nebūti nurodyto baldo (Codex patikra 2026-12-20) */}
+            <Pressable
+              size="free"
+              tone="surface"
+              className="min-h-14 rounded-full px-5 text-lg font-bold"
+              onClick={swap}
+            >
+              Neturime – kitą
+            </Pressable>
           </div>
         </div>
       ) : (

@@ -64,6 +64,11 @@ describe('Meškiuko lobis', () => {
         const a = createStage(kind, seed, 3);
         const b = createStage(kind, seed + 1, 3, a.thing);
         expect(b.thing).not.toBe(a.thing);
+        expect(b.kind).toBe(kind);
+        if (kind === 'place') {
+          // nėra to baldo — kitas baldas, ne tik kita padėtis (Codex patikra 2026-12-20)
+          expect(b.thing.split('-')[0]).not.toBe(a.thing.split('-')[0]);
+        }
       }
     }
   });

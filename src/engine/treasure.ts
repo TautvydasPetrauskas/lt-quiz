@@ -157,7 +157,8 @@ function letterStage(rng: Rng, level: Level, avoid?: string): HuntStage {
 function placeStage(rng: Rng, level: Level, avoid?: string): HuntStage {
   const L = LEVELS[level];
   const combos = FURNITURE.flatMap((f) => (['on', 'under'] as const).map((rel) => ({ f, rel })));
-  const { f, rel } = rng.pick(combos.filter((c) => `${c.f.sprite}-${c.rel}` !== avoid));
+  // „Neturime“ — nėra to baldo: kitas baldas (ne tik kita padėtis)
+  const { f, rel } = rng.pick(combos.filter((c) => !avoid?.startsWith(`${c.f.sprite}-`)));
   const other = FURNITURE.find((x) => x.sprite !== f.sprite)!;
   const flip = rel === 'on' ? 'under' : 'on';
   const list = [

@@ -782,13 +782,13 @@ test('lobis: trys etapai namuose, „Neturime“ duoda kitą daiktą, lobis rast
 
   // „Neturime“ — tas pats etapas, kitas daiktas
   const before = await find.innerHTML();
-  await page.getByRole('button', { name: 'Neturime' }).click();
+  await page.getByRole('button', { name: /Neturime/ }).click();
   await expect(find).toHaveAttribute('data-kind', 'count');
   await expect.poll(() => find.innerHTML()).not.toBe(before);
 
   for (const kind of ['count', 'letter', 'place']) {
     await expect(find).toHaveAttribute('data-kind', kind);
-    await page.getByRole('button', { name: 'Radau' }).click();
+    await page.getByRole('button', { name: kind === 'place' ? /Padėjau/ : /Radau/ }).click();
     const options = page.getByTestId('hunt-option');
     await expect(options.first()).toBeVisible();
     await expectGoodLayout(page, { fit: true });
@@ -840,4 +840,24 @@ test('spalvink pagal skaičių: ne ta spalva netinka, visi plotai — pabaiga', 
   await expect(page.getByTestId('cbn-done')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Dar vienas paveikslėlis' })).toBeVisible();
   await expectGoodLayout(page, { fit: true });
+});
+
+// Codex patikra 2026-12-20: antras draugas paspaustas ir per 700 ms atšauktas — turgus neturi atsidaryti
+test('iškyla: greitai atšaukus draugą turgus neatsidaro, vėl pakvietus — atsidaro', async ({
+  page,
+}) => {
+  await ready(page, '/iskyla');
+  const friends = page.getByTestId('friend');
+  await expect(friends.first()).toBeVisible();
+  // naujas profilis — „Pinigai“ L1: du draugai
+  const need = 2;
+  for (let i = 0; i < need; i++) {
+    await friends.nth(i).click();
+  }
+  await friends.nth(need - 1).click(); // persigalvojo
+  await page.waitForTimeout(900);
+  await expect(page.getByTestId('snack')).toHaveCount(0);
+  await expect(friends.first()).toBeVisible();
+  await friends.nth(need - 1).click();
+  await expect(page.getByTestId('snack').first()).toBeVisible();
 });

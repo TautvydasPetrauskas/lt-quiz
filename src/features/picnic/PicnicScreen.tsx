@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { AudioButton } from '@/components/AudioButton';
 import { HomeButton } from '@/components/HomeButton';
@@ -69,17 +69,41 @@ function Picnic({ seed, level, onAgain }: { seed: number; level: Level; onAgain:
         ? shopPrompt(picnic)
         : SAY_POSTCARD;
 
+  /**
+   * Žingsnis, kurio instrukciją jau paleido paspaudimas kartu su pagyrimu (`sayAll`). Efektas jos nekartoja —
+   * kitaip naujas `say` nukirstų pagyrimą (Codex patikra 2026-12-20).
+   */
+  const announced = useRef<Step | null>(null);
+
   useEffect(() => {
-    if (audio.unlocked) {
+    if (audio.unlocked && announced.current !== step) {
       void audio.say(prompt);
     }
     // tik pasikeitus žingsniui
     // oxlint-disable-next-line react/exhaustive-effect-dependencies
   }, [step]);
 
+  // visi draugai pakviesti → po akimirkos turgus. Atšaukus draugą per tą akimirką — laikmatis išvalomas
+  // (Codex patikra 2026-12-20: greitas antras paspaudimas atidarydavo turgų su vienu draugu)
+  const full = step === 'friends' && friends.length === picnic.friends;
+  useEffect(() => {
+    if (!full) {
+      return;
+    }
+    const t = setTimeout(() => {
+      announced.current = 'shop';
+      setStep('shop');
+    }, 700);
+    return () => clearTimeout(t);
+  }, [full]);
+
   const toggleFriend = (id: SpriteId) => {
     audio.unlock();
     if (friends.includes(id)) {
+      if (friends.length === picnic.friends) {
+        // persigalvojo — turgaus instrukcija dar nereikalinga
+        audio.stopVoice();
+      }
       setFriends(friends.filter((f) => f !== id));
       return;
     }
@@ -90,8 +114,8 @@ function Picnic({ seed, level, onAgain }: { seed: number; level: Level; onAgain:
     setFriends(next);
     if (next.length === picnic.friends) {
       audio.sfx('correct');
-      void audio.say(SAY_GO);
-      setTimeout(() => setStep('shop'), 700);
+      // pagyrimas ir turgaus instrukcija — viena seka (efektas jos nebekartos)
+      void audio.sayAll([SAY_GO, shopPrompt(picnic)]);
     }
   };
 
@@ -117,6 +141,7 @@ function Picnic({ seed, level, onAgain }: { seed: number; level: Level; onAgain:
     const say = basketFeedback(picnic, next);
     if (result.correct) {
       audio.sfx('correct');
+      announced.current = 'postcard';
       setStep('postcard');
       if (say) {
         void audio.sayAll([say, SAY_POSTCARD]);

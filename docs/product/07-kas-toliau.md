@@ -17,6 +17,18 @@ Founderis (nuotrauka „Sausa lova 3/5“): „reikia nunulinti, nes nebuvo saus
   „Prieš miegą – į tualetą“ tikslą. Sprendžiat jūs.
 - **Perklausyti:** „Nieko tokio! Pradedam iš naujo.“, „Iki bendro kepimo liko …“, „Atsirakino naujas lipdukas!“.
 
+## 🔧 2026-12-20 — Codex patikros pastabos (`docs/design/meskiukas/README.md`) — visos 3 pataisytos
+
+1. **Iškyla:** greitai atšaukus paskutinį draugą turgus vis tiek atsidarydavo su vienu draugu → perėjimas susietas su
+   draugų sąrašu (laikmatis išvalomas). E2E testas — krenta ant seno kodo, praeina ant naujo.
+2. **Lobis:** vietos etape nebuvo „Neturime“ (nėra kėdės / lovos) → yra; „Neturime“ keičia **baldą**, ne tik padėtį;
+   mygtuko pavadinimas = užrašas („Padėjau!“).
+3. **Balsas:** naujas `say` nukirsdavo pagyrimą („Valio, einam!“, „Radai lobio dalį!“) → pagyrimas ir kita instrukcija —
+   viena seka. **Perklausyti:** ar girdėti visas pagyrimas ir nauja užduotis.
+
+Meškiuko gestų prototipas (`public/meskiukas.html`, `docs/design/meskiukas/`) — Codex, atskiras; maskotas — scope.md
+LATER, laukia founderio sprendimo.
+
 ## 🖍️ 2026-12-20 — „Spalvink pagal skaičių“ (scope.md: piešimas → toliau)
 
 Kortelė skirtuke „Skaičiai“ → `/spalvink`. 11 spalvinimo paveikslėlių (saulutė, obuolys, boružė, morka, varlytė,
