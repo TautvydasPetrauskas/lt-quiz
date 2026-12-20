@@ -7,7 +7,13 @@ import { CardImage } from '@/components/CardImage';
 import { HomeButton } from '@/components/HomeButton';
 import { type pressable, Pressable } from '@/components/Pressable';
 import { StarCount } from '@/components/StarCount';
-import { CATEGORIES, type CategoryId, getTopic, TOPIC_GENERATORS } from '@/content/catalog';
+import {
+  ADVENTURES,
+  CATEGORIES,
+  type CategoryId,
+  getTopic,
+  TOPIC_GENERATORS,
+} from '@/content/catalog';
 import { speak } from '@/engine/speech';
 import { useAppState } from '@/features/progress/store';
 import { SoundToggle } from '@/features/session/SoundToggle';
@@ -159,8 +165,9 @@ export function TopicsScreen() {
               </Pressable>
             );
           }
-          if (id === 'iskyla') {
-            // Iškyla — nuotykis, ne užduočių sesija (prototipas, founderis 2026-12-19)
+          const adventure = ADVENTURES[id];
+          if (adventure) {
+            // nuotykis — ne užduočių sesija, o savas ekranas (iškyla, lobis)
             return (
               <Pressable
                 key={id}
@@ -170,19 +177,19 @@ export function TopicsScreen() {
                   'flex-col gap-2 text-center md:min-h-44',
                   many ? CARD_MANY : 'min-h-32',
                 )}
-                onClick={() => router.push('/iskyla')}
+                onClick={() => router.push(adventure.href)}
               >
                 <CardImage
-                  id="iskyla"
+                  id={id}
                   className={many ? IMG_MANY : undefined}
                   fallback={
                     <span className="text-5xl leading-none md:text-6xl" aria-hidden>
-                      🧺
+                      {adventure.emoji}
                     </span>
                   }
                 />
                 <span className={cn('font-extrabold md:text-2xl', many ? TEXT_MANY : TEXT)}>
-                  Iškyla
+                  {adventure.title}
                 </span>
               </Pressable>
             );

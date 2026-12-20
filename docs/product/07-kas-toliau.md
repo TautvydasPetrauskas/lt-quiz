@@ -1,9 +1,37 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-19. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-20. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ---
+
+## 🎯 2026-12-20 — tikslų lenta: „nunulinti“ ir „kad nebūtų sausa“
+
+Founderis (nuotrauka „Sausa lova 3/5“): „reikia nunulinti, nes nebuvo sausa“ + „galvok plačiau, kad nebūtų taip sausa“.
+
+- **↺ Nepavyko – iš naujo** — tėvų zonoje prie tikslo (su patvirtinimu). Lipdukai nuimami, bandymas lieka **rekordu**:
+  vaiko lentoje „🏅 Rekordas: 3“, balsas padrąsina, viršijus — „Naujas rekordas!“. Vaiko kelyje nieko neatimama.
+- **Gyviau:** žiedas aplink prizą pildosi; balsas „Iki ledų liko du lipdukai.“; už kiekvieną pasiektą tikslą —
+  naujas lipdukas kolekcijai (🐉 🦁 🐬 …). Garsai sugeneruoti (280). Testai: `tests/goals.test.ts`, E2E visas kelias.
+- **Pastaba founderiui:** NICE gairės sausos nakties neapdovanoti (vaikas jos nevaldo) — rekomenduojam šalia turėti
+  „Prieš miegą – į tualetą“ tikslą. Sprendžiat jūs.
+- **Perklausyti:** „Nieko tokio! Pradedam iš naujo.“, „Iki bendro kepimo liko …“, „Atsirakino naujas lipdukas!“.
+
+## 🗝️ 2026-12-20 — „Meškiuko lobis“ (lobių paieška namuose, prototipas)
+
+Iš Notion („LT Mokymosi Quiz“ → „Lobių paieška namuose · 2026-12-19“, pavyzdys „Dingęs meškiuko lobis“).
+Kortelė 🗝️ „Meškiuko lobis“ skirtuke „Iš gyvenimo“ → `/lobis`. Telefonas lieka ant stalo, vaikas ieško namuose:
+
+1. „Surask du obuolius.“ → **✓ Radau!** → „Kiek bus, jei pridėsi dar vieną?“ (grupės paveikslėliais; L4+ „dar du“);
+2. „Surask daiktą, kuris prasideda raide K.“ (balsas — garsas „kė“) → „Kas prasideda raide K?“;
+3. „Padėk savo žaislą po kėde.“ → **✓ Padėjau!** → „Kur dabar tavo žaislas?“ (ant/po, L2+ ir kitas baldas).
+
+Kiekvienas etapas atidengia lobio dalį (⭐ 🧁 🎈), pabaigoje — meškiukas su lobiu, „🔁 Dar!“. **„Neturime – kitą“** —
+tas pats etapas su kitu daiktu / raide. Klaida — „Pabandyk dar kartą“, po 3 — paryškinamas teisingas.
+Lygis — iš „Skaičiavimo“. Variklis `engine/treasure.ts` + testai, E2E visas kelias 8 įrenginiuose, garsai (53).
+
+**Playtest (Notion bandymas):** ar pati nueina ieškoti ir grįžta? kur prireikė pagalbos? ar prašo „Dar!“ kitą dieną?
+**Codex:** kortelės paveikslėlis `card-lobis` (CODEX.md / sprites.json). `card-iskyla` — ✅ gautas, įkeltas.
 
 ## 🔎 2026-12-19 — 17 dok. („Produkto kryptis ir nauji žaidimai“) patikra
 

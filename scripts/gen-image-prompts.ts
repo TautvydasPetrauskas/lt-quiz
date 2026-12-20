@@ -12,7 +12,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { CARD_IMAGES } from '../src/content/card-images';
-import { NEW_TOPICS, TOPICS } from '../src/content/catalog';
+import { ADVENTURES, NEW_TOPICS, TOPICS } from '../src/content/catalog';
 import { READ_WORDS } from '../src/content/letters';
 import { SPRITES } from '../src/content/sprites';
 
@@ -53,9 +53,7 @@ const cardNegative = style.negativePrompt.replace('multiple objects, ', '');
 const cardTitle = (id: string) =>
   id === 'piesti'
     ? 'Piešti'
-    : id === 'iskyla'
-      ? 'Iškyla'
-      : ([...TOPICS, ...NEW_TOPICS].find((t) => t.id === id)?.title ?? id);
+    : (ADVENTURES[id]?.title ?? [...TOPICS, ...NEW_TOPICS].find((t) => t.id === id)?.title ?? id);
 
 const sources = [
   ...Object.entries(CARD_IMAGES).map(([id, subject]) => ({

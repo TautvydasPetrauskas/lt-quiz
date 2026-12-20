@@ -198,6 +198,16 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
 }));
 
 /**
+ * Nuotykiai — ne užduočių sesija, o savas ekranas (prototipai). Kortelė kategorijoje, kaip temos.
+ *  - `iskyla` — founderis 2026-12-19 („taip, mažas prototipas“);
+ *  - `lobis` — lobių paieška namuose (Notion 2026-12-19 „Surask namuose“).
+ */
+export const ADVENTURES: Record<string, { title: string; emoji: string; href: string }> = {
+  iskyla: { title: 'Iškyla', emoji: '🧺', href: '/iskyla' },
+  lobis: { title: 'Meškiuko lobis', emoji: '🗝️', href: '/lobis' },
+};
+
+/**
  * Kategorijos temų ekrane (skirtukai) — kortelių per daug vienoje krūvoje (founderis 2026-12-13: „plius kategorijos“).
  * Kaip Dino Mokyklėlė (sritys) ir mūsų 09-uzduociu-planas.md 4 skyrius. Kiekviena kortelė — lygiai vienoje
  * kategorijoje (testas tikrina). `piesti` — ne sesija, o piešimo lenta; `iskyla` — nuotykis.
@@ -234,8 +244,16 @@ export const CATEGORIES = [
     id: 'gyvenimas',
     title: 'Iš gyvenimo',
     emoji: '🛒',
-    // `iskyla` — ne sesija, o nuotykis /iskyla (prototipas, founderis 2026-12-19)
-    cards: ['iskyla', 'parduotuve', 'ka-nupirksi', 'laikrodis', 'kas-po-ko', 'savaites-dienos'],
+    // `iskyla`, `lobis` — ne sesija, o nuotykiai (`ADVENTURES`)
+    cards: [
+      'iskyla',
+      'lobis',
+      'parduotuve',
+      'ka-nupirksi',
+      'laikrodis',
+      'kas-po-ko',
+      'savaites-dienos',
+    ],
   },
   {
     id: 'raides',

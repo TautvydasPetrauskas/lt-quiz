@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { CATEGORIES, getTopic, NEW_TOPICS, TOPICS } from '../../src/content/catalog';
+import { ADVENTURES, CATEGORIES, getTopic, NEW_TOPICS, TOPICS } from '../../src/content/catalog';
 import { COLORING_PICTURES } from '../../src/content/coloring';
 import { expectGoodLayout, ready } from './layout';
 
@@ -18,7 +18,7 @@ test('temos: kiekviena kategorija rodo savo korteles', async ({ page }) => {
     await page.locator(`[data-category="${c.id}"]`).click();
     await expect(page.locator(`[data-category="${c.id}"]`)).toHaveAttribute('aria-pressed', 'true');
     for (const id of c.cards) {
-      const title = id === 'piesti' ? 'Piešti' : id === 'iskyla' ? 'Iškyla' : getTopic(id)!.title;
+      const title = id === 'piesti' ? 'Piešti' : (ADVENTURES[id]?.title ?? getTopic(id)!.title);
       await expect(
         page.getByTestId('cards').getByRole('button', {
           // pavadinimas kortelės gale (prieš jį gali būti emoji); „Perskaityk“ ≠ „Perskaityk ir paspausk“

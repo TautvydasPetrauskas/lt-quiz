@@ -772,3 +772,38 @@ test('iškyla: pakviečia draugus, perka už visus pinigus, gauna atviruką', as
   await expect(page.getByRole('button', { name: 'Dar viena iškyla' })).toBeVisible();
   await expectGoodLayout(page, { fit: true });
 });
+
+// Meškiuko lobis (lobių paieška namuose, Notion 2026-12-19): surask → „Radau!“ → atsakyk paveikslėliu, ×3
+test('lobis: trys etapai namuose, „Neturime“ duoda kitą daiktą, lobis rastas', async ({ page }) => {
+  await ready(page, '/lobis');
+  const find = page.getByTestId('hunt-find');
+  await expect(find).toHaveAttribute('data-kind', 'count');
+  await expectGoodLayout(page, { fit: true });
+
+  // „Neturime“ — tas pats etapas, kitas daiktas
+  const before = await find.innerHTML();
+  await page.getByRole('button', { name: 'Neturime' }).click();
+  await expect(find).toHaveAttribute('data-kind', 'count');
+  await expect.poll(() => find.innerHTML()).not.toBe(before);
+
+  for (const kind of ['count', 'letter', 'place']) {
+    await expect(find).toHaveAttribute('data-kind', kind);
+    await page.getByRole('button', { name: 'Radau' }).click();
+    const options = page.getByTestId('hunt-option');
+    await expect(options.first()).toBeVisible();
+    await expectGoodLayout(page, { fit: true });
+    // atsakymo nežinom — spaudžiam iš eilės, kol etapas baigiasi (klaida nieko neatima)
+    const n = await options.count();
+    for (let i = 0; i < n; i++) {
+      await options.nth(i).click();
+      await page.waitForTimeout(150);
+      if ((await options.count()) === 0) {
+        break;
+      }
+    }
+    await expect(options).toHaveCount(0);
+  }
+  await expect(page.getByTestId('hunt-done')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Dar vienas lobis' })).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+});

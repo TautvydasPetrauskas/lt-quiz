@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { CATEGORIES, NEW_TOPICS, TOPICS } from '@/content/catalog';
+import { ADVENTURES, CATEGORIES, NEW_TOPICS, TOPICS } from '@/content/catalog';
 import { getGenerator } from '@/engine/generators';
 import type { Item, Level } from '@/engine/types';
 
@@ -82,7 +82,9 @@ describe('Sudėtis ir atimtis: skaičių laiptai (iki 5 → 10 → 10 → 15 →
 describe('Kategorijos temų ekrane', () => {
   it('kiekviena kortelė lygiai vienoje kategorijoje', () => {
     const all = CATEGORIES.flatMap((c) => [...c.cards]);
-    const expected = [...TOPICS, ...NEW_TOPICS].map((t) => t.id).concat('piesti', 'iskyla');
+    const expected = [...TOPICS, ...NEW_TOPICS]
+      .map((t) => t.id)
+      .concat('piesti', ...Object.keys(ADVENTURES));
     expect(all.toSorted()).toEqual(expected.toSorted());
   });
 });
