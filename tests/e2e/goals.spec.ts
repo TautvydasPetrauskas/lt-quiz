@@ -121,3 +121,41 @@ test('tikslai: tėvai keičia tikslą, lipdukai lieka', async ({ page }) => {
   await ready(page, '/tikslai');
   await expect(page.getByRole('button', { name: 'Kinas' })).toHaveText('🎬');
 });
+
+// founderis 2026-12-20: „reikia nunulinti, nes nebuvo sausa“ + „kad nebūtų taip sausa“
+test('tikslai: nepavyko – iš naujo → rekordas; pasiekus tikslą atsirakina lipdukas', async ({
+  page,
+}) => {
+  await seed(page, [{ ...goal('s', 5, 3), templateId: null, title: 'Sausa lova', icon: '🛏️' }]);
+  await ready(page, '/tevams/tikslai');
+  await page.getByRole('button', { name: /Nepavyko – iš naujo/ }).click();
+  await page.getByRole('button', { name: /Taip, iš naujo/ }).click();
+  await expect(page.getByText('0 iš 5 lipdukų')).toBeVisible();
+  await expect(page.getByTestId('tries')).toContainText('rekordas 3');
+
+  await ready(page, '/tikslai');
+  await expect(page.getByTestId('record')).toHaveText('🏅 Rekordas: 3');
+  await expect(page.getByText('0 iš 5')).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+
+  // dar nieko nepasiekė — papildomų lipdukų nėra
+  await page.getByRole('button', { name: 'Uždėti lipduką', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Drakonas!' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Širdelė!' }).click();
+
+  // tikslą pasiekus (paskutinis lipdukas) — naujas lipdukas 🐉, jį galima rinktis kitame tiksle
+  await seed(page, [
+    { ...goal('done', 2, 1), title: 'Paskutinis' },
+    { ...goal('next', 5, 0), title: 'Kitas' },
+  ]);
+  await ready(page, '/tikslai');
+  await page.getByRole('button', { name: 'Paskutinis' }).click();
+  await page.getByRole('button', { name: 'Uždėti lipduką', exact: true }).click();
+  await page.getByRole('button', { name: 'Žvaigždutė!' }).click();
+  await expect(page.getByText(/Naujas lipdukas/)).toContainText('🐉');
+  await expectGoodLayout(page, { fit: true });
+  await page.getByRole('button', { name: 'Kitas' }).click();
+  await page.getByRole('button', { name: 'Uždėti lipduką', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Drakonas!' })).toBeVisible();
+  await expectGoodLayout(page, { fit: true });
+});

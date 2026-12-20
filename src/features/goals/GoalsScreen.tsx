@@ -9,17 +9,22 @@ import { Appear, Confetti, Pop, Pulse } from '@/components/motion';
 import { Pressable } from '@/components/Pressable';
 import { Sprite } from '@/components/Sprite';
 import {
+  availableStickers,
   goalPraise,
   goalSay,
   GOALS_PHRASES_UI,
   prizeSay,
+  recordSay,
   remainingSay,
-  STICKERS,
   stickerById,
+  unlockedBy,
 } from '@/content/goals';
 import {
+  completedCount,
   type Goal,
   halfway,
+  justRestarted,
+  record,
   markDay,
   remaining,
   stickerCount,
@@ -58,11 +63,12 @@ function actionText(goal: Goal, day: string): string {
 
 /** Ką pasakyti atidarius tikslą. */
 function introFor(goal: Goal, day: string) {
+  if (justRestarted(goal, day)) {
+    return [s(goalSay(goal)), s(GOALS_PHRASES_UI.restart), s(recordSay(record(goal)))];
+  }
   const state = todayState(goal, day);
   const rest =
-    state === 'marked-today'
-      ? remainingSay(remaining(goal), goal.prize !== null)
-      : actionText(goal, day);
+    state === 'marked-today' ? remainingSay(remaining(goal), goal.prize) : actionText(goal, day);
   return [s(goalSay(goal)), s(rest)];
 }
 
@@ -79,6 +85,8 @@ export function GoalsScreen() {
   const [picking, setPicking] = useState<string | null>(null);
   const [justPlaced, setJustPlaced] = useState<string | null>(null);
   const [celebrate, setCelebrate] = useState(0);
+  /** ką tik atsirakinęs lipdukas (pasiekus tikslą) — parodomas prie prizo */
+  const [unlocked, setUnlocked] = useState<string | null>(null);
   const greeted = useRef<string | null>(null);
 
   const goal =
@@ -122,7 +130,12 @@ export function GoalsScreen() {
     goalActions.save(next);
     setJustPlaced(target);
     const n = stickerCount(next);
+    // rekordas — tik pradėjus iš naujo; pasakoma, kai jį viršija (ne kiekvieną kartą po to)
+    const best = record(goal);
+    const beatRecord = best > 0 && n === best + 1;
     if (n >= next.days) {
+      const bonus = goal.completedAt === null ? unlockedBy(completedCount(goals) + 1) : null;
+      setUnlocked(bonus?.id ?? null);
       setCelebrate((c) => c + 1);
       audio.sfx('fanfare');
       void audio.sayAll([
@@ -130,13 +143,15 @@ export function GoalsScreen() {
         ...(goal.templateId ? [s(goalPraise(goal, n))] : []),
         s(GOALS_PHRASES_UI.done),
         ...(prizeSay(next) ? [s(prizeSay(next) ?? '')] : []),
+        ...(bonus ? [s(GOALS_PHRASES_UI.unlocked), s(bonus.say)] : []),
       ]);
       return;
     }
-    audio.sfx('correct');
+    audio.sfx(beatRecord ? 'fanfare' : 'correct');
     void audio.sayAll([
       s(goalPraise(goal, n)),
-      s(n === half ? GOALS_PHRASES_UI.halfway : remainingSay(next.days - n, next.prize !== null)),
+      ...(beatRecord ? [s(GOALS_PHRASES_UI.newRecord)] : []),
+      s(n === half ? GOALS_PHRASES_UI.halfway : remainingSay(next.days - n, next.prize)),
     ]);
   };
 
@@ -169,6 +184,7 @@ export function GoalsScreen() {
                   setSelectedId(g.id);
                   setJustPlaced(null);
                   setCelebrate(0);
+                  setUnlocked(null);
                 }}
               >
                 <span className="text-2xl md:text-4xl">{g.icon}</span>
@@ -208,6 +224,7 @@ export function GoalsScreen() {
           </div>
           {picking ? (
             <StickerPicker
+              stickers={availableStickers(completedCount(goals))}
               yesterday={picking !== day}
               onPick={place}
               onClose={() => setPicking(null)}
@@ -221,6 +238,7 @@ export function GoalsScreen() {
                 day={day}
                 open={open}
                 state={state}
+                unlocked={unlocked}
                 onOpen={(d) => {
                   setPicking(d);
                   void audio.say(
@@ -240,7 +258,7 @@ export function GoalsScreen() {
                     s(
                       state === 'complete'
                         ? (prizeSay(goal) ?? GOALS_PHRASES_UI.done)
-                        : remainingSay(remaining(goal), goal.prize !== null),
+                        : remainingSay(remaining(goal), goal.prize),
                     ),
                   )
                 }
@@ -257,10 +275,12 @@ export function GoalsScreen() {
 
 /** Lipdukų pasirinkimas — lentos vietoje (ne ant viršaus), kad niekas nepersidengtų. */
 function StickerPicker({
+  stickers: list,
   yesterday,
   onPick,
   onClose,
 }: {
+  stickers: readonly { id: string; emoji: string; say: string }[];
   yesterday: boolean;
   onPick: (id: string) => void;
   onClose: () => void;
@@ -273,8 +293,16 @@ function StickerPicker({
       <h2 className="text-center text-xl font-black short:max-w-32">
         {yesterday ? 'Lipdukas už vakar' : 'Šiandienos lipdukas'}
       </h2>
-      <div className="grid grid-cols-4 gap-2 md:gap-gutter short:grid-cols-6">
-        {STICKERS.map((st) => (
+      <div
+        className={cn(
+          'grid gap-2 md:gap-gutter',
+          // atsirakinę lipdukai (> 12) — telefone 5 stulpeliai, gulsčiai — dvi eilės
+          list.length > 12
+            ? 'grid-cols-4 min-[370px]:grid-cols-5 md:grid-cols-6 short:grid-cols-8'
+            : 'grid-cols-4 short:grid-cols-6',
+        )}
+      >
+        {list.map((st) => (
           <Pressable
             key={st.id}
             size="free"
@@ -286,7 +314,7 @@ function StickerPicker({
           </Pressable>
         ))}
       </div>
-      <Pressable size="icon" aria-label="Atgal" onClick={onClose}>
+      <Pressable size="icon" aria-label="Atgal" className="shrink-0" onClick={onClose}>
         ✕
       </Pressable>
     </section>
@@ -335,12 +363,15 @@ function ActionArea({
   day,
   open,
   state,
+  unlocked,
   onOpen,
 }: {
   goal: Goal;
   day: string;
   open: string[];
   state: ReturnType<typeof todayState>;
+  /** ką tik atsirakinęs lipdukas (pasiekus tikslą) */
+  unlocked: string | null;
   onOpen: (day: string) => void;
 }) {
   const yesterday = open.find((d) => d !== day);
@@ -350,17 +381,27 @@ function ActionArea({
 
   if (state === 'complete') {
     return (
-      <Pressable
-        size="free"
-        tone="hint"
-        className={big}
-        onClick={() => void audio.say(s(prizeSay(goal) ?? GOALS_PHRASES_UI.done))}
-      >
-        <span className="text-4xl" aria-hidden>
-          {goal.prize?.icon ?? '🏆'}
-        </span>
-        {goal.prize ? `Prizas: ${goal.prize.title}` : 'Tikslas pasiektas!'}
-      </Pressable>
+      <div className="flex w-full flex-col items-center gap-3 short:gap-2">
+        <Pressable
+          size="free"
+          tone="hint"
+          className={big}
+          onClick={() => void audio.say(s(prizeSay(goal) ?? GOALS_PHRASES_UI.done))}
+        >
+          <span className="text-4xl" aria-hidden>
+            {goal.prize?.icon ?? '🏆'}
+          </span>
+          {goal.prize ? `Prizas: ${goal.prize.title}` : 'Tikslas pasiektas!'}
+        </Pressable>
+        {unlocked && (
+          <Pop active>
+            <span className="flex items-center gap-2 rounded-full border-chunky border-line bg-hint px-4 py-1 text-lg font-black md:text-xl">
+              Naujas lipdukas:
+              <span className="text-3xl md:text-4xl">{stickerById(unlocked).emoji}</span>
+            </span>
+          </Pop>
+        )}
+      </div>
     );
   }
   return (
@@ -466,23 +507,39 @@ function PrizePath({
         })}
       </ol>
       {/* prizas — kartu su „kiek surinkta“ (ne kelio gale: ten jis nušokdavo į atskirą eilutę) */}
-      <div className="flex items-center justify-center gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-3 short:gap-2">
         <Pop active={celebrate > 0}>
-          <Pressable
-            size="free"
-            tone={complete ? 'hint' : 'surface'}
-            aria-label={goal.prize?.title ?? 'Taurė'}
-            className="size-16 rounded-card text-4xl md:size-20 md:text-5xl short:size-14 short:text-3xl"
-            onClick={onPrize}
+          {/* žiedas aplink prizą pildosi su kiekvienu lipduku (founderis 2026-12-20: „kad nebūtų sausa“) */}
+          <span
+            data-testid="prize-ring"
+            className="block rounded-full p-1.5 md:p-2"
+            style={{
+              background: `conic-gradient(var(--color-primary) ${Math.round((stickerCount(goal) / goal.days) * 100)}%, var(--color-muted) 0)`,
+            }}
           >
-            {/* tikras prizo vaizdas (founderis 2026-12-19: „ledai?? reikia img prizui“) */}
-            {goal.prize?.icon ?? '🏆'}
-          </Pressable>
+            <Pressable
+              size="free"
+              tone={complete ? 'hint' : 'surface'}
+              aria-label={goal.prize?.title ?? 'Taurė'}
+              className="size-16 rounded-full text-4xl md:size-20 md:text-5xl short:size-14 short:text-3xl"
+              onClick={onPrize}
+            >
+              {/* tikras prizo vaizdas (founderis 2026-12-19: „ledai?? reikia img prizui“) */}
+              {goal.prize?.icon ?? '🏆'}
+            </Pressable>
+          </span>
         </Pop>
-        <p className="text-lg font-bold text-ink-soft md:text-xl">
-          {stickerCount(goal)} iš {goal.days}
-          {goal.prize ? ` · ${goal.prize.title}` : ''}
-        </p>
+        <div className="flex flex-col gap-0.5">
+          <p className="text-lg font-bold text-ink-soft md:text-xl">
+            {stickerCount(goal)} iš {goal.days}
+            {goal.prize ? ` · ${goal.prize.title}` : ''}
+          </p>
+          {record(goal) > 0 && (
+            <p className="text-base font-bold text-ink-soft md:text-lg" data-testid="record">
+              🏅 Rekordas: {Math.max(record(goal), stickerCount(goal))}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

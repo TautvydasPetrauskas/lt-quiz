@@ -26,6 +26,8 @@ import {
   markDay,
   MAX_ACTIVE,
   parseDay,
+  record,
+  restartGoal,
   stickerCount,
   unmarkDay,
   visibleGoals,
@@ -99,6 +101,16 @@ export function GoalsAdmin() {
             apdovanoti ne „sausą naktį“, o tai, ką gali padaryti: <b>prieš miegą — į tualetą</b>,{' '}
             <b>dieną gerti vandens</b>. Jei šlapinasi dažnai ir vaikui ≥ 5 m. — pasitarkite su
             gydytoju.
+          </li>
+          <li>
+            <b>↺ Nepavyko – iš naujo</b> (prie tikslo): lipdukai nuimami, bet bandymas lieka{' '}
+            <b>vaiko rekordu</b> („🏅 Rekordas: 3“), balsas padrąsina („Nieko tokio! Pradedam iš
+            naujo.“) ir pasidžiaugia, kai rekordas pagerinamas. Be šio mygtuko praleista diena nieko
+            neatima.
+          </li>
+          <li>
+            <b>Nauji lipdukai:</b> už kiekvieną pasiektą tikslą vaikui atsirakina naujas lipdukas
+            (🐉 🦁 🐬 …).
           </li>
         </ul>
       </details>
@@ -196,6 +208,12 @@ function GoalCard({ goal }: { goal: Goal }) {
             {goal.prize ? ` · prizas: ${goal.prize.icon} ${goal.prize.title}` : ' · be prizo'}
             {done && ' · ✅ įvykdyta!'}
           </div>
+          {goal.tries.length > 0 && (
+            <div className="text-sm text-ink-soft" data-testid="tries">
+              Ankstesni bandymai: {goal.tries.map((t) => t.count).join(', ')} · rekordas{' '}
+              {record(goal)}
+            </div>
+          )}
         </div>
         <span className="flex flex-wrap gap-1">
           {done && (
@@ -209,6 +227,7 @@ function GoalCard({ goal }: { goal: Goal }) {
             </Pressable>
           )}
           {done && <RepeatButton goal={goal} />}
+          {!done && stickerCount(goal) > 0 && <RestartButton goal={goal} />}
           <Pressable size="adult" tapSound={false} onClick={() => setEditing(true)}>
             ✏️ Keisti
           </Pressable>
@@ -282,6 +301,36 @@ function RepeatButton({ goal, disabled }: { goal: Goal; disabled?: boolean }) {
       }}
     >
       🔁 Dar kartą
+    </Pressable>
+  );
+}
+
+/**
+ * „Nepavyko – pradėti iš naujo“ (founderis 2026-12-20: „reikia nunulinti, nes nebuvo sausa“). Tik tėvų zonoje —
+ * vaiko kelyje lipdukų niekas neatima. Bandymas lieka (`tries`): vaikas mato rekordą, balsas padrąsina.
+ */
+function RestartButton({ goal }: { goal: Goal }) {
+  const [confirm, setConfirm] = useState(false);
+  return confirm ? (
+    <>
+      <Pressable
+        size="adult"
+        tone="primary"
+        tapSound={false}
+        onClick={() => {
+          goalActions.save(restartGoal(goal, today()));
+          setConfirm(false);
+        }}
+      >
+        Taip, iš naujo ({stickerCount(goal)} → rekordas)
+      </Pressable>
+      <Pressable size="adult" tapSound={false} onClick={() => setConfirm(false)}>
+        Ne
+      </Pressable>
+    </>
+  ) : (
+    <Pressable size="adult" tapSound={false} onClick={() => setConfirm(true)}>
+      ↺ Nepavyko – iš naujo
     </Pressable>
   );
 }

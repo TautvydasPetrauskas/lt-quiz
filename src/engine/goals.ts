@@ -32,6 +32,11 @@ export type Goal = {
   completedAt: number | null;
   /** tėvai paslėpė (prizas įteiktas / nebeaktualu) — vaikas nebemato */
   archived: boolean;
+  /**
+   * Ankstesni bandymai — tėvai paspaudė „Nepavyko – iš naujo“ (founderis 2026-12-20: „reikia nunulinti, nes
+   * nebuvo sausa“). Lipdukai nedingsta be pėdsakų: geriausias bandymas — vaiko **rekordas**.
+   */
+  tries: { end: DayKey; count: number }[];
 };
 
 export const MAX_ACTIVE = 3;
@@ -84,6 +89,7 @@ export function createGoal(input: NewGoalInput, today: DayKey, now: number): Goa
     createdAt: now,
     completedAt: null,
     archived: false,
+    tries: [],
   };
 }
 
@@ -170,6 +176,37 @@ export function unmarkDay(goal: Goal, day: DayKey): Goal {
   return next;
 }
 
+/**
+ * Tik tėvų zonoje: „Nepavyko – pradėti iš naujo“. Lipdukai nuimami, bet bandymas įrašomas (`tries`) —
+ * vaikas mato rekordą ir gali jį pagerinti. Nuo šiandien vėl galima klijuoti; vakarykštė (nepavykusi) diena — ne.
+ */
+export function restartGoal(goal: Goal, today: DayKey): Goal {
+  const count = stickerCount(goal);
+  if (count === 0) {
+    return goal;
+  }
+  return {
+    ...goal,
+    marks: {},
+    startDay: today,
+    completedAt: null,
+    tries: [...goal.tries, { end: today, count }],
+  };
+}
+
+/** Geriausias ankstesnis bandymas (0 — dar nebuvo pradėta iš naujo). */
+export const record = (goal: Goal) => Math.max(0, ...goal.tries.map((t) => t.count));
+
+/** Ką tik pradėta iš naujo (šiandien) ir dar nė vieno lipduko — balsas padrąsina. */
+export const justRestarted = (goal: Goal, today: DayKey) =>
+  stickerCount(goal) === 0 && goal.tries.at(-1)?.end === today;
+
+/**
+ * Kiek tikslų vaikas jau pasiekė (ir paslėptų) — nuo to atsirakina nauji lipdukai (`content/goals.ts`).
+ */
+export const completedCount = (goals: readonly Goal[]) =>
+  goals.filter((g) => g.completedAt !== null).length;
+
 /** Ką mato vaikas: neišarchyvuoti, naujausi pirmi. */
 export const visibleGoals = (goals: readonly Goal[]) =>
   goals.filter((g) => !g.archived).toSorted((a, b) => b.createdAt - a.createdAt);
@@ -222,5 +259,13 @@ export function sanitizeGoal(raw: unknown): Goal | null {
     createdAt: typeof g.createdAt === 'number' ? g.createdAt : 0,
     completedAt: typeof g.completedAt === 'number' ? g.completedAt : null,
     archived: g.archived === true,
+    tries: Array.isArray(g.tries)
+      ? g.tries.flatMap((t: unknown) => {
+          const x = t as { end?: unknown; count?: unknown };
+          return typeof x?.end === 'string' && DAY_RE.test(x.end) && typeof x.count === 'number'
+            ? [{ end: x.end, count: Math.max(0, Math.round(x.count)) }]
+            : [];
+        })
+      : [],
   };
 }

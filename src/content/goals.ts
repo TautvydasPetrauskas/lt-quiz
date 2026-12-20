@@ -194,19 +194,65 @@ export const STICKERS = [
   { id: 'crown', emoji: '👑', say: 'Karūna!' },
   { id: 'dino', emoji: '🦖', say: 'Dinozauras!' },
 ] as const;
-export type StickerId = (typeof STICKERS)[number]['id'];
-export const stickerById = (id: string) => STICKERS.find((s) => s.id === id) ?? STICKERS[0];
+/**
+ * Atsirakinantys lipdukai — po vieną už kiekvieną pasiektą tikslą (founderis 2026-12-20: „kad nebūtų taip sausa“).
+ * Kolekcija auga — yra ko laukti ir po prizo. Tvarka fiksuota.
+ */
+export const BONUS_STICKERS = [
+  { id: 'dragon', emoji: '🐉', say: 'Drakonas!' },
+  { id: 'lion', emoji: '🦁', say: 'Liūtas!' },
+  { id: 'dolphin', emoji: '🐬', say: 'Delfinas!' },
+  { id: 'panda', emoji: '🐼', say: 'Panda!' },
+  { id: 'fox', emoji: '🦊', say: 'Lapė!' },
+  { id: 'balloon', emoji: '🎈', say: 'Balionas!' },
+  { id: 'lollipop', emoji: '🍭', say: 'Ledinukas!' },
+  { id: 'gold-star', emoji: '🌟', say: 'Auksinė žvaigždė!' },
+] as const;
+export type StickerId = (typeof STICKERS)[number]['id'] | (typeof BONUS_STICKERS)[number]['id'];
+const ALL_STICKERS = [...STICKERS, ...BONUS_STICKERS];
+export const stickerById = (id: string) => ALL_STICKERS.find((s) => s.id === id) ?? STICKERS[0];
+/** Kuriuos lipdukus vaikas gali rinktis: visi pagrindiniai + po vieną už kiekvieną pasiektą tikslą. */
+export const availableStickers = (completed: number) => [
+  ...STICKERS,
+  ...BONUS_STICKERS.slice(0, Math.max(0, completed)),
+];
+/** Kurį lipduką atrakina `completed`-asis pasiektas tikslas (1 — pirmas). */
+export const unlockedBy = (completed: number) => BONUS_STICKERS[completed - 1] ?? null;
 
 /** Prizai — geriau veikla nei daiktas (tyrimas), bet renkasi tėvai. */
 export const PRIZES = [
-  { id: 'icecream', icon: '🍦', title: 'Ledai', say: 'Prizas – ledai!' },
-  { id: 'park', icon: '🎡', title: 'Išvyka į parką', say: 'Prizas – išvyka į parką!' },
-  { id: 'cinema', icon: '🎬', title: 'Kinas', say: 'Prizas – kinas!' },
-  { id: 'book', icon: '📚', title: 'Nauja knyga', say: 'Prizas – nauja knyga!' },
-  { id: 'toy', icon: '🧸', title: 'Žaislas', say: 'Prizas – žaislas!' },
-  { id: 'bake', icon: '🧁', title: 'Kepam kartu', say: 'Prizas – kepsim kartu!' },
-  { id: 'pool', icon: '🏊', title: 'Baseinas', say: 'Prizas – baseinas!' },
-  { id: 'pizza', icon: '🍕', title: 'Picos vakaras', say: 'Prizas – picos vakaras!' },
+  { id: 'icecream', icon: '🍦', title: 'Ledai', say: 'Prizas – ledai!', gen: 'ledų' },
+  {
+    id: 'park',
+    icon: '🎡',
+    title: 'Išvyka į parką',
+    say: 'Prizas – išvyka į parką!',
+    gen: 'išvykos į parką',
+  },
+  { id: 'cinema', icon: '🎬', title: 'Kinas', say: 'Prizas – kinas!', gen: 'kino' },
+  {
+    id: 'book',
+    icon: '📚',
+    title: 'Nauja knyga',
+    say: 'Prizas – nauja knyga!',
+    gen: 'naujos knygos',
+  },
+  { id: 'toy', icon: '🧸', title: 'Žaislas', say: 'Prizas – žaislas!', gen: 'žaislo' },
+  {
+    id: 'bake',
+    icon: '🧁',
+    title: 'Kepam kartu',
+    say: 'Prizas – kepsim kartu!',
+    gen: 'bendro kepimo',
+  },
+  { id: 'pool', icon: '🏊', title: 'Baseinas', say: 'Prizas – baseinas!', gen: 'baseino' },
+  {
+    id: 'pizza',
+    icon: '🍕',
+    title: 'Picos vakaras',
+    say: 'Prizas – picos vakaras!',
+    gen: 'picos vakaro',
+  },
 ] as const;
 export const CUSTOM_PRIZE_ICONS: readonly [string, ...string[]] = [
   '🎁',
@@ -261,6 +307,10 @@ export const GOALS_PHRASES_UI = {
   doneNoPrize: 'Valio! Tikslas pasiektas! Gali didžiuotis!',
   /** tikslo dar nėra — 🎯 pradžios ekrane rodomas visada (founderis 2026-12-18: „kur tikslų lenta?“) */
   empty: 'Tikslų dar nėra. Paprašyk mamos ar tėčio!',
+  /** tėvai paspaudė „Nepavyko – iš naujo“ (founderis 2026-12-20) — be gėdos, su rekordu */
+  restart: 'Nieko tokio! Pradedam iš naujo.',
+  newRecord: 'Naujas rekordas!',
+  unlocked: 'Atsirakino naujas lipdukas!',
 } as const;
 
 const STICKER_NOUN: NounForms = {
@@ -270,14 +320,27 @@ const STICKER_NOUN: NounForms = {
   genPl: 'lipdukų',
 };
 
-/** „Iki prizo liko trys lipdukai.“ — kartu ir skaičiavimas. */
-export function remainingSay(n: number, hasPrize: boolean): string {
-  const liko =
-    n === 1
-      ? 'liko vienas lipdukas'
-      : `liko ${numberToWords(n, 'm')} ${nounForCount(n, STICKER_NOUN)}`;
-  return `Iki ${hasPrize ? 'prizo' : 'tikslo'} ${liko}.`;
+const stickersWord = (n: number) =>
+  n === 1 ? 'vienas lipdukas' : `${numberToWords(n, 'm')} ${nounForCount(n, STICKER_NOUN)}`;
+
+/**
+ * „Iki ledų liko trys lipdukai.“ — kartu ir skaičiavimas. Šablono prizas — vardu (gyviau nei „prizo“),
+ * savas prizas — „Iki prizo …“, be prizo — „Iki tikslo …“.
+ */
+export function remainingSay(n: number, prize: Goal['prize'] | boolean): string {
+  const target =
+    typeof prize === 'boolean'
+      ? prize
+        ? 'prizo'
+        : 'tikslo'
+      : prize
+        ? (PRIZES.find((p) => p.id === prize.id)?.gen ?? 'prizo')
+        : 'tikslo';
+  return `Iki ${target} liko ${stickersWord(n)}.`;
 }
+
+/** „Tavo rekordas – trys lipdukai. Pabandyk daugiau!“ */
+export const recordSay = (n: number) => `Tavo rekordas – ${stickersWord(n)}. Pabandyk daugiau!`;
 
 export const templateById = (id: string | null) => GOAL_TEMPLATES.find((t) => t.id === id);
 
@@ -306,11 +369,13 @@ export const GOALS_PHRASES = [
   ...GOAL_TEMPLATES.flatMap((t) => [t.say, t.praise]),
   CUSTOM_SAY,
   ...CUSTOM_PRAISE,
-  ...STICKERS.map((s) => s.say),
+  ...ALL_STICKERS.map((s) => s.say),
   ...PRIZES.map((p) => p.say),
   CUSTOM_PRIZE_SAY,
   ...Array.from({ length: MAX_REMAINING }, (_, i) => [
     remainingSay(i + 1, true),
     remainingSay(i + 1, false),
+    ...PRIZES.map((p) => `Iki ${p.gen} liko ${stickersWord(i + 1)}.`),
+    recordSay(i + 1),
   ]).flat(),
 ];

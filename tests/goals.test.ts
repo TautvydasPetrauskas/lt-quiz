@@ -1,17 +1,29 @@
 import { describe, expect, it } from 'vitest';
 
-import { GOAL_TEMPLATES, GOALS_PHRASES, remainingSay, STICKERS } from '@/content/goals';
+import {
+  availableStickers,
+  GOAL_TEMPLATES,
+  GOALS_PHRASES,
+  recordSay,
+  remainingSay,
+  STICKERS,
+  unlockedBy,
+} from '@/content/goals';
 import {
   addDays,
   createGoal,
   dayKey,
   daysBetween,
   editGoal,
+  completedCount,
   isComplete,
+  justRestarted,
   markDay,
   MAX_DAYS,
   openDays,
+  record,
   remaining,
+  restartGoal,
   sanitizeGoal,
   stickerCount,
   todayState,
@@ -27,6 +39,53 @@ const base = (days = 3) =>
   );
 
 describe('tikslai', () => {
+  it('iš naujo: lipdukai nuimami, bandymas lieka rekordu; vakar (nepavykusi) diena neklijuojama', () => {
+    let g = base(5);
+    g = markDay(g, '2026-12-17', 'heart', 2);
+    g = markDay(g, '2026-12-18', 'star', 3);
+    g = markDay(g, '2026-12-19', 'star', 4);
+    expect(restartGoal(base(5), '2026-12-20')).toEqual(base(5)); // tuščio nėra ką nulinti
+    const r = restartGoal(g, '2026-12-20');
+    expect(stickerCount(r)).toBe(0);
+    expect(r.tries).toEqual([{ end: '2026-12-20', count: 3 }]);
+    expect(record(r)).toBe(3);
+    expect(justRestarted(r, '2026-12-20')).toBe(true);
+    expect(justRestarted(r, '2026-12-21')).toBe(false);
+    expect(openDays(r, '2026-12-20')).toEqual(['2026-12-20']);
+    // antras bandymas trumpesnis — rekordas lieka didžiausias
+    const r2 = restartGoal(markDay(r, '2026-12-20', 'heart', 5), '2026-12-21');
+    expect(r2.tries.map((t) => t.count)).toEqual([3, 1]);
+    expect(record(r2)).toBe(3);
+    // seni įrašai be `tries` — tušti
+    const { tries: _t, ...old } = g;
+    expect(sanitizeGoal(old)?.tries).toEqual([]);
+    expect(sanitizeGoal(r2)?.tries).toEqual(r2.tries);
+  });
+
+  it('nauji lipdukai atsirakina po vieną už pasiektą tikslą', () => {
+    const done = markDay(base(1), '2026-12-17', 'heart', 2);
+    expect(completedCount([base(), done, { ...done, archived: true }])).toBe(2);
+    expect(availableStickers(0)).toHaveLength(STICKERS.length);
+    expect(availableStickers(2)).toHaveLength(STICKERS.length + 2);
+    expect(unlockedBy(1)?.id).toBe('dragon');
+    expect(unlockedBy(99)).toBeNull();
+  });
+
+  it('balsas: prizas vardu, rekordas', () => {
+    const prize = { id: 'icecream', icon: '🍦', title: 'Ledai' };
+    expect(remainingSay(2, prize)).toBe('Iki ledų liko du lipdukai.');
+    expect(remainingSay(1, { id: null, icon: '🎁', title: 'x' })).toBe(
+      'Iki prizo liko vienas lipdukas.',
+    );
+    expect(remainingSay(3, null)).toBe('Iki tikslo liko trys lipdukai.');
+    expect(recordSay(3)).toBe('Tavo rekordas – trys lipdukai. Pabandyk daugiau!');
+    expect(recordSay(12)).toBe('Tavo rekordas – dvylika lipdukų. Pabandyk daugiau!');
+    for (let n = 1; n <= MAX_DAYS; n++) {
+      expect(GOALS_PHRASES).toContain(remainingSay(n, prize));
+      expect(GOALS_PHRASES).toContain(recordSay(n));
+    }
+  });
+
   it('redagavimas: ikona/prizas keičiasi, lipdukai lieka, lenta ne trumpesnė nei priklijuota', () => {
     let g = markDay(markDay(base(5), '2026-12-17', 'heart', 2), '2026-12-18', 'star', 3);
     const edit = { templateId: null, title: ' Sausa lova ', icon: '🛏️', days: 5, prize: null };
