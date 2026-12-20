@@ -3,6 +3,37 @@
 **Atnaujinta:** 2026-12-20. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
+## Aktyvūs sprendimai · 2026-12-20
+
+Šią pradžią skaito ir atnaujina abu įrankiai pagal [bendrą darbo tvarką](../../AGENTS.md). Naujas sprendimas pakeičia senesnį įrašą ta pačia tema.
+
+- **Dabar** – 5–7 metų vaikams skirtos veiklos pagal temą. ★ rodo sunkumą. Grįžus prie senesnės užduoties išsaugoti pasiekimus.
+- **Klasės** – kiekvienai mokyklinei klasei remtis [oficialiomis bendrosiomis programomis](https://emokykla.lt/bendrosios-programos/visos-bendrosios-programos). Sudaryti dalykų, mokymosi turinio, pasiekimų ir užduočių žemėlapį. Fiksuoti šaltinį, redakciją, klasę arba koncentrą, vertinimo kriterijų ir spragas. Koncentro turinio automatiškai nepriskirti vienai klasei. „Pirmos klasės“ skiltį kurti tik turint programos planą. Senas NMPP planas archyvinis.
+- **Įgyvendinta** – pašalintas „Pirma klasė“ skirtukas. „Kur skaičius tiesėje?“ yra „Skaičiuose“, „Kopijuok tinklelyje“ – „Logikoje ir formose“. Išsaugoti ID ir tiesės užduoties atskyrimas nuo priešmokyklinės mišrios sesijos. Praėjo 715 testų ir 9 temų ekrano patikros.
+
+## Darbų eilė ir pasiūlymai
+
+- [x] **„Claude“ · 2026-12-20 · Kūno dalys — padaryta.** Spaudžiamos sritys sudėtos ant `ill-kuno-dalys` (`content/body.ts` `BODY_HOTSPOTS`, patikrinta akimis uždėjus ant paveikslėlio). Neužsikrovus — piešta figūra. Testas: kiekviena dalis pasiekiama. E2E — 8 įrenginiai.
+
+### Naujausias vartotojo klausimas · veiklos su misija
+
+Vartotojas pasiūlė atskirai išskirti veiklas, kuriose reikia ką nors padaryti. **Siūloma „Nuotykių“ kategorija** su „Iškyla“ ir „Meškiuko lobiu“. Atrankos požymis – kelių veiksmų misija su bendra pabaiga. „Parduotuvė“ lieka „Iš gyvenimo“, „Spalvink pagal skaičių“ lieka „Skaičiuose“. Vien atskiras maršrutas ar tempimas nėra pakankama priežastis perkelti veiklą. Jei įgyvendinama, įgarsinti skirtuką, patikrinti abi nuorodas, vienintelę kiekvienos kortelės vietą ir telpamumą abiem ekrano kryptimis. Kol kas tai pasiūlymas.
+
+### Atviri patikros darbai · išsamūs [atkūrimo žingsniai](notion/05-auditas.md)
+
+- [x] P1 „Uždėk“ — **pataisyta („Claude“ 2026-12-20):** visi variantai turi tiek pat figūrų (skiriasi viena — perkelta, kitos formos ar spalvos), testas tikrina; balsas „Kas matysis, jei vieną kortelę uždėsi ant kitos? Pasirink.“ Buvo: ★–★★★ 3 000 iš 3 000 atvejų pakanka rinktis daugiausia figūrų. Vertinamose užduotyse duoti ir tiek pat figūrų su viena perkelta. Įgarsinimas turi prašyti pasirinkti, jei kortelės nejuda.
+- [ ] P1 „Kūno dalys“. **„Claude“ 2026-12-20:** dabar iliustracija; nosies, akių, burnos sritys padidintos iki ribos (nosis r 13 iš 512). Telefone gulsčiai figūra vis tiek maža — patikrinti su vaiku. Patikrinti, kaip vaikas pataiko į nosį. SVG paspaudimo sritis gulsčiame telefone tik 17 px. Keičiant iliustraciją pakartoti tikro paspaudimo patikrą.
+- [ ] P1 „Sniego seniai“. Su vaiku palyginti ★ pavyzdžius 27 ir 9, atskirai stebėti skaitmenų pažinimą ir sekos supratimą. Siūlomas bandymas su taškais ir 1–5. Rezultatus rašyti į [žurnalą](04-playtest-log.md).
+- [ ] P2 Patikrinti sudėties variantų pasiskirstymą, traukinuko vietas ir ilgus labirintų garso įrašus. Išbandyti [šeimos misijas](notion/04-misijos.md) be kameros.
+
+## Vietinis „Notion“ archyvas · 2026-12-20
+
+[MVP planas](notion/00-mvp.md) · [Ankstesnė „Claude“ peržiūra](notion/01-06b.md) · [Konkurentai](notion/02-konkurentai.md) · [Synthesis, Dino ir animacijos](notion/03-synthesis-dino.md) · [Šeimos misijos](notion/04-misijos.md) · [51 užduoties auditas](notion/05-auditas.md). Tai vienkartinė kopija. Dabartinę eigą atnaujiname čia.
+
+## Darbų istorija
+
+2026-12-20 · „Codex“ importavo `ill-kuno-dalys`, `card-kuno-dalys` ir `card-kopijuok`. Antroji tinklelių versija centruota. Visos 96 iliustracijos praėjo `pnpm images:check`, visos trys naujos nuorodos grąžina HTTP 200.
+
 ---
 
 ## 🎯 2026-12-20 — tikslų lenta: „nunulinti“ ir „kad nebūtų sausa“
@@ -23,7 +54,7 @@ Founderis (nuotrauka „Sausa lova 3/5“): „reikia nunulinti, nes nebuvo saus
 - **👃 Kūno dalys:** didelis vaikas (SVG), „Paspausk nosį.“ — ★ akis, nosis, burna, ausis, plaukai, ranka, koja,
   pilvas · ★★ + galva, kaklas, delnas, pėda · ★★★ kelis, alkūnė, skruostas · ★★★★ „Kuo girdime?“, „Ką apsivyniojame
   šaliku?“ · ★★★★★ mišriai. Porinės dalys — tinka bet kuri; mažoms (nosis, alkūnė) — didesnis pataikymo plotas.
-- **🔳 Kopijuok tinklelyje** („Pirma klasė“): kairėje pavyzdys → dešinėje nuspalvink taip pat. ★ 3×3 viena spalva →
+- **🔳 Kopijuok tinklelyje** („Logika ir formos“): kairėje pavyzdys → dešinėje nuspalvink taip pat. ★ 3×3 viena spalva →
   ★★★★★ 4×3 trys spalvos. Ne tas langelis / spalva — sudreba (kaip „Simetrija“).
 - Toliau: Lietuvos vėliava, gyvūnai, medžiai; mišri kortelė „Pasaulis“ — kai bus ≥ 3 tipai.
 - **Codex:** `card-kuno-dalys`, `card-kopijuok`, **`ill-kuno-dalys`** — tikra vaiko iliustracija vietoj piešto SVG

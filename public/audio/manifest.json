@@ -38680,5 +38680,11 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-20T17:56:30.345Z",
     "trimmed": true
+  },
+  "lt-1r8zbxy": {
+    "text": "Kas matysis, jei vieną kortelę uždėsi ant kitos? Pasirink.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-20T18:33:41.680Z",
+    "trimmed": true
   }
 }

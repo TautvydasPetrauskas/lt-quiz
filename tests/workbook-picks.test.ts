@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
+import {
+  BODY_HOTSPOTS,
+  BODY_REGIONS,
+  type BodyPart,
+  PART_WORDS,
+  regionParts,
+} from '@/content/body';
 import { copyGrid } from '@/engine/generators/copy-grid';
 import { layers, SLOTS } from '@/engine/generators/layers';
 import { overlayCards } from '@/engine/generators/overlay';
@@ -74,6 +81,10 @@ describe('Uždėk vieną ant kito', () => {
           expect(m && b.cells[i]).toBeFalsy();
           expect(ans.cells[i]).toEqual(m ?? b.cells[i] ?? null);
         });
+        // be triuko „rinkis tą, kur daugiausia figūrų“: visi variantai — tiek pat figūrų
+        const count = (c: Item) => (c.kind === 'card' ? c.cells.filter(Boolean).length : -1);
+        const opts = t.interaction.kind === 'choice' ? t.interaction.options : [];
+        expect(new Set(opts.map((o) => count(o.item))).size).toBe(1);
       }
     }
   });
@@ -117,6 +128,19 @@ describe('Kopijuok tinklelyje', () => {
           expect(cells).toContain(col);
         }
       }
+    }
+  });
+});
+
+describe('Kūno dalys (iliustracija)', () => {
+  it('kiekviena dalis pasiekiama paspaudus iliustraciją; vietos — tie patys plotai', () => {
+    const regionIds = new Set(BODY_REGIONS.map((r) => r.id));
+    for (const h of BODY_HOTSPOTS) {
+      expect(regionIds.has(h.id)).toBe(true);
+    }
+    const reachable = new Set(BODY_HOTSPOTS.flatMap((h) => regionParts(h.id)));
+    for (const part of Object.keys(PART_WORDS)) {
+      expect(reachable.has(part as BodyPart)).toBe(true);
     }
   });
 });

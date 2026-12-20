@@ -272,3 +272,37 @@ export const PART_USES: { ask: string; part: BodyPart }[] = [
 
 export const regionParts = (regionId: string): BodyPart[] =>
   BODY_REGIONS.find((r) => r.id === regionId)?.parts ?? [];
+
+/**
+ * Spaudžiamos vietos ant iliustracijos `public/sprites/ill-kuno-dalys.webp` (512×512, išmatuota 2026-12-20).
+ * `id` — tie patys kaip `BODY_REGIONS` (dalys iš ten). Tvarka: dideli pirma, maži viršuje.
+ * Plotai šiek tiek didesni už piešinį — 5-mečio pirštas platesnis nei nosis.
+ */
+export const BODY_IMAGE = { src: '/sprites/ill-kuno-dalys.webp', viewBox: '115 40 275 432' };
+export const BODY_HOTSPOTS: (SvgShape & { id: string })[] = [
+  { id: 'leg-l', tag: 'rect', x: 190, y: 297, width: 54, height: 125, rx: 10 },
+  { id: 'leg-r', tag: 'rect', x: 246, y: 297, width: 54, height: 125, rx: 10 },
+  { id: 'body', tag: 'rect', x: 198, y: 205, width: 94, height: 92, rx: 12 },
+  { id: 'arm-l', tag: 'polygon', points: '198,218 168,262 150,286 166,298 188,272 208,244' },
+  { id: 'arm-r', tag: 'polygon', points: '292,218 322,262 340,286 324,298 302,272 282,244' },
+  { id: 'hair', tag: 'ellipse', cx: 245, cy: 84, rx: 66, ry: 28 },
+  { id: 'face', tag: 'ellipse', cx: 245, cy: 146, rx: 54, ry: 46 },
+  { id: 'neck', tag: 'ellipse', cx: 245, cy: 196, rx: 16, ry: 9 },
+  { id: 'ear-l', tag: 'circle', cx: 182, cy: 150, r: 14 },
+  { id: 'ear-r', tag: 'circle', cx: 306, cy: 150, r: 14 },
+  { id: 'knee-l', tag: 'circle', cx: 213, cy: 365, r: 16 },
+  { id: 'knee-r', tag: 'circle', cx: 277, cy: 365, r: 16 },
+  { id: 'foot-l', tag: 'ellipse', cx: 196, cy: 440, rx: 32, ry: 17 },
+  { id: 'foot-r', tag: 'ellipse', cx: 293, cy: 440, rx: 32, ry: 17 },
+  { id: 'hand-l', tag: 'circle', cx: 146, cy: 300, r: 22 },
+  { id: 'hand-r', tag: 'circle', cx: 344, cy: 298, r: 22 },
+  { id: 'elbow-l', tag: 'circle', cx: 182, cy: 261, r: 13 },
+  { id: 'elbow-r', tag: 'circle', cx: 308, cy: 261, r: 13 },
+  { id: 'cheek-l', tag: 'circle', cx: 208, cy: 160, r: 11 },
+  { id: 'cheek-r', tag: 'circle', cx: 281, cy: 158, r: 11 },
+  { id: 'eye-l', tag: 'circle', cx: 220, cy: 141, r: 14 },
+  { id: 'eye-r', tag: 'circle', cx: 268, cy: 141, r: 14 },
+  { id: 'mouth', tag: 'ellipse', cx: 245, cy: 174, rx: 22, ry: 12 },
+  // nosis — didžiausia, kiek leidžia akys ir burna (telefone gulsčiai figūra maža; Codex patikra 2026-12-20)
+  { id: 'nose', tag: 'circle', cx: 244, cy: 154, r: 13 },
+];
