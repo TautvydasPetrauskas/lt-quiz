@@ -38,6 +38,11 @@ export type Item =
   | { kind: 'letter'; value: string }
   /** Rodyklinis laikrodis (SVG): `hour` 1–12, `minute` 0–55 (kas 5). */
   | { kind: 'clock'; hour: number; minute: number }
+  /**
+   * Vėliava iš juostų (SVG, „Lietuvos vėliava“): `stripes` iš viršaus (ar iš kairės, kai `vertical`);
+   * `null` — tuščia juosta („Kokios spalvos trūksta?“).
+   */
+  | { kind: 'flag'; stripes: (ColorId | null)[]; vertical?: boolean }
   /** Maža scena: baldas ir daiktas ant jo / po juo („Trumpi sakiniai“: KATĖ ANT LOVOS). */
   | { kind: 'scene'; furniture: SpriteId; item: SpriteId; rel: 'on' | 'under' }
   /**

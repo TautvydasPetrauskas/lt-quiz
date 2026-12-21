@@ -19,6 +19,7 @@ import {
   readWord,
 } from './letters';
 import { matchSame, oddOneOut } from './logic';
+import { ltFlag } from './lt-flag';
 import { makeCount } from './make-count';
 import { mirror } from './mirror';
 import { missingInSet } from './missing-in-set';
@@ -88,8 +89,9 @@ export const GENERATORS: Generator[] = [
   overlayCards,
   snowmanRule,
   copyGrid,
-  // pasaulio pažinimas (founderis 2026-12-20)
+  // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
+  ltFlag,
   mirror,
   tangram,
   sizeOrder,

@@ -182,7 +182,7 @@ export function MirrorTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
 
           {palette && (
             <div
-              className={cn('flex gap-4', view.paletteSide ? 'flex-col' : 'flex-row')}
+              className={cn('flex gap-4 short:gap-2', view.paletteSide ? 'flex-col' : 'flex-row')}
               data-testid="palette"
             >
               {ia.colors.map((c) => (

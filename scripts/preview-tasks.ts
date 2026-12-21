@@ -27,7 +27,9 @@ const fmtItem = (i: Item): string =>
                 ? `kortelė[${i.cells.map((c) => (c ? c.shape[0] : '·')).join('')}]`
                 : i.kind === 'snowman'
                   ? `☃(${i.numbers.map((n) => n ?? '?').join('/')})`
-                  : `<${i.color} ${i.shape}>`;
+                  : i.kind === 'flag'
+                    ? `vėliava${i.vertical ? '|' : '≡'}[${i.stripes.map((c) => c ?? '□').join('/')}]`
+                    : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
   switch (v.kind) {

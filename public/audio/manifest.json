@@ -39070,5 +39070,47 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-21T21:06:28.343Z",
     "trimmed": true
+  },
+  "lt-1cp7c9m": {
+    "text": "Lietuvos vėliava.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:12:14.618Z",
+    "trimmed": true
+  },
+  "lt-1uqrkwy": {
+    "text": "Nuspalvink Lietuvos vėliavą kaip pavyzdyje.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:12:14.729Z",
+    "trimmed": true
+  },
+  "lt-9kk0b1": {
+    "text": "Geltona, žalia, raudona – Lietuvos vėliava!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:12:14.816Z",
+    "trimmed": true
+  },
+  "lt-dij0bd": {
+    "text": "Kokios spalvos juostos trūksta Lietuvos vėliavoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:12:15.020Z",
+    "trimmed": true
+  },
+  "lt-guezvb": {
+    "text": "Rask Lietuvos vėliavą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:12:15.530Z",
+    "trimmed": true
+  },
+  "lt-xyldtw": {
+    "text": "Rask Lietuvos vėliavą. Gerai įsižiūrėk, kaip eina spalvos.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:12:16.201Z",
+    "trimmed": true
+  },
+  "lt-1ne75p7": {
+    "text": "Nuspalvink Lietuvos vėliavą kaip pavyzdyje. Pasirink tinkamas spalvas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:12:16.331Z",
+    "trimmed": true
   }
 }

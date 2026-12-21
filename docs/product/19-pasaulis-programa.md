@@ -41,7 +41,10 @@ Taisyklės: manipuliacija geriau nei pasirinkimas iš 3; kiekvieną kartą reiki
 | ------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------- |
 | akis, nosis, burna, ausis, plaukai, ranka, koja, pilvas | **tik naujos**: galva, kaklas, delnas, pėda, kelis, alkūnė, skruostas, petys | kakta, krūtinė, pirštai, šlaunis, blauzda, petys, alkūnė, kelis | 22 „kam reikalinga“ („Kuo ragaujame?“, „Kur plaka širdis?“) | smulkios + sunkieji klausimai |
 
-### 1. 🇱🇹 Lietuvos vėliava (PU A4.1) — SVG, paveikslėlių nereikia
+### 1. 🇱🇹 Lietuvos vėliava (PU A4.1) — ✅ padaryta 2026-12-21 (`lt-flag`, kortelė „Pasaulis“)
+
+Kiekviename lygyje maišomi 3 būdai (rask / nuspalvink kaip pavyzdyje / kokios spalvos trūksta), kad 8 iš eilės
+nesikartotų. Spalvinimas be pavyzdžio — kai bus atskira sąsaja (dabar ★★★★★ — rask pagal spalvų tvarką).
 
 | ★                            | ★★                                                                                      | ★★★                                  | ★★★★                    | ★★★★★                                                  |
 | ---------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------ | ----------------------- | ------------------------------------------------------ |
@@ -76,6 +79,10 @@ Taisyklės: manipuliacija geriau nei pasirinkimas iš 3; kiekvieną kartą reiki
 | ★                             | ★★                                           | ★★★                                                           | ★★★★                                                                                                                | ★★★★★                                                                               |
 | ----------------------------- | -------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | eglė, beržas, ąžuolas, obelis | + klevas, pušis, liepa, kaštonas, šermukšnis | „Kurio medžio lapas?“ (ąžuolo, klevo, beržo, liepos, kaštono) | „Kurio medžio vaisius?“ (gilė, eglės / pušies kankorėžis, sparnavaisis, kaštonas, šermukšnio uogos, beržo kačiukai) | medis / krūmas / žolė (lazdynas, alyva, ieva; kiaulpienė, dobilas, žibuoklė, tulpė) |
+
+**Pastaba po 1 partijos (2026-12-21, lapas peržiūrėtas):** klevas, ąžuolas ir liepa kaip visi medžiai atrodo
+beveik vienodai (apvalus žalias vainikas) → ★–★★ tik aiškiai skirtingi medžiai (eglė, pušis, beržas, obelis, kaštonas,
+šermukšnis); klevas, ąžuolas, liepa — tik pagal lapą ar vaisių (★★★+).
 
 ### Vėliau (be naujų paveikslėlių arba po playtest'o)
 

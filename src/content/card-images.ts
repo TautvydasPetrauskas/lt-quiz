@@ -20,6 +20,8 @@ export const CARD_IMAGES: Record<string, string> = {
   uzdek:
     'two transparent plastic cards stacked on top of each other, one with a red circle and one with a blue star',
   'kuno-dalys': 'a cute smiling child waving, pointing at own nose',
+  veliava:
+    'a cute child holding a small waving flag with three horizontal stripes: yellow on top, green in the middle, red at the bottom',
   kopijuok:
     'two small square grids side by side, the left one with a few colored squares and the right one being colored the same way with a crayon',
   'sniego-seniai': 'three small cute snowmen standing in a row in the snow',
