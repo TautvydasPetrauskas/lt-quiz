@@ -14,14 +14,14 @@ import {
   templateById,
 } from '@/content/goals';
 import {
-  addDays,
   bestCount,
+  boardDays,
   canAddGoal,
   clampDays,
   clearMissed,
   createGoal,
   DAY_OPTIONS,
-  daysBetween,
+  dayLabel,
   DEFAULT_DAYS,
   editGoal,
   type Goal,
@@ -30,7 +30,6 @@ import {
   markMissed,
   MAX_ACTIVE,
   MAX_DAYS,
-  parseDay,
   record,
   restartGoal,
   stickerCount,
@@ -41,10 +40,6 @@ import { cn } from '@/lib/cn';
 
 import { SaveWarning } from './SaveWarning';
 import { goalActions, newGoalId, today, useGoals, useToday } from './store';
-
-const WEEKDAYS = ['Sk', 'Pr', 'An', 'Tr', 'Kt', 'Pn', 'Št'];
-/** Tėvų pataisymams rodoma ne daugiau dienų atgal (senesnės lentos — tik paskutinės). */
-const MAX_DAYS_SHOWN = 42;
 
 /** Tėvų zona: sukurti tikslą, pataisyti pamirštas dienas, paslėpti įvykdytą. Suaugusiems — įprastas tekstas. */
 export function GoalsAdmin() {
@@ -192,8 +187,8 @@ export function GoalsAdmin() {
 function GoalCard({ goal }: { goal: Goal }) {
   const day = useToday();
   const done = isComplete(goal);
-  const span = Math.min(MAX_DAYS_SHOWN, Math.max(0, daysBetween(goal.startDay, day)) + 1);
-  const days = Array.from({ length: span }, (_, i) => addDays(day, i - span + 1));
+  // tos pačios dienos kaip vaiko lentoje
+  const days = boardDays(goal, day).map((b) => b.day);
   const [editing, setEditing] = useState(false);
 
   if (editing) {
@@ -248,7 +243,6 @@ function GoalCard({ goal }: { goal: Goal }) {
           {days.map((d) => {
             const mark = goal.marks[d];
             const missed = goal.missed.includes(d);
-            const date = parseDay(d);
             // tuščia → lipdukas → neįvykdyta → tuščia (pilnoje lentoje naujo lipduko nebėra — iškart „neįvykdyta“)
             const next = () =>
               mark
@@ -275,9 +269,7 @@ function GoalCard({ goal }: { goal: Goal }) {
                 )}
                 onClick={() => goalActions.save(next())}
               >
-                <span>
-                  {WEEKDAYS[date.getDay()]} {date.getDate()}
-                </span>
+                <span>{dayLabel(d)}</span>
                 <span className="font-bold">
                   {mark ? stickerById(mark).emoji : missed ? '✕' : '·'}
                 </span>

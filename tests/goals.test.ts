@@ -12,9 +12,11 @@ import {
 import {
   addDays,
   bestCount,
+  boardDays,
   clearMissed,
   createGoal,
   dayKey,
+  dayLabel,
   daysBetween,
   editGoal,
   completedCount,
@@ -23,6 +25,7 @@ import {
   markDay,
   markMissed,
   MAX_DAYS,
+  MAX_DAYS_SHOWN,
   openDays,
   record,
   remaining,
@@ -90,6 +93,26 @@ describe('tikslai', () => {
     // seni duomenys (pradžia jau perkelta ankstesne versija) pataisomi įkeliant
     expect(sanitizeGoal({ ...g, startDay: '2026-12-17' })?.tries).toEqual([]);
     expect(sanitizeGoal(g)?.tries).toHaveLength(1);
+  });
+
+  it('vaiko lenta — tos pačios dienos kaip tėvų zonoje, su data (founderis 2026-12-21)', () => {
+    const edit3 = { id: 'g4', templateId: null, title: 'X', icon: '⭐', days: 5, prize: null };
+    let g = markDay(base(5), '2026-12-19', 'star', 2);
+    g = markDay(g, '2026-12-17', 'heart', 3);
+    g = markMissed(g, '2026-12-18');
+    // tuščia diena (sekmadienis 20) irgi matosi savo vietoje (founderis: „kur sekmadienis?“)
+    expect(boardDays(g, '2026-12-21')).toEqual([
+      { day: '2026-12-17', sticker: 'heart', missed: false },
+      { day: '2026-12-18', sticker: null, missed: true },
+      { day: '2026-12-19', sticker: 'star', missed: false },
+      { day: '2026-12-20', sticker: null, missed: false },
+      { day: '2026-12-21', sticker: null, missed: false },
+    ]);
+    // ilga istorija — tik paskutinės MAX_DAYS_SHOWN dienos
+    const old = createGoal({ ...edit3, startDay: '2026-01-01' }, '2026-12-21', 1);
+    expect(boardDays(old, '2026-12-21')).toHaveLength(MAX_DAYS_SHOWN);
+    expect(dayLabel('2026-12-17')).toBe('Kt 17');
+    expect(dayLabel('2026-12-20')).toBe('Sk 20');
   });
 
   it('„neįvykdyta“ diena: be lipduko, tikslas tęsiasi, vaikas jos neklijuoja (founderis 2026-12-21)', () => {

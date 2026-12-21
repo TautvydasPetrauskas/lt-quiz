@@ -114,6 +114,49 @@ export function stickers(goal: Goal): { day: DayKey; sticker: string }[] {
     .map(([day, sticker]) => ({ day, sticker }));
 }
 
+export type BoardDay = { day: DayKey; sticker: string | null; missed: boolean };
+/** Tiek paskutinių dienų rodoma (vaiko lentoje ir tėvų zonoje vienodai). */
+export const MAX_DAYS_SHOWN = 42;
+
+/**
+ * Dienos nuo pradžios iki šiandien — tos pačios kaip tėvų zonoje (founderis 2026-12-21: „kad vienodai būtų…
+ * kur sekmadienis?“): lipdukas, „neįvykdyta“ arba tuščia (praleista) diena, su data.
+ * Lipdukai ateities dienomis neklijuojami, bet jei tokių būtų — irgi rodomi (nedingsta).
+ */
+export function boardDays(goal: Goal, today: DayKey): BoardDay[] {
+  const span = Math.min(MAX_DAYS_SHOWN, Math.max(0, daysBetween(goal.startDay, today)) + 1);
+  const days = new Set(Array.from({ length: span }, (_, i) => addDays(today, i - span + 1)));
+  for (const d of [...Object.keys(goal.marks), ...goal.missed]) {
+    if (d >= goal.startDay) {
+      days.add(d);
+    }
+  }
+  return [...days].toSorted().map((day) => ({
+    day,
+    sticker: goal.marks[day] ?? null,
+    missed: goal.missed.includes(day),
+  }));
+}
+
+/**
+ * Vaiko lentai: be tuščių dienų prieš pirmą lipduką ar ✕ (seniai pradėtas tikslas kitaip — dešimtys tuščių
+ * apskritimų, netelpa telefone). Vakar ir šiandien lieka visada — jas vaikas dar gali užpildyti.
+ */
+export function childBoardDays(goal: Goal, today: DayKey): BoardDay[] {
+  const all = boardDays(goal, today);
+  const yesterday = addDays(today, -1);
+  const first = all.findIndex((b) => b.sticker || b.missed || b.day >= yesterday);
+  return first < 0 ? [] : all.slice(first);
+}
+
+const WEEKDAYS = ['Sk', 'Pr', 'An', 'Tr', 'Kt', 'Pn', 'Št'];
+
+/** „Kt 17“ — trumpa dienos žymė (vaiko lentoje ir tėvų zonoje vienoda). */
+export function dayLabel(day: DayKey): string {
+  const d = parseDay(day);
+  return `${WEEKDAYS[d.getDay()]} ${d.getDate()}`;
+}
+
 export const stickerCount = (goal: Goal) => Math.min(Object.keys(goal.marks).length, goal.days);
 export const remaining = (goal: Goal) => Math.max(0, goal.days - stickerCount(goal));
 export const isComplete = (goal: Goal) => stickerCount(goal) >= goal.days;

@@ -13,13 +13,15 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ## Darbų eilė ir pasiūlymai
 
+- [ ] **„Codex“ · 2026-12-21.** Pradžios apačioje kuriami išskleidžiami klausimai apie programą ir užduotis.
+
 - **2026-12-21 · Pasiūlymas po vartotojo klausimo apie paaiškinimus.** Patikrinta sesijos ir „Raidžių“ logika. Žemėlapis dar atskiras, „Trumpi sakiniai“ po sėkmės perskaito sakinį. Siūlomas kitas žingsnis – šioje kortelėje susieti vaiko klaidą su garsine užuomina (supainiojus ANT ir PO paryškinti žodį), po sėkmės vaizdu ir balsu paaiškinti santykį. Tėvams rodyti, ką vaikas mokosi, ką stebėti ir nuorodą į 1–2 klasių programą. Įgyvendinimas dar nepatvirtintas.
 
 - [ ] **1 klasė · 2026-12-21.** Toliau sudaryti gamtos mokslų žemėlapį. Susieti „Pasaulio“ užduotis su programa, atskirti gamtos ir visuomeninio ugdymo temas.
 - **Peržiūra** · [Lietuvių kalba ir literatūra, 1–2 klasės](http://localhost:3000/kalbos-planas.html) · [Matematika, 1 klasė](18-pirma-klase-matematika.md). Pasiūlymas po „Trumpų sakinių“ – [„Kas turi kamuolį?“](http://localhost:3000/kalbos-planas.html#istorija).
 - **Pasiūlymas** – [iškylautojų balsų diagrama](18-pirma-klase-matematika.md). Laukia sprendimo.
 
-- [x] **„Claude“ · 2026-12-21 · Tikslų lenta: savas dienų skaičius, pradžia praeityje, „neįvykdyta“ diena — padaryta.** Founderis: „reikia savo skaičių įrašyti dienų… pasirenku kada pradėta… pažymėti, kad viena diena neįvykdžiau, ir toliau vykdyti“. Tėvų zonoje: laukelis „savas“ (1–30), „Pradėta“ data, dienų juostoje tuščia → lipdukas → ✕ neįvykdyta → tuščia ([14-tikslai.md](14-tikslai.md)). ✕ vaikui nerodomas, nieko nenunulina. Testai: `tests/goals.test.ts`, E2E 8 įrenginiai. Pataisyta po founderio pastabų: laukelio ↑/↓ nebenunulina (laukelis turi savo tekstą); pradžią perkėlus prieš „iš naujo“ dieną senas bandymas sujungiamas su dabartiniu (dienos nebeskaičiuojamos dukart; seni įrašai pataisomi įkeliant); rekordas tėvams ir vaikui vienodas; dienų juostoje visada data. **Founderiui:** ar ✕ turi matytis ir vaiko lentoje?
+- [x] **„Claude“ · 2026-12-21 · Tikslų lenta: savas dienų skaičius, pradžia praeityje, „neįvykdyta“ diena — padaryta.** Founderis: „reikia savo skaičių įrašyti dienų… pasirenku kada pradėta… pažymėti, kad viena diena neįvykdžiau, ir toliau vykdyti“. Tėvų zonoje: laukelis „savas“ (1–30), „Pradėta“ data, dienų juostoje tuščia → lipdukas → ✕ neįvykdyta → tuščia ([14-tikslai.md](14-tikslai.md)). ✕ vaikui nerodomas, nieko nenunulina. Testai: `tests/goals.test.ts`, E2E 8 įrenginiai. Pataisyta po founderio pastabų: laukelio ↑/↓ nebenunulina (laukelis turi savo tekstą); pradžią perkėlus prieš „iš naujo“ dieną senas bandymas sujungiamas su dabartiniu (dienos nebeskaičiuojamos dukart; seni įrašai pataisomi įkeliant); rekordas tėvams ir vaikui vienodas; dienų juostoje visada data. Vaiko lenta rodo tas pačias dienas kaip tėvų zona (lipdukas / ✕ / tuščia, su data; founderis: „kur sekmadienis?“) — telpa visuose 8 įrenginiuose ir su 21 lipduko lenta.
 - [x] **„Claude“ · 2026-12-20 · Kūno dalys — padaryta.** Spaudžiamos sritys sudėtos ant `ill-kuno-dalys` (`content/body.ts` `BODY_HOTSPOTS`, patikrinta akimis uždėjus ant paveikslėlio). Neužsikrovus — piešta figūra. Testas: kiekviena dalis pasiekiama. E2E — 8 įrenginiai.
 
 ### Naujausias vartotojo klausimas · veiklos su misija

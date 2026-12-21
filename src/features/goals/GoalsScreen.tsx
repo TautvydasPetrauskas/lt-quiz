@@ -21,6 +21,10 @@ import {
 } from '@/content/goals';
 import {
   bestCount,
+  type BoardDay,
+  childBoardDays,
+  parseDay,
+  dayLabel,
   completedCount,
   type Goal,
   halfway,
@@ -29,7 +33,6 @@ import {
   markDay,
   remaining,
   stickerCount,
-  stickers,
   openDays,
   todayState,
   visibleGoals,
@@ -118,10 +121,12 @@ export function GoalsScreen() {
   }
 
   const state = todayState(goal, day);
-  const placed = stickers(goal);
+  const placed = childBoardDays(goal, day);
   const open = openDays(goal, day);
   const half = halfway(goal);
-  const long = goal.days > 10;
+  // dydis pagal tai, kiek apskritimų iš tikro rodoma (dienos + likę iki tikslo)
+  const total = placed.length + remaining(goal);
+  const size = total > 21 ? 'tiny' : total > 10 ? 'long' : 'normal';
 
   const place = (stickerId: string) => {
     const target = picking ?? day;
@@ -250,7 +255,7 @@ export function GoalsScreen() {
               <PrizePath
                 goal={goal}
                 placed={placed}
-                long={long}
+                size={size}
                 justPlaced={justPlaced}
                 celebrate={celebrate}
                 complete={state === 'complete'}
@@ -455,45 +460,91 @@ function ActionArea({
 function PrizePath({
   goal,
   placed,
-  long,
+  size,
   justPlaced,
   celebrate,
   complete,
   onPrize,
 }: {
   goal: Goal;
-  placed: { day: string; sticker: string }[];
-  long: boolean;
+  placed: BoardDay[];
+  size: 'normal' | 'long' | 'tiny';
   justPlaced: string | null;
   celebrate: number;
   complete: boolean;
   onPrize: () => void;
 }) {
-  const dot = long
-    ? 'size-8 text-lg md:size-12 md:text-2xl short:size-7 short:text-base'
-    : 'size-12 text-2xl md:size-16 md:text-4xl';
+  const dot = {
+    normal: 'size-12 text-2xl md:size-16 md:text-4xl',
+    long: 'size-8 text-lg md:size-12 md:text-2xl short:size-6 short:text-sm',
+    tiny: 'size-6 text-sm md:size-9 md:text-lg short:size-5 short:text-xs',
+  }[size];
   return (
     <div className="flex w-full flex-col items-center gap-2">
       <ol
-        className="flex w-full flex-wrap items-center justify-center gap-2 md:gap-3 short:gap-1"
+        className={cn(
+          'flex w-full flex-wrap items-start justify-center',
+          size === 'tiny'
+            ? 'gap-x-1.5 gap-y-1 md:gap-x-2 md:gap-y-1 short:gap-y-0'
+            : 'gap-2 md:gap-3 short:gap-x-0.5 short:gap-y-1',
+        )}
         aria-label="Lipdukai"
       >
-        {Array.from({ length: goal.days }, (_, i) => {
+        {/* labai ilga lenta — likę iki tikslo vienu ženkleliu „+9“ (kitaip netelpa telefone) */}
+        {Array.from({ length: placed.length + (size === 'tiny' ? 0 : remaining(goal)) }, (_, i) => {
           const mark = placed[i];
           return mark ? (
-            <li key={mark.day}>
+            <li key={mark.day} className="flex flex-col items-center gap-0.5">
               <Pop active={justPlaced === mark.day}>
-                <span
-                  className={cn(
-                    'flex items-center justify-center rounded-full border-chunky border-line bg-surface',
-                    dot,
-                    TILT[i % TILT.length],
-                  )}
-                  aria-label={stickerById(mark.sticker).say}
-                >
-                  {stickerById(mark.sticker).emoji}
-                </span>
+                {mark.sticker ? (
+                  <span
+                    className={cn(
+                      'flex items-center justify-center rounded-full border-chunky border-line bg-surface',
+                      dot,
+                      TILT[i % TILT.length],
+                    )}
+                    aria-label={stickerById(mark.sticker).say}
+                  >
+                    {stickerById(mark.sticker).emoji}
+                  </span>
+                ) : mark.missed ? (
+                  // „neįvykdyta“ (tėvai pažymėjo) — pilka, be raudonos, lipduko neatima
+                  <span
+                    className={cn(
+                      'flex items-center justify-center rounded-full border-chunky border-muted-deep bg-muted text-ink-soft',
+                      dot,
+                    )}
+                    aria-label="neįvykdyta"
+                  >
+                    ✕
+                  </span>
+                ) : (
+                  // dar tuščia diena (vakar — galima „＋ Už vakar“; senesnes pataiso tėvai)
+                  <span
+                    className={cn(
+                      'block rounded-full border-chunky border-dashed border-muted-deep bg-paper',
+                      dot,
+                    )}
+                    aria-label="tuščia"
+                  />
+                )}
               </Pop>
+              <span className="text-xs leading-tight font-bold text-ink-soft">
+                {/* labai ilga lenta — tik dienos skaičius, kad tilptų telefone */}
+                {size === 'tiny' ? (
+                  parseDay(mark.day).getDate()
+                ) : (
+                  <>
+                    {/* žemas ekranas (telefonas gulsčiai) — tik skaičius */}
+                    <span className={cn(size === 'long' && 'short:hidden')}>
+                      {dayLabel(mark.day)}
+                    </span>
+                    {size === 'long' && (
+                      <span className="hidden short:inline">{parseDay(mark.day).getDate()}</span>
+                    )}
+                  </>
+                )}
+              </span>
             </li>
           ) : (
             <li key={`empty-${i}`} aria-hidden>
@@ -506,6 +557,19 @@ function PrizePath({
             </li>
           );
         })}
+        {size === 'tiny' && remaining(goal) > 0 && (
+          <li aria-label={`liko ${remaining(goal)}`}>
+            <span
+              className={cn(
+                'flex items-center justify-center rounded-full border-chunky border-dashed border-muted-deep bg-paper px-2 font-bold text-ink-soft',
+                dot,
+                'w-auto',
+              )}
+            >
+              +{remaining(goal)}
+            </span>
+          </li>
+        )}
       </ol>
       {/* prizas — kartu su „kiek surinkta“ (ne kelio gale: ten jis nušokdavo į atskirą eilutę) */}
       <div className="flex flex-wrap items-center justify-center gap-3 short:gap-2">
