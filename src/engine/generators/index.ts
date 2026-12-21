@@ -45,6 +45,7 @@ import { tangram } from './tangram';
 import { weekdays } from './weekdays';
 import { whatMissing } from './what-missing';
 import { tapResult, wordProblems } from './word-problems';
+import { animalBaby, animalHome, animalName, animalWinter, treeName } from './world';
 
 /**
  * Registras. Naujas generatorius = naujas failas + eilutė čia + įgūdis content/catalog.ts.
@@ -92,6 +93,11 @@ export const GENERATORS: Generator[] = [
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   ltFlag,
+  animalName,
+  animalHome,
+  animalWinter,
+  animalBaby,
+  treeName,
   mirror,
   tangram,
   sizeOrder,

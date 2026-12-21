@@ -1,0 +1,614 @@
+import { SPRITES, type SpriteId } from '@/content/sprites';
+
+import { capitalize } from '../lt';
+import { createRng, type Rng } from '../rng';
+import { speak } from '../speech';
+import type { Generator, Item, Level, Option, Task } from '../types';
+import { levelParams } from './helpers';
+
+/**
+ * „Pasaulis“: gyvūnai ir medžiai pagal programas (`docs/product/19-pasaulis-programa.md`).
+ * Founderis 2026-12-21: „5 metų vaikas tikrai žino tokius gyvūnus… sunkesniame lygyje iškart sudėtingesnius
+ * ir vis daugiau“ — ★ tik įšilimas, ★★★–★★★★★ pagal 2 kl. turinį (Lietuvos miško gyvūnai, paukščiai, vabzdžiai,
+ * ropliai, žuvys, kitų šalių gyvūnai, kaip žiemoja, kas iš ko išauga, medžių lapai ir vaisiai, krūmai ir žolės).
+ * Paveikslėliai — `story` sprite'ai (kol Codex jų nesugeneravo — emoji).
+ */
+
+const sprite = (id: SpriteId): Item => ({ kind: 'sprite', sprite: id });
+const nom = (id: SpriteId) => SPRITES[id].noun.nomSg;
+
+/** „Kur ūdra?“ — vienas teisingas iš `n`; kiti — iš `others` (be teisingo). */
+function pickTask(
+  rng: Rng,
+  base: Omit<Task, 'prompt' | 'visual' | 'interaction' | 'solution' | 'explain' | 'variety'>,
+  prompt: string,
+  target: SpriteId,
+  others: SpriteId[],
+  n: number,
+  explain: string,
+  visual: Task['visual'] = { kind: 'none' },
+): Task {
+  const ids = rng.shuffle([
+    target,
+    ...rng.sample(
+      others.filter((o) => o !== target),
+      n - 1,
+    ),
+  ]);
+  const options: Option[] = ids.map((id) => ({ id, item: sprite(id) }));
+  return {
+    ...base,
+    prompt: speak(prompt),
+    visual,
+    interaction: { kind: 'choice', options },
+    solution: { kind: 'choice', optionId: target },
+    explain: speak(explain),
+    variety: `${prompt}|${ids.join(',')}`,
+  };
+}
+
+type Bin = { id: string; label: string; icon: Item; pool: SpriteId[] };
+
+/** Rūšiavimas: kiekviena grupė gauna bent vieną; visi daiktai skirtingi. */
+function sortTask(
+  rng: Rng,
+  base: Omit<Task, 'prompt' | 'visual' | 'interaction' | 'solution' | 'explain' | 'variety'>,
+  prompt: string,
+  bins: Bin[],
+  total: number,
+  explain: string,
+): Task {
+  const used = new Set<SpriteId>();
+  const take = (b: number): SpriteId => {
+    const free = bins[b]!.pool.filter((s) => !used.has(s));
+    const s = rng.pick(free);
+    used.add(s);
+    return s;
+  };
+  // kiekviena grupė — bent vienas; likę — tik į grupes, kuriose dar yra laisvų (mažos grupės neperpildomos)
+  const count = bins.map(() => 1);
+  for (let k = bins.length; k < total; k++) {
+    const open = bins.map((_, i) => i).filter((i) => count[i]! < bins[i]!.pool.length);
+    count[rng.pick(open)]! += 1;
+  }
+  const binOf = rng.shuffle(count.flatMap((c, i) => Array.from({ length: c }, () => i)));
+  const items = binOf.map((b, i) => ({ id: `i${i}`, b, s: take(b) }));
+  const placement: Record<string, string> = {};
+  for (const it of items) {
+    placement[it.id] = bins[it.b]!.id;
+  }
+  return {
+    ...base,
+    prompt: speak(prompt),
+    visual: { kind: 'scatter', items: items.map((it) => ({ id: it.id, item: sprite(it.s) })) },
+    interaction: {
+      kind: 'sortToBins',
+      bins: bins.map((b) => ({ id: b.id, label: speak(b.label), item: b.icon })),
+    },
+    solution: { kind: 'sortToBins', placement },
+    explain: speak(explain),
+    variety: items
+      .map((it) => it.s)
+      .toSorted()
+      .join(','),
+  };
+}
+
+const head = (id: string, skillId: string, seed: number, level: Level) => ({
+  id: `${id}:${seed}`,
+  generatorId: id,
+  skillId,
+  level,
+  seed,
+});
+
+// ─── Gyvūnų grupės ────────────────────────────────────────────────────────────
+
+const FARM: SpriteId[] = [
+  'cow',
+  'horse',
+  'pig',
+  'sheep',
+  'goat',
+  'rabbit',
+  'hen',
+  'rooster',
+  'goose',
+];
+const FOREST_EASY: SpriteId[] = [
+  'fox',
+  'wolf',
+  'hare',
+  'hedgehog',
+  'squirrel',
+  'deer',
+  'boar',
+  'bear',
+];
+const FOREST_HARD: SpriteId[] = ['badger', 'marten', 'lynx', 'elk', 'owl', 'woodpecker', 'mole'];
+const WATER: SpriteId[] = ['fish', 'pike', 'perch', 'otter', 'beaver', 'swan', 'tadpole'];
+const BIRDS: SpriteId[] = [
+  'cuckoo',
+  'woodpecker',
+  'owl',
+  'swallow',
+  'starling',
+  'sparrow',
+  'crow',
+  'swan',
+  'stork',
+  'tit',
+];
+const SMALL: SpriteId[] = [
+  'bee',
+  'wasp',
+  'bumblebee',
+  'dragonfly',
+  'grasshopper',
+  'ant',
+  'butterfly',
+  'caterpillar',
+  'lizard',
+  'grasssnake',
+  'adder',
+  'pike',
+  'perch',
+  'tadpole',
+  'bat',
+  'mole',
+  'mouse',
+];
+/** Kitų šalių (2 kl.: „dažnai matomus informacijos šaltiniuose kitų šalių gyvūnus“). */
+const ABROAD: SpriteId[] = [
+  'elephant',
+  'giraffe',
+  'lion',
+  'monkey',
+  'penguin',
+  'kangaroo',
+  'zebra',
+  'polarbear',
+  'camel',
+  'crocodile',
+  'tiger',
+];
+const COLD: SpriteId[] = ['polarbear', 'penguin', 'seal'];
+/** Tigras — ne čia: gyvena ir šaltame Sibire. */
+const HOT: SpriteId[] = ['camel', 'lion', 'elephant', 'crocodile', 'giraffe', 'zebra', 'monkey'];
+const LITHUANIA: SpriteId[] = [
+  ...FARM,
+  ...FOREST_EASY,
+  ...FOREST_HARD,
+  'otter',
+  'beaver',
+  'stork',
+  'swan',
+  'tit',
+];
+/** ★★★★★ „Kas čia?“ — panašūs, lengva supainioti (rodomi kartu). */
+const LOOKALIKE: SpriteId[][] = [
+  ['hare', 'rabbit', 'squirrel'],
+  ['deer', 'elk', 'goat'],
+  ['grasssnake', 'adder', 'lizard'],
+  ['bee', 'wasp', 'bumblebee'],
+  ['crow', 'starling', 'sparrow'],
+  ['otter', 'beaver', 'marten'],
+  ['wolf', 'fox', 'lynx'],
+  ['pike', 'perch', 'fish'],
+  ['swallow', 'tit', 'cuckoo'],
+  ['dragonfly', 'butterfly', 'grasshopper'],
+];
+
+// ─── 1. Kas čia? ──────────────────────────────────────────────────────────────
+
+const NAME_ID = 'animal-name';
+const NAME_LEVELS: Record<Level, { pool: SpriteId[]; n: number; lookalike?: boolean }> = {
+  1: { pool: [...FARM.slice(0, 5), 'fox', 'hedgehog', 'squirrel', 'bear', 'hen'], n: 3 },
+  2: {
+    pool: [...FOREST_HARD.slice(0, 4), 'otter', 'beaver', 'boar', 'deer', 'wolf', 'hare'],
+    n: 4,
+  },
+  3: { pool: BIRDS, n: 4 },
+  4: { pool: SMALL, n: 4 },
+  5: { pool: [], n: 4, lookalike: true },
+};
+const NAME_ALL = [...new Set(Object.values(NAME_LEVELS).flatMap((l) => l.pool))];
+const LOOKALIKE_ALL = [...new Set(LOOKALIKE.flat())];
+const namePrompt = (id: SpriteId) => `Kur ${nom(id)}?`;
+const nameExplain = (id: SpriteId) => `Čia ${nom(id)}!`;
+
+export const animalName: Generator = {
+  id: NAME_ID,
+  skillId: 'animal-name',
+  title: 'Kas čia?',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(NAME_LEVELS, level, NAME_ID);
+    const base = head(NAME_ID, this.skillId, seed, level);
+    if (p.lookalike) {
+      const group = rng.pick(LOOKALIKE);
+      const target = rng.pick(group);
+      const extra = rng.pick(LOOKALIKE_ALL.filter((s) => !group.includes(s)));
+      const ids = rng.shuffle([...group, extra]);
+      return {
+        ...base,
+        prompt: speak(namePrompt(target)),
+        visual: { kind: 'none' },
+        interaction: { kind: 'choice', options: ids.map((id) => ({ id, item: sprite(id) })) },
+        solution: { kind: 'choice', optionId: target },
+        explain: speak(nameExplain(target)),
+        variety: `${target}|${ids.join(',')}`,
+      };
+    }
+    const target = rng.pick(p.pool);
+    return pickTask(rng, base, namePrompt(target), target, p.pool, p.n, nameExplain(target));
+  },
+  phrases() {
+    const all = [...new Set([...NAME_ALL, ...LOOKALIKE_ALL])];
+    return all.flatMap((id) => [namePrompt(id), nameExplain(id)]);
+  },
+};
+
+// ─── 2. Kur gyvena? ───────────────────────────────────────────────────────────
+
+const HOME_ID = 'animal-home';
+const B = {
+  farm: { id: 'farm', label: 'Ūkis.', icon: sprite('barn') },
+  forest: { id: 'forest', label: 'Miškas.', icon: sprite('forest') },
+  water: { id: 'water', label: 'Vanduo.', icon: sprite('pond') },
+  lt: { id: 'lt', label: 'Lietuva.', icon: { kind: 'flag', stripes: ['yellow', 'green', 'red'] } },
+  abroad: { id: 'abroad', label: 'Kiti kraštai.', icon: sprite('globe') },
+  cold: { id: 'cold', label: 'Šalti kraštai.', icon: sprite('iceberg') },
+  hot: { id: 'hot', label: 'Karšti kraštai.', icon: sprite('desert') },
+} satisfies Record<string, Omit<Bin, 'pool'>>;
+const HOME_LEVELS: Record<Level, { prompt: string; bins: Bin[]; total: number }> = {
+  1: {
+    prompt: 'Kas gyvena ūkyje, o kas – miške? Sutempk.',
+    bins: [
+      { ...B.farm, pool: FARM.slice(0, 6) },
+      { ...B.forest, pool: FOREST_EASY },
+    ],
+    total: 4,
+  },
+  2: {
+    prompt: 'Kas gyvena ūkyje, o kas – miške? Sutempk.',
+    bins: [
+      { ...B.farm, pool: FARM },
+      { ...B.forest, pool: [...FOREST_EASY, ...FOREST_HARD] },
+    ],
+    total: 6,
+  },
+  3: {
+    prompt: 'Kas gyvena ūkyje, kas miške, o kas vandenyje? Sutempk.',
+    bins: [
+      { ...B.farm, pool: FARM },
+      { ...B.forest, pool: [...FOREST_EASY, ...FOREST_HARD] },
+      { ...B.water, pool: WATER },
+    ],
+    total: 6,
+  },
+  4: {
+    prompt: 'Kas gyvena Lietuvoje, o kas – kituose kraštuose? Sutempk.',
+    bins: [
+      { ...B.lt, pool: LITHUANIA },
+      { ...B.abroad, pool: ABROAD },
+    ],
+    total: 6,
+  },
+  5: {
+    prompt: 'Kas gyvena šaltuose kraštuose, o kas – karštuose? Sutempk.',
+    bins: [
+      { ...B.cold, pool: COLD },
+      { ...B.hot, pool: HOT },
+    ],
+    total: 6,
+  },
+};
+const HOME_EXPLAIN = 'Kiekvienas savo namuose!';
+
+export const animalHome: Generator = {
+  id: HOME_ID,
+  skillId: 'animal-home',
+  title: 'Kur gyvena?',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(HOME_LEVELS, level, HOME_ID);
+    return sortTask(
+      rng,
+      head(HOME_ID, this.skillId, seed, level),
+      p.prompt,
+      p.bins,
+      p.total,
+      HOME_EXPLAIN,
+    );
+  },
+  phrases() {
+    return [
+      ...new Set(
+        Object.values(HOME_LEVELS).flatMap((l) => [l.prompt, ...l.bins.map((b) => b.label)]),
+      ),
+      HOME_EXPLAIN,
+    ];
+  },
+};
+
+// ─── 3. Kaip žiemoja? ─────────────────────────────────────────────────────────
+
+const WINTER_ID = 'animal-winter';
+/** Žiemą miega (žiemos miegas, sustingsta): PU „kaip žiemoja gyvūnai“. */
+const SLEEP = [
+  'bear',
+  'hedgehog',
+  'frog',
+  'badger',
+  'bat',
+  'lizard',
+  'grasssnake',
+  'adder',
+] as const;
+/** Išskrenda į šiltus kraštus: PU „kodėl kai kurie paukščiai migruoja“. */
+const FLY = ['stork', 'swallow', 'cuckoo', 'starling'] as const;
+/** Lieka ir ieško maisto (1 kl.: „kaip jiems padėti išgyventi šaltą žiemą (lesyklėlė)“). */
+const STAY = [
+  'squirrel',
+  'hare',
+  'tit',
+  'fox',
+  'sparrow',
+  'crow',
+  'woodpecker',
+  'deer',
+  'elk',
+  'boar',
+  'wolf',
+  'owl',
+  'lynx',
+  'beaver',
+  'marten',
+  'otter',
+] as const;
+const W = {
+  sleep: { id: 'sleep', label: 'Žiemą miega.', icon: sprite('den') },
+  fly: { id: 'fly', label: 'Išskrenda į šiltus kraštus.', icon: sprite('flock') },
+  stay: { id: 'stay', label: 'Lieka čia ir ieško maisto.', icon: sprite('feeder') },
+};
+const WINTER_LEVELS: Record<Level, { n: [number, number, number]; total: number; three: boolean }> =
+  {
+    // kiek iš kiekvieno sąrašo pradžios (lengviausi pirmi)
+    1: { n: [4, 3, 0], total: 4, three: false },
+    2: { n: [3, 2, 4], total: 6, three: true },
+    3: { n: [5, 4, 10], total: 6, three: true },
+    4: { n: [7, 4, 14], total: 7, three: true },
+    5: { n: [8, 4, 16], total: 8, three: true },
+  };
+const WINTER_2 = 'Kas žiemą miega, o kas išskrenda į šiltus kraštus? Sutempk.';
+const WINTER_3 = 'Kaip žiemoja? Kas miega, kas išskrenda, o kas lieka čia? Sutempk.';
+const WINTER_EXPLAIN = 'Taip jie žiemoja!';
+
+export const animalWinter: Generator = {
+  id: WINTER_ID,
+  skillId: 'animal-winter',
+  title: 'Kaip žiemoja?',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(WINTER_LEVELS, level, WINTER_ID);
+    const bins: Bin[] = [
+      { ...W.sleep, pool: SLEEP.slice(0, p.n[0]) as SpriteId[] },
+      { ...W.fly, pool: FLY.slice(0, p.n[1]) as SpriteId[] },
+      ...(p.three ? [{ ...W.stay, pool: STAY.slice(0, p.n[2]) as SpriteId[] }] : []),
+    ];
+    return sortTask(
+      rng,
+      head(WINTER_ID, this.skillId, seed, level),
+      p.three ? WINTER_3 : WINTER_2,
+      bins,
+      p.total,
+      WINTER_EXPLAIN,
+    );
+  },
+  phrases() {
+    return [WINTER_2, WINTER_3, W.sleep.label, W.fly.label, W.stay.label, WINTER_EXPLAIN];
+  },
+};
+
+// ─── 4. Kieno vaikas? Kas iš ko išauga? ───────────────────────────────────────
+
+const BABY_ID = 'animal-baby';
+/** Mama (kilmininkas — „Kur karvės vaikas?“) → jauniklis. */
+type Pair = { mom: SpriteId; gen: string; baby: SpriteId };
+const P = (mom: SpriteId, gen: string, baby: SpriteId): Pair => ({ mom, gen, baby });
+const FARM_PAIRS = [
+  P('hen', 'vištos', 'chick'),
+  P('cow', 'karvės', 'calf'),
+  P('pig', 'kiaulės', 'piglet'),
+  P('sheep', 'avies', 'lamb'),
+];
+const HOME_PAIRS = [
+  P('horse', 'arklio', 'foal'),
+  P('goat', 'ožkos', 'kid'),
+  P('dog', 'šuns', 'puppy'),
+  P('cat', 'katės', 'kitten'),
+  P('duck', 'anties', 'duckling'),
+];
+const WILD_PAIRS = [
+  P('fox', 'lapės', 'foxcub'),
+  P('wolf', 'vilko', 'wolfcub'),
+  P('bear', 'meškos', 'bearcub'),
+  P('hare', 'kiškio', 'leveret'),
+  P('boar', 'šerno', 'boarlet'),
+];
+const HARD_PAIRS = [P('deer', 'stirnos', 'fawn'), P('goose', 'žąsies', 'gosling')];
+/** ★★★★★: kas iš ko išauga (PU augalo gyvenimo ciklas; 1 kl. „dygimas, augimas…“). */
+type Grow = { from: SpriteId; gen: string; to: SpriteId; others: SpriteId[] };
+const GROW: Grow[] = [
+  { from: 'tadpole', gen: 'buožgalvio', to: 'frog', others: ['fish', 'lizard', 'perch'] },
+  {
+    from: 'caterpillar',
+    gen: 'vikšro',
+    to: 'butterfly',
+    others: ['bee', 'dragonfly', 'grasshopper'],
+  },
+  { from: 'acorn', gen: 'gilės', to: 'oak', others: ['maple', 'birch', 'spruce'] },
+  { from: 'cone', gen: 'eglės kankorėžio', to: 'spruce', others: ['pine', 'birch', 'oak'] },
+  { from: 'pinecone', gen: 'pušies kankorėžio', to: 'pine', others: ['spruce', 'birch', 'linden'] },
+  { from: 'conker', gen: 'kaštono', to: 'chestnut', others: ['oak', 'maple', 'linden'] },
+  { from: 'seed', gen: 'sėklos', to: 'sunflower', others: ['tulip', 'dandelion', 'clover'] },
+];
+const BABY_LEVELS: Record<Level, { pairs: Pair[]; n: number; grow: number }> = {
+  1: { pairs: FARM_PAIRS, n: 3, grow: 0 },
+  2: { pairs: [...FARM_PAIRS, ...HOME_PAIRS], n: 3, grow: 0 },
+  3: { pairs: WILD_PAIRS, n: 4, grow: 0 },
+  4: { pairs: [...WILD_PAIRS, ...HARD_PAIRS, ...HOME_PAIRS], n: 4, grow: 0 },
+  5: { pairs: [...WILD_PAIRS, ...HARD_PAIRS], n: 4, grow: 0.6 },
+};
+const ALL_PAIRS = [...FARM_PAIRS, ...HOME_PAIRS, ...WILD_PAIRS, ...HARD_PAIRS];
+const babyPrompt = (p: Pair) => `Kur ${p.gen} vaikas?`;
+const babyExplain = (p: Pair) => `${capitalize(p.gen)} vaikas – ${nom(p.baby)}!`;
+const growPrompt = (g: Grow) => `Kas išaugs iš ${g.gen}?`;
+const growExplain = (g: Grow) => `Iš ${g.gen} išaugs ${nom(g.to)}!`;
+
+export const animalBaby: Generator = {
+  id: BABY_ID,
+  skillId: 'animal-baby',
+  title: 'Kieno vaikas?',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(BABY_LEVELS, level, BABY_ID);
+    const base = head(BABY_ID, this.skillId, seed, level);
+    const single = (id: SpriteId): Task['visual'] => ({
+      kind: 'group',
+      item: sprite(id),
+      count: 1,
+      layout: 'row',
+    });
+    if (rng.next() < p.grow) {
+      const g = rng.pick(GROW);
+      return pickTask(rng, base, growPrompt(g), g.to, g.others, 3, growExplain(g), single(g.from));
+    }
+    const pair = rng.pick(p.pairs);
+    // klaidinantys — kitų tame lygyje mamų vaikai (aukštesniuose — ir panašūs: lapiukas / vilkiukas / šuniukas)
+    const others = (level >= 4 ? ALL_PAIRS : p.pairs).map((q) => q.baby);
+    return pickTask(
+      rng,
+      base,
+      babyPrompt(pair),
+      pair.baby,
+      others,
+      p.n,
+      babyExplain(pair),
+      single(pair.mom),
+    );
+  },
+  phrases() {
+    return [
+      ...ALL_PAIRS.flatMap((p) => [babyPrompt(p), babyExplain(p)]),
+      ...GROW.flatMap((g) => [growPrompt(g), growExplain(g)]),
+    ];
+  },
+};
+
+// ─── 5. Koks medis? ───────────────────────────────────────────────────────────
+
+const TREE_ID = 'tree-name';
+/**
+ * Klevas, ąžuolas, liepa kaip visi medžiai paveikslėliuose beveik vienodi (lapas peržiūrėtas 2026-12-21) —
+ * ★–★★ tik aiškiai skirtingi, o tie trys — tik pagal lapą ar vaisių.
+ */
+const TREES_EASY: SpriteId[] = ['spruce', 'birch', 'appletree', 'chestnut', 'rowan'];
+const TREES_ALL: SpriteId[] = [...TREES_EASY, 'pine', 'oak', 'maple', 'linden'];
+/** Kas auga ant kurio medžio: lapas, vaisius, žiedas. */
+const ON_TREE: { what: SpriteId; tree: SpriteId; hard: boolean }[] = [
+  { what: 'apple', tree: 'appletree', hard: false },
+  { what: 'rowanberry', tree: 'rowan', hard: false },
+  { what: 'conker', tree: 'chestnut', hard: false },
+  { what: 'oakleaf', tree: 'oak', hard: false },
+  { what: 'mapleleaf', tree: 'maple', hard: false },
+  { what: 'acorn', tree: 'oak', hard: true },
+  { what: 'cone', tree: 'spruce', hard: true },
+  { what: 'pinecone', tree: 'pine', hard: true },
+  { what: 'mapleseed', tree: 'maple', hard: true },
+  { what: 'catkin', tree: 'birch', hard: true },
+  { what: 'lindenflower', tree: 'linden', hard: true },
+];
+const TREE_BINS: Bin[] = [
+  {
+    id: 'tree',
+    label: 'Medis.',
+    icon: sprite('maple'),
+    pool: ['spruce', 'pine', 'birch', 'oak', 'appletree', 'rowan', 'chestnut', 'linden'],
+  },
+  { id: 'bush', label: 'Krūmas.', icon: sprite('lilac'), pool: ['hazel', 'birdcherry'] },
+  {
+    id: 'grass',
+    label: 'Žolė.',
+    icon: sprite('tulip'),
+    pool: ['dandelion', 'clover', 'hepatica', 'sunflower'],
+  },
+];
+type TreeMode = 'name' | 'on' | 'onHard' | 'sort';
+const TREE_LEVELS: Record<Level, { modes: TreeMode[]; pool: SpriteId[]; n: number }> = {
+  1: { modes: ['name'], pool: TREES_EASY.slice(0, 4), n: 3 },
+  2: { modes: ['name'], pool: [...TREES_EASY, 'pine'], n: 4 },
+  3: { modes: ['on', 'name'], pool: [...TREES_EASY, 'pine'], n: 3 },
+  4: { modes: ['onHard', 'on'], pool: TREES_ALL, n: 4 },
+  5: { modes: ['onHard', 'sort'], pool: TREES_ALL, n: 4 },
+};
+const treePrompt = (id: SpriteId) => `Kur ${nom(id)}?`;
+const treeExplain = (id: SpriteId) => `Čia ${nom(id)}!`;
+const ON_PROMPT = 'Ant kurio medžio tai auga?';
+/** Kilmininkas atsakymui „Ant ąžuolo!“ */
+const TREE_GEN: Partial<Record<SpriteId, string>> = {
+  spruce: 'eglės',
+  pine: 'pušies',
+  birch: 'beržo',
+  appletree: 'obels',
+  chestnut: 'kaštono',
+  rowan: 'šermukšnio',
+  oak: 'ąžuolo',
+  maple: 'klevo',
+  linden: 'liepos',
+};
+const onExplain = (tree: SpriteId) => `Ant ${TREE_GEN[tree]!}!`;
+const SORT_PROMPT = 'Kas medis, kas krūmas, o kas žolė? Sutempk.';
+const SORT_EXPLAIN = 'Medžiai, krūmai ir žolės!';
+
+export const treeName: Generator = {
+  id: TREE_ID,
+  skillId: 'trees',
+  title: 'Koks medis?',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(TREE_LEVELS, level, TREE_ID);
+    const base = head(TREE_ID, this.skillId, seed, level);
+    const mode = rng.pick(p.modes);
+    if (mode === 'sort') {
+      return sortTask(rng, base, SORT_PROMPT, TREE_BINS, 7, SORT_EXPLAIN);
+    }
+    if (mode === 'on' || mode === 'onHard') {
+      const o = rng.pick(ON_TREE.filter((x) => x.hard === (mode === 'onHard')));
+      return pickTask(rng, base, ON_PROMPT, o.tree, TREES_ALL, p.n, onExplain(o.tree), {
+        kind: 'group',
+        item: sprite(o.what),
+        count: 1,
+        layout: 'row',
+      });
+    }
+    const target = rng.pick(p.pool);
+    return pickTask(rng, base, treePrompt(target), target, p.pool, p.n, treeExplain(target));
+  },
+  phrases() {
+    return [
+      ...TREES_ALL.flatMap((id) => [treePrompt(id), treeExplain(id)]),
+      ON_PROMPT,
+      ...ON_TREE.map((o) => onExplain(o.tree)),
+      SORT_PROMPT,
+      SORT_EXPLAIN,
+      ...TREE_BINS.map((b) => b.label),
+    ];
+  },
+};

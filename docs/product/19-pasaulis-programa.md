@@ -84,6 +84,11 @@ nesikartotų. Spalvinimas be pavyzdžio — kai bus atskira sąsaja (dabar ★�
 beveik vienodai (apvalus žalias vainikas) → ★–★★ tik aiškiai skirtingi medžiai (eglė, pušis, beržas, obelis, kaštonas,
 šermukšnis); klevas, ąžuolas, liepa — tik pagal lapą ar vaisių (★★★+).
 
+**✅ Padaryta 2026-12-21 („Claude“):** 2–6 užduotys — kortelės „Kas čia?“ (`animal-name`), „Kur gyvena?“
+(`animal-home`), „Kaip žiemoja?“ (`animal-winter`), „Kieno vaikas?“ (`animal-baby`), „Koks medis?“ (`tree-name`),
+`src/engine/generators/world.ts`. Testai, garsai, E2E 8 įrenginiuose. **Kol Codex neįkėlė 2 partijos**, keli
+gyvūnai rodomi tuo pačiu emoji (🐦 gegutė / varnėnas / žvirblis, 🐥 ančiukas / žąsiukas) — ★★★+ žaisti po jos.
+
 ### Vėliau (be naujų paveikslėlių arba po playtest'o)
 
 - **✈️ Kur važiuoja?** (1 kl.) — dangus / kelias / vanduo.

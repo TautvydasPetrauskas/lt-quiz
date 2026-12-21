@@ -20,6 +20,14 @@ export const CARD_IMAGES: Record<string, string> = {
   uzdek:
     'two transparent plastic cards stacked on top of each other, one with a red circle and one with a blue star',
   'kuno-dalys': 'a cute smiling child waving, pointing at own nose',
+  'kas-cia': 'a cute hedgehog, an owl and a fox peeking out from behind a tree in a forest',
+  'kur-gyvena':
+    'a red farm barn on the left and a green forest on the right with a small pond between them',
+  'kaip-ziemoja':
+    'a sleeping bear in a snowy den and a little bird at a bird feeder in the snow, storks flying away in the sky',
+  'kieno-vaikas': 'a cow with a small calf standing next to each other on green grass',
+  'koks-medis':
+    'three different trees side by side: a spruce, a white birch and an apple tree with red apples',
   veliava:
     'a cute child holding a small waving flag with three horizontal stripes: yellow on top, green in the middle, red at the bottom',
   kopijuok:

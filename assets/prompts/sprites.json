@@ -150,6 +150,61 @@
     }
   },
   {
+    "id": "card-kas-cia",
+    "kind": "card",
+    "title": "Kas čia?",
+    "subject": "a cute hedgehog, an owl and a fox peeking out from behind a tree in a forest",
+    "prompt": "a cute hedgehog, an owl and a fox peeking out from behind a tree in a forest. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kas-cia.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-kur-gyvena",
+    "kind": "card",
+    "title": "Kur gyvena?",
+    "subject": "a red farm barn on the left and a green forest on the right with a small pond between them",
+    "prompt": "a red farm barn on the left and a green forest on the right with a small pond between them. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kur-gyvena.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-kaip-ziemoja",
+    "kind": "card",
+    "title": "Kaip žiemoja?",
+    "subject": "a sleeping bear in a snowy den and a little bird at a bird feeder in the snow, storks flying away in the sky",
+    "prompt": "a sleeping bear in a snowy den and a little bird at a bird feeder in the snow, storks flying away in the sky. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kaip-ziemoja.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-kieno-vaikas",
+    "kind": "card",
+    "title": "Kieno vaikas?",
+    "subject": "a cow with a small calf standing next to each other on green grass",
+    "prompt": "a cow with a small calf standing next to each other on green grass. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kieno-vaikas.webp",
+    "status": "todo"
+  },
+  {
+    "id": "card-koks-medis",
+    "kind": "card",
+    "title": "Koks medis?",
+    "subject": "three different trees side by side: a spruce, a white birch and an apple tree with red apples",
+    "prompt": "three different trees side by side: a spruce, a white birch and an apple tree with red apples. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-koks-medis.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-veliava",
     "kind": "card",
     "title": "Lietuvos vėliava",
@@ -2739,6 +2794,105 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/hazelnut.webp",
+    "status": "todo"
+  },
+  {
+    "id": "barn",
+    "kind": "sprite",
+    "title": "tvartas",
+    "subject": "a red wooden farm barn with a white door",
+    "prompt": "a red wooden farm barn with a white door. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/barn.webp",
+    "status": "todo"
+  },
+  {
+    "id": "forest",
+    "kind": "sprite",
+    "title": "miškas",
+    "subject": "a small forest: three green trees together, a spruce, a pine and a round leafy tree",
+    "prompt": "a small forest: three green trees together, a spruce, a pine and a round leafy tree. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/forest.webp",
+    "status": "todo"
+  },
+  {
+    "id": "pond",
+    "kind": "sprite",
+    "title": "tvenkinys",
+    "subject": "a small round blue pond with reeds and a water lily",
+    "prompt": "a small round blue pond with reeds and a water lily. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/pond.webp",
+    "status": "todo"
+  },
+  {
+    "id": "globe",
+    "kind": "sprite",
+    "title": "gaublys",
+    "subject": "a school globe of the Earth on a stand",
+    "prompt": "a school globe of the Earth on a stand. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/globe.webp",
+    "status": "todo"
+  },
+  {
+    "id": "iceberg",
+    "kind": "sprite",
+    "title": "ledkalnis",
+    "subject": "a white snowy iceberg with light blue ice in cold sea",
+    "prompt": "a white snowy iceberg with light blue ice in cold sea. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/iceberg.webp",
+    "status": "todo"
+  },
+  {
+    "id": "desert",
+    "kind": "sprite",
+    "title": "dykuma",
+    "subject": "a hot yellow sand dune with a green cactus and a big bright sun",
+    "prompt": "a hot yellow sand dune with a green cactus and a big bright sun. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/desert.webp",
+    "status": "todo"
+  },
+  {
+    "id": "den",
+    "kind": "sprite",
+    "title": "urvas",
+    "subject": "a cozy burrow den under tree roots covered with snow, with small zzz above it",
+    "prompt": "a cozy burrow den under tree roots covered with snow, with small zzz above it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/den.webp",
+    "status": "todo"
+  },
+  {
+    "id": "feeder",
+    "kind": "sprite",
+    "title": "lesykla",
+    "subject": "a small wooden bird feeder with seeds inside and snow on its roof",
+    "prompt": "a small wooden bird feeder with seeds inside and snow on its roof. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/feeder.webp",
+    "status": "todo"
+  },
+  {
+    "id": "flock",
+    "kind": "sprite",
+    "title": "paukščių pulkas",
+    "subject": "a flock of small dark birds flying in a V shape towards a warm yellow sun",
+    "prompt": "a flock of small dark birds flying in a V shape towards a warm yellow sun. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/flock.webp",
     "status": "todo"
   }
 ]

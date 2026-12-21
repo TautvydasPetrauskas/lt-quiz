@@ -39112,5 +39112,1205 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-21T21:12:16.331Z",
     "trimmed": true
+  },
+  "lt-1d7par2": {
+    "text": "Ant kaštono!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:47.189Z",
+    "trimmed": true
+  },
+  "lt-1acjvz6": {
+    "text": "Ant klevo!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:47.236Z",
+    "trimmed": true
+  },
+  "lt-1t672mj": {
+    "text": "Ant eglės!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:47.281Z",
+    "trimmed": true
+  },
+  "lt-wboggn": {
+    "text": "Ant beržo!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:47.328Z",
+    "trimmed": true
+  },
+  "lt-x8qcj1": {
+    "text": "Ant liepos!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:47.943Z",
+    "trimmed": true
+  },
+  "lt-qccqvu": {
+    "text": "Ant obels!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:48.060Z",
+    "trimmed": true
+  },
+  "lt-14udrqe": {
+    "text": "Ant pušies!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:48.106Z",
+    "trimmed": true
+  },
+  "lt-1bgjo1l": {
+    "text": "Ant kurio medžio tai auga?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:48.155Z",
+    "trimmed": true
+  },
+  "lt-ksn1j7": {
+    "text": "Ant ąžuolo!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:48.473Z",
+    "trimmed": true
+  },
+  "lt-ittp5d": {
+    "text": "Ant šermukšnio!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:48.688Z",
+    "trimmed": true
+  },
+  "lt-1nj5nef": {
+    "text": "Anties vaikas – ančiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:48.808Z",
+    "trimmed": true
+  },
+  "lt-16okes7": {
+    "text": "Arklio vaikas – kumeliukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:48.939Z",
+    "trimmed": true
+  },
+  "lt-k39gry": {
+    "text": "Avies vaikas – ėriukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:49.299Z",
+    "trimmed": true
+  },
+  "lt-tamp5v": {
+    "text": "Iš buožgalvio išaugs varlytė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:49.390Z",
+    "trimmed": true
+  },
+  "lt-11h1c3y": {
+    "text": "Iš eglės kankorėžio išaugs eglė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:49.443Z",
+    "trimmed": true
+  },
+  "lt-1nyajfn": {
+    "text": "Iš gilės išaugs ąžuolas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:49.680Z",
+    "trimmed": true
+  },
+  "lt-upd2zz": {
+    "text": "Iš kaštono išaugs kaštonas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:50.133Z",
+    "trimmed": true
+  },
+  "lt-kd3bx2": {
+    "text": "Iš sėklos išaugs saulėgrąža!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:50.189Z",
+    "trimmed": true
+  },
+  "lt-10sxza0": {
+    "text": "Iš pušies kankorėžio išaugs pušis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:50.285Z",
+    "trimmed": true
+  },
+  "lt-1sifyst": {
+    "text": "Iš vikšro išaugs drugelis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:50.481Z",
+    "trimmed": true
+  },
+  "lt-dqalo3": {
+    "text": "Išskrenda į šiltus kraštus.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:50.848Z",
+    "trimmed": true
+  },
+  "lt-1q3vuv0": {
+    "text": "Kaip žiemoja?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:50.936Z",
+    "trimmed": true
+  },
+  "lt-poxrrl": {
+    "text": "Karvės vaikas – veršelis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:51.348Z",
+    "trimmed": true
+  },
+  "lt-1jcyg5i": {
+    "text": "Karšti kraštai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:51.427Z",
+    "trimmed": true
+  },
+  "lt-dtg48w": {
+    "text": "Kaip žiemoja? Kas miega, kas išskrenda, o kas lieka čia? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:51.751Z",
+    "trimmed": true
+  },
+  "lt-bm9o83": {
+    "text": "Kas gyvena Lietuvoje, o kas – kituose kraštuose? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:52.191Z",
+    "trimmed": true
+  },
+  "lt-ufuz54": {
+    "text": "Kas gyvena ūkyje, kas miške, o kas vandenyje? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:52.496Z",
+    "trimmed": true
+  },
+  "lt-1bp80ce": {
+    "text": "Kas gyvena ūkyje, o kas – miške? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:52.691Z",
+    "trimmed": true
+  },
+  "lt-xf4sdl": {
+    "text": "Kas gyvena šaltuose kraštuose, o kas – karštuose? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:52.786Z",
+    "trimmed": true
+  },
+  "lt-wtxldl": {
+    "text": "Kas išaugs iš buožgalvio?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:52.972Z",
+    "trimmed": true
+  },
+  "lt-1ci2b6o": {
+    "text": "Kas išaugs iš eglės kankorėžio?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:53.356Z",
+    "trimmed": true
+  },
+  "lt-1iv1nd1": {
+    "text": "Kas išaugs iš gilės?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:53.423Z",
+    "trimmed": true
+  },
+  "lt-i1ze40": {
+    "text": "Kas išaugs iš kaštono?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:53.578Z",
+    "trimmed": true
+  },
+  "lt-alpife": {
+    "text": "Kas išaugs iš sėklos?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:53.950Z",
+    "trimmed": true
+  },
+  "lt-14vceeh": {
+    "text": "Kas išaugs iš vikšro?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:53.999Z",
+    "trimmed": true
+  },
+  "lt-17773xe": {
+    "text": "Kas čia?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:54.470Z",
+    "trimmed": true
+  },
+  "lt-u2afmo": {
+    "text": "Kas medis, kas krūmas, o kas žolė? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:54.549Z",
+    "trimmed": true
+  },
+  "lt-1wqm6bb": {
+    "text": "Kas žiemą miega, o kas išskrenda į šiltus kraštus? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:55.069Z",
+    "trimmed": true
+  },
+  "lt-cztizy": {
+    "text": "Katės vaikas – kačiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:55.196Z",
+    "trimmed": true
+  },
+  "lt-glpxyz": {
+    "text": "Kiaulės vaikas – paršelis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:55.267Z",
+    "trimmed": true
+  },
+  "lt-1liy9fx": {
+    "text": "Kieno vaikas?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:55.748Z",
+    "trimmed": true
+  },
+  "lt-bj4sq5": {
+    "text": "Kiti kraštai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:56.022Z",
+    "trimmed": true
+  },
+  "lt-ohbrmh": {
+    "text": "Kiekvienas savo namuose!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:56.073Z",
+    "trimmed": true
+  },
+  "lt-1uwsl2j": {
+    "text": "Kiškio vaikas – kiškiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:56.445Z",
+    "trimmed": true
+  },
+  "lt-1mnzrbi": {
+    "text": "Koks medis?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:56.506Z",
+    "trimmed": true
+  },
+  "lt-m3lk0m": {
+    "text": "Krūmas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:56.552Z",
+    "trimmed": true
+  },
+  "lt-1jfra1j": {
+    "text": "Kas išaugs iš pušies kankorėžio?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:56.715Z",
+    "trimmed": true
+  },
+  "lt-10e9nwy": {
+    "text": "Kur angis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:56.932Z",
+    "trimmed": true
+  },
+  "lt-3v3uih": {
+    "text": "Kur anties vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:57.006Z",
+    "trimmed": true
+  },
+  "lt-12y4hml": {
+    "text": "Kur arklio vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:57.219Z",
+    "trimmed": true
+  },
+  "lt-1x1f6x8": {
+    "text": "Kur arklys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:57.288Z",
+    "trimmed": true
+  },
+  "lt-1uoqxo5": {
+    "text": "Kur avies vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:57.497Z",
+    "trimmed": true
+  },
+  "lt-1ttgckx": {
+    "text": "Kur avis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:57.544Z",
+    "trimmed": true
+  },
+  "lt-1p1roo6": {
+    "text": "Kur barsukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:57.859Z",
+    "trimmed": true
+  },
+  "lt-k0sskj": {
+    "text": "Kur bebras?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:57.919Z",
+    "trimmed": true
+  },
+  "lt-1kygj5s": {
+    "text": "Kur bitė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:57.967Z",
+    "trimmed": true
+  },
+  "lt-2oferz": {
+    "text": "Kur beržas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:58.028Z",
+    "trimmed": true
+  },
+  "lt-ivehi8": {
+    "text": "Kur briedis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:58.485Z",
+    "trimmed": true
+  },
+  "lt-1g26a9h": {
+    "text": "Kur drugelis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:58.630Z",
+    "trimmed": true
+  },
+  "lt-9uhz0a": {
+    "text": "Kur buožgalvis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:58.683Z",
+    "trimmed": true
+  },
+  "lt-10qd9hk": {
+    "text": "Kur driežas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:58.729Z",
+    "trimmed": true
+  },
+  "lt-1c7uwxf": {
+    "text": "Kur eglė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:58.894Z",
+    "trimmed": true
+  },
+  "lt-10iqj59": {
+    "text": "Kur ežys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:59.169Z",
+    "trimmed": true
+  },
+  "lt-11d6pdr": {
+    "text": "Kur ešerys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:59.216Z",
+    "trimmed": true
+  },
+  "lt-owdx7m": {
+    "text": "Kur gandras?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:59.261Z",
+    "trimmed": true
+  },
+  "lt-31ykof": {
+    "text": "Kur gegutė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:59.421Z",
+    "trimmed": true
+  },
+  "lt-fq7tfb": {
+    "text": "Kur gulbė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:59.707Z",
+    "trimmed": true
+  },
+  "lt-11bxsfs": {
+    "text": "Kur genys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:59.772Z",
+    "trimmed": true
+  },
+  "lt-1btvwdi": {
+    "text": "Kur gyvena?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:59.893Z",
+    "trimmed": true
+  },
+  "lt-1hiojsn": {
+    "text": "Kur kamanė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:34:59.953Z",
+    "trimmed": true
+  },
+  "lt-bmqumx": {
+    "text": "Kur karvė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:00.227Z",
+    "trimmed": true
+  },
+  "lt-18safwz": {
+    "text": "Kur karvės vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:00.379Z",
+    "trimmed": true
+  },
+  "lt-1422vdt": {
+    "text": "Kur katės vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:00.452Z",
+    "trimmed": true
+  },
+  "lt-11mkcg": {
+    "text": "Kur kaštonas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:00.525Z",
+    "trimmed": true
+  },
+  "lt-368e0h": {
+    "text": "Kur kiaulė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:00.811Z",
+    "trimmed": true
+  },
+  "lt-1pemn4b": {
+    "text": "Kur kiaulės vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:00.889Z",
+    "trimmed": true
+  },
+  "lt-qn12l3": {
+    "text": "Kur kiaunė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:01.000Z",
+    "trimmed": true
+  },
+  "lt-pdmfrd": {
+    "text": "Kur kiškio vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:01.066Z",
+    "trimmed": true
+  },
+  "lt-1ye68gw": {
+    "text": "Kur kiškis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:01.336Z",
+    "trimmed": true
+  },
+  "lt-p2l3uo": {
+    "text": "Kur klevas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:01.382Z",
+    "trimmed": true
+  },
+  "lt-tmoymb": {
+    "text": "Kur kurmis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:01.534Z",
+    "trimmed": true
+  },
+  "lt-ap7enm": {
+    "text": "Kur kregždė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:01.589Z",
+    "trimmed": true
+  },
+  "lt-bpbowe": {
+    "text": "Kur lapė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:01.781Z",
+    "trimmed": true
+  },
+  "lt-11cd10s": {
+    "text": "Kur lapės vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:01.880Z",
+    "trimmed": true
+  },
+  "lt-6ti33l": {
+    "text": "Kur laumžirgis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:02.153Z",
+    "trimmed": true
+  },
+  "lt-3zspuh": {
+    "text": "Kur liepa?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:02.213Z",
+    "trimmed": true
+  },
+  "lt-7dx1uk": {
+    "text": "Kur lydeka?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:02.295Z",
+    "trimmed": true
+  },
+  "lt-y86nqu": {
+    "text": "Kur lūšis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:02.442Z",
+    "trimmed": true
+  },
+  "lt-h0flhp": {
+    "text": "Kur meška?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:02.603Z",
+    "trimmed": true
+  },
+  "lt-1fxfojt": {
+    "text": "Kur meškos vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:02.783Z",
+    "trimmed": true
+  },
+  "lt-1g20luk": {
+    "text": "Kur obelis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:02.831Z",
+    "trimmed": true
+  },
+  "lt-83ccyb": {
+    "text": "Kur ožka?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:02.899Z",
+    "trimmed": true
+  },
+  "lt-1jbydpf": {
+    "text": "Kur ožkos vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:03.185Z",
+    "trimmed": true
+  },
+  "lt-1d4gm1u": {
+    "text": "Kur pelė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:03.252Z",
+    "trimmed": true
+  },
+  "lt-1m3917r": {
+    "text": "Kur pelėda?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:03.342Z",
+    "trimmed": true
+  },
+  "lt-1xwc588": {
+    "text": "Kur pušis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:03.387Z",
+    "trimmed": true
+  },
+  "lt-1py8hm3": {
+    "text": "Kur skruzdėlė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:03.703Z",
+    "trimmed": true
+  },
+  "lt-1krlpnb": {
+    "text": "Kur stirna?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:03.762Z",
+    "trimmed": true
+  },
+  "lt-196ixcb": {
+    "text": "Kur triušis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:03.828Z",
+    "trimmed": true
+  },
+  "lt-1i1s4if": {
+    "text": "Kur stirnos vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:03.904Z",
+    "trimmed": true
+  },
+  "lt-ac730f": {
+    "text": "Kur vapsva?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:04.180Z",
+    "trimmed": true
+  },
+  "lt-11gcchg": {
+    "text": "Kur varnėnas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:04.387Z",
+    "trimmed": true
+  },
+  "lt-10u73f2": {
+    "text": "Kur varna?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:04.507Z",
+    "trimmed": true
+  },
+  "lt-yuhg05": {
+    "text": "Kur vikšras?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:04.590Z",
+    "trimmed": true
+  },
+  "lt-1ai6dis": {
+    "text": "Kur vilkas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:04.674Z",
+    "trimmed": true
+  },
+  "lt-1ypm28q": {
+    "text": "Kur vilko vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:05.023Z",
+    "trimmed": true
+  },
+  "lt-1gi7v03": {
+    "text": "Kur višta?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:05.078Z",
+    "trimmed": true
+  },
+  "lt-6wurh3": {
+    "text": "Kur voverė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:05.139Z",
+    "trimmed": true
+  },
+  "lt-16tgvb4": {
+    "text": "Kur zylė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:05.494Z",
+    "trimmed": true
+  },
+  "lt-uk6qrn": {
+    "text": "Kur vištos vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:05.543Z",
+    "trimmed": true
+  },
+  "lt-78eg95": {
+    "text": "Kur ąžuolas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:05.623Z",
+    "trimmed": true
+  },
+  "lt-1t62bp4": {
+    "text": "Kur šermukšnis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:05.678Z",
+    "trimmed": true
+  },
+  "lt-1wv5dgi": {
+    "text": "Kur šernas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:06.040Z",
+    "trimmed": true
+  },
+  "lt-1rf9f50": {
+    "text": "Kur šerno vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:06.145Z",
+    "trimmed": true
+  },
+  "lt-1q0q6z9": {
+    "text": "Kur šikšnosparnis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:06.298Z",
+    "trimmed": true
+  },
+  "lt-ocg9sw": {
+    "text": "Kur šuns vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:06.411Z",
+    "trimmed": true
+  },
+  "lt-k7b9ji": {
+    "text": "Kur ūdra?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:06.623Z",
+    "trimmed": true
+  },
+  "lt-mrdshr": {
+    "text": "Kur žaltys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:06.710Z",
+    "trimmed": true
+  },
+  "lt-19xsa69": {
+    "text": "Kur žiogas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:06.796Z",
+    "trimmed": true
+  },
+  "lt-1qvfevz": {
+    "text": "Kur žuvytė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:06.904Z",
+    "trimmed": true
+  },
+  "lt-1qe6cxr": {
+    "text": "Kur žvirblis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:07.109Z",
+    "trimmed": true
+  },
+  "lt-1s6efzc": {
+    "text": "Kur žąsies vaikas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:07.288Z",
+    "trimmed": true
+  },
+  "lt-pyc8av": {
+    "text": "Lapės vaikas – lapiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:07.459Z",
+    "trimmed": true
+  },
+  "lt-1gil7br": {
+    "text": "Lietuva.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:07.608Z",
+    "trimmed": true
+  },
+  "lt-1l6wd1j": {
+    "text": "Lieka čia ir ieško maisto.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:07.658Z",
+    "trimmed": true
+  },
+  "lt-1jozc45": {
+    "text": "Medis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:07.762Z",
+    "trimmed": true
+  },
+  "lt-r1xr4n": {
+    "text": "Miškas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:08.113Z",
+    "trimmed": true
+  },
+  "lt-1dlahri": {
+    "text": "Medžiai, krūmai ir žolės!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:08.291Z",
+    "trimmed": true
+  },
+  "lt-1drcyod": {
+    "text": "Meškos vaikas – meškiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:08.365Z",
+    "trimmed": true
+  },
+  "lt-1k06gek": {
+    "text": "Ožkos vaikas – ožiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:08.453Z",
+    "trimmed": true
+  },
+  "lt-dtmsuh": {
+    "text": "Taip jie žiemoja!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:08.796Z",
+    "trimmed": true
+  },
+  "lt-p8gd89": {
+    "text": "Stirnos vaikas – stirniukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:08.853Z",
+    "trimmed": true
+  },
+  "lt-pho5rk": {
+    "text": "Vanduo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:08.898Z",
+    "trimmed": true
+  },
+  "lt-1ylae6s": {
+    "text": "Vilko vaikas – vilkiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:09.103Z",
+    "trimmed": true
+  },
+  "lt-705fww": {
+    "text": "Čia angis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:09.329Z",
+    "trimmed": true
+  },
+  "lt-172grn2": {
+    "text": "Vištos vaikas – viščiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:09.445Z",
+    "trimmed": true
+  },
+  "lt-1hvn4vq": {
+    "text": "Čia arklys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:09.506Z",
+    "trimmed": true
+  },
+  "lt-ix55j": {
+    "text": "Čia avis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:09.594Z",
+    "trimmed": true
+  },
+  "lt-b4x1i4": {
+    "text": "Čia barsukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:09.939Z",
+    "trimmed": true
+  },
+  "lt-1627vkl": {
+    "text": "Čia bebras!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:09.984Z",
+    "trimmed": true
+  },
+  "lt-ckthpe": {
+    "text": "Čia bitė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:10.052Z",
+    "trimmed": true
+  },
+  "lt-1jq50nt": {
+    "text": "Čia beržas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:10.102Z",
+    "trimmed": true
+  },
+  "lt-udsoma": {
+    "text": "Čia briedis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:10.414Z",
+    "trimmed": true
+  },
+  "lt-10v8mfs": {
+    "text": "Čia buožgalvis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:10.459Z",
+    "trimmed": true
+  },
+  "lt-g3l2mb": {
+    "text": "Čia drugelis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:10.605Z",
+    "trimmed": true
+  },
+  "lt-vu1sl6": {
+    "text": "Čia driežas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:10.656Z",
+    "trimmed": true
+  },
+  "lt-w1gdcl": {
+    "text": "Čia eglė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:10.884Z",
+    "trimmed": true
+  },
+  "lt-1ws8dex": {
+    "text": "Čia ešerys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:11.019Z",
+    "trimmed": true
+  },
+  "lt-1lxuqx7": {
+    "text": "Čia ežys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:11.151Z",
+    "trimmed": true
+  },
+  "lt-1jqhgcw": {
+    "text": "Čia gandras!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:11.195Z",
+    "trimmed": true
+  },
+  "lt-903089": {
+    "text": "Čia gegutė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:11.381Z",
+    "trimmed": true
+  },
+  "lt-xm93ze": {
+    "text": "Čia genys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:11.552Z",
+    "trimmed": true
+  },
+  "lt-1valdpd": {
+    "text": "Čia gulbė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:11.656Z",
+    "trimmed": true
+  },
+  "lt-1jtdf3l": {
+    "text": "Čia kamanė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:11.704Z",
+    "trimmed": true
+  },
+  "lt-i6ap33": {
+    "text": "Čia karvė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:11.807Z",
+    "trimmed": true
+  },
+  "lt-18jam76": {
+    "text": "Čia kaštonas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:12.067Z",
+    "trimmed": true
+  },
+  "lt-1tp1l9z": {
+    "text": "Čia kiaulė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:12.131Z",
+    "trimmed": true
+  },
+  "lt-h3vr3l": {
+    "text": "Čia kiaunė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:12.272Z",
+    "trimmed": true
+  },
+  "lt-nwges2": {
+    "text": "Čia kiškis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:12.362Z",
+    "trimmed": true
+  },
+  "lt-1bbz3xu": {
+    "text": "Čia klevas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:12.473Z",
+    "trimmed": true
+  },
+  "lt-epo38w": {
+    "text": "Čia kregždė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:12.669Z",
+    "trimmed": true
+  },
+  "lt-1qbo44": {
+    "text": "Čia lapė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:12.804Z",
+    "trimmed": true
+  },
+  "lt-1toau6d": {
+    "text": "Čia kurmis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:12.849Z",
+    "trimmed": true
+  },
+  "lt-19ixqqf": {
+    "text": "Čia laumžirgis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:13.057Z",
+    "trimmed": true
+  },
+  "lt-1da6pov": {
+    "text": "Čia liepa!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:13.102Z",
+    "trimmed": true
+  },
+  "lt-14pes2u": {
+    "text": "Čia lydeka!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:13.185Z",
+    "trimmed": true
+  },
+  "lt-3qtgf0": {
+    "text": "Čia lūšis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:13.437Z",
+    "trimmed": true
+  },
+  "lt-1lcgtty": {
+    "text": "Čia obelis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:13.581Z",
+    "trimmed": true
+  },
+  "lt-1cbozln": {
+    "text": "Čia meška!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:13.632Z",
+    "trimmed": true
+  },
+  "lt-hneqtx": {
+    "text": "Čia ožka!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:13.703Z",
+    "trimmed": true
+  },
+  "lt-pusxeo": {
+    "text": "Čia pelė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:13.876Z",
+    "trimmed": true
+  },
+  "lt-120zjr5": {
+    "text": "Čia pelėda!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:14.115Z",
+    "trimmed": true
+  },
+  "lt-13vh3h6": {
+    "text": "Čia pušis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:14.211Z",
+    "trimmed": true
+  },
+  "lt-18n5i5p": {
+    "text": "Čia skruzdėlė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:14.278Z",
+    "trimmed": true
+  },
+  "lt-1jx5utd": {
+    "text": "Čia stirna!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:14.495Z",
+    "trimmed": true
+  },
+  "lt-ylg6ot": {
+    "text": "Čia triušis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:14.636Z",
+    "trimmed": true
+  },
+  "lt-1usxyrd": {
+    "text": "Čia vapsva!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:14.709Z",
+    "trimmed": true
+  },
+  "lt-y6ke6c": {
+    "text": "Čia varna!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:14.754Z",
+    "trimmed": true
+  },
+  "lt-17won3y": {
+    "text": "Čia varnėnas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:15.124Z",
+    "trimmed": true
+  },
+  "lt-13997ym": {
+    "text": "Čia vilkas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:15.241Z",
+    "trimmed": true
+  },
+  "lt-b5brwl": {
+    "text": "Čia višta!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:15.293Z",
+    "trimmed": true
+  },
+  "lt-1jhd5er": {
+    "text": "Čia vikšras!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:15.340Z",
+    "trimmed": true
+  },
+  "lt-zrgxr6": {
+    "text": "Čia zylė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:15.723Z",
+    "trimmed": true
+  },
+  "lt-tpdaq9": {
+    "text": "Čia voverė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:15.767Z",
+    "trimmed": true
+  },
+  "lt-z6in1r": {
+    "text": "Čia ąžuolas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:15.924Z",
+    "trimmed": true
+  },
+  "lt-1qzjid6": {
+    "text": "Čia šermukšnis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:15.969Z",
+    "trimmed": true
+  },
+  "lt-obssg": {
+    "text": "Čia šernas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:16.377Z",
+    "trimmed": true
+  },
+  "lt-19kohjo": {
+    "text": "Čia ūdra!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:16.422Z",
+    "trimmed": true
+  },
+  "lt-1a7j1xv": {
+    "text": "Čia šikšnosparnis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:16.469Z",
+    "trimmed": true
+  },
+  "lt-1hbbvjd": {
+    "text": "Čia žaltys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:16.515Z",
+    "trimmed": true
+  },
+  "lt-f57mg7": {
+    "text": "Čia žiogas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:16.938Z",
+    "trimmed": true
+  },
+  "lt-1hfqfmh": {
+    "text": "Čia žuvytė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:16.983Z",
+    "trimmed": true
+  },
+  "lt-f2sabd": {
+    "text": "Čia žvirblis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:17.107Z",
+    "trimmed": true
+  },
+  "lt-1cpusk0": {
+    "text": "Šalti kraštai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:17.206Z",
+    "trimmed": true
+  },
+  "lt-muh54o": {
+    "text": "Ūkis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:17.560Z",
+    "trimmed": true
+  },
+  "lt-1efxlo5": {
+    "text": "Šuns vaikas – šuniukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:17.661Z",
+    "trimmed": true
+  },
+  "lt-1xqasbj": {
+    "text": "Šerno vaikas – šerniukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:17.713Z",
+    "trimmed": true
+  },
+  "lt-7cjo81": {
+    "text": "Žiemą miega.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:17.792Z",
+    "trimmed": true
+  },
+  "lt-o5m18u": {
+    "text": "Žolė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:18.045Z",
+    "trimmed": true
+  },
+  "lt-mhecmt": {
+    "text": "Žąsies vaikas – žąsiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:35:18.292Z",
+    "trimmed": true
   }
 }

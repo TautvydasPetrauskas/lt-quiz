@@ -123,6 +123,11 @@ export const SKILLS: Skill[] = [
   // Pasaulio pažinimas (2026-12-20)
   { id: 'body', track: 'preschool', topicId: 'pasaulis', title: 'Kūno dalys', order: 1 },
   { id: 'flag', track: 'preschool', topicId: 'pasaulis', title: 'Lietuvos vėliava', order: 2 },
+  { id: 'animal-name', track: 'preschool', topicId: 'pasaulis', title: 'Gyvūnai', order: 3 },
+  { id: 'animal-home', track: 'preschool', topicId: 'pasaulis', title: 'Kur gyvena', order: 4 },
+  { id: 'animal-winter', track: 'preschool', topicId: 'pasaulis', title: 'Kaip žiemoja', order: 5 },
+  { id: 'animal-baby', track: 'preschool', topicId: 'pasaulis', title: 'Kieno vaikas', order: 6 },
+  { id: 'trees', track: 'preschool', topicId: 'pasaulis', title: 'Medžiai', order: 7 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -199,6 +204,11 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   // pasaulio pažinimas (2026-12-20)
   ['kuno-dalys', 'body-parts', 'Kūno dalys', '👃'],
   ['veliava', 'lt-flag', 'Lietuvos vėliava', '🇱🇹'],
+  ['kas-cia', 'animal-name', 'Kas čia?', '🦔'],
+  ['kur-gyvena', 'animal-home', 'Kur gyvena?', '🏡'],
+  ['kaip-ziemoja', 'animal-winter', 'Kaip žiemoja?', '❄️'],
+  ['kieno-vaikas', 'animal-baby', 'Kieno vaikas?', '🐣'],
+  ['koks-medis', 'tree-name', 'Koks medis?', '🌳'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -325,7 +335,15 @@ export const CATEGORIES = [
     emoji: '🌍',
     // pasaulio pažinimas (founderis 2026-12-20) — pirma kūno dalys; toliau Lietuva, gyvūnai, medžiai
     // mišri „Pasaulis“ kortelė — kai bus ≥ 3 tipai (kitaip sesijoje kartojasi tas pats)
-    cards: ['kuno-dalys', 'veliava'],
+    cards: [
+      'kuno-dalys',
+      'veliava',
+      'kas-cia',
+      'kur-gyvena',
+      'kaip-ziemoja',
+      'kieno-vaikas',
+      'koks-medis',
+    ],
   },
   {
     id: 'kita',
