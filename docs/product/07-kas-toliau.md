@@ -1,6 +1,6 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-20. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-21. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ## Aktyvūs sprendimai · 2026-12-20
@@ -13,6 +13,13 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ## Darbų eilė ir pasiūlymai
 
+- **2026-12-21 · Pasiūlymas po vartotojo klausimo apie paaiškinimus.** Patikrinta sesijos ir „Raidžių“ logika. Žemėlapis dar atskiras, „Trumpi sakiniai“ po sėkmės perskaito sakinį. Siūlomas kitas žingsnis – šioje kortelėje susieti vaiko klaidą su garsine užuomina (supainiojus ANT ir PO paryškinti žodį), po sėkmės vaizdu ir balsu paaiškinti santykį. Tėvams rodyti, ką vaikas mokosi, ką stebėti ir nuorodą į 1–2 klasių programą. Įgyvendinimas dar nepatvirtintas.
+
+- [ ] **1 klasė · 2026-12-21.** Toliau sudaryti gamtos mokslų žemėlapį. Susieti „Pasaulio“ užduotis su programa, atskirti gamtos ir visuomeninio ugdymo temas.
+- **Peržiūra** · [Lietuvių kalba ir literatūra, 1–2 klasės](http://localhost:3000/kalbos-planas.html) · [Matematika, 1 klasė](18-pirma-klase-matematika.md). Pasiūlymas po „Trumpų sakinių“ – [„Kas turi kamuolį?“](http://localhost:3000/kalbos-planas.html#istorija).
+- **Pasiūlymas** – [iškylautojų balsų diagrama](18-pirma-klase-matematika.md). Laukia sprendimo.
+
+- [x] **„Claude“ · 2026-12-21 · Tikslų lenta: savas dienų skaičius, pradžia praeityje, „neįvykdyta“ diena — padaryta.** Founderis: „reikia savo skaičių įrašyti dienų… pasirenku kada pradėta… pažymėti, kad viena diena neįvykdžiau, ir toliau vykdyti“. Tėvų zonoje: laukelis „savas“ (1–30), „Pradėta“ data, dienų juostoje tuščia → lipdukas → ✕ neįvykdyta → tuščia ([14-tikslai.md](14-tikslai.md)). ✕ vaikui nerodomas, nieko nenunulina. Testai: `tests/goals.test.ts`, E2E 8 įrenginiai. Pataisyta po founderio pastabų: laukelio ↑/↓ nebenunulina (laukelis turi savo tekstą); pradžią perkėlus prieš „iš naujo“ dieną senas bandymas sujungiamas su dabartiniu (dienos nebeskaičiuojamos dukart; seni įrašai pataisomi įkeliant); rekordas tėvams ir vaikui vienodas; dienų juostoje visada data. **Founderiui:** ar ✕ turi matytis ir vaiko lentoje?
 - [x] **„Claude“ · 2026-12-20 · Kūno dalys — padaryta.** Spaudžiamos sritys sudėtos ant `ill-kuno-dalys` (`content/body.ts` `BODY_HOTSPOTS`, patikrinta akimis uždėjus ant paveikslėlio). Neužsikrovus — piešta figūra. Testas: kiekviena dalis pasiekiama. E2E — 8 įrenginiai.
 
 ### Naujausias vartotojo klausimas · veiklos su misija
@@ -22,15 +29,20 @@ Vartotojas pasiūlė atskirai išskirti veiklas, kuriose reikia ką nors padaryt
 ### Atviri patikros darbai · išsamūs [atkūrimo žingsniai](notion/05-auditas.md)
 
 - [x] P1 „Uždėk“ — **pataisyta („Claude“ 2026-12-20):** visi variantai turi tiek pat figūrų (skiriasi viena — perkelta, kitos formos ar spalvos), testas tikrina; balsas „Kas matysis, jei vieną kortelę uždėsi ant kitos? Pasirink.“ Buvo: ★–★★★ 3 000 iš 3 000 atvejų pakanka rinktis daugiausia figūrų. Vertinamose užduotyse duoti ir tiek pat figūrų su viena perkelta. Įgarsinimas turi prašyti pasirinkti, jei kortelės nejuda.
-- [ ] P1 „Kūno dalys“. **„Claude“ 2026-12-20:** dabar iliustracija; nosies, akių, burnos sritys padidintos iki ribos (nosis r 13 iš 512). Telefone gulsčiai figūra vis tiek maža — patikrinti su vaiku. Patikrinti, kaip vaikas pataiko į nosį. SVG paspaudimo sritis gulsčiame telefone tik 17 px. Keičiant iliustraciją pakartoti tikro paspaudimo patikrą.
+- [ ] P1 „Kūno dalys“. **„Codex“ 2026-12-21 pridėjo centro ir kraštų testą. Liko gyvas bandymas.** **„Claude“ 2026-12-20:** dabar iliustracija; nosies, akių, burnos sritys padidintos iki ribos (nosis r 13 iš 512). Telefone gulsčiai figūra vis tiek maža — patikrinti su vaiku. Patikrinti, kaip vaikas pataiko į nosį. SVG paspaudimo sritis gulsčiame telefone tik 17 px. Keičiant iliustraciją pakartoti tikro paspaudimo patikrą.
 - [ ] P1 „Sniego seniai“. Su vaiku palyginti ★ pavyzdžius 27 ir 9, atskirai stebėti skaitmenų pažinimą ir sekos supratimą. Siūlomas bandymas su taškais ir 1–5. Rezultatus rašyti į [žurnalą](04-playtest-log.md).
-- [ ] P2 Patikrinti sudėties variantų pasiskirstymą, traukinuko vietas ir ilgus labirintų garso įrašus. Išbandyti [šeimos misijas](notion/04-misijos.md) be kameros.
+- [x] P2 **pataisyta („Claude“ 2026-12-21):** sudėtis ★ „didžiausias variantas teisingas“ 543 → 322 iš 1 000 (klaidingi variantai iki +2 virš lygio: ★ iki 7, ★★ iki 12; užduotys lieka lygio ribose), atimtis ★ „mažiausias“ 413 → 385 (atsakymas parenkamas tolygiai); testas < 40 %. Traukinukas: kiekviename lygyje kiekviena vieta kartais teisinga (testas). Labirintai: nuo antros užduotės sesijoje balsas sako tik tikslą (`Task.again`): skaičiai 5,5 → 1,9 s, raidės 8,7 → 4,3 s; 🔊 groja pilną. Su vaiku patikrinti, ar nespaudžia prieš išgirsdamas tikslą.
+- [ ] P2 Išbandyti [šeimos misijas](notion/04-misijos.md) be kameros.
 
 ## Vietinis „Notion“ archyvas · 2026-12-20
 
 [MVP planas](notion/00-mvp.md) · [Ankstesnė „Claude“ peržiūra](notion/01-06b.md) · [Konkurentai](notion/02-konkurentai.md) · [Synthesis, Dino ir animacijos](notion/03-synthesis-dino.md) · [Šeimos misijos](notion/04-misijos.md) · [51 užduoties auditas](notion/05-auditas.md). Tai vienkartinė kopija. Dabartinę eigą atnaujiname čia.
 
 ## Darbų istorija
+
+2026-12-21 · „Codex“ susiejo 9 „Raidžių“ korteles su [lietuvių kalbos ir literatūros programa](https://emokykla.lt/bendrosios-programos/pradinis-ugdymas/22). [Žemėlapyje](../../public/kalbos-planas.html) aptartos 4 sritys, pateikti stebėjimo kriterijai ir trys istorijos variantai. Patikrinti katalogo ID ir generatorių veiksmai. Programa pateikta bendrai 1–2 klasėms. Abiejų dalykų planuose pažymėta V-1269 suvestinės redakcijos pradžia 2026-09-01. Vaiko meniu nepakeistas.
+
+2026-12-21 · „Codex“ parengė [1 klasės matematikos žemėlapį](18-pirma-klase-matematika.md). Palygintos 4 oficialios sritys ir 8 temos su esamų užduočių turiniu. Pasiekimai palikti 1–2 klasių koncentrui. Naujas klasės skirtukas nesukurtas.
 
 2026-12-20 · „Codex“ importavo `ill-kuno-dalys`, `card-kuno-dalys` ir `card-kopijuok`. Antroji tinklelių versija centruota. Visos 96 iliustracijos praėjo `pnpm images:check`, visos trys naujos nuorodos grąžina HTTP 200.
 

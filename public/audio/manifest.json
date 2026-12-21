@@ -38686,5 +38686,251 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-20T18:33:41.680Z",
     "trimmed": true
+  },
+  "lt-1pslh0z": {
+    "text": "Spausk tik mažąją raidę i, kaip žodyje indas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:14.863Z",
+    "trimmed": true
+  },
+  "lt-1ihpr7v": {
+    "text": "Spausk tik mažąją raidę a, kaip žodyje antis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:14.987Z",
+    "trimmed": true
+  },
+  "lt-e5klyj": {
+    "text": "Spausk tik mažąją raidę e, kaip žodyje eglė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:15.058Z",
+    "trimmed": true
+  },
+  "lt-1u6ics6": {
+    "text": "Spausk tik mažąją raidę d, kaip žodyje debesis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:15.127Z",
+    "trimmed": true
+  },
+  "lt-hvwu9x": {
+    "text": "Spausk tik mažąją raidę k, kaip žodyje katė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:16.015Z",
+    "trimmed": true
+  },
+  "lt-ymq55w": {
+    "text": "Spausk tik mažąją raidę m, kaip žodyje mama.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:16.157Z",
+    "trimmed": true
+  },
+  "lt-11knq0l": {
+    "text": "Spausk tik mažąją raidę j, kaip žodyje jūra.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:16.433Z",
+    "trimmed": true
+  },
+  "lt-1ejaj68": {
+    "text": "Spausk tik mažąją raidę l, kaip žodyje lapas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:16.785Z",
+    "trimmed": true
+  },
+  "lt-148aglr": {
+    "text": "Spausk tik mažąją raidę o, kaip žodyje obuolys.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:17.132Z",
+    "trimmed": true
+  },
+  "lt-gfp47l": {
+    "text": "Spausk tik mažąją raidę n, kaip žodyje namas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:17.293Z",
+    "trimmed": true
+  },
+  "lt-rvo37n": {
+    "text": "Spausk tik mažąją raidę p, kaip žodyje pelė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:17.443Z",
+    "trimmed": true
+  },
+  "lt-1qoqxvy": {
+    "text": "Spausk tik mažąją raidę r, kaip žodyje ranka.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:17.942Z",
+    "trimmed": true
+  },
+  "lt-bhjudg": {
+    "text": "Spausk tik mažąją raidę s, kaip žodyje saulė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:18.106Z",
+    "trimmed": true
+  },
+  "lt-9borl4": {
+    "text": "Spausk tik mažąją raidę u, kaip žodyje uodas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:18.309Z",
+    "trimmed": true
+  },
+  "lt-1upufei": {
+    "text": "Spausk tik mažąją raidę t, kaip žodyje tėtis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:18.372Z",
+    "trimmed": true
+  },
+  "lt-1p6s20b": {
+    "text": "Spausk tik mažąją raidę v, kaip žodyje vilkas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:18.943Z",
+    "trimmed": true
+  },
+  "lt-o9hrid": {
+    "text": "Spausk tik raidę A, kaip žodyje antis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:19.084Z",
+    "trimmed": true
+  },
+  "lt-1rlral8": {
+    "text": "Spausk tik raidę D, kaip žodyje debesis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:19.177Z",
+    "trimmed": true
+  },
+  "lt-19v905l": {
+    "text": "Spausk tik raidę E, kaip žodyje eglė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:19.300Z",
+    "trimmed": true
+  },
+  "lt-1k5umur": {
+    "text": "Spausk tik raidę J, kaip žodyje jūra.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:19.811Z",
+    "trimmed": true
+  },
+  "lt-fsy4fb": {
+    "text": "Spausk tik raidę K, kaip žodyje katė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:19.877Z",
+    "trimmed": true
+  },
+  "lt-1j8jkjh": {
+    "text": "Spausk tik raidę I, kaip žodyje indas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:19.978Z",
+    "trimmed": true
+  },
+  "lt-10cat6e": {
+    "text": "Spausk tik raidę L, kaip žodyje lapas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:20.246Z",
+    "trimmed": true
+  },
+  "lt-1xyno79": {
+    "text": "Spausk tik raidę O, kaip žodyje obuolys.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:20.849Z",
+    "trimmed": true
+  },
+  "lt-xcuunm": {
+    "text": "Spausk tik raidę M, kaip žodyje mama.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:20.909Z",
+    "trimmed": true
+  },
+  "lt-62urrh": {
+    "text": "Spausk tik raidę P, kaip žodyje pelė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:21.020Z",
+    "trimmed": true
+  },
+  "lt-ihj09r": {
+    "text": "Spausk tik raidę N, kaip žodyje namas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:21.081Z",
+    "trimmed": true
+  },
+  "lt-7xgq5e": {
+    "text": "Spausk tik raidę S, kaip žodyje saulė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:21.806Z",
+    "trimmed": true
+  },
+  "lt-1376o88": {
+    "text": "Spausk tik raidę R, kaip žodyje ranka.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:21.881Z",
+    "trimmed": true
+  },
+  "lt-a0tspg": {
+    "text": "Spausk tik raidę T, kaip žodyje tėtis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:21.937Z",
+    "trimmed": true
+  },
+  "lt-1c8ybqa": {
+    "text": "Spausk tik raidę U, kaip žodyje uodas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:22.052Z",
+    "trimmed": true
+  },
+  "lt-uq2mgw": {
+    "text": "Spausk tik skaičių aštuoni.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:22.603Z",
+    "trimmed": true
+  },
+  "lt-1a1zqwx": {
+    "text": "Spausk tik raidę V, kaip žodyje vilkas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:22.660Z",
+    "trimmed": true
+  },
+  "lt-1g7l4gu": {
+    "text": "Spausk tik skaičių devyni.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:22.797Z",
+    "trimmed": true
+  },
+  "lt-ft0bde": {
+    "text": "Spausk tik skaičių du.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:22.847Z",
+    "trimmed": true
+  },
+  "lt-1jsew39": {
+    "text": "Spausk tik skaičių keturi.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:23.299Z",
+    "trimmed": true
+  },
+  "lt-1xir8lo": {
+    "text": "Spausk tik skaičių penki.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:23.379Z",
+    "trimmed": true
+  },
+  "lt-3jjdzt": {
+    "text": "Spausk tik skaičių trys.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:23.678Z",
+    "trimmed": true
+  },
+  "lt-9fquj3": {
+    "text": "Spausk tik skaičių septyni.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:23.727Z",
+    "trimmed": true
+  },
+  "lt-21gvvz": {
+    "text": "Spausk tik skaičių šeši.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:24.070Z",
+    "trimmed": true
+  },
+  "lt-pb5l25": {
+    "text": "Spausk tik skaičių vienas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T17:03:24.121Z",
+    "trimmed": true
   }
 }

@@ -6,6 +6,10 @@
  *   jokių raudonų ✕ (CDC, NICE: lipdukų niekada neatimam).
  * - Vienas lipdukas per dieną kiekvienam tikslui. Lipdukas priklijuojamas prie tos dienos (data po juo).
  * - Vaikas klijuoja šiandien ir už vakar (`openDays`); senesnes pamirštas dienas pataiso tėvai.
+ * - Tėvai gali pasirinkti pradžios dieną praeityje ir priklijuoti lipdukus už praėjusias dienas
+ *   (founderis 2026-12-21: „pasirenku kada pradėta, o ne pradedu nuo šiandien į priekį“).
+ * - Tėvai gali pažymėti dieną „neįvykdyta“ (`missed`) — lipdukas nepridedamas, bet tikslas tęsiasi, nieko
+ *   nenunulina (founderis 2026-12-21: „pažymėti, kad vieną dieną neįvykdžiau, ir toliau vykdyti“).
  * - Daugiausia MAX_ACTIVE aktyvių tikslų (4–7 m. vaikui geriausia 1, daugiausia 3).
  */
 
@@ -27,6 +31,8 @@ export type Goal = {
   startDay: DayKey;
   /** diena → lipduko id */
   marks: Record<DayKey, string>;
+  /** tėvų pažymėtos „neįvykdyta“ dienos (be lipduko; tikslas tęsiasi) */
+  missed: DayKey[];
   createdAt: number;
   /** kada surinktas paskutinis lipdukas */
   completedAt: number | null;
@@ -76,16 +82,20 @@ export type NewGoalInput = {
   icon: string;
   days: number;
   prize: Goal['prize'];
+  /** pradžios diena (ne vėlesnė nei šiandien); nenurodyta — šiandien */
+  startDay?: DayKey;
 };
 
 export function createGoal(input: NewGoalInput, today: DayKey, now: number): Goal {
+  const { startDay, ...rest } = input;
   return {
     v: 1,
-    ...input,
+    ...rest,
     title: input.title.trim(),
     days: clampDays(input.days),
-    startDay: today,
+    startDay: startDay && DAY_RE.test(startDay) && startDay < today ? startDay : today,
     marks: {},
+    missed: [],
     createdAt: now,
     completedAt: null,
     archived: false,
@@ -124,7 +134,9 @@ export function openDays(goal: Goal, today: DayKey): DayKey[] {
   // (founderis 2026-12-18: „sukuriu tikslą, ir iškart vakar diena yra“)
   return left === 0
     ? []
-    : [addDays(today, -1), today].filter((d) => d >= goal.startDay && !goal.marks[d]).slice(-left);
+    : [addDays(today, -1), today]
+        .filter((d) => d >= goal.startDay && !goal.marks[d] && !goal.missed.includes(d))
+        .slice(-left);
 }
 
 export function todayState(goal: Goal, today: DayKey): TodayState {
@@ -142,24 +154,67 @@ export function markDay(goal: Goal, day: DayKey, sticker: string, now: number): 
   if (!DAY_RE.test(day) || (isComplete(goal) && !goal.marks[day])) {
     return goal;
   }
-  const next: Goal = { ...goal, marks: { ...goal.marks, [day]: sticker } };
+  const next: Goal = {
+    ...goal,
+    marks: { ...goal.marks, [day]: sticker },
+    missed: goal.missed.filter((d) => d !== day),
+  };
   if (isComplete(next) && next.completedAt === null) {
     next.completedAt = now;
   }
   return next;
 }
 
-export type GoalEdit = Pick<Goal, 'templateId' | 'title' | 'icon' | 'days' | 'prize'>;
+export type GoalEdit = Pick<Goal, 'templateId' | 'title' | 'icon' | 'days' | 'prize'> & {
+  startDay?: DayKey;
+};
 
 /**
  * Tėvai keičia esamą tikslą (founderis 2026-12-19: „noriu pakeisti iš žvaigždės į lovą ir neina“).
  * Lipdukai lieka; lentos ilgis ne trumpesnis nei jau priklijuota; įvykdymas perskaičiuojamas.
  */
 export function editGoal(goal: Goal, edit: GoalEdit, now: number): Goal {
-  const days = Math.max(edit.days, Object.keys(goal.marks).length, 1);
-  const next: Goal = { ...goal, ...edit, title: edit.title.trim() || goal.title, days };
+  const days = clampDays(Math.max(edit.days, Object.keys(goal.marks).length, 1));
+  const { startDay, ...fields } = edit;
+  const next: Goal = {
+    ...goal,
+    ...fields,
+    title: edit.title.trim() || goal.title,
+    days,
+    startDay: validStart(goal, startDay),
+  };
+  // pradžia perkelta prieš „iš naujo“ — tas bandymas nebe atskiras (jo dienos dabar šio bandymo dalis),
+  // kitaip tos pačios dienos skaičiuotųsi du kartus ir rekordas būtų neteisingas (founderis 2026-12-21)
+  next.tries = goal.tries.filter((t) => t.end <= next.startDay);
   next.completedAt = isComplete(next) ? (goal.completedAt ?? now) : null;
   return next;
+}
+
+/**
+ * Pradžia keičiama tėvų zonoje: ne vėliau nei pirmas lipdukas ar „neįvykdyta“ diena (kad jie neliktų už lentos)
+ * ir ne vėliau nei sena pradžia, jei ji jau praėjusi — šiandienos negalim žinoti, todėl tikrina UI (`max`).
+ */
+function validStart(goal: Goal, startDay: DayKey | undefined): DayKey {
+  if (!startDay || !DAY_RE.test(startDay)) {
+    return goal.startDay;
+  }
+  const first = [...Object.keys(goal.marks), ...goal.missed].toSorted()[0];
+  return first && first < startDay ? first : startDay;
+}
+
+/** Tik tėvų zonoje: diena „neįvykdyta“ — lipdukas (jei buvo) nuimamas, tikslas tęsiasi. */
+export function markMissed(goal: Goal, day: DayKey): Goal {
+  if (!DAY_RE.test(day) || goal.missed.includes(day)) {
+    return goal;
+  }
+  return { ...unmarkDay(goal, day), missed: [...goal.missed, day].toSorted() };
+}
+
+/** Tik tėvų zonoje: nuimti „neįvykdyta“ žymę (diena vėl tuščia). */
+export function clearMissed(goal: Goal, day: DayKey): Goal {
+  return goal.missed.includes(day)
+    ? { ...goal, missed: goal.missed.filter((d) => d !== day) }
+    : goal;
 }
 
 /** Tik tėvų zonoje (pataisyti klaidą). Vaiko kelyje lipdukų niekas neatima. */
@@ -188,6 +243,7 @@ export function restartGoal(goal: Goal, today: DayKey): Goal {
   return {
     ...goal,
     marks: {},
+    missed: [],
     startDay: today,
     completedAt: null,
     tries: [...goal.tries, { end: today, count }],
@@ -196,6 +252,9 @@ export function restartGoal(goal: Goal, today: DayKey): Goal {
 
 /** Geriausias ankstesnis bandymas (0 — dar nebuvo pradėta iš naujo). */
 export const record = (goal: Goal) => Math.max(0, ...goal.tries.map((t) => t.count));
+
+/** Rekordas, kaip jį mato vaikas ir tėvai: geriausias iš ankstesnių ir dabartinio bandymo. */
+export const bestCount = (goal: Goal) => Math.max(record(goal), stickerCount(goal));
 
 /** Ką tik pradėta iš naujo (šiandien) ir dar nė vieno lipduko — balsas padrąsina. */
 export const justRestarted = (goal: Goal, today: DayKey) =>
@@ -256,16 +315,24 @@ export function sanitizeGoal(raw: unknown): Goal | null {
     prize,
     startDay: g.startDay,
     marks,
+    missed: Array.isArray(g.missed)
+      ? [...new Set(g.missed.filter((d): d is DayKey => typeof d === 'string' && DAY_RE.test(d)))]
+          .filter((d) => !(d in marks))
+          .toSorted()
+      : [],
     createdAt: typeof g.createdAt === 'number' ? g.createdAt : 0,
     completedAt: typeof g.completedAt === 'number' ? g.completedAt : null,
     archived: g.archived === true,
     tries: Array.isArray(g.tries)
-      ? g.tries.flatMap((t: unknown) => {
-          const x = t as { end?: unknown; count?: unknown };
-          return typeof x?.end === 'string' && DAY_RE.test(x.end) && typeof x.count === 'number'
-            ? [{ end: x.end, count: Math.max(0, Math.round(x.count)) }]
-            : [];
-        })
+      ? g.tries
+          .flatMap((t: unknown) => {
+            const x = t as { end?: unknown; count?: unknown };
+            return typeof x?.end === 'string' && DAY_RE.test(x.end) && typeof x.count === 'number'
+              ? [{ end: x.end, count: Math.max(0, Math.round(x.count)) }]
+              : [];
+          })
+          // bandymas, pasibaigęs po dabartinės pradžios — jau šio bandymo dalis (žr. `editGoal`)
+          .filter((t) => t.end <= g.startDay!)
       : [],
   };
 }

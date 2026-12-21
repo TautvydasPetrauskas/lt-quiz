@@ -26,8 +26,11 @@ const LEVELS: Record<number, P> = {
   5: { rows: 4, cols: 5, length: [4, 7], deadEnds: 2, pool: 16, lower: true, lookalike: true },
 };
 
+/** Kartojant sesijoje — tik tikslas (`Task.again`). */
+const againPrompt = (l: Letter, lower: boolean) =>
+  `Spausk tik ${lower ? 'mažąją ' : ''}raidę ${lower ? l.lower : l.upper}, kaip žodyje ${l.word}.`;
 export const letterMazePrompt = (l: Letter, lower: boolean) =>
-  `Padėk skruzdėlytei nueiti iki pintinės. Spausk tik ${lower ? 'mažąją ' : ''}raidę ${lower ? l.lower : l.upper}, kaip žodyje ${l.word}.`;
+  `Padėk skruzdėlytei nueiti iki pintinės. ${againPrompt(l, lower)}`;
 
 export const letterMaze: Generator = {
   id: ID,
@@ -54,6 +57,7 @@ export const letterMaze: Generator = {
       level,
       seed,
       prompt: speak(letterMazePrompt(target, p.lower)),
+      again: speak(againPrompt(target, p.lower)),
       display: 'Padėk skruzdėlytei nueiti iki pintinės.',
       visual: { kind: 'none' },
       ...maze,
@@ -65,6 +69,8 @@ export const letterMaze: Generator = {
       ...LETTERS.slice(0, 16).flatMap((l) => [
         letterMazePrompt(l, false),
         letterMazePrompt(l, true),
+        againPrompt(l, false),
+        againPrompt(l, true),
       ]),
       MAZE_EXPLAIN,
     ];

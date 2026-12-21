@@ -38,6 +38,8 @@ const LOOK_ALIKE: Record<number, number[]> = { 1: [7], 7: [1], 3: [8], 8: [3], 6
 
 const prompt = (t: number) =>
   `Padėk skruzdėlytei nueiti iki pintinės. Spausk tik skaičių ${numberToWords(t)}.`;
+/** Kartojant sesijoje — tik tikslas (`Task.again`). */
+const again = (t: number) => `Spausk tik skaičių ${numberToWords(t)}.`;
 export const MAZE_EXPLAIN = 'Skruzdėlytė pasiekė pintinę!';
 const EXPLAIN = MAZE_EXPLAIN;
 
@@ -212,12 +214,13 @@ export const numberMaze: Generator = {
       level,
       seed,
       prompt: speak(prompt(target)),
+      again: speak(again(target)),
       visual: { kind: 'none' },
       ...maze,
       explain: speak(EXPLAIN),
     };
   },
   phrases() {
-    return [...range(1, 9).map(prompt), EXPLAIN];
+    return [...range(1, 9).flatMap((t) => [prompt(t), again(t)]), EXPLAIN];
   },
 };

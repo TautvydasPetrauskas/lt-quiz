@@ -20,6 +20,7 @@ import {
   unlockedBy,
 } from '@/content/goals';
 import {
+  bestCount,
   completedCount,
   type Goal,
   halfway,
@@ -536,7 +537,7 @@ function PrizePath({
           </p>
           {record(goal) > 0 && (
             <p className="text-base font-bold text-ink-soft md:text-lg" data-testid="record">
-              🏅 Rekordas: {Math.max(record(goal), stickerCount(goal))}
+              🏅 Rekordas: {bestCount(goal)}
             </p>
           )}
         </div>

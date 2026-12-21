@@ -12,19 +12,21 @@ const ID = 'ordinal-position';
  * Traukinukas: garvežys ir 3–5 vagonėliai, kiekviename — vis kitas objektas (paspaudimas vienareikšmis).
  * „Kas važiuoja trečiame vagonėlyje?“ — skaičiuojama nuo garvežio. Founderis 2026-11-29: 🚩 ir parduotuvė
  * buvo neaiškūs; traukinys — „kartais iš vienos, kartais iš kitos pusės“.
- *  L1 3 vagonėliai, pirmas–antras, garvežys kairėje · L2 4, pirmas–trečias, kairėje
+ *  L1 3 vagonėliai, bet kuris, garvežys kairėje · L2 4, bet kuris, kairėje
  *  L3 5, bet kuris, garvežys kairėje ARBA dešinėje · L4 + „paskutinis“ · L5 + „priešpaskutinis“.
+ * Auditas 2026-12-20 (P2): ★ trečias niekada nebūdavo teisingas, ★★★★★ — pirmi du; dabar kiekviena vieta
+ * kartais teisinga, aukštesniuose lygiuose ankstesni klausimai lieka retesni (vienas iš 6–7).
  * Daugiau nei 5 netelpa telefone stačiai (5 × 56 px + garvežys).
  *
  * Vietininkas vyr. g. (vagonėlis): „pirmame“, „paskutiniame“. Po teisingo: „Trečiame — kriaušė!“
  */
 type Ask = number | 'last' | 'penultimate';
 const LEVELS: Record<number, { count: number; asks: Ask[]; bothSides: boolean }> = {
-  1: { count: 3, asks: [1, 2], bothSides: false },
-  2: { count: 4, asks: [1, 2, 3], bothSides: false },
+  1: { count: 3, asks: [1, 2, 3], bothSides: false },
+  2: { count: 4, asks: [1, 2, 3, 4], bothSides: false },
   3: { count: 5, asks: [1, 2, 3, 4, 5], bothSides: true },
-  4: { count: 5, asks: [2, 3, 4, 5, 'last'], bothSides: true },
-  5: { count: 5, asks: [3, 4, 5, 'last', 'penultimate'], bothSides: true },
+  4: { count: 5, asks: [1, 2, 3, 4, 5, 'last'], bothSides: true },
+  5: { count: 5, asks: [1, 2, 3, 4, 5, 'last', 'penultimate'], bothSides: true },
 };
 const MAX = 5;
 

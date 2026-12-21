@@ -320,6 +320,12 @@ export type Task = {
    * nerodom — skaitantis vaikas nukopijuotų (founderis 2026-12-19: „slėpti atsakymą“). Nenurodyta — `prompt.text`.
    */
   display?: string;
+  /**
+   * Trumpas klausimas, kai sesijoje ta pati užduotis ne pirmą kartą (balsas automatiškai sako jį vietoj `prompt`;
+   * 🔊 vis tiek groja pilną). Ilgiems įvadams: labirintuose „Spausk tik skaičių penki.“ (auditas 2026-12-20, P2:
+   * pilnas įrašas 6–7 s).
+   */
+  again?: Speech;
   visual: Visual;
   interaction: Interaction;
   solution: Solution;

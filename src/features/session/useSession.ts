@@ -163,11 +163,13 @@ export function useSession(topicId: string) {
       return;
     }
     const task = makeTask(cur.plan, index, history.current, cur.results);
+    // ta pati užduotis antrą kartą — ilgo įvado nekartojam (`Task.again`)
+    const repeat = history.current.at(-1)?.generatorId === task.generatorId;
     history.current.push(task);
     commit({ ...cur, index, task, phase: 'task', mistakes: 0, misses: 0 });
     void preloadTask(task, 400).then(() => {
       if (ref.current?.task === task) {
-        void audio.say(task.prompt);
+        void audio.say(repeat && task.again ? task.again : task.prompt);
       }
     });
   }, [commit]);

@@ -15,7 +15,10 @@ import {
 } from '@/content/goals';
 import {
   addDays,
+  bestCount,
   canAddGoal,
+  clampDays,
+  clearMissed,
   createGoal,
   DAY_OPTIONS,
   daysBetween,
@@ -24,12 +27,13 @@ import {
   type Goal,
   isComplete,
   markDay,
+  markMissed,
   MAX_ACTIVE,
+  MAX_DAYS,
   parseDay,
   record,
   restartGoal,
   stickerCount,
-  unmarkDay,
   visibleGoals,
 } from '@/engine/goals';
 import { useParentGuard } from '@/features/parent/unlock';
@@ -211,7 +215,8 @@ function GoalCard({ goal }: { goal: Goal }) {
           {goal.tries.length > 0 && (
             <div className="text-sm text-ink-soft" data-testid="tries">
               Ankstesni bandymai: {goal.tries.map((t) => t.count).join(', ')} · rekordas{' '}
-              {record(goal)}
+              {bestCount(goal)}
+              {stickerCount(goal) > record(goal) && ' (dabartinis — naujas!)'}
             </div>
           )}
         </div>
@@ -236,33 +241,46 @@ function GoalCard({ goal }: { goal: Goal }) {
       </div>
       <div>
         <div className="mb-1 text-sm text-ink-soft">
-          Pataisyti dieną (pamiršo / per klaidą): paspauskite.
+          Dienos nuo pradžios. Paspauskite dieną: tuščia → lipdukas → ✕ neįvykdyta (tikslas tęsiasi,
+          nieko nenunulina) → tuščia.
         </div>
         <div className="flex flex-wrap gap-1">
           {days.map((d) => {
             const mark = goal.marks[d];
+            const missed = goal.missed.includes(d);
             const date = parseDay(d);
+            // tuščia → lipdukas → neįvykdyta → tuščia (pilnoje lentoje naujo lipduko nebėra — iškart „neįvykdyta“)
+            const next = () =>
+              mark
+                ? markMissed(goal, d)
+                : missed
+                  ? clearMissed(goal, d)
+                  : done
+                    ? markMissed(goal, d)
+                    : markDay(goal, d, 'heart', Date.now());
             return (
               <button
                 key={d}
                 type="button"
                 aria-pressed={Boolean(mark)}
-                aria-label={`${d}${mark ? ' — yra lipdukas' : ''}`}
-                disabled={!mark && done}
+                aria-label={`${d}${mark ? ' — yra lipdukas' : missed ? ' — neįvykdyta' : ''}`}
                 className={cn(
                   'flex min-h-12 w-12 flex-col items-center justify-center rounded-lg border-2 text-xs leading-tight',
-                  mark ? 'border-line bg-hint' : 'border-dashed border-muted-deep',
+                  mark
+                    ? 'border-line bg-hint'
+                    : missed
+                      ? 'border-muted-deep bg-muted text-ink-soft'
+                      : 'border-dashed border-muted-deep',
                   d === day && 'outline-2 outline-primary',
-                  !mark && done && 'opacity-40',
                 )}
-                onClick={() =>
-                  goalActions.save(
-                    mark ? unmarkDay(goal, d) : markDay(goal, d, 'heart', Date.now()),
-                  )
-                }
+                onClick={() => goalActions.save(next())}
               >
-                <span>{WEEKDAYS[date.getDay()]}</span>
-                <span className="font-bold">{mark ? stickerById(mark).emoji : date.getDate()}</span>
+                <span>
+                  {WEEKDAYS[date.getDay()]} {date.getDate()}
+                </span>
+                <span className="font-bold">
+                  {mark ? stickerById(mark).emoji : missed ? '✕' : '·'}
+                </span>
               </button>
             );
           })}
@@ -371,6 +389,8 @@ function GoalForm({ onDone, editing }: { onDone: () => void; editing?: Goal }) {
   const [title, setTitle] = useState(editing?.title ?? '');
   const [icon, setIcon] = useState<string>(editing?.icon ?? CUSTOM_ICONS[0]);
   const [days, setDays] = useState(editing?.days ?? DEFAULT_DAYS);
+  const todayKey = useToday();
+  const [startDay, setStartDay] = useState(editing?.startDay ?? todayKey);
   const [prize, setPrize] = useState<PrizeChoice>(prizeChoice(editing?.prize ?? null));
   const [prizeTitle, setPrizeTitle] = useState(
     editing?.prize && !editing.prize.id ? editing.prize.title : '',
@@ -431,6 +451,7 @@ function GoalForm({ onDone, editing }: { onDone: () => void; editing?: Goal }) {
       title,
       icon,
       days,
+      startDay,
       prize: preset
         ? { id: preset.id, icon: preset.icon, title: preset.title }
         : prize.kind === 'custom'
@@ -475,7 +496,30 @@ function GoalForm({ onDone, editing }: { onDone: () => void; editing?: Goal }) {
             {n}
           </Chip>
         ))}
+        {/* founderis 2026-12-21: „reikia savo skaičių įrašyti“ */}
+        <DaysInput value={days} min={Math.max(1, placed)} onChange={setDays} />
       </ChoiceRow>
+
+      <label className="flex flex-col gap-1">
+        <span className="font-bold">Pradėta</span>
+        <input
+          type="date"
+          max={todayKey}
+          aria-label="Pradžios diena"
+          className="self-start rounded-lg border-2 border-line bg-surface px-3 py-2 select-text"
+          value={startDay}
+          onChange={(e) => {
+            const v = e.target.value;
+            if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+              setStartDay(v > todayKey ? todayKey : v);
+            }
+          }}
+        />
+        <span className="text-sm text-ink-soft">
+          Jei tikslas prasidėjo anksčiau — pasirinkite dieną; tada lentoje galėsite priklijuoti
+          lipdukus ar pažymėti ✕ už praėjusias dienas.
+        </span>
+      </label>
 
       <ChoiceRow label="Prizas (nebūtina)">
         <Chip active={prize.kind === 'none'} onClick={() => setPrize({ kind: 'none' })}>
@@ -524,6 +568,76 @@ function GoalForm({ onDone, editing }: { onDone: () => void; editing?: Goal }) {
         </Pressable>
       </div>
     </div>
+  );
+}
+
+const isPreset = (n: number) => (DAY_OPTIONS as readonly number[]).includes(n);
+/** Laukelyje — tik ne mygtukų skaičius (mygtuko skaičius matosi paryškintas mygtukas). */
+const shownDays = (n: number) => (isPreset(n) ? '' : String(n));
+const parseDays = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text) : NaN);
+
+/**
+ * Savas lipdukų skaičius. Laukelis turi savo tekstą (`draft`): kol renkama („1“ pakeliui į „12“) ar ↑/↓ pereina
+ * per mygtukų skaičių (7, 10…), jis nedingsta (founderis 2026-12-21: „spaudžiu aukštyn — nunulina“). Tinkamas
+ * skaičius iškart perduodamas; netinkamas pataisomas palikus laukelį. Paspaudus mygtuką (3, 5…) — laukelis tuščias.
+ */
+function DaysInput({
+  value,
+  min,
+  onChange,
+}: {
+  value: number;
+  min: number;
+  onChange: (n: number) => void;
+}) {
+  const [draft, setDraft] = useState(() => shownDays(value));
+  // kokią reikšmę laukelis paskutinę matė; kitokia — pakeista mygtuku → laukelis atnaujinamas
+  const [seen, setSeen] = useState(value);
+  if (value !== seen) {
+    setSeen(value);
+    setDraft(shownDays(value));
+  }
+  const commit = (n: number) => {
+    setSeen(n);
+    onChange(n);
+  };
+
+  return (
+    <label className="flex items-center gap-2 rounded-lg border-2 border-dashed border-muted-deep px-2">
+      <span className="text-sm text-ink-soft">savas:</span>
+      <input
+        type="number"
+        inputMode="numeric"
+        step={1}
+        min={min}
+        max={MAX_DAYS}
+        aria-label="Savas lipdukų skaičius"
+        className="w-20 rounded-lg border-2 border-line bg-surface px-2 py-1 text-center text-lg select-text"
+        value={draft}
+        placeholder="12"
+        onChange={(e) => {
+          const text = e.target.value;
+          setDraft(text);
+          const n = parseDays(text);
+          if (n >= min && n <= MAX_DAYS) {
+            commit(n);
+          }
+        }}
+        onBlur={() => {
+          const n = parseDays(draft);
+          if (Number.isNaN(n)) {
+            setDraft(shownDays(value));
+            return;
+          }
+          const fixed = Math.max(min, clampDays(n));
+          setDraft(String(fixed));
+          commit(fixed);
+        }}
+      />
+      <span className="text-sm text-ink-soft">
+        {min > 1 ? `${min}–${MAX_DAYS}` : `iki ${MAX_DAYS}`}
+      </span>
+    </label>
   );
 }
 

@@ -122,6 +122,50 @@ test('tikslai: tėvai keičia tikslą, lipdukai lieka', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Kinas' })).toHaveText('🎬');
 });
 
+// founderis 2026-12-21: savas dienų skaičius, pradžia praeityje, lipdukai ir „neįvykdyta“ už praėjusias dienas
+test('tikslai: savas skaičius, pradžia praeityje, neįvykdyta diena', async ({ page }) => {
+  await seed(page, []);
+  await ready(page, '/tevams/tikslai');
+  await page.getByRole('button', { name: /Naujas tikslas/ }).click();
+  await page.getByRole('button', { name: /Savas tikslas/ }).click();
+  await page.getByPlaceholder('pvz. Pasikabinti striukę').fill('Sausa lova');
+  // founderis 2026-12-21: „spaudžiu aukštyn — nunulina“ (6 → 7 sutapdavo su mygtuku ir laukelis išsivalydavo)
+  const own = page.getByLabel('Savas lipdukų skaičius');
+  await own.fill('6');
+  for (const want of ['7', '8', '9', '10', '11']) {
+    await own.press('ArrowUp');
+    await expect(own).toHaveValue(want);
+  }
+  await own.press('ArrowDown');
+  await expect(own).toHaveValue('10');
+  await expect(page.getByRole('button', { name: '10', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.getByRole('button', { name: '14', exact: true }).click();
+  await expect(own).toHaveValue('');
+  await own.pressSequentially('12'); // „1“ pakeliui nepakeičia lauko
+  await expect(own).toHaveValue('12');
+  await own.fill('45');
+  await own.blur();
+  await expect(own).toHaveValue('30');
+  await own.fill('12');
+  const start = addDays(today, -4);
+  await page.getByLabel('Pradžios diena').fill(start);
+  await page.getByRole('button', { name: 'Sukurti tikslą' }).click();
+  await expect(page.getByText('0 iš 12 lipdukų')).toBeVisible();
+  // 5 dienos nuo pradžios iki šiandien
+  const first = page.getByRole('button', { name: new RegExp(`^${start}`) });
+  await first.click();
+  await expect(page.getByText('1 iš 12 lipdukų')).toBeVisible();
+  await first.click();
+  await expect(page.getByRole('button', { name: `${start} — neįvykdyta` })).toBeVisible();
+  await expect(page.getByText('0 iš 12 lipdukų')).toBeVisible();
+  await page.getByRole('button', { name: new RegExp(`^${addDays(start, 1)}`) }).click();
+  await expect(page.getByText('1 iš 12 lipdukų')).toBeVisible();
+  await expectGoodLayout(page, { targets: false });
+});
+
 // founderis 2026-12-20: „reikia nunulinti, nes nebuvo sausa“ + „kad nebūtų taip sausa“
 test('tikslai: nepavyko – iš naujo → rekordas; pasiekus tikslą atsirakina lipdukas', async ({
   page,

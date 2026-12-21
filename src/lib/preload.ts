@@ -11,6 +11,9 @@ export function taskAssets(task: Task): { audioKeys: string[]; sprites: SpriteId
   if (task.explain) {
     audioKeys.push(task.explain.audioKey);
   }
+  if (task.again) {
+    audioKeys.push(task.again.audioKey);
+  }
   const items: (Item | undefined)[] = [];
   const v = task.visual;
   switch (v.kind) {

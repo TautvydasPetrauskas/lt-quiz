@@ -112,6 +112,9 @@ describe.each(GENERATORS.map((g) => [g.id, g] as const))('%s', (_id, gen) => {
         if (t.explain) {
           expect(phrases.has(t.explain.text), `trūksta frazės: "${t.explain.text}"`).toBe(true);
         }
+        if (t.again) {
+          expect(phrases.has(t.again.text), `trūksta frazės: "${t.again.text}"`).toBe(true);
+        }
         // teisingas atsakymas tikrai teisingas
         expect(checkAnswer(t, answerFromSolution(t)).correct).toBe(true);
 
@@ -572,6 +575,46 @@ describe('nauji tipai: atsakymas teisingas iš esmės', () => {
     // founderis: „kartais iš vienos, kartais iš kitos pusės“
     expect(sides).toEqual(new Set(['left', 'right']));
   });
+
+  it('ordinal-position: kiekviename lygyje kiekvienas vagonėlis kartais teisingas (auditas 2026-12-20)', () => {
+    for (const level of gen('ordinal-position').levels) {
+      const hit = new Set<string>();
+      let n = 0;
+      for (const seed of SEEDS) {
+        const t = gen('ordinal-position').generate(seed, level);
+        if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+          throw new Error();
+        }
+        n = t.interaction.options.length;
+        hit.add(t.solution.optionId);
+      }
+      expect(hit.size, `lygis ${level}`).toBe(n);
+    }
+  });
+
+  it.each(['addition', 'subtraction'])(
+    '%s: teisingas ne per dažnai didžiausias ar mažiausias variantas (auditas 2026-12-20)',
+    (id) => {
+      for (const level of gen(id).levels) {
+        let max = 0;
+        let min = 0;
+        for (const seed of SEEDS) {
+          const t = gen(id).generate(seed, level);
+          if (t.interaction.kind !== 'dragToSlot' || t.solution.kind !== 'dragToSlot') {
+            throw new Error();
+          }
+          const { optionId } = t.solution;
+          const vals = t.interaction.options.map((o) => numValue(o.item));
+          const v = numValue(t.interaction.options.find((o) => o.id === optionId)!.item);
+          max += v === Math.max(...vals) ? 1 : 0;
+          min += v === Math.min(...vals) ? 1 : 0;
+        }
+        // 3 variantai: atsitiktinai ~⅓; buvo ★ sudėtis 54 %, ★ atimtis 41 %
+        expect(max / SEEDS.length, `lygis ${level} didžiausias`).toBeLessThan(0.4);
+        expect(min / SEEDS.length, `lygis ${level} mažiausias`).toBeLessThan(0.4);
+      }
+    },
+  );
 
   it('shadow-match: vienas variantas tiksliai atitinka (forma IR kryptis), variantai skirtingi', () => {
     each('shadow-match', (t) => {

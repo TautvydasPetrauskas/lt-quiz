@@ -11,6 +11,8 @@ import {
 } from '@/content/goals';
 import {
   addDays,
+  bestCount,
+  clearMissed,
   createGoal,
   dayKey,
   daysBetween,
@@ -19,6 +21,7 @@ import {
   isComplete,
   justRestarted,
   markDay,
+  markMissed,
   MAX_DAYS,
   openDays,
   record,
@@ -39,6 +42,80 @@ const base = (days = 3) =>
   );
 
 describe('tikslai', () => {
+  it('pradžia praeityje: lipdukai už praėjusias dienas (founderis 2026-12-21)', () => {
+    const input = {
+      id: 'g2',
+      templateId: null,
+      title: 'Sausa lova',
+      icon: '🛏️',
+      days: 12,
+      prize: null,
+    };
+    const g = createGoal({ ...input, startDay: '2026-12-10' }, '2026-12-21', 1);
+    expect(g.startDay).toBe('2026-12-10');
+    expect(g.days).toBe(12); // savas skaičius
+    // ateities pradžia ir sugadinta data → šiandien
+    expect(createGoal({ ...input, startDay: '2026-12-30' }, '2026-12-21', 1).startDay).toBe(
+      '2026-12-21',
+    );
+    expect(createGoal({ ...input, startDay: 'vakar' }, '2026-12-21', 1).startDay).toBe(
+      '2026-12-21',
+    );
+    const m = markDay(markDay(g, '2026-12-10', 'heart', 2), '2026-12-12', 'star', 3);
+    expect(stickerCount(m)).toBe(2);
+    // keičiant pradžią vėliau už lipduką — lipdukas neišmetamas už lentos
+    const edit = { templateId: null, title: 'Sausa lova', icon: '🛏️', days: 12, prize: null };
+    expect(editGoal(m, { ...edit, startDay: '2026-12-15' }, 4).startDay).toBe('2026-12-10');
+    expect(editGoal(base(3), { ...edit, startDay: '2026-12-01' }, 4).startDay).toBe('2026-12-01');
+    expect(editGoal(base(3), edit, 4).startDay).toBe('2026-12-17');
+  });
+
+  it('pradžia perkelta prieš „iš naujo“ — bandymas sujungiamas, dienos neskaičiuojamos dukart', () => {
+    let g = createGoal(
+      { id: 'g3', templateId: null, title: 'Sausa lova', icon: '🛏️', days: 6, prize: null },
+      '2026-12-17',
+      1,
+    );
+    for (const d of ['2026-12-17', '2026-12-18', '2026-12-19']) {
+      g = markDay(g, d, 'heart', 2);
+    }
+    g = restartGoal(g, '2026-12-21');
+    expect(record(g)).toBe(3);
+    const edit = { templateId: null, title: 'Sausa lova', icon: '🛏️', days: 6, prize: null };
+    // pradžia nepakeista — bandymas lieka
+    expect(editGoal(g, edit, 3).tries).toHaveLength(1);
+    const e = editGoal(g, { ...edit, startDay: '2026-12-17' }, 3);
+    expect(e.tries).toEqual([]);
+    expect(bestCount(markDay(e, '2026-12-17', 'heart', 4))).toBe(1);
+    // seni duomenys (pradžia jau perkelta ankstesne versija) pataisomi įkeliant
+    expect(sanitizeGoal({ ...g, startDay: '2026-12-17' })?.tries).toEqual([]);
+    expect(sanitizeGoal(g)?.tries).toHaveLength(1);
+  });
+
+  it('„neįvykdyta“ diena: be lipduko, tikslas tęsiasi, vaikas jos neklijuoja (founderis 2026-12-21)', () => {
+    let g = markDay(base(5), '2026-12-17', 'heart', 2);
+    g = markMissed(g, '2026-12-18');
+    expect(g.missed).toEqual(['2026-12-18']);
+    expect(stickerCount(g)).toBe(1); // nieko nenunulina
+    expect(openDays(g, '2026-12-19')).toEqual(['2026-12-19']); // vakar (neįvykdyta) — ne
+    expect(todayState(markMissed(g, '2026-12-19'), '2026-12-19')).toBe('marked-today');
+    g = markDay(g, '2026-12-19', 'star', 3);
+    expect(stickerCount(g)).toBe(2);
+    // lipdukas → neįvykdyta: lipdukas nuimamas; neįvykdyta → lipdukas: žymė nuimama
+    const x = markMissed(g, '2026-12-17');
+    expect(x.marks['2026-12-17']).toBeUndefined();
+    expect(x.missed).toEqual(['2026-12-17', '2026-12-18']);
+    expect(markDay(x, '2026-12-18', 'heart', 4).missed).toEqual(['2026-12-17']);
+    expect(clearMissed(x, '2026-12-18').missed).toEqual(['2026-12-17']);
+    // iš naujo — žymės išvalomos; seni įrašai be `missed` — tušti
+    expect(restartGoal(g, '2026-12-20').missed).toEqual([]);
+    const { missed: _m, ...old } = g;
+    expect(sanitizeGoal(old)?.missed).toEqual([]);
+    expect(
+      sanitizeGoal({ ...g, missed: ['2026-12-18', 'x', '2026-12-17', '2026-12-18'] })?.missed,
+    ).toEqual(['2026-12-18']); // 17-a turi lipduką → ne „neįvykdyta“
+  });
+
   it('iš naujo: lipdukai nuimami, bandymas lieka rekordu; vakar (nepavykusi) diena neklijuojama', () => {
     let g = base(5);
     g = markDay(g, '2026-12-17', 'heart', 2);

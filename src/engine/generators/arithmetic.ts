@@ -34,10 +34,11 @@ const SUB_LEVELS: Record<number, P> = ADD_LEVELS;
 /** Kiek didžiausias skaičius lygyje (variantams). */
 const MAX: Record<Kind, number> = { upTo5: 5, upTo10: 10, teens15: 15, to20: 20 };
 /**
- * Variantų viršutinė riba: „iki 15“ atsakymai dažnai 13–15 — be +2 teisingas būtų beveik visada didžiausias
- * variantas (auditas 2026-12-19). „Iki 5“ lieka iki 5 — mažiausiems nerodom nepažįstamų skaičių.
+ * Variantų viršutinė riba (+2 virš lygio): be jos teisingas būtų per dažnai didžiausias variantas —
+ * „iki 5“ sudėtyje 543 iš 1 000 (auditas 2026-12-20, P2), „iki 15“ — beveik visada (auditas 2026-12-19).
+ * Pačios užduotys lieka lygio ribose; 6–7 ir 11–12 — tik klaidingi variantai.
  */
-const OPTIONS_MAX: Record<Kind, number> = { upTo5: 5, upTo10: 10, teens15: 17, to20: 20 };
+const OPTIONS_MAX: Record<Kind, number> = { upTo5: 7, upTo10: 12, teens15: 17, to20: 20 };
 
 type Rng = ReturnType<typeof createRng>;
 
@@ -78,8 +79,11 @@ function subPair(kind: Kind, rng: Rng): [number, number] {
   switch (kind) {
     case 'upTo5':
     case 'upTo10': {
-      const a = rng.int(2, MAX[kind]);
-      return [a, rng.int(1, a - 1)];
+      // pirma atsakymas (tolygiai), tada atimamasis — kitaip atsakymas 1 per dažnas ir teisingas
+      // per dažnai mažiausias variantas (auditas 2026-12-20: ★ 413 iš 1 000)
+      const result = rng.int(1, MAX[kind] - 1);
+      const b = rng.int(1, MAX[kind] - result);
+      return [result + b, b];
     }
     case 'teens15': {
       // 14 − 2, 15 − 5 (= 10): vienetai atimami iš vienetų
