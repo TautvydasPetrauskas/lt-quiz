@@ -17,7 +17,7 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 - **2026-12-21 · Pasiūlymas po vartotojo klausimo apie paaiškinimus.** Patikrinta sesijos ir „Raidžių“ logika. Žemėlapis dar atskiras, „Trumpi sakiniai“ po sėkmės perskaito sakinį. Siūlomas kitas žingsnis – šioje kortelėje susieti vaiko klaidą su garsine užuomina (supainiojus ANT ir PO paryškinti žodį), po sėkmės vaizdu ir balsu paaiškinti santykį. Tėvams rodyti, ką vaikas mokosi, ką stebėti ir nuorodą į 1–2 klasių programą. Įgyvendinimas dar nepatvirtintas.
 
-- [ ] **1 klasė · 2026-12-21.** Toliau sudaryti gamtos mokslų žemėlapį. Susieti „Pasaulio“ užduotis su programa, atskirti gamtos ir visuomeninio ugdymo temas.
+- [x] **„Claude“ · 2026-12-21 · „Pasaulio“ žemėlapis pagal programas — padaryta:** [19-pasaulis-programa.md](19-pasaulis-programa.md). Priešmokyklinė + gamtos mokslai ir visuomeninis ugdymas 1–2 kl. → 6 siūlomos užduotys (vėliava, naminis ar laukinis, kieno vaikas, koks medis, transportas, gyva ar negyva). Codex'ui paruošti 37 paveikslėliai (`assets/prompts/CODEX.md`: gyvūnai, jaunikliai, medžiai, lapai, vaisiai). **Laukia founderio:** ar pradėti nuo vėliavos (paveikslėlių nereikia).
 - **Peržiūra** · [Lietuvių kalba ir literatūra, 1–2 klasės](http://localhost:3000/kalbos-planas.html) · [Matematika, 1 klasė](18-pirma-klase-matematika.md). Pasiūlymas po „Trumpų sakinių“ – [„Kas turi kamuolį?“](http://localhost:3000/kalbos-planas.html#istorija).
 - **Pasiūlymas** – [iškylautojų balsų diagrama](18-pirma-klase-matematika.md). Laukia sprendimo.
 
