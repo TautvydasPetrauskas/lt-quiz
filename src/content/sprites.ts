@@ -2509,6 +2509,49 @@ export const SPRITES = {
     category: 'gamta',
     story: true,
   },
+  // Pasaulis — gyva ir negyva gamta, žmogaus sukurta
+  stone: {
+    id: 'stone',
+    noun: {
+      gender: 'm',
+      nomSg: 'akmuo',
+      nomPl: 'akmenys',
+      genPl: 'akmenų',
+      accSg: 'akmenį',
+      accPl: 'akmenis',
+    },
+    imageSubject: 'a smooth grey stone',
+    category: 'gamta',
+    story: true,
+  },
+  snowflake: {
+    id: 'snowflake',
+    noun: {
+      gender: 'f',
+      nomSg: 'snaigė',
+      nomPl: 'snaigės',
+      genPl: 'snaigių',
+      accSg: 'snaigę',
+      accPl: 'snaiges',
+    },
+    imageSubject: 'a light blue six-pointed snowflake',
+    category: 'gamta',
+    story: true,
+  },
+  hammer: {
+    id: 'hammer',
+    noun: {
+      gender: 'm',
+      nomSg: 'plaktukas',
+      nomPl: 'plaktukai',
+      genPl: 'plaktukų',
+      accSg: 'plaktuką',
+      accPl: 'plaktukus',
+    },
+    imageSubject: 'a hammer with a wooden handle',
+    category: 'namai',
+    story: true,
+  },
 } as const satisfies Record<string, Sprite>;
 
 /** Objektai skaičiavimui ir kt. (be `story` — pasakų daiktų). */

@@ -696,3 +696,137 @@ export const transport: Generator = {
     ];
   },
 };
+
+// ─── 7. Gyva ar negyva? ───────────────────────────────────────────────────────
+
+const LIVING_ID = 'living';
+/**
+ * PU: grupuoja „pagal požymius (gyvas, negyvas)“, „kuo skiriasi gamtos daiktai nuo žmogaus sukurtų“; tyrinėja
+ * „gyvąją ir negyvąją gamtą“ (A1). 1 kl.: „atskirti gyvus organizmus nuo negyvų daiktų… (juda, kvėpuoja, auga,
+ * maitinasi, dauginasi)“, „atskirti gamtinius daiktus nuo žmogaus sukurtų“.
+ * Tik vienareikšmiai pavyzdžiai: gilė, kankorėžis, lapas — gamtos, bet ar „gyvi“, ginčytina → ne gyvas/negyvas.
+ */
+const ALIVE_EASY: SpriteId[] = ['dog', 'cat', 'fish', 'hen', 'cow', 'frog'];
+const ALIVE_MORE: SpriteId[] = [
+  'flower',
+  'ladybug',
+  'butterfly',
+  'bee',
+  'bear',
+  'sprout',
+  'mushroom',
+  'oak',
+];
+const THINGS_EASY: SpriteId[] = ['ball', 'chair', 'car', 'bowl', 'balloon', 'bed'];
+/** Gudrūs: žaislinis meškiukas (ne meška), žadintuvas juda ir skamba, debesis plaukia — bet negyvi. */
+const THINGS_TRICKY: SpriteId[] = [
+  'teddy',
+  'alarm',
+  'cloud',
+  'rain',
+  'rainbow',
+  'stone',
+  'snowflake',
+];
+const NATURE_THINGS: SpriteId[] = [
+  'stone',
+  'cone',
+  'acorn',
+  'leaf',
+  'snowflake',
+  'apple',
+  'mushroom',
+  'flower',
+];
+const MADE: SpriteId[] = [
+  'ball',
+  'chair',
+  'bowl',
+  'car',
+  'balloon',
+  'teddy',
+  'bread',
+  'alarm',
+  'lollipop',
+];
+const NONLIVING_NATURE: SpriteId[] = ['cloud', 'rain', 'rainbow', 'snowflake'];
+const LB = {
+  alive: { id: 'alive', label: 'Gyvas.', icon: sprite('sprout') },
+  dead: { id: 'dead', label: 'Negyvas.', icon: sprite('stone') },
+  nature: { id: 'nature', label: 'Sukūrė gamta.', icon: sprite('forest') },
+  made: { id: 'made', label: 'Sukūrė žmogus.', icon: sprite('hammer') },
+  aliveNature: { id: 'alive', label: 'Gyvoji gamta.', icon: sprite('sprout') },
+  deadNature: { id: 'deadNature', label: 'Negyvoji gamta.', icon: sprite('stone') },
+};
+const LIVING_LEVELS: Record<Level, { prompt: string; bins: Bin[]; total: number }> = {
+  1: {
+    prompt: 'Kas gyvas, o kas negyvas? Sutempk.',
+    bins: [
+      { ...LB.alive, pool: ALIVE_EASY },
+      { ...LB.dead, pool: THINGS_EASY },
+    ],
+    total: 4,
+  },
+  2: {
+    prompt: 'Kas gyvas, o kas negyvas? Sutempk.',
+    bins: [
+      { ...LB.alive, pool: [...ALIVE_EASY, ...ALIVE_MORE.slice(0, 4)] },
+      { ...LB.dead, pool: [...THINGS_EASY, 'teddy', 'alarm'] },
+    ],
+    total: 6,
+  },
+  3: {
+    prompt: 'Kas gyvas, o kas negyvas? Gerai pagalvok. Sutempk.',
+    bins: [
+      // daigas ir grybas — gyvi (auga), akmuo — ne (ženkle), todėl ne tarp daiktų
+      { ...LB.alive, pool: ALIVE_MORE.filter((s) => s !== 'sprout') },
+      { ...LB.dead, pool: THINGS_TRICKY.filter((s) => s !== 'stone') },
+    ],
+    total: 7,
+  },
+  4: {
+    prompt: 'Ką sukūrė gamta, o ką – žmogus? Sutempk.',
+    bins: [
+      { ...LB.nature, pool: NATURE_THINGS },
+      { ...LB.made, pool: MADE },
+    ],
+    total: 7,
+  },
+  5: {
+    prompt: 'Kas gyvoji gamta, kas negyvoji gamta, o ką sukūrė žmogus? Sutempk.',
+    bins: [
+      { ...LB.aliveNature, pool: [...ALIVE_EASY, 'flower', 'bee', 'mushroom', 'oak'] },
+      { ...LB.deadNature, pool: NONLIVING_NATURE },
+      { ...LB.made, pool: MADE },
+    ],
+    total: 8,
+  },
+};
+const LIVING_EXPLAIN = 'Teisingai surūšiavai!';
+
+export const living: Generator = {
+  id: LIVING_ID,
+  skillId: 'living',
+  title: 'Gyva ar negyva?',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(LIVING_LEVELS, level, LIVING_ID);
+    return sortTask(
+      rng,
+      head(LIVING_ID, this.skillId, seed, level),
+      p.prompt,
+      p.bins,
+      p.total,
+      LIVING_EXPLAIN,
+    );
+  },
+  phrases() {
+    return [
+      ...new Set(
+        Object.values(LIVING_LEVELS).flatMap((l) => [l.prompt, ...l.bins.map((b) => b.label)]),
+      ),
+      LIVING_EXPLAIN,
+    ];
+  },
+};

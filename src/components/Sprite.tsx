@@ -187,6 +187,9 @@ const PLACEHOLDER: Record<SpriteId, string> = {
   sailboat: '⛵',
   road: '🛣️',
   sea: '🌊',
+  stone: '🪨',
+  snowflake: '❄️',
+  hammer: '🔨',
 };
 
 /** Kurių failų nėra — kad 404 nekartotume kiekvienam objektui (20 obuolių = 1 užklausa). */

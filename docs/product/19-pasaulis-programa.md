@@ -92,7 +92,7 @@ gyvūnai rodomi tuo pačiu emoji (🐦 gegutė / varnėnas / žvirblis, 🐥 an�
 ### Vėliau (be naujų paveikslėlių arba po playtest'o)
 
 - **✈️ Kuo keliausi?** (1 kl.) — ✅ padaryta 2026-12-21 (`transport`): skrenda / važiuoja / plaukia; ★★★★–★★★★★ ir „Kuo greičiausiai nukeliausi į kitą šalį?“, „Kas važiuoja bėgiais?“. Emoji visi skirtingi — žaisti galima iškart.
-- **Gyva ar negyva?** (PU, 1 kl.) — tik aiškūs pavyzdžiai.
+- **🌱 Gyva ar negyva?** (PU, 1 kl.) — ✅ padaryta 2026-12-21 (`living`): ★ gyvas/negyvas · ★★–★★★ gudrūs (žaislinis meškiukas, žadintuvas, debesis, lietus; daigas, grybas) · ★★★★ sukūrė gamta / žmogus · ★★★★★ gyvoji gamta / negyvoji gamta / žmogaus sukurta.
 
 Mišri kortelė „Pasaulis“ — kai bus ≥ 3 tipai (founderis 2026-12-20).
 

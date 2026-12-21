@@ -216,6 +216,17 @@
     "status": "todo"
   },
   {
+    "id": "card-gyva-negyva",
+    "kind": "card",
+    "title": "Gyva ar negyva?",
+    "subject": "a small green sprout growing next to a grey stone and a red toy ball",
+    "prompt": "a small green sprout growing next to a grey stone and a red toy ball. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-gyva-negyva.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-veliava",
     "kind": "card",
     "title": "Lietuvos vėliava",
@@ -3069,6 +3080,39 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/sea.webp",
+    "status": "todo"
+  },
+  {
+    "id": "stone",
+    "kind": "sprite",
+    "title": "akmuo",
+    "subject": "a smooth grey stone",
+    "prompt": "a smooth grey stone. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/stone.webp",
+    "status": "todo"
+  },
+  {
+    "id": "snowflake",
+    "kind": "sprite",
+    "title": "snaigė",
+    "subject": "a light blue six-pointed snowflake",
+    "prompt": "a light blue six-pointed snowflake. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/snowflake.webp",
+    "status": "todo"
+  },
+  {
+    "id": "hammer",
+    "kind": "sprite",
+    "title": "plaktukas",
+    "subject": "a hammer with a wooden handle",
+    "prompt": "a hammer with a wooden handle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/hammer.webp",
     "status": "todo"
   }
 ]

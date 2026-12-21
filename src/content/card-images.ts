@@ -30,6 +30,7 @@ export const CARD_IMAGES: Record<string, string> = {
     'three different trees side by side: a spruce, a white birch and an apple tree with red apples',
   'kuo-keliausi':
     'a red airplane in the sky, a yellow bus on a road and a white sailboat on blue water',
+  'gyva-negyva': 'a small green sprout growing next to a grey stone and a red toy ball',
   veliava:
     'a cute child holding a small waving flag with three horizontal stripes: yellow on top, green in the middle, red at the bottom',
   kopijuok:

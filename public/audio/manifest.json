@@ -40438,5 +40438,77 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-21T21:44:44.767Z",
     "trimmed": true
+  },
+  "lt-vd3axx": {
+    "text": "Gyvas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:22.538Z",
+    "trimmed": true
+  },
+  "lt-qsatcw": {
+    "text": "Gyva ar negyva?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:22.642Z",
+    "trimmed": true
+  },
+  "lt-jrwdrj": {
+    "text": "Gyvoji gamta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:22.701Z",
+    "trimmed": true
+  },
+  "lt-1xcuiaw": {
+    "text": "Kas gyvas, o kas negyvas? Gerai pagalvok. Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:23.121Z",
+    "trimmed": true
+  },
+  "lt-bjo2nh": {
+    "text": "Kas gyvas, o kas negyvas? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:23.615Z",
+    "trimmed": true
+  },
+  "lt-1w4i7fs": {
+    "text": "Negyvas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:23.768Z",
+    "trimmed": true
+  },
+  "lt-kwsr2b": {
+    "text": "Ką sukūrė gamta, o ką – žmogus? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:23.830Z",
+    "trimmed": true
+  },
+  "lt-190shxo": {
+    "text": "Negyvoji gamta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:24.269Z",
+    "trimmed": true
+  },
+  "lt-gkc4vr": {
+    "text": "Kas gyvoji gamta, kas negyvoji gamta, o ką sukūrė žmogus? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:24.416Z",
+    "trimmed": true
+  },
+  "lt-14h7tfu": {
+    "text": "Sukūrė gamta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:24.463Z",
+    "trimmed": true
+  },
+  "lt-njrqbv": {
+    "text": "Sukūrė žmogus.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:24.510Z",
+    "trimmed": true
+  },
+  "lt-1q580r3": {
+    "text": "Teisingai surūšiavai!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:48:25.037Z",
+    "trimmed": true
   }
 }
