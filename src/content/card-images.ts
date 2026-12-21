@@ -28,6 +28,8 @@ export const CARD_IMAGES: Record<string, string> = {
   'kieno-vaikas': 'a cow with a small calf standing next to each other on green grass',
   'koks-medis':
     'three different trees side by side: a spruce, a white birch and an apple tree with red apples',
+  'kuo-keliausi':
+    'a red airplane in the sky, a yellow bus on a road and a white sailboat on blue water',
   veliava:
     'a cute child holding a small waving flag with three horizontal stripes: yellow on top, green in the middle, red at the bottom',
   kopijuok:

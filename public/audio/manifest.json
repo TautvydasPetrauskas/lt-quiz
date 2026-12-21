@@ -40312,5 +40312,131 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-21T21:35:18.292Z",
     "trimmed": true
+  },
+  "lt-u5knya": {
+    "text": "Kas plaukia, kai pučia vėjas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:41.785Z",
+    "trimmed": true
+  },
+  "lt-16x1ln6": {
+    "text": "Kas gali nusileisti ant stogo?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:41.839Z",
+    "trimmed": true
+  },
+  "lt-1m8fzfd": {
+    "text": "Kas skrenda, kas važiuoja, o kas plaukia? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:41.900Z",
+    "trimmed": true
+  },
+  "lt-382zj8": {
+    "text": "Kas dirba laukuose ūkyje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:41.949Z",
+    "trimmed": true
+  },
+  "lt-hlj2pm": {
+    "text": "Kas važiuoja bėgiais?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:42.440Z",
+    "trimmed": true
+  },
+  "lt-1kp6s5j": {
+    "text": "Kuo greičiausiai nukeliausi į kitą šalį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:42.807Z",
+    "trimmed": true
+  },
+  "lt-z2so7b": {
+    "text": "Kiekvienas savo kelyje!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:42.856Z",
+    "trimmed": true
+  },
+  "lt-1eykyy3": {
+    "text": "Kas skrenda, o kas važiuoja? Sutempk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:42.916Z",
+    "trimmed": true
+  },
+  "lt-1fccp42": {
+    "text": "Kuo keliausi?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:43.040Z",
+    "trimmed": true
+  },
+  "lt-l44bo": {
+    "text": "Plaukia.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:43.376Z",
+    "trimmed": true
+  },
+  "lt-8bfniw": {
+    "text": "Kur reikia minti pedalus?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:43.521Z",
+    "trimmed": true
+  },
+  "lt-aa8733": {
+    "text": "Skrenda.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:43.587Z",
+    "trimmed": true
+  },
+  "lt-1hu5062": {
+    "text": "Kuo nuplauksi per jūrą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:43.634Z",
+    "trimmed": true
+  },
+  "lt-1ju80vz": {
+    "text": "Taip, burlaivis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:43.868Z",
+    "trimmed": true
+  },
+  "lt-uk0jz6": {
+    "text": "Taip, dviratis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:44.034Z",
+    "trimmed": true
+  },
+  "lt-r3w3ay": {
+    "text": "Taip, laivas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:44.138Z",
+    "trimmed": true
+  },
+  "lt-l9ve7l": {
+    "text": "Taip, lėktuvas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:44.183Z",
+    "trimmed": true
+  },
+  "lt-1uto74b": {
+    "text": "Taip, sraigtasparnis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:44.386Z",
+    "trimmed": true
+  },
+  "lt-tc6dis": {
+    "text": "Taip, traktorius!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:44.596Z",
+    "trimmed": true
+  },
+  "lt-1jvf9cm": {
+    "text": "Taip, traukinys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:44.724Z",
+    "trimmed": true
+  },
+  "lt-4808wi": {
+    "text": "Važiuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:44:44.767Z",
+    "trimmed": true
   }
 }

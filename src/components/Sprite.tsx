@@ -173,6 +173,20 @@ const PLACEHOLDER: Record<SpriteId, string> = {
   den: '💤',
   feeder: '🏠',
   flock: '🕊️',
+  airplane: '✈️',
+  helicopter: '🚁',
+  hotairballoon: '🎈',
+  automobile: '🚗',
+  bus: '🚌',
+  bicycle: '🚲',
+  train: '🚆',
+  motorcycle: '🏍️',
+  tractor: '🚜',
+  ship: '🚢',
+  boat: '🛶',
+  sailboat: '⛵',
+  road: '🛣️',
+  sea: '🌊',
 };
 
 /** Kurių failų nėra — kad 404 nekartotume kiekvienam objektui (20 obuolių = 1 užklausa). */

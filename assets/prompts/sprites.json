@@ -205,6 +205,17 @@
     "status": "todo"
   },
   {
+    "id": "card-kuo-keliausi",
+    "kind": "card",
+    "title": "Kuo keliausi?",
+    "subject": "a red airplane in the sky, a yellow bus on a road and a white sailboat on blue water",
+    "prompt": "a red airplane in the sky, a yellow bus on a road and a white sailboat on blue water. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kuo-keliausi.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-veliava",
     "kind": "card",
     "title": "Lietuvos vėliava",
@@ -2904,6 +2915,160 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/flock.webp",
+    "status": "todo"
+  },
+  {
+    "id": "airplane",
+    "kind": "sprite",
+    "title": "lėktuvas",
+    "subject": "a white passenger airplane flying, side view",
+    "prompt": "a white passenger airplane flying, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/airplane.webp",
+    "status": "todo"
+  },
+  {
+    "id": "helicopter",
+    "kind": "sprite",
+    "title": "sraigtasparnis",
+    "subject": "a red helicopter flying, side view",
+    "prompt": "a red helicopter flying, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/helicopter.webp",
+    "status": "todo"
+  },
+  {
+    "id": "hotairballoon",
+    "kind": "sprite",
+    "title": "oro balionas",
+    "subject": "a colorful striped hot air balloon with a wicker basket",
+    "prompt": "a colorful striped hot air balloon with a wicker basket. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/hotairballoon.webp",
+    "status": "todo"
+  },
+  {
+    "id": "automobile",
+    "kind": "sprite",
+    "title": "automobilis",
+    "subject": "a red family car, side view",
+    "prompt": "a red family car, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/automobile.webp",
+    "status": "todo"
+  },
+  {
+    "id": "bus",
+    "kind": "sprite",
+    "title": "autobusas",
+    "subject": "a yellow city bus, side view",
+    "prompt": "a yellow city bus, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/bus.webp",
+    "status": "todo"
+  },
+  {
+    "id": "bicycle",
+    "kind": "sprite",
+    "title": "dviratis",
+    "subject": "a green bicycle, side view",
+    "prompt": "a green bicycle, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/bicycle.webp",
+    "status": "todo"
+  },
+  {
+    "id": "train",
+    "kind": "sprite",
+    "title": "traukinys",
+    "subject": "a short blue passenger train on rails, side view",
+    "prompt": "a short blue passenger train on rails, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/train.webp",
+    "status": "todo"
+  },
+  {
+    "id": "motorcycle",
+    "kind": "sprite",
+    "title": "motociklas",
+    "subject": "a black motorcycle, side view",
+    "prompt": "a black motorcycle, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/motorcycle.webp",
+    "status": "todo"
+  },
+  {
+    "id": "tractor",
+    "kind": "sprite",
+    "title": "traktorius",
+    "subject": "a green farm tractor with big back wheels, side view",
+    "prompt": "a green farm tractor with big back wheels, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/tractor.webp",
+    "status": "todo"
+  },
+  {
+    "id": "ship",
+    "kind": "sprite",
+    "title": "laivas",
+    "subject": "a big white passenger ship on the sea, side view",
+    "prompt": "a big white passenger ship on the sea, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/ship.webp",
+    "status": "todo"
+  },
+  {
+    "id": "boat",
+    "kind": "sprite",
+    "title": "valtis",
+    "subject": "a small wooden rowing boat with two oars, side view",
+    "prompt": "a small wooden rowing boat with two oars, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/boat.webp",
+    "status": "todo"
+  },
+  {
+    "id": "sailboat",
+    "kind": "sprite",
+    "title": "burlaivis",
+    "subject": "a sailboat with a big white sail, side view",
+    "prompt": "a sailboat with a big white sail, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/sailboat.webp",
+    "status": "todo"
+  },
+  {
+    "id": "road",
+    "kind": "sprite",
+    "title": "kelias",
+    "subject": "a short grey asphalt road with white dashed lines, seen from the side going into the distance",
+    "prompt": "a short grey asphalt road with white dashed lines, seen from the side going into the distance. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/road.webp",
+    "status": "todo"
+  },
+  {
+    "id": "sea",
+    "kind": "sprite",
+    "title": "jūra",
+    "subject": "blue sea waves",
+    "prompt": "blue sea waves. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/sea.webp",
     "status": "todo"
   }
 ]

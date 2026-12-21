@@ -612,3 +612,87 @@ export const treeName: Generator = {
     ];
   },
 };
+
+// ─── 6. Kuo keliausi? (transportas) ───────────────────────────────────────────
+
+const TRANSPORT_ID = 'transport';
+/**
+ * 1 kl. gamtos mokslai: „atpažinti ir įvardyti oro (lėktuvas, sraigtasparnis, oro balionas), sausumos
+ * (automobilis, motociklas, dviratis, traukinys) ir vandens (valtis, laivas, burlaivis) transporto priemones“;
+ * „parinkti transporto priemonę skirtingam atstumui įveikti“ (★★★★★ klausimai).
+ */
+const AIR: SpriteId[] = ['airplane', 'helicopter', 'hotairballoon'];
+const LAND: SpriteId[] = ['automobile', 'bus', 'bicycle', 'train', 'motorcycle', 'tractor'];
+const SEA: SpriteId[] = ['ship', 'boat', 'sailboat'];
+const TB = {
+  air: { id: 'air', label: 'Skrenda.', icon: sprite('cloud') },
+  land: { id: 'land', label: 'Važiuoja.', icon: sprite('road') },
+  sea: { id: 'sea', label: 'Plaukia.', icon: sprite('sea') },
+};
+/** Vienareikšmiai: tik vienas variantas tinka (pvz. tramvajaus nėra — jis irgi važiuoja bėgiais). */
+const TRANSPORT_Q: { ask: string; answer: SpriteId; others: SpriteId[] }[] = [
+  {
+    ask: 'Kuo greičiausiai nukeliausi į kitą šalį?',
+    answer: 'airplane',
+    others: ['bicycle', 'tractor', 'boat'],
+  },
+  { ask: 'Kuo nuplauksi per jūrą?', answer: 'ship', others: ['automobile', 'bicycle', 'train'] },
+  { ask: 'Kas važiuoja bėgiais?', answer: 'train', others: ['bus', 'automobile', 'motorcycle'] },
+  {
+    ask: 'Kas plaukia, kai pučia vėjas?',
+    answer: 'sailboat',
+    others: ['airplane', 'automobile', 'bicycle'],
+  },
+  { ask: 'Kur reikia minti pedalus?', answer: 'bicycle', others: ['automobile', 'bus', 'train'] },
+  { ask: 'Kas dirba laukuose ūkyje?', answer: 'tractor', others: ['bus', 'airplane', 'boat'] },
+  {
+    ask: 'Kas gali nusileisti ant stogo?',
+    answer: 'helicopter',
+    others: ['airplane', 'bus', 'ship'],
+  },
+];
+const TRANSPORT_LEVELS: Record<Level, { three: boolean; easy: boolean; total: number; q: number }> =
+  {
+    1: { three: false, easy: true, total: 4, q: 0 },
+    2: { three: true, easy: true, total: 6, q: 0 },
+    3: { three: true, easy: false, total: 6, q: 0 },
+    4: { three: true, easy: false, total: 8, q: 0.3 },
+    5: { three: true, easy: false, total: 9, q: 0.6 },
+  };
+const T_PROMPT_2 = 'Kas skrenda, o kas važiuoja? Sutempk.';
+const T_PROMPT_3 = 'Kas skrenda, kas važiuoja, o kas plaukia? Sutempk.';
+const T_EXPLAIN = 'Kiekvienas savo kelyje!';
+const tExplain = (id: SpriteId) => `Taip, ${nom(id)}!`;
+
+export const transport: Generator = {
+  id: TRANSPORT_ID,
+  skillId: 'transport',
+  title: 'Kuo keliausi?',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(TRANSPORT_LEVELS, level, TRANSPORT_ID);
+    const base = head(TRANSPORT_ID, this.skillId, seed, level);
+    if (rng.next() < p.q) {
+      const q = rng.pick(TRANSPORT_Q);
+      return pickTask(rng, base, q.ask, q.answer, q.others, 4, tExplain(q.answer));
+    }
+    const bins: Bin[] = [
+      { ...TB.air, pool: p.easy ? AIR.slice(0, 2) : AIR },
+      { ...TB.land, pool: p.easy ? LAND.slice(0, 4) : LAND },
+      ...(p.three ? [{ ...TB.sea, pool: p.easy ? SEA.slice(0, 2) : SEA }] : []),
+    ];
+    return sortTask(rng, base, p.three ? T_PROMPT_3 : T_PROMPT_2, bins, p.total, T_EXPLAIN);
+  },
+  phrases() {
+    return [
+      T_PROMPT_2,
+      T_PROMPT_3,
+      T_EXPLAIN,
+      TB.air.label,
+      TB.land.label,
+      TB.sea.label,
+      ...TRANSPORT_Q.flatMap((q) => [q.ask, tExplain(q.answer)]),
+    ];
+  },
+};
