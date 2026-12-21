@@ -25,40 +25,70 @@ Pirma eilė — **priešmokyklinė** (5–6 m.), tada **1 klasė**, 2 klasė —
 | **Saugus elgesys**            | „kodėl nežinomų augalų uogų ir grybų negalima ragauti“; „kur kreiptis pagalbos“                                                                                                                                                                    | 1 kl.: „į ką kreiptis pagalbos ištikus nelaimei, kaip elgtis kilus gaisrui“                                                                                                                                                                                                                                             | — (geriau pokalbis su tėvais, ne ekranas)                                                  |
 | **Lietuvos žemėlapis**        | —                                                                                                                                                                                                                                                  | Visuomeninis 2 kl.: Lietuvos ribos, Vilnius, Baltijos jūra                                                                                                                                                                                                                                                              | — (vėliau)                                                                                 |
 
-## Siūlomos užduotys (eilės tvarka)
+## Siūlomos užduotys — lygių laiptai
+
+Founderis 2026-12-21: „5 metų vaikas tikrai žino tokius gyvūnus… sunkesniame lygyje iškart sudėtingesnius ir vis
+daugiau, nes čia juokas“. Todėl ★ — tik įšilimas (vaikas pradeda nuo savo lygio ir greit kyla), o ★★★–★★★★★ remiasi
+2 klasės turiniu („Lietuvoje gyvenantys… žinduoliai, paukščiai, vabzdžiai, žuvys, ropliai“, „kitų šalių gyvūnai“,
+„prisitaikymas… šaltas ar šiltas klimatas, žiema ar vasara“) ir priešmokykline („kaip žiemoja gyvūnai, kodėl kai kurie
+paukščiai migruoja“). Kiekviename lygyje ≥ 8 skirtingi variantai; sunkesniame — **panašūs ir lengvai supainiojami**.
 
 Taisyklės: manipuliacija geriau nei pasirinkimas iš 3; kiekvieną kartą reikia galvoti; balsas trumpas.
 
-1. **🇱🇹 Lietuvos vėliava** (PU A4.1) — vėliavos **SVG**, paveikslėlių nereikia.
-   ★–★★ „Kuri vėliava – Lietuvos?“ iš 3–4 (Latvija, Estija, Vokietija, Lenkija — panašios spalvos ar juostos).
-   ★★★–★★★★★ „Nuspalvink Lietuvos vėliavą“ — trys tuščios juostos, spalvos iš paletės (★★★ su pavyzdžiu, ★★★★ be jo,
-   ★★★★★ + trukdžiai). Po teisingo: „Geltona, žalia, raudona!“. Herbas (Vytis) — kai bus paveikslėlis.
-2. **🐮 Naminis ar laukinis?** (PU; 1 kl.) — tempk gyvūną į 🏡 ūkį arba 🌲 mišką (esama „Rūšiuok“ mechanika).
-   ★ 4 gyvūnai, labai aiškūs (karvė, lapė) → ★★★★★ 8, ir paukščiai, vabzdžiai.
-3. **🐣 Kieno vaikas?** (PU: „jaunikliai kitaip vadinasi“) — sujunk mamą ir jauniklį (višta–viščiukas jau yra;
-   karvė–veršelis, kiaulė–paršelis, avis–ėriukas, arklys–kumeliukas, lapė–lapiukas…). Poros mechanika kaip „Rask poras“.
-4. **🌳 Koks čia medis?** (1 kl.: klevas, ąžuolas, beržas, eglė, pušis + liepa, kaštonas, šermukšnis, obelis) —
-   ★ medis iš 3 · ★★★ pagal lapą ar vaisių (gilė → ąžuolas, kankorėžis → eglė, sparnavaisis → klevas) ·
-   ★★★★★ „Kurio medžio lapas?“ tempiant.
-5. **✈️ Kur važiuoja?** (1 kl. transportas) — tempk į dangų / kelią / vandenį.
-6. **Gyva ar negyva?** (PU, 1 kl.) — tempk į dvi grupes; tik aiškūs pavyzdžiai (šuo, gėlė / akmuo, kamuolys),
-   be ginčytinų (obuolys).
+### 1. 🇱🇹 Lietuvos vėliava (PU A4.1) — SVG, paveikslėlių nereikia
+
+| ★                            | ★★                                                                                      | ★★★                                  | ★★★★                    | ★★★★★                                                  |
+| ---------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------ | ----------------------- | ------------------------------------------------------ |
+| rask iš 3 (labai skirtingos) | rask iš 4 panašių (Latvija, Estija, Vokietija, Bolivija — geltona-žalia-raudona kitaip) | nuspalvink 3 juostas, pavyzdys šalia | nuspalvink be pavyzdžio | nuspalvink + trukdžių spalvos; „kuri juosta apačioje?“ |
+
+### 2. 🦔 Kas čia? (atpažink gyvūną) — „Kur ūdra?“, pasirink iš 4
+
+| ★                                        | ★★                                                                             | ★★★                                                                                        | ★★★★                                                                                                                   | ★★★★★                                                                                                                 |
+| ---------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| ūkio ir miško žinomi (karvė, lapė, ežys) | Lietuvos miško: barsukas, kiaunė, ūdra, bebras, briedis, lūšis, šernas, stirna | paukščiai: gegutė, genys, pelėda, kregždė, varnėnas, žvirblis, varna, gulbė, gandras, zylė | vabzdžiai, ropliai, žuvys: bitė, vapsva, kamanė, laumžirgis, žiogas, skruzdėlė; driežas, žaltys, angis; lydeka, ešerys | **supainiojami šalia**: kiškis/triušis, stirna/briedis, žaltys/angis, bitė/vapsva/kamanė, varna/varnėnas, ūdra/bebras |
+
+### 3. 🌲 Kur gyvena? — tempk į grupes
+
+| ★                 | ★★                                                   | ★★★                                 | ★★★★                                                      | ★★★★★                                                                                                 |
+| ----------------- | ---------------------------------------------------- | ----------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| ūkis / miškas (6) | ūkis / miškas / vanduo (ūdra, bebras, lydeka, gulbė) | miškas / pieva / vanduo / namai (8) | Lietuvoje / kitur (dramblys, žirafa, kengūra, pingvinas…) | šalta / karšta šalis (baltasis lokys, pingvinas, ruonis / kupranugaris, dramblys, liūtas, krokodilas) |
+
+### 4. ❄️ Kaip žiemoja? (PU: „kaip žiemoja gyvūnai, kodėl kai kurie paukščiai migruoja“) — tempk į grupes
+
+| ★★                                                 | ★★★                                            | ★★★★                                                                                            | ★★★★★                                                                                            |
+| -------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| miega / išskrenda (meška, ežys / gandras, kregždė) | + lieka ir ieško maisto (zylė, voverė, kiškis) | 9 gyvūnai, ir mažiau žinomi (barsukas, šikšnosparnis, varlė; gegutė, varnėnas; briedis, šernas) | „Kas žiemą pabąla?“ + „Kam padėsime lesykla?“ (1 kl.: „kaip jiems padėti išgyventi šaltą žiemą“) |
+
+### 5. 🐣 Kieno vaikas? Kas iš ko išauga? — sujunk poras
+
+| ★                                                              | ★★                                                                           | ★★★                                                                                         | ★★★★                                                   | ★★★★★                                                                                                        |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| višta–viščiukas, karvė–veršelis, kiaulė–paršelis, avis–ėriukas | arklys–kumeliukas, ožka–ožiukas, šuo–šuniukas, katė–kačiukas, antis–ančiukas | miško: lapė–lapiukas, vilkas–vilkiukas, meška–meškiukas, kiškis–kiškiukas, šernas–šerniukas | stirna–stirniukas, žąsis–žąsiukas + 4 poros vienu metu | **kas iš ko išauga**: buožgalvis→varlė, vikšras→drugelis, kiaušinis→paukštis, gilė→ąžuolas, sėkla→saulėgrąža |
+
+### 6. 🌳 Koks čia medis? (1 kl.: „klevą, ąžuolą, beržą, eglę, pušį ir 3−4 kitus“; 2 kl. krūmai, žolės)
+
+| ★                             | ★★                                           | ★★★                                                           | ★★★★                                                                                                                | ★★★★★                                                                               |
+| ----------------------------- | -------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| eglė, beržas, ąžuolas, obelis | + klevas, pušis, liepa, kaštonas, šermukšnis | „Kurio medžio lapas?“ (ąžuolo, klevo, beržo, liepos, kaštono) | „Kurio medžio vaisius?“ (gilė, eglės / pušies kankorėžis, sparnavaisis, kaštonas, šermukšnio uogos, beržo kačiukai) | medis / krūmas / žolė (lazdynas, alyva, ieva; kiaulpienė, dobilas, žibuoklė, tulpė) |
+
+### Vėliau (be naujų paveikslėlių arba po playtest'o)
+
+- **✈️ Kur važiuoja?** (1 kl.) — dangus / kelias / vanduo.
+- **Gyva ar negyva?** (PU, 1 kl.) — tik aiškūs pavyzdžiai.
 
 Mišri kortelė „Pasaulis“ — kai bus ≥ 3 tipai (founderis 2026-12-20).
 
-## Paveikslėliai Codex'ui (founderis 2026-12-21: „Paruošti Codex prompt'us“)
+## Paveikslėliai Codex'ui — visiems lygiams iš karto
 
-Vienas stilius (`assets/prompts/style.json`), visi `story: true` (nepatenka į skaičiavimo užduotis).
+Vienas stilius (`assets/prompts/style.json`), visi `story: true` (nepatenka į skaičiavimo užduotis). Supainiojamų porų
+(kiškis/triušis, žaltys/angis, bitė/vapsva) aprašuose — skiriamieji požymiai, kad vaikas tikrai galėtų atskirti.
 
-- **Ūkio gyvūnai (6):** karvė, arklys, kiaulė, avis, ožka, triušis.
-- **Miško ir šalia namų (10):** lapė, vilkas, kiškis, ežys, voverė, stirna, šernas, meška, gandras, zylė.
-- **Jaunikliai (6):** veršelis, kumeliukas, paršelis, ėriukas, lapiukas, ožiukas.
-- **Medžiai (9):** klevas, ąžuolas, beržas, eglė, pušis, liepa, kaštonas, šermukšnis, obelis (visas medis, ne lapas).
-- **Lapai ir vaisiai (6):** ąžuolo lapas, klevo lapas, gilė, kankorėžis, kaštonas (vaisius), klevo sparnavaisis.
+- **1 partija (37):** ūkio ir miško gyvūnai, pirmi jaunikliai, 9 medžiai, lapai ir vaisiai.
+- **2 partija (66):** Lietuvos miško (9), paukščiai (10), vabzdžiai (8), ropliai, varliagyviai, žuvys (6), kitų šalių
+  (12), jaunikliai (9), augalai ir vaisiai (12).
 
-Iš viso 37. Prompt'ai — `pnpm images:prompts` (po to, kai įrašai su LT formomis bus `content/sprites.ts`).
+Prompt'ai — `assets/prompts/CODEX.md` (`pnpm images:prompts`).
 
 ## Atviri klausimai founderiui
 
-- Ar pradėti nuo vėliavos (paveikslėlių nereikia — galima daryti iškart)?
-- Gyvūnų sąrašas — ar tinka? (Programa: „gyvena ir lankosi šalia mūsų namų“.)
+- Ar pradėti nuo vėliavos (paveikslėlių nereikia — galima daryti iškart), o gyvūnus — kai Codex sugeneruos?
