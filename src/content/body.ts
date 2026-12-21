@@ -24,7 +24,14 @@ export type BodyPart =
   | 'delnas'
   | 'koja'
   | 'kelis'
-  | 'pėda';
+  | 'pėda'
+  // founderis 2026-12-21: „antram lvl daug kartojasi“ — ★★★ smulkesnės dalys
+  | 'kakta'
+  | 'petys'
+  | 'krūtinė'
+  | 'pirštai'
+  | 'šlaunis'
+  | 'blauzda';
 
 export type BodyRegion = SvgShape & {
   id: string;
@@ -62,6 +69,51 @@ export const BODY_REGIONS: BodyRegion[] = [
     width: 24,
     height: 70,
     rx: 8,
+  },
+  // šlaunys ir blauzdos — virš kojų, po keliais
+  {
+    id: 'thigh-l',
+    parts: ['šlaunis', 'koja'],
+    fill: PANTS,
+    tag: 'rect',
+    x: 72,
+    y: 200,
+    width: 24,
+    height: 24,
+    rx: 6,
+  },
+  {
+    id: 'thigh-r',
+    parts: ['šlaunis', 'koja'],
+    fill: PANTS,
+    tag: 'rect',
+    x: 104,
+    y: 200,
+    width: 24,
+    height: 24,
+    rx: 6,
+  },
+  {
+    id: 'shin-l',
+    parts: ['blauzda', 'koja'],
+    fill: PANTS,
+    tag: 'rect',
+    x: 72,
+    y: 244,
+    width: 24,
+    height: 18,
+    rx: 6,
+  },
+  {
+    id: 'shin-r',
+    parts: ['blauzda', 'koja'],
+    fill: PANTS,
+    tag: 'rect',
+    x: 104,
+    y: 244,
+    width: 24,
+    height: 18,
+    rx: 6,
   },
   {
     id: 'knee-l',
@@ -138,8 +190,24 @@ export const BODY_REGIONS: BodyRegion[] = [
     r: 7,
     hit: { cx: 148, cy: 174, r: 12 },
   },
-  { id: 'hand-l', parts: ['delnas', 'ranka'], fill: SKIN, tag: 'circle', cx: 38, cy: 204, r: 13 },
-  { id: 'hand-r', parts: ['delnas', 'ranka'], fill: SKIN, tag: 'circle', cx: 162, cy: 204, r: 13 },
+  {
+    id: 'hand-l',
+    parts: ['delnas', 'pirštai', 'ranka'],
+    fill: SKIN,
+    tag: 'circle',
+    cx: 38,
+    cy: 204,
+    r: 13,
+  },
+  {
+    id: 'hand-r',
+    parts: ['delnas', 'pirštai', 'ranka'],
+    fill: SKIN,
+    tag: 'circle',
+    cx: 162,
+    cy: 204,
+    r: 13,
+  },
   // liemuo
   {
     id: 'neck',
@@ -163,6 +231,37 @@ export const BODY_REGIONS: BodyRegion[] = [
     height: 66,
     rx: 18,
   },
+  {
+    id: 'chest',
+    parts: ['krūtinė'],
+    fill: SHIRT,
+    tag: 'rect',
+    x: 70,
+    y: 142,
+    width: 60,
+    height: 26,
+    rx: 12,
+  },
+  {
+    id: 'shoulder-l',
+    parts: ['petys'],
+    fill: SHIRT,
+    tag: 'circle',
+    cx: 68,
+    cy: 148,
+    r: 8,
+    hit: { cx: 68, cy: 148, r: 11 },
+  },
+  {
+    id: 'shoulder-r',
+    parts: ['petys'],
+    fill: SHIRT,
+    tag: 'circle',
+    cx: 132,
+    cy: 148,
+    r: 8,
+    hit: { cx: 132, cy: 148, r: 11 },
+  },
   // galva
   { id: 'ear-l', parts: ['ausis', 'galva'], fill: SKIN, tag: 'circle', cx: 46, cy: 80, r: 13 },
   { id: 'ear-r', parts: ['ausis', 'galva'], fill: SKIN, tag: 'circle', cx: 154, cy: 80, r: 13 },
@@ -173,6 +272,16 @@ export const BODY_REGIONS: BodyRegion[] = [
     fill: HAIR,
     tag: 'path',
     d: 'M48 74 C 46 30, 76 20, 100 20 C 124 20, 154 30, 152 74 C 140 56, 120 48, 100 52 C 82 48, 60 56, 48 74 Z',
+  },
+  {
+    id: 'forehead',
+    parts: ['kakta', 'galva'],
+    fill: SKIN,
+    tag: 'ellipse',
+    cx: 100,
+    cy: 62,
+    rx: 24,
+    ry: 7,
   },
   {
     id: 'eye-l',
@@ -254,6 +363,12 @@ export const PART_WORDS: Record<BodyPart, { acc: string; nom: string }> = {
   koja: { acc: 'koją', nom: 'koja' },
   kelis: { acc: 'kelį', nom: 'kelis' },
   pėda: { acc: 'pėdą', nom: 'pėda' },
+  kakta: { acc: 'kaktą', nom: 'kakta' },
+  petys: { acc: 'petį', nom: 'petys' },
+  krūtinė: { acc: 'krūtinę', nom: 'krūtinė' },
+  pirštai: { acc: 'pirštus', nom: 'pirštai' },
+  šlaunis: { acc: 'šlaunį', nom: 'šlaunis' },
+  blauzda: { acc: 'blauzdą', nom: 'blauzda' },
 };
 
 /** Kam reikalinga (★★★★–★★★★★): „Kuo girdime?“ → ausis. */
@@ -268,6 +383,18 @@ export const PART_USES: { ask: string; part: BodyPart }[] = [
   { ask: 'Ką apsivyniojame šaliku?', part: 'kaklas' },
   { ask: 'Ką sušukuojame šukomis?', part: 'plaukai' },
   { ask: 'Kuo plojame?', part: 'delnas' },
+  // founderis 2026-12-21: daugiau ir sunkesnių (PU: „pažįsta aplinką per pojūčius“; 1 kl. kūno dalys ir jutimo organai)
+  { ask: 'Kuo ragaujame?', part: 'burna' },
+  { ask: 'Kur mūvime batus?', part: 'pėda' },
+  { ask: 'Kur sulinksta ranka?', part: 'alkūnė' },
+  { ask: 'Kur sulinksta koja?', part: 'kelis' },
+  { ask: 'Kur mūvime žiedą?', part: 'pirštai' },
+  { ask: 'Ant ko dedame akinius?', part: 'nosis' },
+  { ask: 'Kas parausta, kai šalta?', part: 'skruostas' },
+  { ask: 'Ant ko nešiojame kuprinę?', part: 'petys' },
+  { ask: 'Kur plaka širdis?', part: 'krūtinė' },
+  { ask: 'Ką suraukiame, kai pykstame?', part: 'kakta' },
+  { ask: 'Kur nukeliauja maistas?', part: 'pilvas' },
 ];
 
 export const regionParts = (regionId: string): BodyPart[] =>
@@ -283,13 +410,22 @@ export const BODY_HOTSPOTS: (SvgShape & { id: string })[] = [
   { id: 'leg-l', tag: 'rect', x: 190, y: 297, width: 54, height: 125, rx: 10 },
   { id: 'leg-r', tag: 'rect', x: 246, y: 297, width: 54, height: 125, rx: 10 },
   { id: 'body', tag: 'rect', x: 198, y: 205, width: 94, height: 92, rx: 12 },
+  // krūtinė — viršutinė marškinėlių pusė (pilvas lieka apačioje)
+  { id: 'chest', tag: 'rect', x: 204, y: 209, width: 82, height: 40, rx: 10 },
   { id: 'arm-l', tag: 'polygon', points: '198,218 168,262 150,286 166,298 188,272 208,244' },
   { id: 'arm-r', tag: 'polygon', points: '292,218 322,262 340,286 324,298 302,272 282,244' },
+  { id: 'shoulder-l', tag: 'circle', cx: 206, cy: 222, r: 13 },
+  { id: 'shoulder-r', tag: 'circle', cx: 285, cy: 222, r: 13 },
   { id: 'hair', tag: 'ellipse', cx: 245, cy: 84, rx: 66, ry: 28 },
   { id: 'face', tag: 'ellipse', cx: 245, cy: 146, rx: 54, ry: 46 },
+  { id: 'forehead', tag: 'ellipse', cx: 245, cy: 114, rx: 34, ry: 10 },
   { id: 'neck', tag: 'ellipse', cx: 245, cy: 196, rx: 16, ry: 9 },
   { id: 'ear-l', tag: 'circle', cx: 182, cy: 150, r: 14 },
   { id: 'ear-r', tag: 'circle', cx: 306, cy: 150, r: 14 },
+  { id: 'thigh-l', tag: 'rect', x: 192, y: 299, width: 50, height: 46, rx: 8 },
+  { id: 'thigh-r', tag: 'rect', x: 248, y: 299, width: 50, height: 46, rx: 8 },
+  { id: 'shin-l', tag: 'rect', x: 194, y: 384, width: 46, height: 36, rx: 8 },
+  { id: 'shin-r', tag: 'rect', x: 250, y: 384, width: 46, height: 36, rx: 8 },
   { id: 'knee-l', tag: 'circle', cx: 213, cy: 365, r: 16 },
   { id: 'knee-r', tag: 'circle', cx: 277, cy: 365, r: 16 },
   { id: 'foot-l', tag: 'ellipse', cx: 196, cy: 440, rx: 32, ry: 17 },

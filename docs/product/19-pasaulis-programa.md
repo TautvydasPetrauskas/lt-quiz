@@ -35,6 +35,12 @@ paukščiai migruoja“). Kiekviename lygyje ≥ 8 skirtingi variantai; sunkesni
 
 Taisyklės: manipuliacija geriau nei pasirinkimas iš 3; kiekvieną kartą reikia galvoti; balsas trumpas.
 
+### 0. 👃 Kūno dalys — ✅ perdaryta 2026-12-21 (founderis: „antram lvl daug kartojasi“)
+
+| ★                                                       | ★★                                                                           | ★★★                                                             | ★★★★                                                        | ★★★★★                         |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------- |
+| akis, nosis, burna, ausis, plaukai, ranka, koja, pilvas | **tik naujos**: galva, kaklas, delnas, pėda, kelis, alkūnė, skruostas, petys | kakta, krūtinė, pirštai, šlaunis, blauzda, petys, alkūnė, kelis | 22 „kam reikalinga“ („Kuo ragaujame?“, „Kur plaka širdis?“) | smulkios + sunkieji klausimai |
+
 ### 1. 🇱🇹 Lietuvos vėliava (PU A4.1) — SVG, paveikslėlių nereikia
 
 | ★                            | ★★                                                                                      | ★★★                                  | ★★★★                    | ★★★★★                                                  |

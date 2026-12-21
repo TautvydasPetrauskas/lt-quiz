@@ -7,6 +7,7 @@ import {
   PART_WORDS,
   regionParts,
 } from '@/content/body';
+import { GENERATORS } from '@/engine/generators';
 import { copyGrid } from '@/engine/generators/copy-grid';
 import { layers, SLOTS } from '@/engine/generators/layers';
 import { overlayCards } from '@/engine/generators/overlay';
@@ -133,6 +134,21 @@ describe('Kopijuok tinklelyje', () => {
 });
 
 describe('Kūno dalys (iliustracija)', () => {
+  it('★ ir ★★ dalys nesikartoja (founderis 2026-12-21: „antram lvl daug kartojasi“)', () => {
+    const gen = GENERATORS.find((g) => g.id === 'body-parts')!;
+    const partsAt = (level: 1 | 2) =>
+      new Set(
+        Array.from({ length: 300 }, (_, i) => {
+          const t = gen.generate(i * 7919 + 3, level);
+          return t.solution.kind === 'tapPart' ? t.solution.part : '';
+        }),
+      );
+    const l1 = partsAt(1);
+    const l2 = partsAt(2);
+    expect([...l2].filter((p) => l1.has(p))).toEqual([]);
+    expect(l2.size).toBeGreaterThanOrEqual(8);
+  });
+
   it('kiekviena dalis pasiekiama paspaudus iliustraciją; vietos — tie patys plotai', () => {
     const regionIds = new Set(BODY_REGIONS.map((r) => r.id));
     for (const h of BODY_HOTSPOTS) {
