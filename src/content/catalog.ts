@@ -132,6 +132,7 @@ export const SKILLS: Skill[] = [
   { id: 'trees', track: 'preschool', topicId: 'pasaulis', title: 'Medžiai', order: 7 },
   { id: 'transport', track: 'preschool', topicId: 'pasaulis', title: 'Transportas', order: 8 },
   { id: 'living', track: 'preschool', topicId: 'pasaulis', title: 'Gyva ir negyva', order: 9 },
+  { id: 'seasons', track: 'preschool', topicId: 'pasaulis', title: 'Metų laikai', order: 10 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -215,6 +216,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['koks-medis', 'tree-name', 'Koks medis?', '🌳'],
   ['kuo-keliausi', 'transport', 'Kuo keliausi?', '✈️'],
   ['gyva-negyva', 'living', 'Gyva ar negyva?', '🌱'],
+  ['metu-laikai', 'seasons', 'Koks metų laikas?', '🍂'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -351,6 +353,7 @@ export const CATEGORIES = [
       'koks-medis',
       'kuo-keliausi',
       'gyva-negyva',
+      'metu-laikai',
     ],
   },
   {

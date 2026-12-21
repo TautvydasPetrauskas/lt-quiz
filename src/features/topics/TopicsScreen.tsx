@@ -81,6 +81,8 @@ export function TopicsScreen() {
   // daug kortelių (Raidės 10, Logika 8) — telefone po 3 (gulsčiai po 5), kad tilptų be slinkimo
   // (auditas 2026-12-18/19: temų ekraną telefone reikėjo slinkti)
   const many = category.cards.length > 4;
+  // > 10 kortelių (Pasaulis, 2026-12-21) — gulsčiai 6 stulpeliai, kad tilptų 2 eilės
+  const lots = category.cards.length > 10;
   // ✨ — atskiro tipo kortelė, kurios vaikas dar nežaidė (founderis 2026-12-18: „kur šitie, nerandu?“).
   // Tik jau žaidusiam: naujam vaikui viskas nauja — ženklas ant visų kortelių būtų triukšmas (auditas).
   const played = Object.keys(progress.types ?? {}).length > 0;
@@ -136,9 +138,11 @@ export function TopicsScreen() {
         className={cn(
           'grid flex-1 auto-rows-fr gap-gutter-sm md:grid-cols-3 md:gap-gutter',
           // ≤ 4 kortelės gulsčiai — viena eilė (iPhone SE gulsčiai „Sudėtis“ išlįsdavo 101 px)
-          many
-            ? 'grid-cols-3 gap-2 md:grid-cols-4 lg:grid-cols-5 short:grid-cols-5'
-            : 'grid-cols-2 short:grid-cols-4',
+          lots
+            ? 'grid-cols-3 gap-2 md:grid-cols-4 lg:grid-cols-6 short:grid-cols-6'
+            : many
+              ? 'grid-cols-3 gap-2 md:grid-cols-4 lg:grid-cols-5 short:grid-cols-5'
+              : 'grid-cols-2 short:grid-cols-4',
         )}
       >
         {category.cards.map((id) => {

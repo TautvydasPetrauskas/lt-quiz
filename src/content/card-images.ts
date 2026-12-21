@@ -31,6 +31,8 @@ export const CARD_IMAGES: Record<string, string> = {
   'kuo-keliausi':
     'a red airplane in the sky, a yellow bus on a road and a white sailboat on blue water',
   'gyva-negyva': 'a small green sprout growing next to a grey stone and a red toy ball',
+  'metu-laikai':
+    'one tree shown in four parts: spring blossoms, green summer leaves, orange autumn leaves and snowy winter branches',
   veliava:
     'a cute child holding a small waving flag with three horizontal stripes: yellow on top, green in the middle, red at the bottom',
   kopijuok:

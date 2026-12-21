@@ -830,3 +830,80 @@ export const living: Generator = {
     ];
   },
 };
+
+// ─── 8. Koks metų laikas? ─────────────────────────────────────────────────────
+
+const SEASON_ID = 'seasons';
+/**
+ * Visuomeninis 1 kl.: „Aptariant pavyzdžius, aiškinamasi, kaip keičiasi metų laikai: vasara, ruduo, žiema,
+ * pavasaris. Nusakomi metų laikų požymiai.“ PU: „rudenį gelsta medžių lapai“ (A1.3), „kaip žiemoja gyvūnai“.
+ * Požymiai — tik vienareikšmiai (kiaulpienė, drugelis — ir pavasarį, ir vasarą → ne čia).
+ */
+type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+const SEASONS: Season[] = ['spring', 'summer', 'autumn', 'winter'];
+const SIGNS: Record<Season, { easy: SpriteId[]; more: SpriteId[]; hard: SpriteId[] }> = {
+  spring: { easy: ['sprout'], more: ['tulip'], hard: ['hepatica', 'birdcherry', 'lilac'] },
+  summer: { easy: ['strawberry'], more: ['sunflower'], hard: ['grasshopper'] },
+  autumn: { easy: ['leaf'], more: ['mushroom'], hard: ['acorn', 'conker', 'rowanberry', 'flock'] },
+  winter: { easy: ['snowflake'], more: ['feeder'], hard: ['den'] },
+};
+const SEASON_BINS = (pools: Record<Season, SpriteId[]>): Bin[] =>
+  SEASONS.map((s) => ({
+    id: s,
+    label: `${capitalize(nom(s))}.`,
+    icon: sprite(s),
+    pool: pools[s],
+  }));
+const signsOf = (keys: ('easy' | 'more' | 'hard')[]) =>
+  Object.fromEntries(SEASONS.map((s) => [s, keys.flatMap((k) => SIGNS[s][k])])) as Record<
+    Season,
+    SpriteId[]
+  >;
+const SEASON_LEVELS: Record<Level, { pick?: ('easy' | 'more' | 'hard')[]; sort?: number }> = {
+  1: { pick: ['easy'] },
+  2: { pick: ['easy', 'more'] },
+  3: { pick: ['hard'] },
+  4: { sort: 5 },
+  5: { sort: 8 },
+};
+const SEASON_PROMPT = 'Kada taip būna? Pasirink metų laiką.';
+const SEASON_SORT = 'Kada taip būna? Sutempk į metų laikus.';
+const seasonExplain = (s: Season) => `${capitalize(nom(s))}!`;
+const SEASON_SORT_EXPLAIN = 'Pavasaris, vasara, ruduo, žiema!';
+
+export const seasons: Generator = {
+  id: SEASON_ID,
+  skillId: 'seasons',
+  title: 'Koks metų laikas?',
+  levels: [1, 2, 3, 4, 5],
+  generate(seed, level: Level) {
+    const rng = createRng(seed);
+    const p = levelParams(SEASON_LEVELS, level, SEASON_ID);
+    const base = head(SEASON_ID, this.skillId, seed, level);
+    if (p.sort) {
+      const pools = signsOf(level === 4 ? ['easy', 'more', 'hard'] : ['more', 'hard']);
+      return sortTask(rng, base, SEASON_SORT, SEASON_BINS(pools), p.sort, SEASON_SORT_EXPLAIN);
+    }
+    const pools = signsOf(p.pick!);
+    const season = rng.pick(SEASONS.filter((s) => pools[s].length > 0));
+    const sign = rng.pick(pools[season]);
+    const order = rng.shuffle(SEASONS);
+    return {
+      ...base,
+      prompt: speak(SEASON_PROMPT),
+      visual: { kind: 'group', item: sprite(sign), count: 1, layout: 'row' },
+      interaction: { kind: 'choice', options: order.map((s) => ({ id: s, item: sprite(s) })) },
+      solution: { kind: 'choice', optionId: season },
+      explain: speak(seasonExplain(season)),
+      variety: `${sign}|${order.join(',')}`,
+    };
+  },
+  phrases() {
+    return [
+      SEASON_PROMPT,
+      SEASON_SORT,
+      SEASON_SORT_EXPLAIN,
+      ...SEASONS.flatMap((s) => [seasonExplain(s), `${capitalize(nom(s))}.`]),
+    ];
+  },
+};

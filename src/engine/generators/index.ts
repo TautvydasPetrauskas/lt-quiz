@@ -51,6 +51,7 @@ import {
   animalName,
   animalWinter,
   living,
+  seasons,
   transport,
   treeName,
 } from './world';
@@ -108,6 +109,7 @@ export const GENERATORS: Generator[] = [
   treeName,
   transport,
   living,
+  seasons,
   mirror,
   tangram,
   sizeOrder,

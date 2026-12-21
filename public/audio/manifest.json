@@ -40510,5 +40510,59 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-21T21:48:25.037Z",
     "trimmed": true
+  },
+  "lt-1hicywe": {
+    "text": "Pavasaris!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:51:49.063Z",
+    "trimmed": true
+  },
+  "lt-3k6ef3": {
+    "text": "Kada taip būna? Sutempk į metų laikus.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:51:49.203Z",
+    "trimmed": true
+  },
+  "lt-x7cmft": {
+    "text": "Kada taip būna? Pasirink metų laiką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:51:49.256Z",
+    "trimmed": true
+  },
+  "lt-14537k6": {
+    "text": "Koks metų laikas?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:51:49.304Z",
+    "trimmed": true
+  },
+  "lt-1jfkn92": {
+    "text": "Ruduo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:51:49.710Z",
+    "trimmed": true
+  },
+  "lt-1g4eyfj": {
+    "text": "Pavasaris.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:51:49.776Z",
+    "trimmed": true
+  },
+  "lt-uznrn5": {
+    "text": "Vasara.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:51:49.912Z",
+    "trimmed": true
+  },
+  "lt-1dnu0lq": {
+    "text": "Žiema.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:51:50.205Z",
+    "trimmed": true
+  },
+  "lt-x1nqvz": {
+    "text": "Pavasaris, vasara, ruduo, žiema!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-21T21:51:50.289Z",
+    "trimmed": true
   }
 }
