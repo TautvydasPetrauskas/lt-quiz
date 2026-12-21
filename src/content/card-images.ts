@@ -39,6 +39,8 @@ export const CARD_IMAGES: Record<string, string> = {
     'a cute teddy bear holding a magnifying glass next to a small open wooden treasure chest with a golden star inside',
   // naujos užduotys (kiekviena — sava kortelė)
   raides: 'a stack of colorful wooden toy blocks next to an open picture book',
+  pasaulis:
+    'a cheerful globe of the Earth with a small fox, a tree and a Lithuanian flag around it',
   'rask-raide': 'a magnifying glass over colorful wooden toy blocks',
   'raidziu-labirintas':
     'a cute ant walking along a path of colorful wooden toy blocks toward a picnic basket',

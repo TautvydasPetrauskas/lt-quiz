@@ -29,6 +29,8 @@ export const TOPICS: Topic[] = [
   { id: 'kartojimas', track: 'preschool', title: 'Kartojimas', icon: 'emoji:🔁', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13) — visos raidžių užduotys kartu
   { id: 'raides', track: 'preschool', title: 'Raidės', icon: 'emoji:🔤', order: 6 },
+  // Pasaulis — visos pasaulio užduotys kartu (founderis 2026-12-20: „kai bus ≥ 3 tipai“; dabar 7)
+  { id: 'pasaulis', track: 'preschool', title: 'Pasaulis', icon: 'emoji:🌍', order: 7 },
 ];
 
 export const SKILLS: Skill[] = [
@@ -333,9 +335,9 @@ export const CATEGORIES = [
     id: 'pasaulis',
     title: 'Pasaulis',
     emoji: '🌍',
-    // pasaulio pažinimas (founderis 2026-12-20) — pirma kūno dalys; toliau Lietuva, gyvūnai, medžiai
-    // mišri „Pasaulis“ kortelė — kai bus ≥ 3 tipai (kitaip sesijoje kartojasi tas pats)
+    // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md); „pasaulis“ — visos kartu
     cards: [
+      'pasaulis',
       'kuno-dalys',
       'veliava',
       'kas-cia',

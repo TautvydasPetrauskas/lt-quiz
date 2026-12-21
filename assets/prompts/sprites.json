@@ -291,6 +291,17 @@
     }
   },
   {
+    "id": "card-pasaulis",
+    "kind": "card",
+    "title": "Pasaulis",
+    "subject": "a cheerful globe of the Earth with a small fox, a tree and a Lithuanian flag around it",
+    "prompt": "a cheerful globe of the Earth with a small fox, a tree and a Lithuanian flag around it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-pasaulis.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-rask-raide",
     "kind": "card",
     "title": "Rask raidę",

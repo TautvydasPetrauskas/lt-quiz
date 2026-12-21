@@ -2,11 +2,11 @@
 
 > Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
 
-## Partija 2026-12-20 (81)
+## Partija 2026-12-20 (82)
 
-Šioje partijoje: `card-kas-cia` (Kas čia?), `card-kur-gyvena` (Kur gyvena?), `card-kaip-ziemoja` (Kaip žiemoja?), `card-kieno-vaikas` (Kieno vaikas?), `card-koks-medis` (Koks medis?), `card-veliava` (Lietuvos vėliava), `badger` (barsukas), `marten` (kiaunė), `otter` (ūdra), `beaver` (bebras), `elk` (briedis), `lynx` (lūšis), `bat` (šikšnosparnis), `mouse` (pelė), `mole` (kurmis), `cuckoo` (gegutė), `woodpecker` (genys), `owl` (pelėda), `swallow` (kregždė), `starling` (varnėnas), `sparrow` (žvirblis), `crow` (varna), `swan` (gulbė), `goose` (žąsis), `rooster` (gaidys), `bee` (bitė), `wasp` (vapsva), `bumblebee` (kamanė), `butterfly` (drugelis), `dragonfly` (laumžirgis), `ant` (skruzdėlė), `grasshopper` (žiogas), `caterpillar` (vikšras), `lizard` (driežas), `grasssnake` (žaltys), `adder` (angis), `tadpole` (buožgalvis), `pike` (lydeka), `perch` (ešerys), `elephant` (dramblys), `giraffe` (žirafa), `lion` (liūtas), `monkey` (beždžionė), `penguin` (pingvinas), `kangaroo` (kengūra), `zebra` (zebras), `polarbear` (baltasis lokys), `camel` (kupranugaris), `seal` (ruonis), `crocodile` (krokodilas), `tiger` (tigras), `puppy` (šuniukas), `kitten` (kačiukas), `wolfcub` (vilkiukas), `bearcub` (meškiukas), `leveret` (kiškiukas), `fawn` (stirniukas), `boarlet` (šerniukas), `duckling` (ančiukas), `gosling` (žąsiukas), `pinecone` (pušies kankorėžis), `rowanberry` (šermukšnio uoga), `catkin` (beržo kačiukas), `lindenflower` (liepos žiedas), `hazel` (lazdynas), `lilac` (alyva), `birdcherry` (ieva), `dandelion` (kiaulpienė), `clover` (dobilas), `hepatica` (žibuoklė), `tulip` (tulpė), `hazelnut` (riešutas), `barn` (tvartas), `forest` (miškas), `pond` (tvenkinys), `globe` (gaublys), `iceberg` (ledkalnis), `desert` (dykuma), `den` (urvas), `feeder` (lesykla), `flock` (paukščių pulkas). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+Šioje partijoje: `card-kas-cia` (Kas čia?), `card-kur-gyvena` (Kur gyvena?), `card-kaip-ziemoja` (Kaip žiemoja?), `card-kieno-vaikas` (Kieno vaikas?), `card-koks-medis` (Koks medis?), `card-veliava` (Lietuvos vėliava), `card-pasaulis` (Pasaulis), `badger` (barsukas), `marten` (kiaunė), `otter` (ūdra), `beaver` (bebras), `elk` (briedis), `lynx` (lūšis), `bat` (šikšnosparnis), `mouse` (pelė), `mole` (kurmis), `cuckoo` (gegutė), `woodpecker` (genys), `owl` (pelėda), `swallow` (kregždė), `starling` (varnėnas), `sparrow` (žvirblis), `crow` (varna), `swan` (gulbė), `goose` (žąsis), `rooster` (gaidys), `bee` (bitė), `wasp` (vapsva), `bumblebee` (kamanė), `butterfly` (drugelis), `dragonfly` (laumžirgis), `ant` (skruzdėlė), `grasshopper` (žiogas), `caterpillar` (vikšras), `lizard` (driežas), `grasssnake` (žaltys), `adder` (angis), `tadpole` (buožgalvis), `pike` (lydeka), `perch` (ešerys), `elephant` (dramblys), `giraffe` (žirafa), `lion` (liūtas), `monkey` (beždžionė), `penguin` (pingvinas), `kangaroo` (kengūra), `zebra` (zebras), `polarbear` (baltasis lokys), `camel` (kupranugaris), `seal` (ruonis), `crocodile` (krokodilas), `tiger` (tigras), `puppy` (šuniukas), `kitten` (kačiukas), `wolfcub` (vilkiukas), `bearcub` (meškiukas), `leveret` (kiškiukas), `fawn` (stirniukas), `boarlet` (šerniukas), `duckling` (ančiukas), `gosling` (žąsiukas), `pinecone` (pušies kankorėžis), `rowanberry` (šermukšnio uoga), `catkin` (beržo kačiukas), `lindenflower` (liepos žiedas), `hazel` (lazdynas), `lilac` (alyva), `birdcherry` (ieva), `dandelion` (kiaulpienė), `clover` (dobilas), `hepatica` (žibuoklė), `tulip` (tulpė), `hazelnut` (riešutas), `barn` (tvartas), `forest` (miškas), `pond` (tvenkinys), `globe` (gaublys), `iceberg` (ledkalnis), `desert` (dykuma), `den` (urvas), `feeder` (lesykla), `flock` (paukščių pulkas). Prompt'ai — skyriuje „Sąrašas“ žemiau.
 
-Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **81** paveikslėlių **vieno stiliaus**:
+Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **82** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
 
 ## Kaip daryti
@@ -33,7 +33,7 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
 - Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
 
-## Sąrašas (81)
+## Sąrašas (82)
 
 ## Temų kortelės
 
@@ -54,6 +54,9 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 - [ ] `card-veliava` (Lietuvos vėliava) → `assets/raw/card-veliava.png`
   - prompt: a cute child holding a small waving flag with three horizontal stripes: yellow on top, green in the middle, red at the bottom. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `card-pasaulis` (Pasaulis) → `assets/raw/card-pasaulis.png`
+  - prompt: a cheerful globe of the Earth with a small fox, a tree and a Lithuanian flag around it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 
 ## Kiti objektai
