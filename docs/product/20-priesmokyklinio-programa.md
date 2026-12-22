@@ -20,7 +20,7 @@ jas reikia patikrinti PDF.
 | Kodas | Programa (trumpai)                                                                                      | Mūsų kortelės                                                                  | Būsena                                                |
 | ----- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------- |
 | A1    | Skaičiuoja pirmyn iki 20, atgal nuo 10; kelintinis; „dvi žvaigždės“; kiekis ↔ skaitmuo iki 20           | Skaičiai, Įdėk tiek, Kelintas eilėje?, Sujunk taškus, Varlytė                  | ✅                                                    |
-| A2    | Sudėtis ir atimtis iki 10 (virš pagr. iki 20); vienu daugiau / mažiau, **po lygiai**; rikiavimas        | Sudėtis ir atimtis, Kiek bus?, Uždaviniai, Daugiau ar mažiau, Kam kuris tinka? | 🟡 „po lygiai“ kaip atsakymo nėra                     |
+| A2    | Sudėtis ir atimtis iki 10 (virš pagr. iki 20); vienu daugiau / mažiau, **po lygiai**; rikiavimas        | Sudėtis ir atimtis, Kiek bus?, Uždaviniai, Daugiau ar mažiau, Kam kuris tinka? | ✅ „po lygiai“ nuo ★★★ (2026-12-22)                   |
 | A3    | Matuoja sąlyginiu matu; ilgesnis–trumpesnis, sunkesnis–lengvesnis                                       | Dydžiai                                                                        | ❌ matavimas atmestas 2026-12-14, svarstyklės išimtos |
 | B1    | Kalba apie skaičius; ko daugiau, kiek daugiau                                                           | Daugiau ar mažiau, Uždaviniai                                                  | ✅                                                    |
 | B2    | Dėsningumai; **judėjimo kryptys pirmyn / atgal / kairėn / dešinėn**; padėtis aukščiau, žemiau, prie, už | Dėsningumai, Kur suklydo?, Kur padėti?, 🤖 Nuvesk robotuką (kryptys)           | 🟡 krypčių nėra; „už“, „virš“ nėra                    |
@@ -89,21 +89,21 @@ Kriterijai: programa tai sako aiškiai; tinka ekranui ir 5-mečiui be skaitymo; 
 „pasirink iš 3“; kiekvieną kartą reikia galvoti; nereikia naujų paveikslėlių (SVG / emoji / esami sprite'ai),
 kad kortelę galima būtų žaisti iškart.
 
-| #   | Kortelė (darbinis pavadinimas)                              | Kodai                                | Mechanika                                                                 | Būsena        |
-| --- | ----------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------- | ------------- |
-| 1   | 🤖 **Nuvesk robotuką** (komandų seka)                       | Mat. B2, B3; skaitmeninė komp.       | sudėlioji rodykles → paleidi → robotukas eina; pataisai klaidą            | ✅ 2026-12-22 |
-| 2   | 😊 **Kaip jaučiasi?** (jausmai)                             | Sveik. A2                            | SVG veidukai; ★ pavadink jausmą → ★★★ situacija → jausmas                 | ✅ 2026-12-22 |
-| 3   | ↔️ **Priešingybės**                                         | Kalb. A6                             | sujunk poras (didelis–mažas, pilnas–tuščias, diena–naktis)                | ✅ 2026-12-22 |
-| 4   | 🛟 **Skęsta ar plūduriuoja?** (+ magnetas)                  | Gamt. A3                             | tempk į vandenį / dugną; ★★★★ ar pritrauks magnetas                       | ✅ 2026-12-22 |
-| 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)           | ✅ 2026-12-22 |
-| 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | kubas ar rutulys, daiktai (kamuolys, kauliukas); cilindro programoje nėra | ✅ 2026-12-22 |
-| 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                                | ✅ 2026-12-22 |
-| 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis                | ✅ 2026-12-22 |
-| 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                                | ✅ 2026-12-22 |
-| 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md))    | ✅ 2026-12-22 |
-| 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                    | ✅ 2026-12-22 |
-| 12  | 👂 **Klausyk ir atsakyk**                                   | Kalb. A3                             | trumpa istorija balsu → kas? kur? kas po ko?                              | ✅ 2026-12-22 |
-| —   | „po lygiai“ į Daugiau ar mažiau; „už“, „virš“ į Kur padėti? | Mat. A2, B2                          | papildyti esamas korteles                                                 | ⬜            |
+| #   | Kortelė (darbinis pavadinimas)                              | Kodai                                | Mechanika                                                                 | Būsena                        |
+| --- | ----------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------- | ----------------------------- |
+| 1   | 🤖 **Nuvesk robotuką** (komandų seka)                       | Mat. B2, B3; skaitmeninė komp.       | sudėlioji rodykles → paleidi → robotukas eina; pataisai klaidą            | ✅ 2026-12-22                 |
+| 2   | 😊 **Kaip jaučiasi?** (jausmai)                             | Sveik. A2                            | SVG veidukai; ★ pavadink jausmą → ★★★ situacija → jausmas                 | ✅ 2026-12-22                 |
+| 3   | ↔️ **Priešingybės**                                         | Kalb. A6                             | sujunk poras (didelis–mažas, pilnas–tuščias, diena–naktis)                | ✅ 2026-12-22                 |
+| 4   | 🛟 **Skęsta ar plūduriuoja?** (+ magnetas)                  | Gamt. A3                             | tempk į vandenį / dugną; ★★★★ ar pritrauks magnetas                       | ✅ 2026-12-22                 |
+| 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)           | ✅ 2026-12-22                 |
+| 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | kubas ar rutulys, daiktai (kamuolys, kauliukas); cilindro programoje nėra | ✅ 2026-12-22                 |
+| 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                                | ✅ 2026-12-22                 |
+| 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis                | ✅ 2026-12-22                 |
+| 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                                | ✅ 2026-12-22                 |
+| 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md))    | ✅ 2026-12-22                 |
+| 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                    | ✅ 2026-12-22                 |
+| 12  | 👂 **Klausyk ir atsakyk**                                   | Kalb. A3                             | trumpa istorija balsu → kas? kur? kas po ko?                              | ✅ 2026-12-22                 |
+| —   | „po lygiai“ į Daugiau ar mažiau; „už“, „virš“ į Kur padėti? | Mat. A2, B2                          | papildyti esamas korteles                                                 | 🟡 po lygiai ✅; už / virš ⬜ |
 
 Kiekviena nauja kortelė: atskira, savo skirtuke (`new-tasks-own-cards`), 5 lygiai su ≥ 8 variantais lygyje,
 garsai iš karto (`pnpm audio:gen`), E2E visuose įrenginiuose, šioje lentelėje — būsena ir data.
@@ -214,3 +214,7 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   ★ „Kiškis valgo obuolį. Ką valgo kiškis?“ · ★★ du veikėjai · ★★★ ir „Kas valgo kriaušę?“, 4 variantai ·
   ★★★★ „Pirma … o paskui …“ · ★★★★★ trys daiktai, „pirma / pabaigoje“. Istorijų sąrašai fiksuoti (44 istorijos),
   155 garsai, paveikslėliai — esami. [Peržiūra ★★★★](http://localhost:3000/dev/task?g=listen&l=4&s=3).
+
+- **„Po lygiai“ kortelėje „Daugiau ar mažiau“** · 2026-12-22 („Claude“). Nuo ★★★ tarp grupių yra apvalus „=“
+  mygtukas, balsas klausia „Kur daugiau? O gal po lygiai?“. Maždaug ketvirtadalyje užduočių grupės lygios, ir
+  teisingas atsakymas yra „=“. 3 garsai.

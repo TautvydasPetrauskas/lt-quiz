@@ -33,7 +33,8 @@ Kitas darbas imamas iš ten eilės tvarka.
 - [x] **„Claude“ · 2026-12-22 · #10 📊 Ką rinkosi iškylautojai?** (Mat. B4) — padaryta, „Skaičių“ skirtuke. **Codex:** tik kortelė.
 - [x] **„Claude“ · 2026-12-22 · #11 🍎 Sveika ar tik kartais?** (Pažinimas C1.3, Sveik. B3) — padaryta, „Pasaulio“ skirtuke. **Codex:** 8 paveikslėliai + kortelė.
 - [x] **„Claude“ · 2026-12-22 · #12 👂 Klausyk ir atsakyk** (Kalb. A3) — padaryta, „Pasaulio“ skirtuke. **Codex:** tik kortelė.
-- [ ] **Toliau:** mažieji papildymai — „po lygiai“ (Daugiau ar mažiau), „už / virš“ (Kur padėti?); tada peržiūrėti 20 dok. lenteles, ar liko ⬜. **Founderiui:** „Pasaulio“ skirtuke dabar daug kortelių — gal verta jį padalinti (pvz. „Gamta“ ir „Aš ir kiti“)?
+- [x] „Po lygiai“ (Daugiau ar mažiau, nuo ★★★) — padaryta 2026-12-22.
+- [ ] **Toliau:** „už / virš“ (Kur padėti?); tada peržiūrėti 20 dok. lenteles, ar liko ⬜. **Founderiui:** „Pasaulio“ skirtuke dabar daug kortelių — gal verta jį padalinti (pvz. „Gamta“ ir „Aš ir kiti“)?
 - `pnpm images:import` be argumentų dabar importuoja tik naujus raw failus. 2026-12-22 pilnas importas buvo perrašęs rankomis pataisytą `goat.webp` ir visų įrašų datas. Iš naujo importuoti visus: `--all`.
 - Kalėdiniai spalvinimo paveikslėliai — founderis 2026-12-22: „praleidžiam“.
 - „Nuotykių“ skirtukas — founderis pasirinko kaip kitą Codex pasiūlymą, bet tuoj po to pasakė dirbti pagal programą; laukia.

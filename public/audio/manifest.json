@@ -47338,5 +47338,23 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T20:50:04.648Z",
     "trimmed": true
+  },
+  "lt-2zfloc": {
+    "text": "Po lygiai!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T21:04:24.131Z",
+    "trimmed": true
+  },
+  "lt-lkd3xd": {
+    "text": "Kur mažiau? O gal po lygiai?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T21:04:24.288Z",
+    "trimmed": true
+  },
+  "lt-iwtdjy": {
+    "text": "Kur daugiau? O gal po lygiai?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T21:04:24.863Z",
+    "trimmed": true
   }
 }

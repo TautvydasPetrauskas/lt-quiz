@@ -202,15 +202,25 @@ describe('matematinis teisingumas', () => {
     }
   });
 
-  it('palyginimas: grupės niekada nelygios', () => {
+  it('palyginimas: po lygiai tik kai yra „=“ variantas, ir tada atsakymas „=“', () => {
     const gen = GENERATORS.find((g) => g.id === 'compare-groups')!;
     for (const level of gen.levels) {
       for (const seed of SEEDS) {
         const t = gen.generate(seed, level);
-        if (t.visual.kind !== 'compare') {
+        if (
+          t.visual.kind !== 'compare' ||
+          t.interaction.kind !== 'choice' ||
+          t.solution.kind !== 'choice'
+        ) {
           throw new Error();
         }
-        expect(t.visual.left.count).not.toBe(t.visual.right.count);
+        const hasEqual = t.interaction.options.some((o) => o.id === 'equal');
+        const same = t.visual.left.count === t.visual.right.count;
+        expect(hasEqual).toBe(level >= 3);
+        expect(t.solution.optionId === 'equal').toBe(same);
+        if (same) {
+          expect(hasEqual).toBe(true);
+        }
       }
     }
   });

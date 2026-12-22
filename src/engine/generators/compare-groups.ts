@@ -20,17 +20,61 @@ const LEVELS: Record<
     askLess: boolean;
     showNumbers: boolean;
     mixedSprites: boolean;
+    /** tikimybė, kad grupės po lygiai (20 dok.: Mat. „daugiau, mažiau, po lygiai“); nuo L3 visada yra „=“ mygtukas */
+    equal: number;
   }
 > = {
-  1: { min: 2, max: 6, diff: [2, 3], askLess: false, showNumbers: false, mixedSprites: false },
-  2: { min: 2, max: 8, diff: [1, 3], askLess: true, showNumbers: false, mixedSprites: false },
-  3: { min: 3, max: 10, diff: [1, 2], askLess: true, showNumbers: false, mixedSprites: false },
+  1: {
+    min: 2,
+    max: 6,
+    diff: [2, 3],
+    askLess: false,
+    showNumbers: false,
+    mixedSprites: false,
+    equal: 0,
+  },
+  2: {
+    min: 2,
+    max: 8,
+    diff: [1, 3],
+    askLess: true,
+    showNumbers: false,
+    mixedSprites: false,
+    equal: 0,
+  },
+  3: {
+    min: 3,
+    max: 10,
+    diff: [1, 2],
+    askLess: true,
+    showNumbers: false,
+    mixedSprites: false,
+    equal: 0.25,
+  },
   // skirtingi objektai: dideli/maži paveikslėliai neturi klaidinti — mokomės, kad skaičius ≠ plotas
-  4: { min: 3, max: 10, diff: [1, 2], askLess: true, showNumbers: false, mixedSprites: true },
-  5: { min: 5, max: 15, diff: [1, 3], askLess: true, showNumbers: true, mixedSprites: true },
+  4: {
+    min: 3,
+    max: 10,
+    diff: [1, 2],
+    askLess: true,
+    showNumbers: false,
+    mixedSprites: true,
+    equal: 0.25,
+  },
+  5: {
+    min: 5,
+    max: 15,
+    diff: [1, 3],
+    askLess: true,
+    showNumbers: true,
+    mixedSprites: true,
+    equal: 0.25,
+  },
 };
 
-const prompt = (more: boolean) => (more ? 'Kur daugiau?' : 'Kur mažiau?');
+const prompt = (more: boolean, eq: boolean) =>
+  `${more ? 'Kur daugiau?' : 'Kur mažiau?'}${eq ? ' O gal po lygiai?' : ''}`;
+const EQUAL = 'Po lygiai!';
 
 export const compareGroups: Generator = {
   id: ID,
@@ -40,7 +84,8 @@ export const compareGroups: Generator = {
   generate(seed, level: Level) {
     const rng = createRng(seed);
     const p = levelParams(LEVELS, level, ID);
-    const diff = rng.int(p.diff[0], p.diff[1]);
+    const withEqual = p.equal > 0;
+    const diff = withEqual && rng.next() < p.equal ? 0 : rng.int(p.diff[0], p.diff[1]);
     const a = rng.int(p.min, p.max - diff);
     const b = a + diff;
     const [leftCount, rightCount] = rng.next() < 0.5 ? [a, b] : [b, a];
@@ -49,14 +94,14 @@ export const compareGroups: Generator = {
     const rightSprite = p.mixedSprites
       ? rng.pick(SPRITE_IDS.filter((s) => s !== leftSprite))
       : leftSprite;
-    const correctSide = leftCount > rightCount === more ? 'left' : 'right';
+    const correctSide = diff === 0 ? 'equal' : leftCount > rightCount === more ? 'left' : 'right';
     return {
       id: `${ID}:${seed}`,
       generatorId: ID,
       skillId: this.skillId,
       level,
       seed,
-      prompt: speak(prompt(more)),
+      prompt: speak(prompt(more, withEqual)),
       visual: {
         kind: 'compare',
         left: { item: { kind: 'sprite', sprite: leftSprite }, count: leftCount },
@@ -69,12 +114,20 @@ export const compareGroups: Generator = {
         options: [
           { id: 'left', item: { kind: 'sprite', sprite: leftSprite } },
           { id: 'right', item: { kind: 'sprite', sprite: rightSprite } },
+          ...(withEqual ? [{ id: 'equal', item: { kind: 'letter' as const, value: '=' } }] : []),
         ],
       },
       solution: { kind: 'choice', optionId: correctSide },
+      ...(diff === 0 ? { explain: speak(EQUAL) } : {}),
     };
   },
   phrases() {
-    return [prompt(true), prompt(false)];
+    return [
+      prompt(true, false),
+      prompt(false, false),
+      prompt(true, true),
+      prompt(false, true),
+      EQUAL,
+    ];
   },
 };
