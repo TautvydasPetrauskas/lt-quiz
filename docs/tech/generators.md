@@ -56,6 +56,7 @@ type Generator = {
 | `opposites`        | priešingybės       | group (daiktas) / none     | choice                                 | „O kas mažas?“ → „Rask priešingą“ → „Kas priešinga žodžiui …?“        |
 | `sink-float`       | daiktai, medžiagos | none / scatter             | choice / sortToBins                    | „Kas nuskęs?“ → rūšiuok → netikėti → magnetas → viskas                |
 | `waste-sort`       | rūšiavimas         | scatter / group            | sortToBins / choice (SVG konteineriai) | 2 konteineriai, 4 šiukšlės → 4 konteineriai, 8 šiukšlės               |
+| `solids`           | erdvės figūros     | none / group / scatter     | choice / multiSelect / sortToBins      | kubas ar rutulys (+ plokščias giminaitis) → daiktai → rūšiuok         |
 | `robot-path`       | erdvė              | none                       | program (rodyklės + ▶)                 | 3×3 tiesiai 2 → 4×4 su akmenimis 5–6 → pataisyk vieną rodyklę         |
 
 **1 klasė** (`track: grade1`, įgūdis `place-value`, BP 1 kl. 1.1 — skaičiaus sandara; `place-value.ts`):

@@ -58,7 +58,11 @@ export type Item =
   /** Veidukas su jausmu (SVG, „Kaip jaučiasi?“). */
   | { kind: 'face'; who: Who; feeling: Feeling }
   /** Atliekų konteineris (SVG, spalva kaip Lietuvoje): popierius, plastikas, stiklas, maisto atliekos. */
-  | { kind: 'wasteBin'; bin: WasteBin };
+  | { kind: 'wasteBin'; bin: WasteBin }
+  /** Erdvės figūra (SVG): kubas arba rutulys („Kubas ar rutulys?“). */
+  | { kind: 'solid'; solid: SolidId; color: ColorId };
+
+export type SolidId = 'cube' | 'sphere';
 
 export type WasteBin = 'paper' | 'plastic' | 'glass' | 'food';
 

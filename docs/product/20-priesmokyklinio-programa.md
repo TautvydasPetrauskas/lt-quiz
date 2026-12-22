@@ -89,21 +89,21 @@ Kriterijai: programa tai sako aiškiai; tinka ekranui ir 5-mečiui be skaitymo; 
 „pasirink iš 3“; kiekvieną kartą reikia galvoti; nereikia naujų paveikslėlių (SVG / emoji / esami sprite'ai),
 kad kortelę galima būtų žaisti iškart.
 
-| #   | Kortelė (darbinis pavadinimas)                              | Kodai                                | Mechanika                                                              | Būsena        |
-| --- | ----------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------- | ------------- |
-| 1   | 🤖 **Nuvesk robotuką** (komandų seka)                       | Mat. B2, B3; skaitmeninė komp.       | sudėlioji rodykles → paleidi → robotukas eina; pataisai klaidą         | ✅ 2026-12-22 |
-| 2   | 😊 **Kaip jaučiasi?** (jausmai)                             | Sveik. A2                            | SVG veidukai; ★ pavadink jausmą → ★★★ situacija → jausmas              | ✅ 2026-12-22 |
-| 3   | ↔️ **Priešingybės**                                         | Kalb. A6                             | sujunk poras (didelis–mažas, pilnas–tuščias, diena–naktis)             | ✅ 2026-12-22 |
-| 4   | 🛟 **Skęsta ar plūduriuoja?** (+ magnetas)                  | Gamt. A3                             | tempk į vandenį / dugną; ★★★★ ar pritrauks magnetas                    | ✅ 2026-12-22 |
-| 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)        | ✅ 2026-12-22 |
-| 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | rask kubą / rutulį / cilindrą tarp daiktų (kamuolys, kauliukas)        | ⬜            |
-| 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                             | ⬜            |
-| 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis             | ⬜            |
-| 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                             | ⬜            |
-| 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md)) | ⬜            |
-| 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                 | ⬜            |
-| 12  | 👂 **Klausyk ir atsakyk**                                   | Kalb. A3                             | trumpa istorija balsu → kas? kur? kas po ko?                           | ⬜            |
-| —   | „po lygiai“ į Daugiau ar mažiau; „už“, „virš“ į Kur padėti? | Mat. A2, B2                          | papildyti esamas korteles                                              | ⬜            |
+| #   | Kortelė (darbinis pavadinimas)                              | Kodai                                | Mechanika                                                                 | Būsena        |
+| --- | ----------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------- | ------------- |
+| 1   | 🤖 **Nuvesk robotuką** (komandų seka)                       | Mat. B2, B3; skaitmeninė komp.       | sudėlioji rodykles → paleidi → robotukas eina; pataisai klaidą            | ✅ 2026-12-22 |
+| 2   | 😊 **Kaip jaučiasi?** (jausmai)                             | Sveik. A2                            | SVG veidukai; ★ pavadink jausmą → ★★★ situacija → jausmas                 | ✅ 2026-12-22 |
+| 3   | ↔️ **Priešingybės**                                         | Kalb. A6                             | sujunk poras (didelis–mažas, pilnas–tuščias, diena–naktis)                | ✅ 2026-12-22 |
+| 4   | 🛟 **Skęsta ar plūduriuoja?** (+ magnetas)                  | Gamt. A3                             | tempk į vandenį / dugną; ★★★★ ar pritrauks magnetas                       | ✅ 2026-12-22 |
+| 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)           | ✅ 2026-12-22 |
+| 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | kubas ar rutulys, daiktai (kamuolys, kauliukas); cilindro programoje nėra | ✅ 2026-12-22 |
+| 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                                | ⬜            |
+| 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis                | ⬜            |
+| 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                                | ⬜            |
+| 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md))    | ⬜            |
+| 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                    | ⬜            |
+| 12  | 👂 **Klausyk ir atsakyk**                                   | Kalb. A3                             | trumpa istorija balsu → kas? kur? kas po ko?                              | ⬜            |
+| —   | „po lygiai“ į Daugiau ar mažiau; „už“, „virš“ į Kur padėti? | Mat. A2, B2                          | papildyti esamas korteles                                                 | ⬜            |
 
 Kiekviena nauja kortelė: atskira, savo skirtuke (`new-tasks-own-cards`), 5 lygiai su ≥ 8 variantais lygyje,
 garsai iš karto (`pnpm audio:gen`), E2E visuose įrenginiuose, šioje lentelėje — būsena ir data.
@@ -158,3 +158,14 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   „Kur išmesti laikraštį?“ 11 naujų šiukšlių paveikslėlių — Codex, kol kas rodomi emoji. 29 garsai.
   [Peržiūra ★★★★★](http://localhost:3000/dev/task?g=waste-sort&l=5&s=3). **Tėvams:** jei jūsų savivaldybėje
   konteinerių spalvos kitos, pasakykite — pakeisime.
+
+- **🧊 Kubas ar rutulys?** · 2026-12-22 („Claude“). Kortelė skirtuke „Logika“ (`solids`, įgūdis Kubas ir rutulys).
+  Pagal Mat. C1.2: „atpažįsta … erdvės (kubą, rutulį) figūras“, o turinyje — „aplinkoje ieško objektų, savo forma
+  primenančių … erdvės figūras“. Cilindro ir kūgio programoje nėra, todėl jų nedarėme. Kubas ir rutulys piešiami SVG
+  (`components/SolidView.tsx`), su šešėliu, kad skirtųsi nuo plokščių kvadrato ir apskritimo; plokščia „giminaitė“
+  figūra visada yra tarp variantų.
+  ★ „Kuris yra kubas?“ iš 3 · ★★ „Rask rutulį.“ iš 4 · ★★★ „Kuris daiktas panašus į kubą?“ (kauliukas, kaladėlė,
+  dovanų dėžutė, ledo kubelis / kamuolys, gaublys, apelsinas, sniego gniūžtė) · ★★★★ „Rask visus rutulius.“ ·
+  ★★★★★ surūšiuok daiktus: kaip kubas / kaip rutulys. 5 nauji paveikslėliai — Codex. 23 garsai.
+  [Peržiūra ★★](http://localhost:3000/dev/task?g=solids&l=2&s=3). Programos citatos patikrintos tik iš santraukos
+  (PDF tekstas neišsitraukė) — jei founderis turi PDF, verta peržiūrėti C1.

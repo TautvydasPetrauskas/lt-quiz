@@ -382,6 +382,17 @@
     "status": "todo"
   },
   {
+    "id": "card-kubas-rutulys",
+    "kind": "card",
+    "title": "Kubas ar rutulys?",
+    "subject": "a colorful toy cube block and a shiny round ball side by side, simple and bold",
+    "prompt": "a colorful toy cube block and a shiny round ball side by side, simple and bold. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kubas-rutulys.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-robotukas",
     "kind": "card",
     "title": "Nuvesk robotuką",
@@ -4404,6 +4415,72 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/eggshell.webp",
+    "status": "todo"
+  },
+  {
+    "id": "dice",
+    "kind": "sprite",
+    "title": "kauliukas",
+    "subject": "a white game die with black dots",
+    "prompt": "a white game die with black dots. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/dice.webp",
+    "status": "todo"
+  },
+  {
+    "id": "toyblock",
+    "kind": "sprite",
+    "title": "kaladėlė",
+    "subject": "a single wooden toy building block cube",
+    "prompt": "a single wooden toy building block cube. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/toyblock.webp",
+    "status": "todo"
+  },
+  {
+    "id": "giftbox",
+    "kind": "sprite",
+    "title": "dovanų dėžutė",
+    "subject": "a cube shaped gift box with a ribbon",
+    "prompt": "a cube shaped gift box with a ribbon. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/giftbox.webp",
+    "status": "todo"
+  },
+  {
+    "id": "orange",
+    "kind": "sprite",
+    "title": "apelsinas",
+    "subject": "a round orange fruit",
+    "prompt": "a round orange fruit. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/orange.webp",
+    "status": "todo"
+  },
+  {
+    "id": "icecube",
+    "kind": "sprite",
+    "title": "ledo kubelis",
+    "subject": "a single clear blue ice cube",
+    "prompt": "a single clear blue ice cube. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/icecube.webp",
+    "status": "todo"
+  },
+  {
+    "id": "snowball",
+    "kind": "sprite",
+    "title": "sniego gniūžtė",
+    "subject": "a round white snowball",
+    "prompt": "a round white snowball. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/snowball.webp",
     "status": "todo"
   }
 ]

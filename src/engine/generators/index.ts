@@ -44,6 +44,7 @@ import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
 import { snowmanRule } from './snowmen';
+import { solids } from './solids';
 import { tangram } from './tangram';
 import { wasteSort } from './waste';
 import { weekdays } from './weekdays';
@@ -116,6 +117,8 @@ export const GENERATORS: Generator[] = [
   sinkFloat,
   // Gamtamokslinis C3 — atliekų rūšiavimas (20 dok. #5)
   wasteSort,
+  // Mat. C1 — kubas ir rutulys (20 dok. #6)
+  solids,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,

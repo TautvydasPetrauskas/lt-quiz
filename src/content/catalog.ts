@@ -122,6 +122,14 @@ export const SKILLS: Skill[] = [
     order: 6,
   },
   { id: 'copy', track: 'preschool', topicId: 'formos-desningumai', title: 'Kopijuok', order: 12 },
+  // Mat. C1 — erdvės figūros (20 dok. #6)
+  {
+    id: 'solids',
+    track: 'preschool',
+    topicId: 'formos-desningumai',
+    title: 'Kubas ir rutulys',
+    order: 13,
+  },
   // Pasaulio pažinimas (2026-12-20)
   { id: 'body', track: 'preschool', topicId: 'pasaulis', title: 'Kūno dalys', order: 1 },
   { id: 'animal-name', track: 'preschool', topicId: 'pasaulis', title: 'Žvėrys', order: 2 },
@@ -230,6 +238,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kopijuok', 'copy-grid', 'Kopijuok tinklelyje', '🔳'],
   // priešmokyklinio programa, Mat. B2–B3 + skaitmeninė kompetencija (20 dok. #1, 2026-12-22)
   ['robotukas', 'robot-path', 'Nuvesk robotuką', '🤖'],
+  ['kubas-rutulys', 'solids', 'Kubas ar rutulys?', '🧊'],
   // pasaulio pažinimas (2026-12-20)
   ['kuno-dalys', 'body-parts', 'Kūno dalys', '👃'],
   // „Kas čia?“ išskaidyta (founderis 2026-12-22: „atskirai paukščiai, atskirai gyvūnai, atskirai vandens“)
@@ -323,6 +332,7 @@ export const CATEGORIES = [
     cards: [
       'formos-desningumai',
       'robotukas',
+      'kubas-rutulys',
       'kur-padeti',
       'delione',
       'kur-suklydo',

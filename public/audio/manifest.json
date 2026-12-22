@@ -44824,5 +44824,143 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T20:14:44.947Z",
     "trimmed": true
+  },
+  "lt-10xxlu5": {
+    "text": "Dovanų dėžutė panaši į kubą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:45.989Z",
+    "trimmed": true
+  },
+  "lt-1dmoojt": {
+    "text": "Gaublys panašus į rutulį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:46.041Z",
+    "trimmed": true
+  },
+  "lt-1po7qyi": {
+    "text": "Apelsinas panašus į rutulį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:46.091Z",
+    "trimmed": true
+  },
+  "lt-u2qt05": {
+    "text": "Apskritimas plokščias, o rutulys — kaip kamuolys.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:46.255Z",
+    "trimmed": true
+  },
+  "lt-tg2gwc": {
+    "text": "Kaip rutulys.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:46.694Z",
+    "trimmed": true
+  },
+  "lt-1hzlvjk": {
+    "text": "Kaip kubas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:46.833Z",
+    "trimmed": true
+  },
+  "lt-1pdnoa6": {
+    "text": "Kaladėlė panaši į kubą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:46.929Z",
+    "trimmed": true
+  },
+  "lt-lyiq5j": {
+    "text": "Kamuolys panašus į rutulį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:46.988Z",
+    "trimmed": true
+  },
+  "lt-1dq6wn7": {
+    "text": "Kubas ar rutulys?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:47.529Z",
+    "trimmed": true
+  },
+  "lt-kfxt8m": {
+    "text": "Kauliukas panašus į kubą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:47.649Z",
+    "trimmed": true
+  },
+  "lt-1re1yaf": {
+    "text": "Kas panašu į kubą, o kas į rutulį? Sudėk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:47.829Z",
+    "trimmed": true
+  },
+  "lt-p25nuy": {
+    "text": "Kuris daiktas panašus į kubą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:47.877Z",
+    "trimmed": true
+  },
+  "lt-v1puoq": {
+    "text": "Kuris yra kubas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:48.194Z",
+    "trimmed": true
+  },
+  "lt-1vmsds": {
+    "text": "Kuris daiktas panašus į rutulį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:48.246Z",
+    "trimmed": true
+  },
+  "lt-1cux7pu": {
+    "text": "Kuris yra rutulys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:48.460Z",
+    "trimmed": true
+  },
+  "lt-12eb4ie": {
+    "text": "Kvadratas plokščias, o kubas — kaip dėžutė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:48.690Z",
+    "trimmed": true
+  },
+  "lt-1pkh8ut": {
+    "text": "Ledo kubelis panašus į kubą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:49.005Z",
+    "trimmed": true
+  },
+  "lt-5rsk3j": {
+    "text": "Rask kubą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:49.048Z",
+    "trimmed": true
+  },
+  "lt-3rg5km": {
+    "text": "Puiku! Kubas turi kampus, o rutulys apvalus.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:49.254Z",
+    "trimmed": true
+  },
+  "lt-1sufj79": {
+    "text": "Rask rutulį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:49.326Z",
+    "trimmed": true
+  },
+  "lt-1v7z7bc": {
+    "text": "Rask visus kubus.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:49.696Z",
+    "trimmed": true
+  },
+  "lt-i68ofl": {
+    "text": "Rask visus rutulius.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:49.811Z",
+    "trimmed": true
+  },
+  "lt-1o9u81m": {
+    "text": "Sniego gniūžtė panaši į rutulį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:21:49.945Z",
+    "trimmed": true
   }
 }
