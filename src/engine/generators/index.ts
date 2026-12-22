@@ -21,6 +21,7 @@ import {
 } from './letters';
 import { matchSame, oddOneOut } from './logic';
 import { makeCount } from './make-count';
+import { sinkFloat } from './materials';
 import { mirror } from './mirror';
 import { missingInSet } from './missing-in-set';
 import { numberNeighbors } from './neighbors';
@@ -110,6 +111,8 @@ export const GENERATORS: Generator[] = [
   feelings,
   // Kalbinis A6 — priešingybės (20 dok. #3)
   opposites,
+  // Gamtamokslinis A3 — skęsta, plūduriuoja, magnetas (20 dok. #4)
+  sinkFloat,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,

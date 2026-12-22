@@ -44452,5 +44452,203 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T20:05:33.761Z",
     "trimmed": true
+  },
+  "lt-1ymm0ha": {
+    "text": "Balionas plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:08.682Z",
+    "trimmed": true
+  },
+  "lt-1dgreud": {
+    "text": "Akmuo skęsta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:08.732Z",
+    "trimmed": true
+  },
+  "lt-15a5f1h": {
+    "text": "Inkaras skęsta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:08.778Z",
+    "trimmed": true
+  },
+  "lt-1abecmu": {
+    "text": "Antis plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:08.826Z",
+    "trimmed": true
+  },
+  "lt-89x3no": {
+    "text": "Kamuolys plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:09.511Z",
+    "trimmed": true
+  },
+  "lt-1m22ovo": {
+    "text": "Kas nuskęs vandenyje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:09.558Z",
+    "trimmed": true
+  },
+  "lt-14j18eh": {
+    "text": "Kas plūduriuos vandenyje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:09.667Z",
+    "trimmed": true
+  },
+  "lt-5xdj5c": {
+    "text": "Kas skęsta, o kas plūduriuoja? Sudėk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:10.005Z",
+    "trimmed": true
+  },
+  "lt-1gck73v": {
+    "text": "Ką magnetas pritrauks, o ko ne? Sudėk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:10.421Z",
+    "trimmed": true
+  },
+  "lt-5zbfvd": {
+    "text": "Ką pritrauks magnetas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:10.468Z",
+    "trimmed": true
+  },
+  "lt-878nay": {
+    "text": "Lapas plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:10.515Z",
+    "trimmed": true
+  },
+  "lt-cftfv0": {
+    "text": "Ledkalnis plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:10.820Z",
+    "trimmed": true
+  },
+  "lt-1jkmrza": {
+    "text": "Magnetas pritraukia raktą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:11.251Z",
+    "trimmed": true
+  },
+  "lt-13n0afy": {
+    "text": "Magnetas pritraukia plaktuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:11.301Z",
+    "trimmed": true
+  },
+  "lt-kbanhi": {
+    "text": "Magnetas pritraukia sąvaržėlę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:11.555Z",
+    "trimmed": true
+  },
+  "lt-178ot39": {
+    "text": "Magnetas pritraukia vinį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:11.692Z",
+    "trimmed": true
+  },
+  "lt-b5q88e": {
+    "text": "Moneta skęsta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:12.025Z",
+    "trimmed": true
+  },
+  "lt-15t6jev": {
+    "text": "Magnetas pritraukia šaukštą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:12.075Z",
+    "trimmed": true
+  },
+  "lt-3tky2n": {
+    "text": "Nepritrauks.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:12.253Z",
+    "trimmed": true
+  },
+  "lt-ik4yro": {
+    "text": "Obuolys plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:12.426Z",
+    "trimmed": true
+  },
+  "lt-1rbwvrq": {
+    "text": "Plaktukas skęsta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:12.729Z",
+    "trimmed": true
+  },
+  "lt-13xfzuv": {
+    "text": "Pagaliukas plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:12.815Z",
+    "trimmed": true
+  },
+  "lt-15hcgfj": {
+    "text": "Plunksna plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:12.987Z",
+    "trimmed": true
+  },
+  "lt-1k0sdi9": {
+    "text": "Plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:13.245Z",
+    "trimmed": true
+  },
+  "lt-115pl2i": {
+    "text": "Pritrauks.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:13.356Z",
+    "trimmed": true
+  },
+  "lt-1ui7976": {
+    "text": "Puiku! Namie galima išbandyti.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:13.806Z",
+    "trimmed": true
+  },
+  "lt-o0aeyx": {
+    "text": "Pušies kankorėžis plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:13.859Z",
+    "trimmed": true
+  },
+  "lt-1xejbcy": {
+    "text": "Raktas skęsta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:13.979Z",
+    "trimmed": true
+  },
+  "lt-vbvdh0": {
+    "text": "Skęsta ar plūduriuoja?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:14.276Z",
+    "trimmed": true
+  },
+  "lt-1hhqz22": {
+    "text": "Skęsta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:14.320Z",
+    "trimmed": true
+  },
+  "lt-kttkrn": {
+    "text": "Vinis skęsta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:14.513Z",
+    "trimmed": true
+  },
+  "lt-1crj5j8": {
+    "text": "Valtis plūduriuoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:14.743Z",
+    "trimmed": true
+  },
+  "lt-1gyvkom": {
+    "text": "Šaukštas skęsta.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:10:14.969Z",
+    "trimmed": true
   }
 }

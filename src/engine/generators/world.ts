@@ -48,10 +48,11 @@ function pickTask(
 }
 
 /** `ask` — klausimas „pasirink vieną“ (pvz. „Kas gyvena miške?“), kad sesijoje ne vien rūšiavimas. */
-type Bin = { id: string; label: string; icon: Item; pool: SpriteId[]; ask: string };
+/** `icon` nėra — dėžė be paveikslėlio („Nepritrauks“: kita nei magneto dėžė). */
+export type Bin = { id: string; label: string; icon?: Item; pool: SpriteId[]; ask: string };
 
 /** Rūšiavimas: kiekviena grupė gauna bent vieną; visi daiktai skirtingi. */
-function sortTask(
+export function sortTask(
   rng: Rng,
   base: Omit<Task, 'prompt' | 'visual' | 'interaction' | 'solution' | 'explain' | 'variety'>,
   prompt: string,
@@ -84,7 +85,11 @@ function sortTask(
     visual: { kind: 'scatter', items: items.map((it) => ({ id: it.id, item: sprite(it.s) })) },
     interaction: {
       kind: 'sortToBins',
-      bins: bins.map((b) => ({ id: b.id, label: speak(b.label), item: b.icon })),
+      bins: bins.map((b) => ({
+        id: b.id,
+        label: speak(b.label),
+        ...(b.icon ? { item: b.icon } : {}),
+      })),
     },
     solution: { kind: 'sortToBins', placement },
     explain: speak(explain),
@@ -95,7 +100,7 @@ function sortTask(
   };
 }
 
-const head = (id: string, skillId: string, seed: number, level: Level) => ({
+export const head = (id: string, skillId: string, seed: number, level: Level) => ({
   id: `${id}:${seed}`,
   generatorId: id,
   skillId,

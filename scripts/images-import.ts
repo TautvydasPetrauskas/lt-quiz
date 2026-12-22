@@ -1,8 +1,12 @@
 /**
  * Žali sugeneruoti paveikslėliai → vienodi sprite'ai.
  *
- *   pnpm images:import                 # visi assets/raw/*.png|webp|jpg
- *   pnpm images:import apple cat       # tik šie
+ *   pnpm images:import                 # tik nauji: raw naujesnis nei public/sprites/<id>.webp (ar jo dar nėra)
+ *   pnpm images:import apple cat       # tik šie (ir jau importuoti — iš naujo)
+ *   pnpm images:import --all           # visi assets/raw/* iš naujo (perrašo ir rankomis taisytus!)
+ *
+ * Be argumentų seni failai neliečiami: 2026-12-22 pilnas importas perrašė rankomis pataisytą `goat.webp` ir visų
+ * 274 įrašų `generation` datą.
  *
  * Kiekvienam `assets/raw/<id>.<ext>`:
  *  1. jei fonas nepermatomas (kampai nepermatomi) — fonas pašalinamas užliejant nuo 4 kampų (tik vientisą foną,
@@ -13,7 +17,7 @@
  * Reikia ImageMagick 7 (`magick`).
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, parse } from 'node:path';
 
 const root = process.cwd();
@@ -38,7 +42,25 @@ if (!existsSync(rawDir)) {
 mkdirSync(outDir, { recursive: true });
 
 const files = readdirSync(rawDir).filter((f) => /\.(png|webp|jpe?g)$/i.test(f));
-const todo = files.filter((f) => args.length === 0 || args.includes(parse(f).name));
+const all = process.argv.includes('--all');
+/** raw naujesnis nei jau importuotas webp (arba webp dar nėra) */
+const isNew = (f: string) => {
+  const out = join(outDir, `${parse(f).name}.webp`);
+  return !existsSync(out) || statSync(join(rawDir, f)).mtimeMs > statSync(out).mtimeMs;
+};
+// be argumentų — tik žinomi id (raw aplanke gali likti ištrintų kortelių failai)
+const stale = files.filter((f) => args.length === 0 && !known.has(parse(f).name));
+if (stale.length) {
+  console.log(`Praleista (nėra sprites.json — ištrinti?): ${stale.join(', ')}`);
+}
+const todo = files.filter((f) =>
+  args.length > 0 ? args.includes(parse(f).name) : known.has(parse(f).name) && (all || isNew(f)),
+);
+if (todo.length === 0) {
+  console.log(
+    'Naujų paveikslėlių nėra (visi assets/raw jau importuoti). Iš naujo: --all arba <id>.',
+  );
+}
 let ok = 0;
 const problems: string[] = [];
 

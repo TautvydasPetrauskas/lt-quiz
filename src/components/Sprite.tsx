@@ -227,6 +227,15 @@ const PLACEHOLDER: Record<SpriteId, string> = {
   stone: '🪨',
   snowflake: '❄️',
   hammer: '🔨',
+  key: '🔑',
+  coin: '🪙',
+  spoon: '🥄',
+  anchor: '⚓',
+  feather: '🪶',
+  stick: '🪵',
+  nail: '📌',
+  paperclip: '📎',
+  magnet: '🧲',
 };
 
 /** Kurių failų nėra — kad 404 nekartotume kiekvienam objektui (20 obuolių = 1 užklausa). */

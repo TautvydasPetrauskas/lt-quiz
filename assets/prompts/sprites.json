@@ -360,6 +360,17 @@
     }
   },
   {
+    "id": "card-skesta",
+    "kind": "card",
+    "title": "Skęsta ar plūduriuoja?",
+    "subject": "a clear glass bowl of water with a small toy boat and a leaf floating on top and a grey stone lying on the bottom",
+    "prompt": "a clear glass bowl of water with a small toy boat and a leaf floating on top and a grey stone lying on the bottom. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-skesta.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-robotukas",
     "kind": "card",
     "title": "Nuvesk robotuką",
@@ -4163,5 +4174,104 @@
       "model": "codex-imagegen",
       "date": "2026-12-22"
     }
+  },
+  {
+    "id": "key",
+    "kind": "sprite",
+    "title": "raktas",
+    "subject": "a small metal house key",
+    "prompt": "a small metal house key. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/key.webp",
+    "status": "todo"
+  },
+  {
+    "id": "coin",
+    "kind": "sprite",
+    "title": "moneta",
+    "subject": "a single shiny euro coin",
+    "prompt": "a single shiny euro coin. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/coin.webp",
+    "status": "todo"
+  },
+  {
+    "id": "spoon",
+    "kind": "sprite",
+    "title": "šaukštas",
+    "subject": "a shiny metal spoon",
+    "prompt": "a shiny metal spoon. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/spoon.webp",
+    "status": "todo"
+  },
+  {
+    "id": "anchor",
+    "kind": "sprite",
+    "title": "inkaras",
+    "subject": "a heavy dark grey ship anchor",
+    "prompt": "a heavy dark grey ship anchor. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/anchor.webp",
+    "status": "todo"
+  },
+  {
+    "id": "feather",
+    "kind": "sprite",
+    "title": "plunksna",
+    "subject": "a single light white bird feather",
+    "prompt": "a single light white bird feather. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/feather.webp",
+    "status": "todo"
+  },
+  {
+    "id": "stick",
+    "kind": "sprite",
+    "title": "pagaliukas",
+    "subject": "a short straight wooden stick",
+    "prompt": "a short straight wooden stick. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/stick.webp",
+    "status": "todo"
+  },
+  {
+    "id": "nail",
+    "kind": "sprite",
+    "title": "vinis",
+    "subject": "a single metal nail",
+    "prompt": "a single metal nail. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/nail.webp",
+    "status": "todo"
+  },
+  {
+    "id": "paperclip",
+    "kind": "sprite",
+    "title": "sąvaržėlė",
+    "subject": "a single metal paper clip",
+    "prompt": "a single metal paper clip. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/paperclip.webp",
+    "status": "todo"
+  },
+  {
+    "id": "magnet",
+    "kind": "sprite",
+    "title": "magnetas",
+    "subject": "a red horseshoe magnet with silver tips",
+    "prompt": "a red horseshoe magnet with silver tips. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/magnet.webp",
+    "status": "todo"
   }
 ]

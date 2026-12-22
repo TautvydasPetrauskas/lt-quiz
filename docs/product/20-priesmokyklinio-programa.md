@@ -94,7 +94,7 @@ kad kortelę galima būtų žaisti iškart.
 | 1   | 🤖 **Nuvesk robotuką** (komandų seka)                       | Mat. B2, B3; skaitmeninė komp.       | sudėlioji rodykles → paleidi → robotukas eina; pataisai klaidą         | ✅ 2026-12-22 |
 | 2   | 😊 **Kaip jaučiasi?** (jausmai)                             | Sveik. A2                            | SVG veidukai; ★ pavadink jausmą → ★★★ situacija → jausmas              | ✅ 2026-12-22 |
 | 3   | ↔️ **Priešingybės**                                         | Kalb. A6                             | sujunk poras (didelis–mažas, pilnas–tuščias, diena–naktis)             | ✅ 2026-12-22 |
-| 4   | 🛟 **Skęsta ar plūduriuoja?** (+ magnetas)                  | Gamt. A3                             | tempk į vandenį / dugną; ★★★★ ar pritrauks magnetas                    | ⬜            |
+| 4   | 🛟 **Skęsta ar plūduriuoja?** (+ magnetas)                  | Gamt. A3                             | tempk į vandenį / dugną; ★★★★ ar pritrauks magnetas                    | ✅ 2026-12-22 |
 | 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)        | ⬜            |
 | 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | rask kubą / rutulį / cilindrą tarp daiktų (kamuolys, kauliukas)        | ⬜            |
 | 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                             | ⬜            |
@@ -140,3 +140,13 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   (visi dideli, tik vienas mažas), todėl reikia suprasti žodį, ne spėti. Pagyrimas sujungia abu žodžius:
   „Dramblys didelis, o pelė maža.“ 266 garsai. [Peržiūra ★★](http://localhost:3000/dev/task?g=opposites&l=2&s=2).
   Sąvokoms pilnas–tuščias ir atidarytas–uždarytas reikia naujų paveikslėlių, jos paliktos vėlesniam laikui.
+
+- **🛟 Skęsta ar plūduriuoja?** · 2026-12-22 („Claude“). Kortelė skirtuke „Pasaulis“ (`sink-float`, įgūdis Daiktai ir medžiagos).
+  ★ „Kas nuskęs vandenyje?“, akivaizdūs atvejai · ★★ surūšiuok skęsta / plūduriuoja ·
+  ★★★ ir netikėti atvejai: obuolys ir ledkalnis plūduriuoja, moneta ir raktas skęsta ·
+  ★★★★ „Ką pritrauks magnetas?“ · ★★★★★ viskas kartu. Pusė užduočių yra rūšiavimas, kita pusė — pasirinkimas.
+  Moneta į magneto užduotis neįtraukta: vieni euro centai pritraukiami, kiti ne.
+  9 nauji paveikslėliai (raktas, moneta, šaukštas, inkaras, plunksna, pagaliukas, vinis, sąvaržėlė, magnetas) —
+  Codex partija `assets/prompts/CODEX.md`, kol kas rodomi emoji. 33 garsai.
+  [Peržiūra ★★★](http://localhost:3000/dev/task?g=sink-float&l=3&s=3). **Tėvams:** geriausia išbandyti namie
+  dubenyje — vaikas pirma spėja programėlėje, tada tikrina. „Tirpsta“ (cukrus, ledukas) dar nepadaryta.

@@ -145,6 +145,14 @@ export const SKILLS: Skill[] = [
   { id: 'feelings', track: 'preschool', topicId: 'pasaulis', title: 'Jausmai', order: 11 },
   // Kalbinis A6 (20 dok. #3)
   { id: 'opposites', track: 'preschool', topicId: 'pasaulis', title: 'Priešingybės', order: 12 },
+  // Gamtamokslinis A3 (20 dok. #4)
+  {
+    id: 'materials',
+    track: 'preschool',
+    topicId: 'pasaulis',
+    title: 'Daiktai ir medžiagos',
+    order: 13,
+  },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -236,6 +244,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['metu-laikai', 'seasons', 'Koks metų laikas?', '🍂'],
   ['jausmai', 'feelings', 'Kaip jaučiasi?', '😊'],
   ['priesingybes', 'opposites', 'Priešingybės', '↔️'],
+  ['skesta', 'sink-float', 'Skęsta ar plūduriuoja?', '🛟'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -367,6 +376,7 @@ export const CATEGORIES = [
       'kuno-dalys',
       'jausmai',
       'priesingybes',
+      'skesta',
       'koks-medis',
       'kuo-keliausi',
       'gyva-negyva',

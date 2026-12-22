@@ -1,150 +1,72 @@
-# Paveikslėliai · 2026-12-22
+# Codex: sugeneruok programėlės paveikslėlius
 
-Šiuo metu generuoti nieko nereikia. Visi aprašymai yra [kataloge](sprites.json).
+> Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
 
-## Sugeneruota (144)
+## Partija 2026-12-22 (10)
 
-- [x] `card-kas-cia` (Koks žvėris?) → `public/sprites/card-kas-cia.webp`
-- [x] `card-koks-paukstis` (Koks paukštis?) → `public/sprites/card-koks-paukstis.webp`
-- [x] `card-vandens-gyvunai` (Kas gyvena vandenyje?) → `public/sprites/card-vandens-gyvunai.webp`
-- [x] `card-vabzdziai` (Vabzdžiai ir mažyliai) → `public/sprites/card-vabzdziai.webp`
-- [x] `card-kur-gyvena` (Kur gyvena?) → `public/sprites/card-kur-gyvena.webp`
-- [x] `card-kaip-ziemoja` (Kaip žiemoja?) → `public/sprites/card-kaip-ziemoja.webp`
-- [x] `card-kieno-vaikas` (Kieno vaikas?) → `public/sprites/card-kieno-vaikas.webp`
-- [x] `card-koks-medis` (Koks medis?) → `public/sprites/card-koks-medis.webp`
-- [x] `card-kuo-keliausi` (Kuo keliausi?) → `public/sprites/card-kuo-keliausi.webp`
-- [x] `card-gyva-negyva` (Gyva ar negyva?) → `public/sprites/card-gyva-negyva.webp`
-- [x] `card-metu-laikai` (Koks metų laikas?) → `public/sprites/card-metu-laikai.webp`
-- [x] `card-jausmai` (Kaip jaučiasi?) → `public/sprites/card-jausmai.webp`
-- [x] `card-priesingybes` (Priešingybės) → `public/sprites/card-priesingybes.webp`
-- [x] `card-robotukas` (Nuvesk robotuką) → `public/sprites/card-robotukas.webp`
-- [x] `card-pasaulis` (Pasaulis) → `public/sprites/card-pasaulis.webp`
-- [x] `badger` (barsukas) → `public/sprites/badger.webp`
-- [x] `marten` (kiaunė) → `public/sprites/marten.webp`
-- [x] `otter` (ūdra) → `public/sprites/otter.webp`
-- [x] `beaver` (bebras) → `public/sprites/beaver.webp`
-- [x] `elk` (briedis) → `public/sprites/elk.webp`
-- [x] `lynx` (lūšis) → `public/sprites/lynx.webp`
-- [x] `bat` (šikšnosparnis) → `public/sprites/bat.webp`
-- [x] `mouse` (pelė) → `public/sprites/mouse.webp`
-- [x] `mole` (kurmis) → `public/sprites/mole.webp`
-- [x] `cuckoo` (gegutė) → `public/sprites/cuckoo.webp`
-- [x] `woodpecker` (genys) → `public/sprites/woodpecker.webp`
-- [x] `owl` (pelėda) → `public/sprites/owl.webp`
-- [x] `swallow` (kregždė) → `public/sprites/swallow.webp`
-- [x] `starling` (varnėnas) → `public/sprites/starling.webp`
-- [x] `sparrow` (žvirblis) → `public/sprites/sparrow.webp`
-- [x] `crow` (varna) → `public/sprites/crow.webp`
-- [x] `swan` (gulbė) → `public/sprites/swan.webp`
-- [x] `goose` (žąsis) → `public/sprites/goose.webp`
-- [x] `rooster` (gaidys) → `public/sprites/rooster.webp`
-- [x] `bee` (bitė) → `public/sprites/bee.webp`
-- [x] `wasp` (vapsva) → `public/sprites/wasp.webp`
-- [x] `bumblebee` (kamanė) → `public/sprites/bumblebee.webp`
-- [x] `butterfly` (drugelis) → `public/sprites/butterfly.webp`
-- [x] `dragonfly` (laumžirgis) → `public/sprites/dragonfly.webp`
-- [x] `ant` (skruzdėlė) → `public/sprites/ant.webp`
-- [x] `grasshopper` (žiogas) → `public/sprites/grasshopper.webp`
-- [x] `caterpillar` (vikšras) → `public/sprites/caterpillar.webp`
-- [x] `lizard` (driežas) → `public/sprites/lizard.webp`
-- [x] `grasssnake` (žaltys) → `public/sprites/grasssnake.webp`
-- [x] `adder` (angis) → `public/sprites/adder.webp`
-- [x] `tadpole` (buožgalvis) → `public/sprites/tadpole.webp`
-- [x] `pike` (lydeka) → `public/sprites/pike.webp`
-- [x] `perch` (ešerys) → `public/sprites/perch.webp`
-- [x] `elephant` (dramblys) → `public/sprites/elephant.webp`
-- [x] `giraffe` (žirafa) → `public/sprites/giraffe.webp`
-- [x] `lion` (liūtas) → `public/sprites/lion.webp`
-- [x] `monkey` (beždžionė) → `public/sprites/monkey.webp`
-- [x] `penguin` (pingvinas) → `public/sprites/penguin.webp`
-- [x] `kangaroo` (kengūra) → `public/sprites/kangaroo.webp`
-- [x] `zebra` (zebras) → `public/sprites/zebra.webp`
-- [x] `polarbear` (baltasis lokys) → `public/sprites/polarbear.webp`
-- [x] `camel` (kupranugaris) → `public/sprites/camel.webp`
-- [x] `seal` (ruonis) → `public/sprites/seal.webp`
-- [x] `crocodile` (krokodilas) → `public/sprites/crocodile.webp`
-- [x] `tiger` (tigras) → `public/sprites/tiger.webp`
-- [x] `pigeon` (balandis) → `public/sprites/pigeon.webp`
-- [x] `magpie` (šarka) → `public/sprites/magpie.webp`
-- [x] `bullfinch` (sniegena) → `public/sprites/bullfinch.webp`
-- [x] `chaffinch` (kikilis) → `public/sprites/chaffinch.webp`
-- [x] `lark` (vyturys) → `public/sprites/lark.webp`
-- [x] `heron` (garnys) → `public/sprites/heron.webp`
-- [x] `crane` (gervė) → `public/sprites/crane.webp`
-- [x] `eagle` (erelis) → `public/sprites/eagle.webp`
-- [x] `ostrich` (strutis) → `public/sprites/ostrich.webp`
-- [x] `parrot` (papūga) → `public/sprites/parrot.webp`
-- [x] `flamingo` (flamingas) → `public/sprites/flamingo.webp`
-- [x] `peacock` (povas) → `public/sprites/peacock.webp`
-- [x] `pelican` (pelikanas) → `public/sprites/pelican.webp`
-- [x] `crab` (krabas) → `public/sprites/crab.webp`
-- [x] `carp` (karpis) → `public/sprites/carp.webp`
-- [x] `catfish` (šamas) → `public/sprites/catfish.webp`
-- [x] `crayfish` (vėžys) → `public/sprites/crayfish.webp`
-- [x] `whale` (banginis) → `public/sprites/whale.webp`
-- [x] `dolphin` (delfinas) → `public/sprites/dolphin.webp`
-- [x] `shark` (ryklys) → `public/sprites/shark.webp`
-- [x] `octopus` (aštuonkojis) → `public/sprites/octopus.webp`
-- [x] `jellyfish` (medūza) → `public/sprites/jellyfish.webp`
-- [x] `starfish` (jūrų žvaigždė) → `public/sprites/starfish.webp`
-- [x] `seahorse` (jūrų arkliukas) → `public/sprites/seahorse.webp`
-- [x] `turtle` (vėžlys) → `public/sprites/turtle.webp`
-- [x] `snail` (sraigė) → `public/sprites/snail.webp`
-- [x] `spider` (voras) → `public/sprites/spider.webp`
-- [x] `worm` (sliekas) → `public/sprites/worm.webp`
-- [x] `mosquito` (uodas) → `public/sprites/mosquito.webp`
-- [x] `fly` (musė) → `public/sprites/fly.webp`
-- [x] `stagbeetle` (elniavabalis) → `public/sprites/stagbeetle.webp`
-- [x] `potatobeetle` (Kolorado vabalas) → `public/sprites/potatobeetle.webp`
-- [x] `tick` (erkė) → `public/sprites/tick.webp`
-- [x] `hippo` (begemotas) → `public/sprites/hippo.webp`
-- [x] `rhino` (raganosis) → `public/sprites/rhino.webp`
-- [x] `panda` (panda) → `public/sprites/panda.webp`
-- [x] `koala` (koala) → `public/sprites/koala.webp`
-- [x] `puppy` (šuniukas) → `public/sprites/puppy.webp`
-- [x] `kitten` (kačiukas) → `public/sprites/kitten.webp`
-- [x] `wolfcub` (vilkiukas) → `public/sprites/wolfcub.webp`
-- [x] `bearcub` (meškiukas) → `public/sprites/bearcub.webp`
-- [x] `leveret` (kiškiukas) → `public/sprites/leveret.webp`
-- [x] `fawn` (stirniukas) → `public/sprites/fawn.webp`
-- [x] `boarlet` (šerniukas) → `public/sprites/boarlet.webp`
-- [x] `duckling` (ančiukas) → `public/sprites/duckling.webp`
-- [x] `gosling` (žąsiukas) → `public/sprites/gosling.webp`
-- [x] `pinecone` (pušies kankorėžis) → `public/sprites/pinecone.webp`
-- [x] `rowanberry` (šermukšnio uoga) → `public/sprites/rowanberry.webp`
-- [x] `catkin` (beržo kačiukas) → `public/sprites/catkin.webp`
-- [x] `lindenflower` (liepos žiedas) → `public/sprites/lindenflower.webp`
-- [x] `hazel` (lazdynas) → `public/sprites/hazel.webp`
-- [x] `lilac` (alyva) → `public/sprites/lilac.webp`
-- [x] `birdcherry` (ieva) → `public/sprites/birdcherry.webp`
-- [x] `dandelion` (kiaulpienė) → `public/sprites/dandelion.webp`
-- [x] `clover` (dobilas) → `public/sprites/clover.webp`
-- [x] `hepatica` (žibuoklė) → `public/sprites/hepatica.webp`
-- [x] `tulip` (tulpė) → `public/sprites/tulip.webp`
-- [x] `hazelnut` (riešutas) → `public/sprites/hazelnut.webp`
-- [x] `barn` (tvartas) → `public/sprites/barn.webp`
-- [x] `forest` (miškas) → `public/sprites/forest.webp`
-- [x] `pond` (tvenkinys) → `public/sprites/pond.webp`
-- [x] `globe` (gaublys) → `public/sprites/globe.webp`
-- [x] `iceberg` (ledkalnis) → `public/sprites/iceberg.webp`
-- [x] `desert` (dykuma) → `public/sprites/desert.webp`
-- [x] `den` (urvas) → `public/sprites/den.webp`
-- [x] `feeder` (lesykla) → `public/sprites/feeder.webp`
-- [x] `flock` (paukščių pulkas) → `public/sprites/flock.webp`
-- [x] `airplane` (lėktuvas) → `public/sprites/airplane.webp`
-- [x] `helicopter` (sraigtasparnis) → `public/sprites/helicopter.webp`
-- [x] `hotairballoon` (oro balionas) → `public/sprites/hotairballoon.webp`
-- [x] `automobile` (automobilis) → `public/sprites/automobile.webp`
-- [x] `bus` (autobusas) → `public/sprites/bus.webp`
-- [x] `bicycle` (dviratis) → `public/sprites/bicycle.webp`
-- [x] `train` (traukinys) → `public/sprites/train.webp`
-- [x] `motorcycle` (motociklas) → `public/sprites/motorcycle.webp`
-- [x] `tractor` (traktorius) → `public/sprites/tractor.webp`
-- [x] `ship` (laivas) → `public/sprites/ship.webp`
-- [x] `boat` (valtis) → `public/sprites/boat.webp`
-- [x] `sailboat` (burlaivis) → `public/sprites/sailboat.webp`
-- [x] `road` (kelias) → `public/sprites/road.webp`
-- [x] `sea` (jūra) → `public/sprites/sea.webp`
-- [x] `stone` (akmuo) → `public/sprites/stone.webp`
-- [x] `snowflake` (snaigė) → `public/sprites/snowflake.webp`
-- [x] `hammer` (plaktukas) → `public/sprites/hammer.webp`
+Šioje partijoje: `card-skesta` (Skęsta ar plūduriuoja?), `key` (raktas), `coin` (moneta), `spoon` (šaukštas), `anchor` (inkaras), `feather` (plunksna), `stick` (pagaliukas), `nail` (vinis), `paperclip` (sąvaržėlė), `magnet` (magnetas). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+
+Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **10** paveikslėlių **vieno stiliaus**:
+vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
+
+## Kaip daryti
+
+1. Kiekvienam sąrašo punktui sugeneruok paveikslėlį: **1024×1024, permatomas fonas (PNG su alfa)**, promptas — tiksliai
+   kaip parašyta (stilius jau įrašytas), negative — irgi. Jei įrankis turi `background: transparent` — naudok.
+2. Išsaugok **`assets/raw/<id>.png`** (vardas = id iš sąrašo, mažosiomis, be tarpų).
+3. Po kiekvienų ~10 paleisk:
+   ```
+   pnpm images:import     # apkerpa, centruoja ~80 %, pašalina vientisą foną, → public/sprites/<id>.webp
+   pnpm images:check      # dydis, permatomumas, centras; visi greta → .cache/sprites-sheet.png
+   ```
+   `images:check` klaidą rodo → pergeneruok tą paveikslėlį. Pažiūrėk `.cache/sprites-sheet.png`: ar visi atrodo iš vieno
+   rinkinio (vienodas kontūras, spalvos, šviesa iš viršaus kairės). Kitoks — pergeneruok.
+4. Pažymėk `[x]` šiame faile. **Necommitink** — patikrins Claude ir founderis.
+
+## Taisyklės (svarbu vaikui)
+
+- **Vienas objektas** (kortelėse — maža scena), centre, visas matomas, nenukirptas.
+- **Jokio teksto, raidžių, skaičių** paveikslėlyje.
+- Turi būti **atpažįstamas 64×64 px** — paprastas siluetas, be smulkmenų.
+- Gyvūnai draugiški, akys atviros, be dantų.
+- **Neturi būti panašus į kitą sąrašo objektą** (vaikas painioja): antis ≠ viščiukas (antis — suaugusi, balta,
+  oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
+- Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
+
+## Sąrašas (10)
+
+## Temų kortelės
+
+- [ ] `card-skesta` (Skęsta ar plūduriuoja?) → `assets/raw/card-skesta.png`
+  - prompt: a clear glass bowl of water with a small toy boat and a leaf floating on top and a grey stone lying on the bottom. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+
+## Kiti objektai
+
+- [ ] `key` (raktas) → `assets/raw/key.png`
+  - prompt: a small metal house key. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `coin` (moneta) → `assets/raw/coin.png`
+  - prompt: a single shiny euro coin. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `spoon` (šaukštas) → `assets/raw/spoon.png`
+  - prompt: a shiny metal spoon. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `anchor` (inkaras) → `assets/raw/anchor.png`
+  - prompt: a heavy dark grey ship anchor. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `feather` (plunksna) → `assets/raw/feather.png`
+  - prompt: a single light white bird feather. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `stick` (pagaliukas) → `assets/raw/stick.png`
+  - prompt: a short straight wooden stick. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `nail` (vinis) → `assets/raw/nail.png`
+  - prompt: a single metal nail. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `paperclip` (sąvaržėlė) → `assets/raw/paperclip.png`
+  - prompt: a single metal paper clip. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `magnet` (magnetas) → `assets/raw/magnet.png`
+  - prompt: a red horseshoe magnet with silver tips. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped

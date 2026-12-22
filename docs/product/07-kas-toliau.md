@@ -24,7 +24,9 @@ Kitas darbas imamas iš ten eilės tvarka.
 - [x] **„Claude“ · 2026-12-22 · #1 🤖 Nuvesk robotuką** (Mat. B2–B3, skaitmeninė kompetencija) — padaryta, „Logika ir formos“ skirtuke. [Kortelės paveikslėlis įkeltas](http://localhost:3000/sprites/card-robotukas.webp). Liko bandymas su vaiku.
 - [x] **„Claude“ · 2026-12-22 · #2 😊 Kaip jaučiasi?** (Sveik. A2) — padaryta, „Pasaulio“ skirtuke; veidukai SVG.
 - [x] **„Claude“ · 2026-12-22 · #3 ↔️ Priešingybės** (Kalb. A6) — padaryta, „Pasaulio“ skirtuke.
-- [ ] **Toliau #4 🛟 Skęsta ar plūduriuoja?** (Gamt. A3), tada #5 Kur išmesti?, #6 Erdvės figūros
+- [x] **„Claude“ · 2026-12-22 · #4 🛟 Skęsta ar plūduriuoja?** (Gamt. A3) — padaryta, „Pasaulio“ skirtuke. **Codex:** 10 paveikslėlių (`assets/prompts/CODEX.md`).
+- [ ] **Toliau #5 ♻️ Kur išmesti?** (Gamt. C3), tada #6 Erdvės figūros, #7 Kas ką dirba?
+- `pnpm images:import` be argumentų dabar importuoja tik naujus raw failus. 2026-12-22 pilnas importas buvo perrašęs rankomis pataisytą `goat.webp` ir visų įrašų datas. Iš naujo importuoti visus: `--all`.
 - Kalėdiniai spalvinimo paveikslėliai — founderis 2026-12-22: „praleidžiam“.
 - „Nuotykių“ skirtukas — founderis pasirinko kaip kitą Codex pasiūlymą, bet tuoj po to pasakė dirbti pagal programą; laukia.
 
