@@ -47,7 +47,8 @@ function pickTask(
   };
 }
 
-type Bin = { id: string; label: string; icon: Item; pool: SpriteId[] };
+/** `ask` — klausimas „pasirink vieną“ (pvz. „Kas gyvena miške?“), kad sesijoje ne vien rūšiavimas. */
+type Bin = { id: string; label: string; icon: Item; pool: SpriteId[]; ask: string };
 
 /** Rūšiavimas: kiekviena grupė gauna bent vieną; visi daiktai skirtingi. */
 function sortTask(
@@ -102,6 +103,43 @@ const head = (id: string, skillId: string, seed: number, level: Level) => ({
   seed,
 });
 
+/**
+ * Founderis 2026-12-22 („daugiau įvairovės“): rūšiavimo kortelėse pusė užduočių — „pasirink vieną“ iš tų pačių
+ * grupių: „Kas gyvena miške?“ — vienas iš miško, kiti iš kitų grupių. Sesija (`pickVaried`) jas maišo.
+ */
+function sortOrPick(
+  rng: Rng,
+  base: Omit<Task, 'prompt' | 'visual' | 'interaction' | 'solution' | 'explain' | 'variety'>,
+  prompt: string,
+  bins: Bin[],
+  total: number,
+  explain: string,
+  n: number,
+): Task {
+  if (rng.next() < 0.5) {
+    return sortTask(rng, base, prompt, bins, total, explain);
+  }
+  const bin = rng.pick(bins);
+  const target = rng.pick(bin.pool);
+  const others = bins.filter((b) => b !== bin).flatMap((b) => b.pool);
+  const ids = rng.shuffle(sampleApart(rng, [target], others, n));
+  return {
+    ...base,
+    prompt: speak(bin.ask),
+    visual: { kind: 'none' },
+    interaction: { kind: 'choice', options: ids.map((id) => ({ id, item: sprite(id) })) },
+    solution: { kind: 'choice', optionId: target },
+    explain: speak(pickExplain(target)),
+    variety: `${bin.ask}|${ids.toSorted().join(',')}`,
+  };
+}
+const pickExplain = (id: SpriteId) => `Taip, ${nom(id)}!`;
+/** Visos „pasirink vieną“ frazės rūšiavimo grupėms. */
+const binPhrases = (bins: Bin[]) => [
+  ...bins.map((b) => b.ask),
+  ...bins.flatMap((b) => b.pool.map(pickExplain)),
+];
+
 // ─── Gyvūnų grupės ────────────────────────────────────────────────────────────
 
 const FARM: SpriteId[] = [
@@ -126,7 +164,8 @@ const FOREST_EASY: SpriteId[] = [
   'bear',
 ];
 const FOREST_HARD: SpriteId[] = ['badger', 'marten', 'lynx', 'elk', 'owl', 'woodpecker', 'mole'];
-const WATER: SpriteId[] = ['fish', 'pike', 'perch', 'otter', 'beaver', 'swan', 'tadpole'];
+/** Be ūdros ir bebro (gyvena ir miške) — kitaip „Kas gyvena miške?“ dviprasmiška. */
+const WATER: SpriteId[] = ['fish', 'pike', 'perch', 'swan', 'tadpole', 'frog', 'crayfish'];
 /** Kitų šalių (2 kl.: „dažnai matomus informacijos šaltiniuose kitų šalių gyvūnus“). */
 const ABROAD: SpriteId[] = [
   'elephant',
@@ -256,7 +295,7 @@ function nameGenerator(
           );
         }
         case 'sort':
-          return sortTask(rng, base, p.prompt, p.bins, p.total, p.explain);
+          return sortOrPick(rng, base, p.prompt, p.bins, p.total, p.explain, 4);
       }
     },
     phrases() {
@@ -269,7 +308,7 @@ function nameGenerator(
           case 'odd':
             return [l.prompt, ...l.odd.map((s) => `${capitalize(nom(s))} – ${l.why}`)];
           case 'sort':
-            return [l.prompt, l.explain, ...l.bins.map((b) => b.label)];
+            return [l.prompt, l.explain, ...l.bins.map((b) => b.label), ...binPhrases(l.bins)];
         }
       });
     },
@@ -427,8 +466,8 @@ export const waterName = nameGenerator('water-name', 'water-animals', 'Kas gyven
     prompt: 'Kas gyvena ežere, o kas jūroje? Sudėliok.',
     explain: 'Lydeka ežere, banginis jūroje!',
     bins: [
-      { id: 'lake', label: 'Ežeras.', icon: sprite('pond'), pool: LAKE },
-      { id: 'sea', label: 'Jūra.', icon: sprite('sea'), pool: SEA_LIFE },
+      { id: 'lake', label: 'Ežeras.', icon: sprite('pond'), pool: LAKE, ask: 'Kas gyvena ežere?' },
+      { id: 'sea', label: 'Jūra.', icon: sprite('sea'), pool: SEA_LIFE, ask: 'Kas gyvena jūroje?' },
     ],
   },
   5: {
@@ -523,13 +562,33 @@ export const bugName = nameGenerator('bug-name', 'bugs', 'Vabzdžiai ir mažylia
 
 const HOME_ID = 'animal-home';
 const B = {
-  farm: { id: 'farm', label: 'Ūkis.', icon: sprite('barn') },
-  forest: { id: 'forest', label: 'Miškas.', icon: sprite('forest') },
-  water: { id: 'water', label: 'Vanduo.', icon: sprite('pond') },
-  lt: { id: 'lt', label: 'Lietuva.', icon: { kind: 'flag', stripes: ['yellow', 'green', 'red'] } },
-  abroad: { id: 'abroad', label: 'Kiti kraštai.', icon: sprite('globe') },
-  cold: { id: 'cold', label: 'Šalti kraštai.', icon: sprite('iceberg') },
-  hot: { id: 'hot', label: 'Karšti kraštai.', icon: sprite('desert') },
+  farm: { id: 'farm', label: 'Ūkis.', icon: sprite('barn'), ask: 'Kas gyvena ūkyje?' },
+  forest: { id: 'forest', label: 'Miškas.', icon: sprite('forest'), ask: 'Kas gyvena miške?' },
+  water: { id: 'water', label: 'Vanduo.', icon: sprite('pond'), ask: 'Kas gyvena vandenyje?' },
+  lt: {
+    id: 'lt',
+    label: 'Lietuva.',
+    icon: { kind: 'flag', stripes: ['yellow', 'green', 'red'] },
+    ask: 'Kas gyvena Lietuvoje?',
+  },
+  abroad: {
+    id: 'abroad',
+    label: 'Kiti kraštai.',
+    icon: sprite('globe'),
+    ask: 'Kas gyvena toli, kituose kraštuose?',
+  },
+  cold: {
+    id: 'cold',
+    label: 'Šalti kraštai.',
+    icon: sprite('iceberg'),
+    ask: 'Kas gyvena šaltuose kraštuose?',
+  },
+  hot: {
+    id: 'hot',
+    label: 'Karšti kraštai.',
+    icon: sprite('desert'),
+    ask: 'Kas gyvena karštuose kraštuose?',
+  },
 } satisfies Record<string, Omit<Bin, 'pool'>>;
 const HOME_LEVELS: Record<Level, { prompt: string; bins: Bin[]; total: number }> = {
   1: {
@@ -551,7 +610,8 @@ const HOME_LEVELS: Record<Level, { prompt: string; bins: Bin[]; total: number }>
   3: {
     prompt: 'Kas gyvena ūkyje, kas miške, o kas vandenyje? Sutempk.',
     bins: [
-      { ...B.farm, pool: FARM },
+      // žąsis plaukioja — ne kartu su „vanduo“
+      { ...B.farm, pool: FARM.filter((x) => x !== 'goose') },
       { ...B.forest, pool: [...FOREST_EASY, ...FOREST_HARD] },
       { ...B.water, pool: WATER },
     ],
@@ -584,19 +644,24 @@ export const animalHome: Generator = {
   generate(seed, level: Level) {
     const rng = createRng(seed);
     const p = levelParams(HOME_LEVELS, level, HOME_ID);
-    return sortTask(
+    return sortOrPick(
       rng,
       head(HOME_ID, this.skillId, seed, level),
       p.prompt,
       p.bins,
       p.total,
       HOME_EXPLAIN,
+      level === 1 ? 3 : 4,
     );
   },
   phrases() {
     return [
       ...new Set(
-        Object.values(HOME_LEVELS).flatMap((l) => [l.prompt, ...l.bins.map((b) => b.label)]),
+        Object.values(HOME_LEVELS).flatMap((l) => [
+          l.prompt,
+          ...l.bins.map((b) => b.label),
+          ...binPhrases(l.bins),
+        ]),
       ),
       HOME_EXPLAIN,
     ];
@@ -639,9 +704,19 @@ const STAY = [
   'otter',
 ] as const;
 const W = {
-  sleep: { id: 'sleep', label: 'Žiemą miega.', icon: sprite('den') },
-  fly: { id: 'fly', label: 'Išskrenda į šiltus kraštus.', icon: sprite('flock') },
-  stay: { id: 'stay', label: 'Lieka čia ir ieško maisto.', icon: sprite('feeder') },
+  sleep: { id: 'sleep', label: 'Žiemą miega.', icon: sprite('den'), ask: 'Kas žiemą miega?' },
+  fly: {
+    id: 'fly',
+    label: 'Išskrenda į šiltus kraštus.',
+    icon: sprite('flock'),
+    ask: 'Kas rudenį išskrenda į šiltus kraštus?',
+  },
+  stay: {
+    id: 'stay',
+    label: 'Lieka čia ir ieško maisto.',
+    icon: sprite('feeder'),
+    ask: 'Kas žiemą lieka čia ir ieško maisto?',
+  },
 };
 const WINTER_LEVELS: Record<Level, { n: [number, number, number]; total: number; three: boolean }> =
   {
@@ -669,17 +744,31 @@ export const animalWinter: Generator = {
       { ...W.fly, pool: FLY.slice(0, p.n[1]) as SpriteId[] },
       ...(p.three ? [{ ...W.stay, pool: STAY.slice(0, p.n[2]) as SpriteId[] }] : []),
     ];
-    return sortTask(
+    return sortOrPick(
       rng,
       head(WINTER_ID, this.skillId, seed, level),
       p.three ? WINTER_3 : WINTER_2,
       bins,
       p.total,
       WINTER_EXPLAIN,
+      level === 1 ? 3 : 4,
     );
   },
   phrases() {
-    return [WINTER_2, WINTER_3, W.sleep.label, W.fly.label, W.stay.label, WINTER_EXPLAIN];
+    const all: Bin[] = [
+      { ...W.sleep, pool: [...SLEEP] },
+      { ...W.fly, pool: [...FLY] },
+      { ...W.stay, pool: [...STAY] },
+    ];
+    return [
+      WINTER_2,
+      WINTER_3,
+      W.sleep.label,
+      W.fly.label,
+      W.stay.label,
+      WINTER_EXPLAIN,
+      ...binPhrases(all),
+    ];
   },
 };
 
@@ -808,13 +897,21 @@ const TREE_BINS: Bin[] = [
     id: 'tree',
     label: 'Medis.',
     icon: sprite('maple'),
+    ask: 'Kuris augalas – medis?',
     pool: ['spruce', 'pine', 'birch', 'oak', 'appletree', 'rowan', 'chestnut', 'linden'],
   },
-  { id: 'bush', label: 'Krūmas.', icon: sprite('lilac'), pool: ['hazel', 'birdcherry'] },
+  {
+    id: 'bush',
+    label: 'Krūmas.',
+    icon: sprite('lilac'),
+    pool: ['hazel', 'birdcherry'],
+    ask: 'Kuris augalas – krūmas?',
+  },
   {
     id: 'grass',
     label: 'Žolė.',
     icon: sprite('tulip'),
+    ask: 'Kuris augalas – žolė?',
     pool: ['dandelion', 'clover', 'hepatica', 'sunflower'],
   },
 ];
@@ -856,7 +953,7 @@ export const treeName: Generator = {
     const base = head(TREE_ID, this.skillId, seed, level);
     const mode = rng.pick(p.modes);
     if (mode === 'sort') {
-      return sortTask(rng, base, SORT_PROMPT, TREE_BINS, 7, SORT_EXPLAIN);
+      return sortOrPick(rng, base, SORT_PROMPT, TREE_BINS, 7, SORT_EXPLAIN, 4);
     }
     if (mode === 'on' || mode === 'onHard') {
       const o = rng.pick(ON_TREE.filter((x) => x.hard === (mode === 'onHard')));
@@ -878,6 +975,7 @@ export const treeName: Generator = {
       SORT_PROMPT,
       SORT_EXPLAIN,
       ...TREE_BINS.map((b) => b.label),
+      ...binPhrases(TREE_BINS),
     ];
   },
 };
@@ -894,9 +992,9 @@ const AIR: SpriteId[] = ['airplane', 'helicopter', 'hotairballoon'];
 const LAND: SpriteId[] = ['automobile', 'bus', 'bicycle', 'train', 'motorcycle', 'tractor'];
 const SEA_TRANSPORT: SpriteId[] = ['ship', 'boat', 'sailboat'];
 const TB = {
-  air: { id: 'air', label: 'Skrenda.', icon: sprite('cloud') },
-  land: { id: 'land', label: 'Važiuoja.', icon: sprite('road') },
-  sea: { id: 'sea', label: 'Plaukia.', icon: sprite('sea') },
+  air: { id: 'air', label: 'Skrenda.', icon: sprite('cloud'), ask: 'Kas skrenda?' },
+  land: { id: 'land', label: 'Važiuoja.', icon: sprite('road'), ask: 'Kas važiuoja keliu?' },
+  sea: { id: 'sea', label: 'Plaukia.', icon: sprite('sea'), ask: 'Kas plaukia vandeniu?' },
 };
 /** Vienareikšmiai: tik vienas variantas tinka (pvz. tramvajaus nėra — jis irgi važiuoja bėgiais). */
 const TRANSPORT_Q: { ask: string; answer: SpriteId; others: SpriteId[] }[] = [
@@ -951,7 +1049,15 @@ export const transport: Generator = {
       { ...TB.land, pool: p.easy ? LAND.slice(0, 4) : LAND },
       ...(p.three ? [{ ...TB.sea, pool: p.easy ? SEA_TRANSPORT.slice(0, 2) : SEA_TRANSPORT }] : []),
     ];
-    return sortTask(rng, base, p.three ? T_PROMPT_3 : T_PROMPT_2, bins, p.total, T_EXPLAIN);
+    return sortOrPick(
+      rng,
+      base,
+      p.three ? T_PROMPT_3 : T_PROMPT_2,
+      bins,
+      p.total,
+      T_EXPLAIN,
+      level === 1 ? 3 : 4,
+    );
   },
   phrases() {
     return [
@@ -962,6 +1068,11 @@ export const transport: Generator = {
       TB.land.label,
       TB.sea.label,
       ...TRANSPORT_Q.flatMap((q) => [q.ask, tExplain(q.answer)]),
+      ...binPhrases([
+        { ...TB.air, pool: AIR },
+        { ...TB.land, pool: LAND },
+        { ...TB.sea, pool: SEA_TRANSPORT },
+      ]),
     ];
   },
 };
@@ -1020,12 +1131,22 @@ const MADE: SpriteId[] = [
 ];
 const NONLIVING_NATURE: SpriteId[] = ['cloud', 'rain', 'rainbow', 'snowflake'];
 const LB = {
-  alive: { id: 'alive', label: 'Gyvas.', icon: sprite('sprout') },
-  dead: { id: 'dead', label: 'Negyvas.', icon: sprite('stone') },
-  nature: { id: 'nature', label: 'Sukūrė gamta.', icon: sprite('forest') },
-  made: { id: 'made', label: 'Sukūrė žmogus.', icon: sprite('hammer') },
-  aliveNature: { id: 'alive', label: 'Gyvoji gamta.', icon: sprite('sprout') },
-  deadNature: { id: 'deadNature', label: 'Negyvoji gamta.', icon: sprite('stone') },
+  alive: { id: 'alive', label: 'Gyvas.', icon: sprite('sprout'), ask: 'Kas čia gyvas?' },
+  dead: { id: 'dead', label: 'Negyvas.', icon: sprite('stone'), ask: 'Kas čia negyvas?' },
+  nature: { id: 'nature', label: 'Sukūrė gamta.', icon: sprite('forest'), ask: 'Ką sukūrė gamta?' },
+  made: { id: 'made', label: 'Sukūrė žmogus.', icon: sprite('hammer'), ask: 'Ką sukūrė žmogus?' },
+  aliveNature: {
+    id: 'alive',
+    label: 'Gyvoji gamta.',
+    icon: sprite('sprout'),
+    ask: 'Kas čia gyvoji gamta?',
+  },
+  deadNature: {
+    id: 'deadNature',
+    label: 'Negyvoji gamta.',
+    icon: sprite('stone'),
+    ask: 'Kas čia negyvoji gamta?',
+  },
 };
 const LIVING_LEVELS: Record<Level, { prompt: string; bins: Bin[]; total: number }> = {
   1: {
@@ -1081,19 +1202,24 @@ export const living: Generator = {
   generate(seed, level: Level) {
     const rng = createRng(seed);
     const p = levelParams(LIVING_LEVELS, level, LIVING_ID);
-    return sortTask(
+    return sortOrPick(
       rng,
       head(LIVING_ID, this.skillId, seed, level),
       p.prompt,
       p.bins,
       p.total,
       LIVING_EXPLAIN,
+      level === 1 ? 3 : 4,
     );
   },
   phrases() {
     return [
       ...new Set(
-        Object.values(LIVING_LEVELS).flatMap((l) => [l.prompt, ...l.bins.map((b) => b.label)]),
+        Object.values(LIVING_LEVELS).flatMap((l) => [
+          l.prompt,
+          ...l.bins.map((b) => b.label),
+          ...binPhrases(l.bins),
+        ]),
       ),
       LIVING_EXPLAIN,
     ];
@@ -1122,7 +1248,14 @@ const SEASON_BINS = (pools: Record<Season, SpriteId[]>): Bin[] =>
     label: `${capitalize(nom(s))}.`,
     icon: sprite(s),
     pool: pools[s],
+    ask: `Kas būna ${SEASON_WHEN[s]}?`,
   }));
+const SEASON_WHEN: Record<Season, string> = {
+  spring: 'pavasarį',
+  summer: 'vasarą',
+  autumn: 'rudenį',
+  winter: 'žiemą',
+};
 const signsOf = (keys: ('easy' | 'more' | 'hard')[]) =>
   Object.fromEntries(SEASONS.map((s) => [s, keys.flatMap((k) => SIGNS[s][k])])) as Record<
     Season,
@@ -1151,7 +1284,7 @@ export const seasons: Generator = {
     const base = head(SEASON_ID, this.skillId, seed, level);
     if (p.sort) {
       const pools = signsOf(level === 4 ? ['easy', 'more', 'hard'] : ['more', 'hard']);
-      return sortTask(rng, base, SEASON_SORT, SEASON_BINS(pools), p.sort, SEASON_SORT_EXPLAIN);
+      return sortOrPick(rng, base, SEASON_SORT, SEASON_BINS(pools), p.sort, SEASON_SORT_EXPLAIN, 4);
     }
     const pools = signsOf(p.pick!);
     const season = rng.pick(SEASONS.filter((s) => pools[s].length > 0));
@@ -1173,6 +1306,7 @@ export const seasons: Generator = {
       SEASON_SORT,
       SEASON_SORT_EXPLAIN,
       ...SEASONS.flatMap((s) => [seasonExplain(s), `${capitalize(nom(s))}.`]),
+      ...binPhrases(SEASON_BINS(signsOf(['easy', 'more', 'hard']))),
     ];
   },
 };

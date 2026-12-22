@@ -41368,5 +41368,893 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T16:57:51.728Z",
     "trimmed": true
+  },
+  "lt-gxbx3m": {
+    "text": "Kas būna rudenį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:05.749Z",
+    "trimmed": true
+  },
+  "lt-nozi46": {
+    "text": "Kas būna pavasarį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:05.785Z",
+    "trimmed": true
+  },
+  "lt-13krx1d": {
+    "text": "Kas būna vasarą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:05.815Z",
+    "trimmed": true
+  },
+  "lt-lkwaeb": {
+    "text": "Kas būna žiemą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:05.894Z",
+    "trimmed": true
+  },
+  "lt-12ehsze": {
+    "text": "Kas gyvena ežere?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:06.421Z",
+    "trimmed": true
+  },
+  "lt-1232blm": {
+    "text": "Kas gyvena Lietuvoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:06.527Z",
+    "trimmed": true
+  },
+  "lt-ar8lu4": {
+    "text": "Kas gyvena jūroje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:06.560Z",
+    "trimmed": true
+  },
+  "lt-zc6np": {
+    "text": "Kas gyvena karštuose kraštuose?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:06.593Z",
+    "trimmed": true
+  },
+  "lt-1vi4nzs": {
+    "text": "Kas gyvena miške?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:07.018Z",
+    "trimmed": true
+  },
+  "lt-1vol96m": {
+    "text": "Kas gyvena toli, kituose kraštuose?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:07.323Z",
+    "trimmed": true
+  },
+  "lt-1htqwyl": {
+    "text": "Kas gyvena vandenyje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:07.357Z",
+    "trimmed": true
+  },
+  "lt-17v1ghq": {
+    "text": "Kas gyvena šaltuose kraštuose?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:07.391Z",
+    "trimmed": true
+  },
+  "lt-6qos8z": {
+    "text": "Kas gyvena ūkyje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:07.698Z",
+    "trimmed": true
+  },
+  "lt-1d2eo64": {
+    "text": "Kas plaukia vandeniu?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:08.006Z",
+    "trimmed": true
+  },
+  "lt-8n636b": {
+    "text": "Kas skrenda?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:08.036Z",
+    "trimmed": true
+  },
+  "lt-105f106": {
+    "text": "Kas važiuoja keliu?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:08.245Z",
+    "trimmed": true
+  },
+  "lt-1x61fo": {
+    "text": "Kas rudenį išskrenda į šiltus kraštus?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:08.286Z",
+    "trimmed": true
+  },
+  "lt-o3lcqk": {
+    "text": "Kas čia gyvoji gamta?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:08.620Z",
+    "trimmed": true
+  },
+  "lt-122vzzm": {
+    "text": "Kas čia gyvas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:08.654Z",
+    "trimmed": true
+  },
+  "lt-1lhj0e3": {
+    "text": "Kas čia negyvas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:08.858Z",
+    "trimmed": true
+  },
+  "lt-1vlpae7": {
+    "text": "Kas čia negyvoji gamta?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:08.900Z",
+    "trimmed": true
+  },
+  "lt-p84nh6": {
+    "text": "Kas žiemą miega?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:09.123Z",
+    "trimmed": true
+  },
+  "lt-paoxpd": {
+    "text": "Kas žiemą lieka čia ir ieško maisto?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:09.440Z",
+    "trimmed": true
+  },
+  "lt-12ddmr4": {
+    "text": "Kuris augalas – krūmas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:09.646Z",
+    "trimmed": true
+  },
+  "lt-16oxvfx": {
+    "text": "Kuris augalas – medis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:09.713Z",
+    "trimmed": true
+  },
+  "lt-1uqw3sh": {
+    "text": "Kuris augalas – žolė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:10.113Z",
+    "trimmed": true
+  },
+  "lt-jlmorr": {
+    "text": "Ką sukūrė gamta?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:10.166Z",
+    "trimmed": true
+  },
+  "lt-tmzsu9": {
+    "text": "Taip, akmuo!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:10.252Z",
+    "trimmed": true
+  },
+  "lt-jjaqru": {
+    "text": "Ką sukūrė žmogus?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:10.388Z",
+    "trimmed": true
+  },
+  "lt-1kq2o2i": {
+    "text": "Taip, arklys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:10.746Z",
+    "trimmed": true
+  },
+  "lt-no9m8k": {
+    "text": "Taip, angis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:10.785Z",
+    "trimmed": true
+  },
+  "lt-zb9fl7": {
+    "text": "Taip, alyva!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:10.894Z",
+    "trimmed": true
+  },
+  "lt-b8sibd": {
+    "text": "Taip, autobusas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:11.022Z",
+    "trimmed": true
+  },
+  "lt-ubo8wb": {
+    "text": "Taip, avis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:11.402Z",
+    "trimmed": true
+  },
+  "lt-191zbzm": {
+    "text": "Taip, automobilis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:11.494Z",
+    "trimmed": true
+  },
+  "lt-1cgdx1o": {
+    "text": "Taip, aštuonkojis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:11.525Z",
+    "trimmed": true
+  },
+  "lt-pzdufn": {
+    "text": "Taip, balionas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:11.676Z",
+    "trimmed": true
+  },
+  "lt-1atvaq9": {
+    "text": "Taip, banginis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:11.998Z",
+    "trimmed": true
+  },
+  "lt-155wio7": {
+    "text": "Taip, baltasis lokys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:12.066Z",
+    "trimmed": true
+  },
+  "lt-1wyj4y8": {
+    "text": "Taip, barsukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:12.286Z",
+    "trimmed": true
+  },
+  "lt-1k0imd5": {
+    "text": "Taip, bebras!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:12.318Z",
+    "trimmed": true
+  },
+  "lt-5ipbcl": {
+    "text": "Taip, beržas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:12.552Z",
+    "trimmed": true
+  },
+  "lt-2kn43s": {
+    "text": "Taip, beždžionė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:12.590Z",
+    "trimmed": true
+  },
+  "lt-1gf8wax": {
+    "text": "Taip, boružė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:12.917Z",
+    "trimmed": true
+  },
+  "lt-fdlfr2": {
+    "text": "Taip, bitė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:12.952Z",
+    "trimmed": true
+  },
+  "lt-d3fhea": {
+    "text": "Taip, braškė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:13.111Z",
+    "trimmed": true
+  },
+  "lt-84i7ly": {
+    "text": "Taip, briedis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:13.327Z",
+    "trimmed": true
+  },
+  "lt-j1vhj8": {
+    "text": "Taip, buožgalvis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:13.496Z",
+    "trimmed": true
+  },
+  "lt-1xftme3": {
+    "text": "Taip, daigas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:13.526Z",
+    "trimmed": true
+  },
+  "lt-ms5epl": {
+    "text": "Taip, debesis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:13.666Z",
+    "trimmed": true
+  },
+  "lt-t31wtc": {
+    "text": "Taip, delfinas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:13.859Z",
+    "trimmed": true
+  },
+  "lt-1lw4u9w": {
+    "text": "Taip, dramblys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:13.969Z",
+    "trimmed": true
+  },
+  "lt-lczjyw": {
+    "text": "Taip, dobilas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:14.166Z",
+    "trimmed": true
+  },
+  "lt-8g27pi": {
+    "text": "Taip, driežas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:14.360Z",
+    "trimmed": true
+  },
+  "lt-hubjs7": {
+    "text": "Taip, drugelis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:14.404Z",
+    "trimmed": true
+  },
+  "lt-1xm1sdl": {
+    "text": "Taip, dubenėlis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:14.434Z",
+    "trimmed": true
+  },
+  "lt-170m18b": {
+    "text": "Taip, duona!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:14.787Z",
+    "trimmed": true
+  },
+  "lt-16d16rl": {
+    "text": "Taip, eglė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:14.923Z",
+    "trimmed": true
+  },
+  "lt-1ee3ait": {
+    "text": "Taip, ešerys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:14.952Z",
+    "trimmed": true
+  },
+  "lt-1je0k0p": {
+    "text": "Taip, eglės kankorėžis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:15.057Z",
+    "trimmed": true
+  },
+  "lt-4y4znb": {
+    "text": "Taip, ežys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:15.460Z",
+    "trimmed": true
+  },
+  "lt-o70qks": {
+    "text": "Taip, gandras!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:15.495Z",
+    "trimmed": true
+  },
+  "lt-k8khul": {
+    "text": "Taip, gaidys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:15.525Z",
+    "trimmed": true
+  },
+  "lt-wtjkfp": {
+    "text": "Taip, gegutė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:15.553Z",
+    "trimmed": true
+  },
+  "lt-n35e9d": {
+    "text": "Taip, gilė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:15.999Z",
+    "trimmed": true
+  },
+  "lt-inl66e": {
+    "text": "Taip, genys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:16.064Z",
+    "trimmed": true
+  },
+  "lt-1g0x6k5": {
+    "text": "Taip, gulbė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:16.180Z",
+    "trimmed": true
+  },
+  "lt-iiohvs": {
+    "text": "Taip, grybas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:16.236Z",
+    "trimmed": true
+  },
+  "lt-jblp0y": {
+    "text": "Taip, gėlytė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:16.634Z",
+    "trimmed": true
+  },
+  "lt-10lp5av": {
+    "text": "Taip, ieva!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:16.666Z",
+    "trimmed": true
+  },
+  "lt-q51a9u": {
+    "text": "Taip, jūrų žvaigždė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:16.847Z",
+    "trimmed": true
+  },
+  "lt-auddmz": {
+    "text": "Taip, jūrų arkliukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:16.921Z",
+    "trimmed": true
+  },
+  "lt-1q4l4mp": {
+    "text": "Taip, kamuolys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:17.146Z",
+    "trimmed": true
+  },
+  "lt-hz07q8": {
+    "text": "Taip, karpis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:17.176Z",
+    "trimmed": true
+  },
+  "lt-10rlpcj": {
+    "text": "Taip, karvė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:17.384Z",
+    "trimmed": true
+  },
+  "lt-xb8zg9": {
+    "text": "Taip, katinas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:17.492Z",
+    "trimmed": true
+  },
+  "lt-1guxakf": {
+    "text": "Taip, kengūra!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:17.655Z",
+    "trimmed": true
+  },
+  "lt-7ho0p2": {
+    "text": "Taip, kaštonas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:17.720Z",
+    "trimmed": true
+  },
+  "lt-12p7i9n": {
+    "text": "Taip, kiaulpienė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:17.927Z",
+    "trimmed": true
+  },
+  "lt-16pgi0b": {
+    "text": "Taip, kiaulė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:17.960Z",
+    "trimmed": true
+  },
+  "lt-1ylo3m6": {
+    "text": "Taip, kiškis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:18.276Z",
+    "trimmed": true
+  },
+  "lt-1vtbayt": {
+    "text": "Taip, kiaunė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:18.306Z",
+    "trimmed": true
+  },
+  "lt-1if58to": {
+    "text": "Taip, kregždė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:18.578Z",
+    "trimmed": true
+  },
+  "lt-irj9i4": {
+    "text": "Taip, krabas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:18.615Z",
+    "trimmed": true
+  },
+  "lt-1loxc2w": {
+    "text": "Taip, kupranugaris!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:18.934Z",
+    "trimmed": true
+  },
+  "lt-6jf03d": {
+    "text": "Taip, krokodilas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:18.972Z",
+    "trimmed": true
+  },
+  "lt-ecp2du": {
+    "text": "Taip, kėdutė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:19.118Z",
+    "trimmed": true
+  },
+  "lt-1wyoamp": {
+    "text": "Taip, kurmis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:19.152Z",
+    "trimmed": true
+  },
+  "lt-1lsujrk": {
+    "text": "Taip, lapė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:19.448Z",
+    "trimmed": true
+  },
+  "lt-1bxbblz": {
+    "text": "Taip, lapas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:19.485Z",
+    "trimmed": true
+  },
+  "lt-1rq58es": {
+    "text": "Taip, lazdynas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:19.615Z",
+    "trimmed": true
+  },
+  "lt-8bzqi2": {
+    "text": "Taip, ledinukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:19.911Z",
+    "trimmed": true
+  },
+  "lt-1q03z6p": {
+    "text": "Taip, lesykla!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:20.092Z",
+    "trimmed": true
+  },
+  "lt-dl9l77": {
+    "text": "Taip, liepa!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:20.124Z",
+    "trimmed": true
+  },
+  "lt-1fsdh5s": {
+    "text": "Taip, lietus!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:20.160Z",
+    "trimmed": true
+  },
+  "lt-12t99be": {
+    "text": "Taip, liūtas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:20.487Z",
+    "trimmed": true
+  },
+  "lt-1lywhjs": {
+    "text": "Taip, lūšis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:20.688Z",
+    "trimmed": true
+  },
+  "lt-190qpdp": {
+    "text": "Taip, lovytė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:20.765Z",
+    "trimmed": true
+  },
+  "lt-1j39oay": {
+    "text": "Taip, lydeka!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:20.796Z",
+    "trimmed": true
+  },
+  "lt-94es0": {
+    "text": "Taip, mašinėlė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:21.105Z",
+    "trimmed": true
+  },
+  "lt-j6wv5b": {
+    "text": "Taip, meška!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:21.271Z",
+    "trimmed": true
+  },
+  "lt-15mugvo": {
+    "text": "Taip, medūza!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:21.435Z",
+    "trimmed": true
+  },
+  "lt-1ypdzqr": {
+    "text": "Taip, meškiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:21.466Z",
+    "trimmed": true
+  },
+  "lt-wagbso": {
+    "text": "Taip, motociklas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:21.712Z",
+    "trimmed": true
+  },
+  "lt-1pywcbu": {
+    "text": "Taip, obelis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:21.805Z",
+    "trimmed": true
+  },
+  "lt-1qbl70h": {
+    "text": "Taip, obuolys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:22.084Z",
+    "trimmed": true
+  },
+  "lt-7l4hw9": {
+    "text": "Taip, oro balionas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:22.184Z",
+    "trimmed": true
+  },
+  "lt-u299o1": {
+    "text": "Taip, ožka!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:22.240Z",
+    "trimmed": true
+  },
+  "lt-d852h9": {
+    "text": "Taip, pelėda!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:22.765Z",
+    "trimmed": true
+  },
+  "lt-yorg5f": {
+    "text": "Taip, pingvinas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:22.799Z",
+    "trimmed": true
+  },
+  "lt-1uu9cij": {
+    "text": "Taip, paukščių pulkas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:22.838Z",
+    "trimmed": true
+  },
+  "lt-18klx5y": {
+    "text": "Taip, pušis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:22.867Z",
+    "trimmed": true
+  },
+  "lt-1v3zetm": {
+    "text": "Taip, ruonis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:23.343Z",
+    "trimmed": true
+  },
+  "lt-1kve6k8": {
+    "text": "Taip, ryklys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:23.379Z",
+    "trimmed": true
+  },
+  "lt-46q9fx": {
+    "text": "Taip, snaigė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:23.415Z",
+    "trimmed": true
+  },
+  "lt-1thjj7b": {
+    "text": "Taip, saulėgrąža!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:23.630Z",
+    "trimmed": true
+  },
+  "lt-1i794p9": {
+    "text": "Taip, stirna!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:23.869Z",
+    "trimmed": true
+  },
+  "lt-a5u7d4": {
+    "text": "Taip, tigras!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:23.998Z",
+    "trimmed": true
+  },
+  "lt-v3bmu9": {
+    "text": "Taip, triušis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:24.028Z",
+    "trimmed": true
+  },
+  "lt-11h7n6o": {
+    "text": "Taip, tulpė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:24.530Z",
+    "trimmed": true
+  },
+  "lt-1081ww1": {
+    "text": "Taip, vaivorykštė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:24.592Z",
+    "trimmed": true
+  },
+  "lt-yhih2l": {
+    "text": "Taip, urvas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:24.626Z",
+    "trimmed": true
+  },
+  "lt-rzknet": {
+    "text": "Taip, valtis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:24.688Z",
+    "trimmed": true
+  },
+  "lt-1m2py56": {
+    "text": "Taip, varnėnas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:25.159Z",
+    "trimmed": true
+  },
+  "lt-12lg8nd": {
+    "text": "Taip, varlytė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:25.197Z",
+    "trimmed": true
+  },
+  "lt-1ttozig": {
+    "text": "Taip, varna!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:25.232Z",
+    "trimmed": true
+  },
+  "lt-1twswt6": {
+    "text": "Taip, vilkas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:25.469Z",
+    "trimmed": true
+  },
+  "lt-1j7diu1": {
+    "text": "Taip, višta!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:25.729Z",
+    "trimmed": true
+  },
+  "lt-1l0uuv9": {
+    "text": "Taip, vėžys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:25.874Z",
+    "trimmed": true
+  },
+  "lt-19vy16d": {
+    "text": "Taip, voverė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:25.908Z",
+    "trimmed": true
+  },
+  "lt-15wu9wh": {
+    "text": "Taip, zebras!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:26.005Z",
+    "trimmed": true
+  },
+  "lt-1vh7o5q": {
+    "text": "Taip, zylė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:26.282Z",
+    "trimmed": true
+  },
+  "lt-122mpl7": {
+    "text": "Taip, šamas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:26.427Z",
+    "trimmed": true
+  },
+  "lt-cl23e3": {
+    "text": "Taip, ąžuolas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:26.462Z",
+    "trimmed": true
+  },
+  "lt-1g4mtc4": {
+    "text": "Taip, šermukšnio uoga!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:26.732Z",
+    "trimmed": true
+  },
+  "lt-14mdcty": {
+    "text": "Taip, šermukšnis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:27.015Z",
+    "trimmed": true
+  },
+  "lt-myw4x8": {
+    "text": "Taip, šernas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:27.049Z",
+    "trimmed": true
+  },
+  "lt-c7zfjj": {
+    "text": "Taip, šikšnosparnis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:27.081Z",
+    "trimmed": true
+  },
+  "lt-1xsmjx5": {
+    "text": "Taip, šuo!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:27.265Z",
+    "trimmed": true
+  },
+  "lt-11j7tuw": {
+    "text": "Taip, ūdra!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:27.487Z",
+    "trimmed": true
+  },
+  "lt-1f0ckn3": {
+    "text": "Taip, žadintuvas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:27.624Z",
+    "trimmed": true
+  },
+  "lt-1tfmey5": {
+    "text": "Taip, žaltys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:27.676Z",
+    "trimmed": true
+  },
+  "lt-b3qakb": {
+    "text": "Taip, žibuoklė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:27.835Z",
+    "trimmed": true
+  },
+  "lt-mr1ell": {
+    "text": "Taip, žirafa!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:28.096Z",
+    "trimmed": true
+  },
+  "lt-123h38b": {
+    "text": "Taip, žiogas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:28.130Z",
+    "trimmed": true
+  },
+  "lt-19uo3x9": {
+    "text": "Taip, žuvytė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:28.205Z",
+    "trimmed": true
+  },
+  "lt-1fvwrvx": {
+    "text": "Taip, žvirblis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:28.340Z",
+    "trimmed": true
+  },
+  "lt-12thq06": {
+    "text": "Taip, žąsis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:15:28.725Z",
+    "trimmed": true
   }
 }
