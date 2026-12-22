@@ -40570,5 +40570,59 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T05:43:22.076Z",
     "trimmed": true
+  },
+  "lt-8geebq": {
+    "text": "Kokia spalva yra Lietuvos vėliavos viršuje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:43:06.201Z",
+    "trimmed": true
+  },
+  "lt-1ibhbw0": {
+    "text": "Kokia spalva yra Lietuvos vėliavos viduryje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:43:06.245Z",
+    "trimmed": true
+  },
+  "lt-eqsbrh": {
+    "text": "Kokios spalvos juosta Lietuvos vėliavoje yra po geltona?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:43:06.284Z",
+    "trimmed": true
+  },
+  "lt-ld8m0": {
+    "text": "Kokia spalva yra Lietuvos vėliavos apačioje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:43:06.323Z",
+    "trimmed": true
+  },
+  "lt-9d2g5c": {
+    "text": "Kokios spalvos juosta Lietuvos vėliavoje yra virš žalios?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:43:07.549Z",
+    "trimmed": true
+  },
+  "lt-173qjd6": {
+    "text": "Kokios spalvos juosta Lietuvos vėliavoje yra tarp geltonos ir raudonos?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:43:07.596Z",
+    "trimmed": true
+  },
+  "lt-14btifp": {
+    "text": "Kokios spalvos juosta Lietuvos vėliavoje yra virš raudonos?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:43:07.692Z",
+    "trimmed": true
+  },
+  "lt-wp6quq": {
+    "text": "Kokios spalvos juosta Lietuvos vėliavoje yra po žalia?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:43:07.745Z",
+    "trimmed": true
+  },
+  "lt-1cvziih": {
+    "text": "Kurios spalvos nėra Lietuvos vėliavoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:43:08.322Z",
+    "trimmed": true
   }
 }
