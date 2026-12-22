@@ -17,46 +17,46 @@ jas reikia patikrinti PDF.
 
 ## Matematinis ugdymas
 
-| Kodas | Programa (trumpai)                                                                                      | Mūsų kortelės                                                                  | Būsena                                                |
-| ----- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| A1    | Skaičiuoja pirmyn iki 20, atgal nuo 10; kelintinis; „dvi žvaigždės“; kiekis ↔ skaitmuo iki 20           | Skaičiai, Įdėk tiek, Kelintas eilėje?, Sujunk taškus, Varlytė                  | ✅                                                    |
-| A2    | Sudėtis ir atimtis iki 10 (virš pagr. iki 20); vienu daugiau / mažiau, **po lygiai**; rikiavimas        | Sudėtis ir atimtis, Kiek bus?, Uždaviniai, Daugiau ar mažiau, Kam kuris tinka? | ✅ „po lygiai“ nuo ★★★ (2026-12-22)                   |
-| A3    | Matuoja sąlyginiu matu; ilgesnis–trumpesnis, sunkesnis–lengvesnis                                       | Dydžiai                                                                        | ❌ matavimas atmestas 2026-12-14, svarstyklės išimtos |
-| B1    | Kalba apie skaičius; ko daugiau, kiek daugiau                                                           | Daugiau ar mažiau, Uždaviniai                                                  | ✅                                                    |
-| B2    | Dėsningumai; **judėjimo kryptys pirmyn / atgal / kairėn / dešinėn**; padėtis aukščiau, žemiau, prie, už | Dėsningumai, Kur suklydo?, Kur padėti?, 🤖 Nuvesk robotuką (kryptys)           | 🟡 krypčių nėra; „už“, „virš“ nėra                    |
-| B3    | Įvykių seka; vakar, šiandien, rytoj; savaitės dienos; **2–3 žingsnių sekos (algoritmai)**               | Kas po ko?, Savaitės dienos                                                    | 🟡 algoritmų nėra                                     |
-| B4    | Renka ir pateikia duomenis pagal vieną požymį                                                           | Rūšiavimas, 📊 Ką rinkosi iškylautojai?                                        | ✅                                                    |
-| C1    | Plokštumos figūros ir **erdvės figūros (kubas, rutulys)**; atpažįsta, konstruoja                        | Figūros, Dėlionė, Simetrija, Kopijuok                                          | 🟡 erdvės figūrų nėra                                 |
-| C2    | Paaiškina, kaip sprendė                                                                                 | —                                                                              | ➖ pokalbis su tėvais                                 |
+| Kodas | Programa (trumpai)                                                                                      | Mūsų kortelės                                                                  | Būsena                                                       |
+| ----- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| A1    | Skaičiuoja pirmyn iki 20, atgal nuo 10; kelintinis; „dvi žvaigždės“; kiekis ↔ skaitmuo iki 20           | Skaičiai, Įdėk tiek, Kelintas eilėje?, Sujunk taškus, Varlytė                  | ✅                                                           |
+| A2    | Sudėtis ir atimtis iki 10 (virš pagr. iki 20); vienu daugiau / mažiau, **po lygiai**; rikiavimas        | Sudėtis ir atimtis, Kiek bus?, Uždaviniai, Daugiau ar mažiau, Kam kuris tinka? | ✅ „po lygiai“ nuo ★★★ (2026-12-22)                          |
+| A3    | Matuoja sąlyginiu matu; ilgesnis–trumpesnis, sunkesnis–lengvesnis                                       | Dydžiai                                                                        | ❌ matavimas atmestas 2026-12-14, svarstyklės išimtos        |
+| B1    | Kalba apie skaičius; ko daugiau, kiek daugiau                                                           | Daugiau ar mažiau, Uždaviniai                                                  | ✅                                                           |
+| B2    | Dėsningumai; **judėjimo kryptys pirmyn / atgal / kairėn / dešinėn**; padėtis aukščiau, žemiau, prie, už | Dėsningumai, Kur suklydo?, Kur padėti?, 🤖 Nuvesk robotuką (kryptys)           | ✅ kryptys (robotukas), virš; „už“ — reikia baldo iš priekio |
+| B3    | Įvykių seka; vakar, šiandien, rytoj; savaitės dienos; **2–3 žingsnių sekos (algoritmai)**               | Kas po ko?, Savaitės dienos, 🤖 Nuvesk robotuką                                | ✅ robotuko programa — algoritmas                            |
+| B4    | Renka ir pateikia duomenis pagal vieną požymį                                                           | Rūšiavimas, 📊 Ką rinkosi iškylautojai?                                        | ✅                                                           |
+| C1    | Plokštumos figūros ir **erdvės figūros (kubas, rutulys)**; atpažįsta, konstruoja                        | Figūros, Dėlionė, Simetrija, Kopijuok, 🧊 Kubas ar rutulys?                    | ✅                                                           |
+| C2    | Paaiškina, kaip sprendė                                                                                 | —                                                                              | ➖ pokalbis su tėvais                                        |
 
 ## Kalbinis ugdymas
 
 | Kodas | Programa (trumpai)                                      | Mūsų kortelės                                                                | Būsena                             |
 | ----- | ------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------- |
 | A2    | Klauso; pasisveikina, padėkoja, atsiprašo               | —                                                                            | ➖ (mandagumas — pokalbis)         |
-| A3    | Supranta neilgą tekstą: įvykis, laikas, vieta, veikėjai | —                                                                            | ⬜ klausomas trumpas tekstas       |
+| A3    | Supranta neilgą tekstą: įvykis, laikas, vieta, veikėjai | 👂 Klausyk ir atsakyk                                                        | ✅                                 |
 | A4–A5 | Kalba pagal situaciją, pasakoja                         | —                                                                            | ➖                                 |
-| A6    | Žodynas; **sinonimai, antonimai**; perkeltinė prasmė    | —                                                                            | ⬜ priešingybės                    |
+| A6    | Žodynas; **sinonimai, antonimai**; perkeltinė prasmė    | ↔️ Priešingybės                                                              | ✅ antonimai; sinonimai ⬜         |
 | B1    | Kalbiniai žaidimai: garsai, skiemenys, raidės           | Skiemenys, Kokia raide prasideda?                                            | ✅ (❌ garso vieta žodyje atmesta) |
 | B2    | Raidės, garsas ↔ raidė, žodžiai, trumpi sakiniai        | Rask raidę, Raidžių labirintas, Trūkstama raidė, Perskaityk, Trumpi sakiniai | ✅                                 |
 | B3    | Rašo spausdintinėmis raidėmis, vardą                    | —                                                                            | ❌ vedžiojimas atmestas 2026-12-14 |
 | B4    | Knygos: skaitymo kryptis, pradžia ir pabaiga            | —                                                                            | ➖                                 |
-| B5    | **Pasakos, mįslės**, eilėraščiai                        | —                                                                            | ⬜ mįslės balsu                    |
+| B5    | **Pasakos, mįslės**, eilėraščiai                        | 🧩 Mįslės                                                                    | ✅ mįslės                          |
 | B6–B7 | Kuria tekstus, perteikia jausmus piešiniu               | Piešimo lenta                                                                | ✅ (piešimas)                      |
 
 ## Gamtamokslinis ugdymas
 
-| Kodas | Programa (trumpai)                                                | Mūsų kortelės                             | Būsena                            |
-| ----- | ----------------------------------------------------------------- | ----------------------------------------- | --------------------------------- |
-| A1    | Pojūčiai; augalai; gyvūnai; **dangaus kūnai**                     | Kūno dalys ★★★★, Gyvūnai (7), Koks medis? | 🟡 dangaus kūnų, paros dalių nėra |
-| A2    | Gamtos reiškinius stebi, lygina, grupuoja                         | Koks metų laikas?, Gyva ar negyva?        | ✅                                |
-| A3    | Daiktai ir medžiagos: **skęsta / plūduriuoja, tirpsta, magnetas** | —                                         | ⬜                                |
-| A4    | Aptaria tyrimą                                                    | —                                         | ➖                                |
-| B1–B4 | Informacija: renka, perteikia simboliais                          | —                                         | ➖                                |
-| C1    | Gamtos reikšmė žmogui ir sveikatai                                | —                                         | ➖                                |
-| C2    | Atsargumas: nežinomų uogų ir grybų neragauti, pasiklydus, gaisras | —                                         | ➖ geriau pokalbis (19 dok.)      |
-| C3    | Tausojimas, **atliekų rūšiavimas**                                | —                                         | ⬜                                |
-| C4    | Išradimai                                                         | —                                         | ➖                                |
+| Kodas | Programa (trumpai)                                                | Mūsų kortelės                                                 | Būsena                          |
+| ----- | ----------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------- |
+| A1    | Pojūčiai; augalai; gyvūnai; **dangaus kūnai**                     | Kūno dalys ★★★★, Gyvūnai (7), Koks medis?, 🌙 Diena ir naktis | ✅                              |
+| A2    | Gamtos reiškinius stebi, lygina, grupuoja                         | Koks metų laikas?, Gyva ar negyva?                            | ✅                              |
+| A3    | Daiktai ir medžiagos: **skęsta / plūduriuoja, tirpsta, magnetas** | 🛟 Skęsta ar plūduriuoja?                                     | ✅ skęsta, magnetas; tirpsta ⬜ |
+| A4    | Aptaria tyrimą                                                    | —                                                             | ➖                              |
+| B1–B4 | Informacija: renka, perteikia simboliais                          | —                                                             | ➖                              |
+| C1    | Gamtos reikšmė žmogui ir sveikatai                                | —                                                             | ➖                              |
+| C2    | Atsargumas: nežinomų uogų ir grybų neragauti, pasiklydus, gaisras | —                                                             | ➖ geriau pokalbis (19 dok.)    |
+| C3    | Tausojimas, **atliekų rūšiavimas**                                | ♻️ Kur išmesti?                                               | ✅                              |
+| C4    | Išradimai                                                         | —                                                             | ➖                              |
 
 ## Visuomeninis ugdymas
 
@@ -73,13 +73,13 @@ jas reikia patikrinti PDF.
 
 ## Sveikatos ir fizinis ugdymas (A verbatim, B–D santrauka)
 
-| Kodas | Programa (trumpai)                                                            | Mūsų kortelės | Būsena                            |
-| ----- | ----------------------------------------------------------------------------- | ------------- | --------------------------------- |
-| A1    | Savęs vertinimas                                                              | —             | ➖                                |
-| A2    | **Emocijos**: džiaugsmas, liūdesys, pyktis, baimė, nuostaba; kaip jas valdyti | —             | ⬜ jausmai                        |
-| A3–A5 | Nusiramina, prašo pagalbos, taisyklės, patyčios                               | —             | ➖ pokalbis                       |
-| B     | Sveika mityba, higiena (patikrinti PDF)                                       | —             | ⬜ sveikas maistas, higienos eilė |
-| C–D   | Judėjimas, žaidimai                                                           | —             | ➖                                |
+| Kodas | Programa (trumpai)                                                            | Mūsų kortelės             | Būsena                           |
+| ----- | ----------------------------------------------------------------------------- | ------------------------- | -------------------------------- |
+| A1    | Savęs vertinimas                                                              | —                         | ➖                               |
+| A2    | **Emocijos**: džiaugsmas, liūdesys, pyktis, baimė, nuostaba; kaip jas valdyti | 😊 Kaip jaučiasi?         | ✅                               |
+| A3–A5 | Nusiramina, prašo pagalbos, taisyklės, patyčios                               | —                         | ➖ pokalbis                      |
+| B     | Sveika mityba, higiena (patikrinti PDF)                                       | 🍎 Sveika ar tik kartais? | ✅ (B3 citata tik iš santraukos) |
+| C–D   | Judėjimas, žaidimai                                                           | —                         | ➖                               |
 
 Meninis ugdymas: spalvos, linijos, formos (B1) — piešimas, spalvinimas ✅; muzika, šokis, teatras ➖.
 
