@@ -124,7 +124,6 @@ export const SKILLS: Skill[] = [
   { id: 'copy', track: 'preschool', topicId: 'formos-desningumai', title: 'Kopijuok', order: 12 },
   // Pasaulio pažinimas (2026-12-20)
   { id: 'body', track: 'preschool', topicId: 'pasaulis', title: 'Kūno dalys', order: 1 },
-  { id: 'flag', track: 'preschool', topicId: 'pasaulis', title: 'Lietuvos vėliava', order: 2 },
   { id: 'animal-name', track: 'preschool', topicId: 'pasaulis', title: 'Gyvūnai', order: 3 },
   { id: 'animal-home', track: 'preschool', topicId: 'pasaulis', title: 'Kur gyvena', order: 4 },
   { id: 'animal-winter', track: 'preschool', topicId: 'pasaulis', title: 'Kaip žiemoja', order: 5 },
@@ -208,7 +207,6 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kopijuok', 'copy-grid', 'Kopijuok tinklelyje', '🔳'],
   // pasaulio pažinimas (2026-12-20)
   ['kuno-dalys', 'body-parts', 'Kūno dalys', '👃'],
-  ['veliava', 'lt-flag', 'Lietuvos vėliava', '🇱🇹'],
   ['kas-cia', 'animal-name', 'Kas čia?', '🦔'],
   ['kur-gyvena', 'animal-home', 'Kur gyvena?', '🏡'],
   ['kaip-ziemoja', 'animal-winter', 'Kaip žiemoja?', '❄️'],
@@ -345,7 +343,6 @@ export const CATEGORIES = [
     cards: [
       'pasaulis',
       'kuno-dalys',
-      'veliava',
       'kas-cia',
       'kur-gyvena',
       'kaip-ziemoja',

@@ -33,8 +33,6 @@ export const CARD_IMAGES: Record<string, string> = {
   'gyva-negyva': 'a small green sprout growing next to a grey stone and a red toy ball',
   'metu-laikai':
     'one tree shown in four parts: spring blossoms, green summer leaves, orange autumn leaves and snowy winter branches',
-  veliava:
-    'a cute child holding a small waving flag with three horizontal stripes: yellow on top, green in the middle, red at the bottom',
   kopijuok:
     'two small square grids side by side, the left one with a few colored squares and the right one being colored the same way with a crayon',
   'sniego-seniai': 'three small cute snowmen standing in a row in the snow',

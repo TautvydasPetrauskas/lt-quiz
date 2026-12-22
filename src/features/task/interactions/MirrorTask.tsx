@@ -101,7 +101,7 @@ export function MirrorTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
               <Half
                 key={half}
                 half={half}
-                axisLine={half === 1 && !ia.hideModel}
+                axisLine={half === 1}
                 view={view}
                 ia={ia}
                 render={(i) =>
@@ -245,11 +245,6 @@ function Half({
   const colIdx = Array.from({ length: cs[1]! - cs[0]! }, (_, k) => cs[0]! + k);
   const rowIdx = Array.from({ length: rs[1]! - rs[0]! }, (_, k) => rs[0]! + k);
   const fillHalf = inMirrorFill(ia, src(rowIdx[0]!, colIdx[0]!));
-  // „be pavyzdžio“ (vėliava ★★★★★) — pavyzdžio pusė nerodoma, vaikas spalvina iš atminties
-  if (ia.hideModel && !fillHalf) {
-    return null;
-  }
-
   return (
     <>
       {axisLine &&

@@ -41,16 +41,7 @@ Taisyklės: manipuliacija geriau nei pasirinkimas iš 3; kiekvieną kartą reiki
 | ------------------------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------- |
 | akis, nosis, burna, ausis, plaukai, ranka, koja, pilvas | **tik naujos**: galva, kaklas, delnas, pėda, kelis, alkūnė, skruostas, petys | kakta, krūtinė, pirštai, šlaunis, blauzda, petys, alkūnė, kelis | 22 „kam reikalinga“ („Kuo ragaujame?“, „Kur plaka širdis?“) | smulkios + sunkieji klausimai |
 
-### 1. 🇱🇹 Lietuvos vėliava (PU A4.1) — ✅ padaryta 2026-12-21 (`lt-flag`, kortelė „Pasaulis“)
-
-Founderis 2026-12-22: „viena kart vėliavą randa ir? tai žino, kaip atrodo“ — ★ buvo 8× „Rask vėliavą“. Dabar
-6 užduočių rūšys, kiekviena sesijoje **ne daugiau kaip kartą** (savas `variety`): rask · kokios spalvos trūksta
-(viršuje / viduryje / apačioje) · nuspalvink · kurios spalvos nėra · kokia spalva viršuje / viduryje / apačioje ·
-kokios spalvos juosta po geltona / virš raudonos / tarp geltonos ir raudonos. Nuo ★★★ — viskas iš atminties.
-
-| ★                                                               | ★★                                                                                                | ★★★                                                                                              | ★★★★                                                | ★★★★★                                                     |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------- | --------------------------------------------------------- |
-| rask iš 3 · trūksta · nuspalvink pagal pavyzdį · ko nėra (mato) | rask iš panašių · trūksta (+ mėlyna) · nuspalvink · ko nėra (iš atminties) · kokia spalva viršuje | nuspalvink be pavyzdžio · kokia spalva… · po / virš / tarp · rask, kai skiriasi tvarka · ko nėra | tas pats, daugiau spalvų paletėje · trūksta (5 sp.) | viskas iš atminties, 5–6 spalvos · rask iš 5 pagal tvarką |
+Lietuvos vėliavos žaidimas **ištrintas 2026-12-22** (founderis: „ta LT vėliava lengva vaikui, trink“). Nesiūlyti iš naujo.
 
 ### 2. 🦔 Kas čia? (atpažink gyvūną) — „Kur ūdra?“, pasirink iš 4
 
@@ -112,5 +103,3 @@ Vienas stilius (`assets/prompts/style.json`), visi `story: true` (nepatenka į s
 Prompt'ai — `assets/prompts/CODEX.md` (`pnpm images:prompts`).
 
 ## Atviri klausimai founderiui
-
-- Ar pradėti nuo vėliavos (paveikslėlių nereikia — galima daryti iškart), o gyvūnus — kai Codex sugeneruos?
