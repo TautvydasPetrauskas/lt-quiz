@@ -371,6 +371,17 @@
     "status": "todo"
   },
   {
+    "id": "card-kur-ismesti",
+    "kind": "card",
+    "title": "Kur išmesti?",
+    "subject": "four small colorful recycling bins in a row, blue, yellow, green and brown, with a newspaper, a plastic bottle and a glass jar next to them",
+    "prompt": "four small colorful recycling bins in a row, blue, yellow, green and brown, with a newspaper, a plastic bottle and a glass jar next to them. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kur-ismesti.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-robotukas",
     "kind": "card",
     "title": "Nuvesk robotuką",
@@ -4272,6 +4283,127 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/magnet.webp",
+    "status": "todo"
+  },
+  {
+    "id": "newspaper",
+    "kind": "sprite",
+    "title": "laikraštis",
+    "subject": "a folded newspaper",
+    "prompt": "a folded newspaper. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/newspaper.webp",
+    "status": "todo"
+  },
+  {
+    "id": "cardboard",
+    "kind": "sprite",
+    "title": "kartoninė dėžė",
+    "subject": "an empty flattened brown cardboard box",
+    "prompt": "an empty flattened brown cardboard box. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/cardboard.webp",
+    "status": "todo"
+  },
+  {
+    "id": "notebook",
+    "kind": "sprite",
+    "title": "sąsiuvinis",
+    "subject": "an old paper school notebook",
+    "prompt": "an old paper school notebook. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/notebook.webp",
+    "status": "todo"
+  },
+  {
+    "id": "plasticbottle",
+    "kind": "sprite",
+    "title": "plastikinis butelis",
+    "subject": "an empty clear plastic water bottle with a blue cap",
+    "prompt": "an empty clear plastic water bottle with a blue cap. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/plasticbottle.webp",
+    "status": "todo"
+  },
+  {
+    "id": "yogurt",
+    "kind": "sprite",
+    "title": "jogurto indelis",
+    "subject": "an empty plastic yogurt cup",
+    "prompt": "an empty plastic yogurt cup. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/yogurt.webp",
+    "status": "todo"
+  },
+  {
+    "id": "plasticbag",
+    "kind": "sprite",
+    "title": "plastikinis maišelis",
+    "subject": "a crumpled plastic shopping bag",
+    "prompt": "a crumpled plastic shopping bag. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/plasticbag.webp",
+    "status": "todo"
+  },
+  {
+    "id": "glassbottle",
+    "kind": "sprite",
+    "title": "stiklinis butelis",
+    "subject": "an empty green glass bottle",
+    "prompt": "an empty green glass bottle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/glassbottle.webp",
+    "status": "todo"
+  },
+  {
+    "id": "jar",
+    "kind": "sprite",
+    "title": "stiklainis",
+    "subject": "an empty glass jar without a lid",
+    "prompt": "an empty glass jar without a lid. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/jar.webp",
+    "status": "todo"
+  },
+  {
+    "id": "bananapeel",
+    "kind": "sprite",
+    "title": "banano žievė",
+    "subject": "a yellow banana peel",
+    "prompt": "a yellow banana peel. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/bananapeel.webp",
+    "status": "todo"
+  },
+  {
+    "id": "applecore",
+    "kind": "sprite",
+    "title": "obuolio graužtukas",
+    "subject": "an eaten apple core",
+    "prompt": "an eaten apple core. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/applecore.webp",
+    "status": "todo"
+  },
+  {
+    "id": "eggshell",
+    "kind": "sprite",
+    "title": "kiaušinio lukštas",
+    "subject": "a broken white eggshell",
+    "prompt": "a broken white eggshell. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/eggshell.webp",
     "status": "todo"
   }
 ]

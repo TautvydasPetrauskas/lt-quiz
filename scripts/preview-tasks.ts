@@ -29,9 +29,11 @@ const fmtItem = (i: Item): string =>
                   ? `☃(${i.numbers.map((n) => n ?? '?').join('/')})`
                   : i.kind === 'flag'
                     ? `vėliava${i.vertical ? '|' : '≡'}[${i.stripes.map((c) => c ?? '□').join('/')}]`
-                    : i.kind === 'face'
-                      ? `☺${i.who}:${i.feeling}`
-                      : `<${i.color} ${i.shape}>`;
+                    : i.kind === 'wasteBin'
+                      ? `🗑${i.bin}`
+                      : i.kind === 'face'
+                        ? `☺${i.who}:${i.feeling}`
+                        : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
   switch (v.kind) {

@@ -153,6 +153,8 @@ export const SKILLS: Skill[] = [
     title: 'Daiktai ir medžiagos',
     order: 13,
   },
+  // Gamtamokslinis C3 (20 dok. #5)
+  { id: 'waste', track: 'preschool', topicId: 'pasaulis', title: 'Rūšiavimas', order: 14 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -245,6 +247,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['jausmai', 'feelings', 'Kaip jaučiasi?', '😊'],
   ['priesingybes', 'opposites', 'Priešingybės', '↔️'],
   ['skesta', 'sink-float', 'Skęsta ar plūduriuoja?', '🛟'],
+  ['kur-ismesti', 'waste-sort', 'Kur išmesti?', '♻️'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -377,6 +380,7 @@ export const CATEGORIES = [
       'jausmai',
       'priesingybes',
       'skesta',
+      'kur-ismesti',
       'koks-medis',
       'kuo-keliausi',
       'gyva-negyva',

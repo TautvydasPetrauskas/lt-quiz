@@ -25,7 +25,8 @@ Kitas darbas imamas iš ten eilės tvarka.
 - [x] **„Claude“ · 2026-12-22 · #2 😊 Kaip jaučiasi?** (Sveik. A2) — padaryta, „Pasaulio“ skirtuke; veidukai SVG.
 - [x] **„Claude“ · 2026-12-22 · #3 ↔️ Priešingybės** (Kalb. A6) — padaryta, „Pasaulio“ skirtuke.
 - [x] **„Claude“ · 2026-12-22 · #4 🛟 Skęsta ar plūduriuoja?** (Gamt. A3) — padaryta, „Pasaulio“ skirtuke. **Codex:** 10 paveikslėlių (`assets/prompts/CODEX.md`).
-- [ ] **Toliau #5 ♻️ Kur išmesti?** (Gamt. C3), tada #6 Erdvės figūros, #7 Kas ką dirba?
+- [x] **„Claude“ · 2026-12-22 · #5 ♻️ Kur išmesti?** (Gamt. C3) — padaryta, „Pasaulio“ skirtuke. **Codex:** 11 šiukšlių paveikslėlių + kortelė. **Founderiui:** ar konteinerių spalvos tokios kaip jūsų kieme (mėlynas popierius, geltonas plastikas, žalias stiklas, rudas maistas)?
+- [ ] **Toliau #6 🧊 Erdvės figūros** (Mat. C1), tada #7 Kas ką dirba?, #8 Diena ir naktis
 - `pnpm images:import` be argumentų dabar importuoja tik naujus raw failus. 2026-12-22 pilnas importas buvo perrašęs rankomis pataisytą `goat.webp` ir visų įrašų datas. Iš naujo importuoti visus: `--all`.
 - Kalėdiniai spalvinimo paveikslėliai — founderis 2026-12-22: „praleidžiam“.
 - „Nuotykių“ skirtukas — founderis pasirinko kaip kitą Codex pasiūlymą, bet tuoj po to pasakė dirbti pagal programą; laukia.

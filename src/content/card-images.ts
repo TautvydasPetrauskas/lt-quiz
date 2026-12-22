@@ -46,6 +46,8 @@ export const CARD_IMAGES: Record<string, string> = {
     'a big friendly elephant standing next to a tiny cute mouse, both smiling, showing big versus small',
   skesta:
     'a clear glass bowl of water with a small toy boat and a leaf floating on top and a grey stone lying on the bottom',
+  'kur-ismesti':
+    'four small colorful recycling bins in a row, blue, yellow, green and brown, with a newspaper, a plastic bottle and a glass jar next to them',
   robotukas:
     'a cute small friendly toy robot standing on a square board grid, with a golden star a few squares away and a row of chunky arrow cards below',
   'sniego-seniai': 'three small cute snowmen standing in a row in the snow',

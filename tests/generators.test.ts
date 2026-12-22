@@ -1072,3 +1072,12 @@ describe('ekrano tekstas neišduoda atsakymo', () => {
     }
   });
 });
+
+describe('katalogas', () => {
+  it('kiekvieno generatoriaus įgūdis yra SKILLS (kitaip sesijoje nerodomas pavadinimas ir lygis)', () => {
+    const missing = GENERATORS.filter((g) => !SKILLS.some((s) => s.id === g.skillId)).map(
+      (g) => `${g.id} → ${g.skillId}`,
+    );
+    expect(missing).toEqual([]);
+  });
+});

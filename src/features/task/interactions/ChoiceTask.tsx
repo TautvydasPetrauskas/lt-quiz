@@ -138,7 +138,9 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
                         o.item.kind === 'card'
                         ? 'size-20 max-[380px]:size-16 md:size-32 short:size-20'
                         : // scena („KATĖ ANT LOVOS“): 4 plytelės 2×2 turi tilpti telefone gulsčiai
-                          o.item.kind === 'scene' || o.item.kind === 'face'
+                          o.item.kind === 'scene' ||
+                            o.item.kind === 'face' ||
+                            o.item.kind === 'wasteBin'
                           ? 'size-24 md:size-40 short:size-20'
                           : // skiemuo („MA“) — mažesnis šriftas, kad tilptų plytelėje
                             o.item.kind === 'letter' && o.item.value.length > 1

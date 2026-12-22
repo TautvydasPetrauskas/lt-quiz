@@ -95,7 +95,7 @@ kad kortelę galima būtų žaisti iškart.
 | 2   | 😊 **Kaip jaučiasi?** (jausmai)                             | Sveik. A2                            | SVG veidukai; ★ pavadink jausmą → ★★★ situacija → jausmas              | ✅ 2026-12-22 |
 | 3   | ↔️ **Priešingybės**                                         | Kalb. A6                             | sujunk poras (didelis–mažas, pilnas–tuščias, diena–naktis)             | ✅ 2026-12-22 |
 | 4   | 🛟 **Skęsta ar plūduriuoja?** (+ magnetas)                  | Gamt. A3                             | tempk į vandenį / dugną; ★★★★ ar pritrauks magnetas                    | ✅ 2026-12-22 |
-| 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)        | ⬜            |
+| 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)        | ✅ 2026-12-22 |
 | 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | rask kubą / rutulį / cilindrą tarp daiktų (kamuolys, kauliukas)        | ⬜            |
 | 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                             | ⬜            |
 | 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis             | ⬜            |
@@ -150,3 +150,11 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   Codex partija `assets/prompts/CODEX.md`, kol kas rodomi emoji. 33 garsai.
   [Peržiūra ★★★](http://localhost:3000/dev/task?g=sink-float&l=3&s=3). **Tėvams:** geriausia išbandyti namie
   dubenyje — vaikas pirma spėja programėlėje, tada tikrina. „Tirpsta“ (cukrus, ledukas) dar nepadaryta.
+
+- **♻️ Kur išmesti?** · 2026-12-22 („Claude“). Kortelė skirtuke „Pasaulis“ (`waste-sort`, įgūdis Rūšiavimas).
+  Konteineriai piešiami SVG (`components/WasteBinView.tsx`) Lietuvoje įprastomis spalvomis (popierius — mėlynas,
+  plastikas — geltonas, stiklas — žalias, maisto atliekos — rudas), ant kiekvieno baltas ženklas.
+  ★ 2 konteineriai → ★★ 3 → ★★★–★★★★★ 4, nuo 4 iki 8 šiukšlių. Pusė užduočių yra rūšiavimas, pusė —
+  „Kur išmesti laikraštį?“ 11 naujų šiukšlių paveikslėlių — Codex, kol kas rodomi emoji. 29 garsai.
+  [Peržiūra ★★★★★](http://localhost:3000/dev/task?g=waste-sort&l=5&s=3). **Tėvams:** jei jūsų savivaldybėje
+  konteinerių spalvos kitos, pasakykite — pakeisime.

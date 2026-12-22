@@ -44650,5 +44650,179 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T20:10:14.969Z",
     "trimmed": true
+  },
+  "lt-lyhv2a": {
+    "text": "Kartoninė dėžė — į popieriaus konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:39.735Z",
+    "trimmed": true
+  },
+  "lt-155wpam": {
+    "text": "Banano žievė — į maisto atliekų konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:39.798Z",
+    "trimmed": true
+  },
+  "lt-9p0wuj": {
+    "text": "Jogurto indelis — į plastiko konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:39.856Z",
+    "trimmed": true
+  },
+  "lt-wdlmnt": {
+    "text": "Kiaušinio lukštas — į maisto atliekų konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:39.916Z",
+    "trimmed": true
+  },
+  "lt-brkl1f": {
+    "text": "Kur išmesti jogurto indelį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:40.615Z",
+    "trimmed": true
+  },
+  "lt-1udfa1w": {
+    "text": "Kur išmesti kiaušinio lukštą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:40.776Z",
+    "trimmed": true
+  },
+  "lt-37z6rh": {
+    "text": "Kur išmesti kartoninę dėžę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:40.847Z",
+    "trimmed": true
+  },
+  "lt-257qdc": {
+    "text": "Kur išmesti banano žievę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:40.895Z",
+    "trimmed": true
+  },
+  "lt-2uptf0": {
+    "text": "Kur išmesti laikraštį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:41.338Z",
+    "trimmed": true
+  },
+  "lt-bh3uad": {
+    "text": "Kur išmesti plastikinį butelį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:41.514Z",
+    "trimmed": true
+  },
+  "lt-lhvafd": {
+    "text": "Kur išmesti obuolio graužtuką?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:41.564Z",
+    "trimmed": true
+  },
+  "lt-utauhw": {
+    "text": "Kur išmesti plastikinį maišelį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:41.698Z",
+    "trimmed": true
+  },
+  "lt-19fs15o": {
+    "text": "Kur išmesti stiklainį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:41.935Z",
+    "trimmed": true
+  },
+  "lt-1gsq4pm": {
+    "text": "Kur išmesti?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:42.211Z",
+    "trimmed": true
+  },
+  "lt-120g4i2": {
+    "text": "Kur išmesti stiklinį butelį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:42.260Z",
+    "trimmed": true
+  },
+  "lt-13heef": {
+    "text": "Kur išmesti sąsiuvinį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:42.305Z",
+    "trimmed": true
+  },
+  "lt-qmucv4": {
+    "text": "Laikraštis — į popieriaus konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:42.658Z",
+    "trimmed": true
+  },
+  "lt-1jk6jrf": {
+    "text": "Plastikas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:42.853Z",
+    "trimmed": true
+  },
+  "lt-1yv2dno": {
+    "text": "Maisto atliekos.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:42.940Z",
+    "trimmed": true
+  },
+  "lt-g23axi": {
+    "text": "Obuolio graužtukas — į maisto atliekų konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:43.302Z",
+    "trimmed": true
+  },
+  "lt-n2d8jb": {
+    "text": "Popierius.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:43.478Z",
+    "trimmed": true
+  },
+  "lt-1dhznwy": {
+    "text": "Plastikinis butelis — į plastiko konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:43.590Z",
+    "trimmed": true
+  },
+  "lt-1yvskw7": {
+    "text": "Plastikinis maišelis — į plastiko konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:43.814Z",
+    "trimmed": true
+  },
+  "lt-gr4n50": {
+    "text": "Stiklas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:44.070Z",
+    "trimmed": true
+  },
+  "lt-1ow1a7d": {
+    "text": "Puiku! Taip saugome gamtą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:44.188Z",
+    "trimmed": true
+  },
+  "lt-i4d30h": {
+    "text": "Stiklainis — į stiklo konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:44.341Z",
+    "trimmed": true
+  },
+  "lt-xrdzpy": {
+    "text": "Stiklinis butelis — į stiklo konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:44.611Z",
+    "trimmed": true
+  },
+  "lt-spwrvx": {
+    "text": "Surūšiuok šiukšles į konteinerius.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:44.808Z",
+    "trimmed": true
+  },
+  "lt-1bvcy3p": {
+    "text": "Sąsiuvinis — į popieriaus konteinerį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:14:44.947Z",
+    "trimmed": true
   }
 }

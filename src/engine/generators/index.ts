@@ -45,6 +45,7 @@ import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
 import { snowmanRule } from './snowmen';
 import { tangram } from './tangram';
+import { wasteSort } from './waste';
 import { weekdays } from './weekdays';
 import { whatMissing } from './what-missing';
 import { tapResult, wordProblems } from './word-problems';
@@ -113,6 +114,8 @@ export const GENERATORS: Generator[] = [
   opposites,
   // Gamtamokslinis A3 — skęsta, plūduriuoja, magnetas (20 dok. #4)
   sinkFloat,
+  // Gamtamokslinis C3 — atliekų rūšiavimas (20 dok. #5)
+  wasteSort,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,

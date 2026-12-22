@@ -56,7 +56,11 @@ export type Item =
   /** Sniego senis su skaičiais (viršus → apačia); null — „?“ („Sniego seniai“). */
   | { kind: 'snowman'; numbers: (number | null)[] }
   /** Veidukas su jausmu (SVG, „Kaip jaučiasi?“). */
-  | { kind: 'face'; who: Who; feeling: Feeling };
+  | { kind: 'face'; who: Who; feeling: Feeling }
+  /** Atliekų konteineris (SVG, spalva kaip Lietuvoje): popierius, plastikas, stiklas, maisto atliekos. */
+  | { kind: 'wasteBin'; bin: WasteBin };
+
+export type WasteBin = 'paper' | 'plastic' | 'glass' | 'food';
 
 export type Visual =
   /** N vienodų objektų grupė (skaičiavimas). layout padeda UI: eilė / „kauliukas“ / išbarstyta. */

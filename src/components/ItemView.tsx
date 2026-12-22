@@ -10,6 +10,7 @@ import { CardView, SnowmanView } from './PuzzleItems';
 import { SceneView } from './SceneView';
 import { Shape } from './Shape';
 import { Sprite } from './Sprite';
+import { WasteBinView } from './WasteBinView';
 
 /**
  * Bet kuris engine `Item` (sprite / figūra / skaičius) — vienas komponentas visiems renderiams.
@@ -72,6 +73,8 @@ export function ItemView({ item, className }: { item: Item; className?: string }
       return <CardView size={item.size} cells={item.cells} className={className} />;
     case 'snowman':
       return <SnowmanView numbers={item.numbers} className={className} />;
+    case 'wasteBin':
+      return <WasteBinView bin={item.bin} className={className} />;
     case 'face':
       return <FaceView who={item.who} feeling={item.feeling} className={className} />;
     case 'scene':

@@ -236,6 +236,17 @@ const PLACEHOLDER: Record<SpriteId, string> = {
   nail: '📌',
   paperclip: '📎',
   magnet: '🧲',
+  newspaper: '📰',
+  cardboard: '📦',
+  notebook: '📓',
+  plasticbottle: '🧴',
+  yogurt: '🥛',
+  plasticbag: '🛍️',
+  glassbottle: '🍾',
+  jar: '🫙',
+  bananapeel: '🍌',
+  applecore: '🍏',
+  eggshell: '🥚',
 };
 
 /** Kurių failų nėra — kad 404 nekartotume kiekvienam objektui (20 obuolių = 1 užklausa). */

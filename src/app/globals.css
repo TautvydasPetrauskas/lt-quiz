@@ -83,6 +83,11 @@
   --color-cat: #f5a65b;
   --color-cheek: #ff9db0;
   --color-tear: #5cb8ff;
+  /* atliekų konteineriai — kaip Lietuvoje */
+  --color-bin-paper: #3e7bdd;
+  --color-bin-plastic: #f5c518;
+  --color-bin-glass: #30a46c;
+  --color-bin-food: #8b5a2b;
   --color-blanket: #7ec8e3;
   --color-blanket-deep: #4a9fc2;
 
