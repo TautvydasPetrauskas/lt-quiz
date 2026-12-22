@@ -5,6 +5,8 @@ Pirmoji vartotoja — founderio dukra (4–5 m.). Dabartinis tikslas: **v1 veiki
 
 ## Prieš bet ką
 
+Pirmiausia perskaityk [bendrą darbo tvarką](AGENTS.md) ir [aktyvius sprendimus bei darbų eilę](docs/product/07-kas-toliau.md) iki darbų istorijos. Čia „Codex“ ir „Claude“ perduoda vienas kitam darbus. Atnaujink tą pačią eilę, kai gauni naują produkto sprendimą ar užbaigi darbą.
+
 1. Perskaityk `docs/product/01-requirements-v1.md` — kas įeina į v1 ir kas NE.
    **Kas padaryta / kas toliau / ko laukiam iš founderio:** `docs/product/07-kas-toliau.md` (atnaujinti po kiekvieno darbo).
 2. Taisyklės: `.claude/rules/*.md` — laikytis visada.

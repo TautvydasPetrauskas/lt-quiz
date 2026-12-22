@@ -89,3 +89,32 @@ for (const pic of [COLORING_PICTURES[0]!, COLORING_PICTURES.at(-1)!]) {
     expect(Math.min(box.width, box.height)).toBeGreaterThan(Math.min(vp.width, vp.height) * 0.45);
   });
 }
+
+test('programos klausimai pradžioje ir šaltiniai tėvams', async ({ page, hasTouch }) => {
+  await ready(page, '/');
+  const summary = page.locator('summary').filter({ hasText: 'Apie programą ir užduotis' });
+  const title = page.getByRole('heading', { name: 'Ko vaikas mokosi žaisdamas?' });
+  await expect(title).toBeHidden();
+  if (hasTouch) {
+    await summary.tap();
+  } else {
+    await summary.click();
+  }
+  await expect(title).toBeInViewport();
+  const math = page.getByText('Kurios užduotys padeda suprasti matematiką?');
+  await math.click();
+  await expect(page.getByText('Skaičiai → Kur skaičius tiesėje?')).toBeVisible();
+  await expect(page.locator('a[href^="https:"]')).toHaveCount(0);
+  await expectGoodLayout(page, { targets: false });
+  await summary.click();
+  await expect(title).toBeHidden();
+  await expectGoodLayout(page, { fit: true, targets: false });
+  await ready(page, '/#programa');
+  await expect(title).toBeInViewport();
+  await ready(page, '/tevams');
+  await page.getByText('Kur rasti bendrąsias programas?').click();
+  // matematika, lietuvių k., priešmokyklinis, gamtos mokslai, visuomeninis ugdymas
+  await expect(page.getByRole('link', { name: /Emokykla/ })).toHaveCount(5);
+  await page.getByText('Ką vaikas sužino apie gamtą ir pasaulį?').click();
+  await expect(page.getByText('Gyvūnai → Kur gyvena?')).toBeVisible();
+});

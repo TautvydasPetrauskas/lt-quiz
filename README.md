@@ -3,8 +3,7 @@
 Lietuviškos matematikos užduotėlės **5–7 m. vaikams**. Viskas įgarsinta (vaikas neskaito), užduotys generuojamos be galo, sunkumas prisitaiko prie vaiko.
 Veikia naršyklėje: telefone, planšetėje, kompiuteryje. **v1 — tik localhost**, jokių duomenų iš įrenginio.
 
-**Statusas (2026-12-08):** veikia. 4 temos, 🔁 Kartojimas ir 13 naujų užduočių kortelių, 29 užduočių tipai, 5 lygiai, piešimo lenta, 51 spalvinimo paveikslėlis, tėvų zona.
-**Ką darom toliau:** [`docs/product/07-kas-toliau.md`](docs/product/07-kas-toliau.md).
+**Pradėti čia** · [Sprendimai, darbų eilė ir patikrų rezultatai](docs/product/07-kas-toliau.md) · [„Codex“ ir „Claude“ darbo tvarka](AGENTS.md) · [Vietinė MVP plano ir penkių subpuslapių kopija](docs/product/notion/00-mvp.md).
 
 ---
 

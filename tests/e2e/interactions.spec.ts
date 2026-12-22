@@ -861,3 +861,34 @@ test('iškyla: greitai atšaukus draugą turgus neatsidaro, vėl pakvietus — a
   await friends.nth(need - 1).click();
   await expect(page.getByTestId('snack').first()).toBeVisible();
 });
+
+test('Kūno dalys – nosies centras ir kraštai', async ({ page, hasTouch }) => {
+  // Taškai iliustracijoje, nepriklausomi nuo nematomų spaudimo sričių.
+  for (const [x, y] of [
+    [244, 154],
+    [234, 154],
+    [254, 154],
+    [244, 144],
+    [244, 164],
+  ] as const) {
+    await ready(page, '/dev/task?embed=1&g=body-parts&l=1&s=16');
+    const figure = page.getByTestId('body-figure');
+    await expect(figure.locator('image')).toBeAttached();
+    const point = await figure.evaluate(
+      (svg, coords) => {
+        const matrix = (svg as SVGSVGElement).getScreenCTM()!;
+        const p = new DOMPoint(...coords).matrixTransform(matrix);
+        return { x: p.x, y: p.y };
+      },
+      [x, y] as const,
+    );
+    if (hasTouch) {
+      await page.touchscreen.tap(point.x, point.y);
+    } else {
+      await page.mouse.click(point.x, point.y);
+    }
+    await expect(page.locator('nav'), `Taškas (${x}, ${y})`).toContainText(
+      'klaidų: 0 · ✔ teisingai',
+    );
+  }
+});

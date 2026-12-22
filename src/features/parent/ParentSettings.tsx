@@ -13,6 +13,7 @@ import { actions, useAppState } from '@/features/progress/store';
 import { cn } from '@/lib/cn';
 import { ADVANCE_OPTIONS, SESSION_LENGTHS } from '@/lib/storage';
 
+import { ProgramFaq } from './ProgramFaq';
 import { useParentGuard } from './unlock';
 
 /** Papildomus įgūdžius grupuojame pagal turinį, kol nėra atskiros klasės programos. */
@@ -279,6 +280,7 @@ export function ParentSettings() {
           </Pressable>
         )}
       </Section>
+      <ProgramFaq sources />
     </main>
   );
 }

@@ -1,9 +1,9 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-21. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-22. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
-## Aktyvūs sprendimai · 2026-12-20
+## Aktyvūs sprendimai · 2026-12-21
 
 Šią pradžią skaito ir atnaujina abu įrankiai pagal [bendrą darbo tvarką](../../AGENTS.md). Naujas sprendimas pakeičia senesnį įrašą ta pačia tema.
 
@@ -11,14 +11,33 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 - **Klasės** – kiekvienai mokyklinei klasei remtis [oficialiomis bendrosiomis programomis](https://emokykla.lt/bendrosios-programos/visos-bendrosios-programos). Sudaryti dalykų, mokymosi turinio, pasiekimų ir užduočių žemėlapį. Fiksuoti šaltinį, redakciją, klasę arba koncentrą, vertinimo kriterijų ir spragas. Koncentro turinio automatiškai nepriskirti vienai klasei. „Pirmos klasės“ skiltį kurti tik turint programos planą. Senas NMPP planas archyvinis.
 - **Įgyvendinta** – pašalintas „Pirma klasė“ skirtukas. „Kur skaičius tiesėje?“ yra „Skaičiuose“, „Kopijuok tinklelyje“ – „Logikoje ir formose“. Išsaugoti ID ir tiesės užduoties atskyrimas nuo priešmokyklinės mišrios sesijos. Praėjo 715 testų ir 9 temų ekrano patikros.
 
+- **Programa tėvams · „Codex“ 2026-12-21.** [DUK](http://localhost:3000/#programa) jau veikia pradžioje ir tėvų zonoje, patikrinta 9 įrenginių profiliuose. Abi vietos naudoja [ProgramFaq](../../src/features/parent/ProgramFaq.tsx). Oficialios nuorodos tik tėvų zonoje. Parengus naujo dalyko žemėlapį, čia pridėti esamų kortelių pavyzdžių.
+- **Kai vartotojas sako „tęsk“**, pirmiausia imtis laisvo produkto kūrimo darbo. Testais tikrinti pakeitimus. Jei darbui reikia vaiko, palikti jį gyvam bandymui ir tęsti kitą laisvą darbą.
+
 ## Darbų eilė ir pasiūlymai
 
-- [ ] **„Codex“ · 2026-12-21.** Pradžios apačioje kuriami išskleidžiami klausimai apie programą ir užduotis.
+### Perdavimas „Claude“ ir „Codex“ · 2026-12-22
 
-- **2026-12-21 · Pasiūlymas po vartotojo klausimo apie paaiškinimus.** Patikrinta sesijos ir „Raidžių“ logika. Žemėlapis dar atskiras, „Trumpi sakiniai“ po sėkmės perskaito sakinį. Siūlomas kitas žingsnis – šioje kortelėje susieti vaiko klaidą su garsine užuomina (supainiojus ANT ir PO paryškinti žodį), po sėkmės vaizdu ir balsu paaiškinti santykį. Tėvams rodyti, ką vaikas mokosi, ką stebėti ir nuorodą į 1–2 klasių programą. Įgyvendinimas dar nepatvirtintas.
+1. [x] **„Pasaulio“ DUK — padaryta 2026-12-22 („Claude“):** klausimas „Ką vaikas sužino apie gamtą ir pasaulį?“ su „Kur gyvena?“, „Kaip žiemoja?“, „Koks medis?“, „Koks metų laikas?“; tėvų zonoje + priešmokyklinio, gamtos mokslų ir visuomeninio ugdymo nuorodos. Pradinis užrašas: [Programos žemėlapis](19-pasaulis-programa.md) parengtas. Patikrinus [DUK](../../src/features/parent/ProgramFaq.tsx), „Pasaulio“ pavyzdžių dar nėra. Pridėti „Kur gyvena?“, „Koks medis?“ ir „Koks metų laikas?“, paaiškinti, ką stebėti namuose. Atskirti priešmokyklinę programą ir 1–2 klasių turinį. Oficialias nuorodas rodyti tik tėvų zonoje.
 
-- [x] **„Claude“ · 2026-12-21 · Pasaulis — naujos kortelės + mišri tema:** Kas čia?, Kur gyvena?, Kaip žiemoja?, Kieno vaikas?, Koks medis? ir „Pasaulis“ (visos kartu); Kūno dalys ★★ be ★ dalių + nauji ★★★. Lygiai pagal [19-pasaulis-programa.md](19-pasaulis-programa.md) (founderis: „sunkesniame lygyje iškart sudėtingesnius“). **Laukia Codex:** 2 partija (67 + grupių ženklai ir kortelės, `assets/prompts/CODEX.md`) — kol jos nėra, ★★★+ keli gyvūnai rodomi tuo pačiu emoji. Taip pat pagal 1 kl. programą: ✈️ Kuo keliausi?, 🌱 Gyva ar negyva?, 🍂 Koks metų laikas? (Pasaulio skirtuke 11 kortelių; 🇱🇹 vėliava ištrinta 2026-12-22 — founderis: „lengva vaikui, trink“). **2026-12-22:** „Kas čia?“ išskaidyta į 4 korteles naujame skirtuke 🦊 „Gyvūnai“ (žvėrys, paukščiai, vandens gyvūnai, vabzdžiai; +37 gyvūnai). Codex sugeneravo 37 naujus + 3 kortelių paveikslėlius ir naują kiaunę (medyje, tamsi — dabar aiškiai skiriasi nuo ūdros); „Claude“ peržiūrėjo 2026-12-22: stilius vienodas, `images:check` 274/274. Sniegena ir kikilis panašūs (raudona / oranžinė krūtinė) — tyčia kartu tik ★★★ ir ★★★★★. Rūšiavimo kortelėse (Kur gyvena?, Kaip žiemoja?, Gyva ar negyva?, Kuo keliausi?, metų laikai ★★★★+, medžiai ★★★★★, ežeras/jūra) pusė užduočių dabar — „pasirink vieną“ („Kas gyvena miške?“, „Kas žiemą miega?“), kad sesija nebūtų 8× „Sutempk“. Sesija nebekartoja to paties klausimo su tuo pačiu atsakymu (`sameAnswer`, testas `tests/session-repeats.test.ts`); mažiems lygiams pridėta turinio (Kieno vaikas ★, Koks medis ★–★★, Metų laikai, Paukščiai ★★★★, Vabzdžiai ★★★★). **Founderiui:** pažaisti ★ → ★★★★★; `scope.md` sako „kitos pasaulio temos — po playtest'o“ — ar palikti šias tris ir ar toliau daryti sveiką maistą, saugų elgesį, Lietuvos žemėlapį?
-- [x] **„Claude“ · 2026-12-21 · „Pasaulio“ žemėlapis pagal programas — padaryta:** [19-pasaulis-programa.md](19-pasaulis-programa.md). Priešmokyklinė + gamtos mokslai ir visuomeninis ugdymas 1–2 kl. → 6 siūlomos užduotys (vėliava, naminis ar laukinis, kieno vaikas, koks medis, transportas, gyva ar negyva). Codex'ui paruošti 37 paveikslėliai (`assets/prompts/CODEX.md`: gyvūnai, jaunikliai, medžiai, lapai, vaisiai). **Laukia founderio:** ar pradėti nuo vėliavos (paveikslėlių nereikia).
+Likę penki punktai yra „Codex“ pasiūlymai. Vartotojas jų įgyvendinimo dar nepatvirtino.
+
+2. **Pagalba pagal klaidą.** Pirmiausia siūloma „Trumpuose sakiniuose“ išbandyti garsinę užuominą ir trumpą animaciją, kai vaikas supainioja ANT ir PO.
+3. **Skaitymo supratimas.** Pagal [„Kas turi kamuolį?“](http://localhost:3000/kalbos-planas.html#istorija) pasiūlyti vaikui perskaityti trumpą istoriją, atsakyti į klausimą ir atkurti įvykių eilę.
+4. **Matematika.** [Plane](18-pirma-klase-matematika.md) aprašyta balsų diagrama, skaičių lentelė iki 100 ir matavimas liniuote. Ankstesnė „Kiek kaladėlių?“ idėja atmesta 2026-12-14.
+5. **Nuotykiai.** Siūlomas atskiras skirtukas kelių veiksmų misijoms „Iškyla“ ir „Meškiuko lobis“. Atrankos kriterijai pateikti žemiau.
+6. **Pažangos ataskaita tėvams.** Dabar matomi įgūdžio lygis, bandymai ir teisingų atsakymų iš pirmo karto dalis. Siūloma paaiškinti, kas vaikui pavyksta savarankiškai, kur dažniau prireikia pagalbos ir kurią kortelę išbandyti toliau. Pirmiausia išsiaiškinti, ką galima pagrįsti turimais duomenimis.
+
+### Dabartinė būklė ir peržiūros
+
+- **[„Gyvūnai“ · 41 iliustracija](http://localhost:3000/gyvunai-41.html)** · 2026-12-22 įkelta. Toliau su vaiku palyginti garnį ir gervę, sniegeną ir kikilį. Kiaunė ir ūdra užduotyje kartu nerodomos.
+
+- **„Pasaulio“ iliustracijos · 2026-12-22.** [Antroji partija (liko 101)](http://localhost:3000/pasaulis-102.html) ir [pirmoji (37)](http://localhost:3000/pasaulis-37.html) paruoštos. Toliau su vaiku išbandyti [„Pasaulį“](http://localhost:3000/temos) ir stebėti, ar atskiria žvirblį, gegutę ir varnėną bei ančiuką ir žąsiuką.
+
+- **2026-12-21 · Pasiūlymas po vartotojo klausimo apie paaiškinimus.** Patikrinta sesijos ir „Raidžių“ logika. Žemėlapis dar atskiras, „Trumpi sakiniai“ po sėkmės perskaito sakinį. Siūlomas kitas žingsnis – šioje kortelėje susieti vaiko klaidą su garsine užuomina (supainiojus ANT ir PO paryškinti žodį), po sėkmės vaizdu ir balsu paaiškinti santykį. Paaiškinimai tėvams įgyvendinti DUK. Garsinė pagalba pagal konkrečią klaidą dar nepatvirtinta.
+
+- [x] **„Claude“ · 2026-12-21 · Pasaulis — naujos kortelės + mišri tema:** Kas čia?, Kur gyvena?, Kaip žiemoja?, Kieno vaikas?, Koks medis? ir „Pasaulis“ (visos kartu); Kūno dalys ★★ be ★ dalių + nauji ★★★. Lygiai pagal [19-pasaulis-programa.md](19-pasaulis-programa.md) (founderis: „sunkesniame lygyje iškart sudėtingesnius“). Antros partijos iliustracijos įkeltos 2026-12-22. Taip pat pagal 1 kl. programą: ✈️ Kuo keliausi?, 🌱 Gyva ar negyva?, 🍂 Koks metų laikas? (Pasaulio skirtuke 11 kortelių; 🇱🇹 vėliava ištrinta 2026-12-22 — founderis: „lengva vaikui, trink“). **2026-12-22:** „Kas čia?“ išskaidyta į 4 korteles naujame skirtuke 🦊 „Gyvūnai“ (žvėrys, paukščiai, vandens gyvūnai, vabzdžiai; +37 gyvūnai). Codex sugeneravo 37 naujus + 3 kortelių paveikslėlius ir naują kiaunę (medyje, tamsi — dabar aiškiai skiriasi nuo ūdros); „Claude“ peržiūrėjo 2026-12-22: stilius vienodas, `images:check` 274/274. Sniegena ir kikilis panašūs (raudona / oranžinė krūtinė) — tyčia kartu tik ★★★ ir ★★★★★. Rūšiavimo kortelėse (Kur gyvena?, Kaip žiemoja?, Gyva ar negyva?, Kuo keliausi?, metų laikai ★★★★+, medžiai ★★★★★, ežeras/jūra) pusė užduočių dabar — „pasirink vieną“ („Kas gyvena miške?“, „Kas žiemą miega?“), kad sesija nebūtų 8× „Sutempk“. Sesija nebekartoja to paties klausimo su tuo pačiu atsakymu (`sameAnswer`, testas `tests/session-repeats.test.ts`); mažiems lygiams pridėta turinio (Kieno vaikas ★, Koks medis ★–★★, Metų laikai, Paukščiai ★★★★, Vabzdžiai ★★★★). **Founderiui:** pažaisti ★ → ★★★★★; `scope.md` sako „kitos pasaulio temos — po playtest'o“ — ar palikti šias tris ir ar toliau daryti sveiką maistą, saugų elgesį, Lietuvos žemėlapį?
+- [x] **„Claude“ · 2026-12-21 · „Pasaulio“ žemėlapis pagal programas — padaryta:** [19-pasaulis-programa.md](19-pasaulis-programa.md). Priešmokyklinė + gamtos mokslai ir visuomeninis ugdymas 1–2 kl. → 6 siūlomos užduotys (vėliava, naminis ar laukinis, kieno vaikas, koks medis, transportas, gyva ar negyva). Pirmos partijos 37 paveikslėliai importuoti. Vėliavos užduotis pašalinta 2026-12-22.
 - **Peržiūra** · [Lietuvių kalba ir literatūra, 1–2 klasės](http://localhost:3000/kalbos-planas.html) · [Matematika, 1 klasė](18-pirma-klase-matematika.md). Pasiūlymas po „Trumpų sakinių“ – [„Kas turi kamuolį?“](http://localhost:3000/kalbos-planas.html#istorija).
 - **Pasiūlymas** – [iškylautojų balsų diagrama](18-pirma-klase-matematika.md). Laukia sprendimo.
 
@@ -42,6 +61,18 @@ Vartotojas pasiūlė atskirai išskirti veiklas, kuriose reikia ką nors padaryt
 [MVP planas](notion/00-mvp.md) · [Ankstesnė „Claude“ peržiūra](notion/01-06b.md) · [Konkurentai](notion/02-konkurentai.md) · [Synthesis, Dino ir animacijos](notion/03-synthesis-dino.md) · [Šeimos misijos](notion/04-misijos.md) · [51 užduoties auditas](notion/05-auditas.md). Tai vienkartinė kopija. Dabartinę eigą atnaujiname čia.
 
 ## Darbų istorija
+
+2026-12-22 · „Codex“ importavo 3 korteles, 37 naujus gyvūnus ir atnaujintą kiaunę. Patikslintos garnio, aštuonkojo, musės ir uodo iliustracijos. Visi 41 PNG su alfa yra 1024 × 1024. „images:check“ patikrino 274 iš 274 WebP, klaidų 0. Galerija ir visi 41 paveikslėlis grąžina HTTP 200.
+
+2026-12-22 · „Codex“ pašalino iš galerijos ištrintos vėliavos kortelės nuorodą. Patikrinta, kad visi 101 rodomas failas yra diske. Toliau papildyti DUK „Pasaulio“ užduočių pavyzdžiais.
+
+2026-12-22 · „Claude“ peržiūrėjo 102 naujas iliustracijas akimis: stilius vienodas, panašios poros atskiriamos (kiškis rudas / triušis pilkas, angis su zigzagu / žaltys, bitė / vapsva / kamanė, ančiukas geltonas / žąsiukas pilkas). Klevas, ąžuolas ir liepa vis dar panašūs, todėl užduotyse jie atpažįstami tik iš lapų ir vaisių. `goat.webp` turėjo pusiau permatomą baltą foną: pataisyta, o `images:check` dabar tokį foną aptinka.
+
+2026-12-22 · „Codex“ užbaigė [102 iliustracijas](http://localhost:3000/pasaulis-102.html) pagal „Claude“ sąrašą. 10 temų kortelių ir 92 objektai. Visi PNG 1024 × 1024 su alfa, žaidimui importuoti 512 × 512 WebP. Žvirblis pergeneruotas dėl dydžio, urvas – be raidžių. „images:check“ patikrino 235 iš 235, klaidų 0. Galerija atsidaro (HTTP 200). Patvirtinimas po peržiūros paliktas komandai.
+
+2026-12-21 · „Codex“ sugeneravo ir importavo pirmus 37 „Pasaulio“ paveikslėlius. Originalai `assets/raw`, žaidimui skirti 512 × 512 WebP – `public/sprites`. Aprašymai ir būsena „generated“ – `assets/prompts/sprites.json`. Peržiūrėti mažame formate. „images:check“ patikrino 133 turimus failus, klaidų 0. [Galerija](http://localhost:3000/pasaulis-37.html) grąžina HTTP 200.
+
+2026-12-21 · „Codex“ įgyvendino [„Apie programą ir užduotis“](http://localhost:3000/#programa) pradžios apačioje ir tėvų zonoje. Septyni klausimai, šeši pavyzdžiai su temų ir kortelių pavadinimais iš katalogo. Oficialios nuorodos tik tėvų zonoje. Praėjo 9 DUK sąveikos patikros ir atnaujinti 6 pradžios vaizdai. Toliau pildyti pavyzdžius atsiradus kitų dalykų žemėlapiams.
 
 2026-12-21 · „Codex“ susiejo 9 „Raidžių“ korteles su [lietuvių kalbos ir literatūros programa](https://emokykla.lt/bendrosios-programos/pradinis-ugdymas/22). [Žemėlapyje](../../public/kalbos-planas.html) aptartos 4 sritys, pateikti stebėjimo kriterijai ir trys istorijos variantai. Patikrinti katalogo ID ir generatorių veiksmai. Programa pateikta bendrai 1–2 klasėms. Abiejų dalykų planuose pažymėta V-1269 suvestinės redakcijos pradžia 2026-09-01. Vaiko meniu nepakeistas.
 

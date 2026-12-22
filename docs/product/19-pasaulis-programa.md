@@ -91,8 +91,7 @@ beveik vienodai (apvalus žalias vainikas) → ★–★★ tik aiškiai skirtin
 
 **✅ Padaryta 2026-12-21 („Claude“):** 2–6 užduotys — kortelės „Kas čia?“ (`animal-name`), „Kur gyvena?“
 (`animal-home`), „Kaip žiemoja?“ (`animal-winter`), „Kieno vaikas?“ (`animal-baby`), „Koks medis?“ (`tree-name`),
-`src/engine/generators/world.ts`. Testai, garsai, E2E 8 įrenginiuose. **Kol Codex neįkėlė 2 partijos**, keli
-gyvūnai rodomi tuo pačiu emoji (🐦 gegutė / varnėnas / žvirblis, 🐥 ančiukas / žąsiukas) — ★★★+ žaisti po jos.
+`src/engine/generators/world.ts`. Testai, garsai, E2E 8 įrenginiuose. 2026-12-22 gegutė, varnėnas, žvirblis, ančiukas ir žąsiukas turi atskirus paveikslėlius.
 
 ### Vėliau (be naujų paveikslėlių arba po playtest'o)
 
@@ -109,9 +108,6 @@ Vienas stilius (`assets/prompts/style.json`), visi `story: true` (nepatenka į s
 (kiškis/triušis, žaltys/angis, bitė/vapsva) aprašuose — skiriamieji požymiai, kad vaikas tikrai galėtų atskirti.
 
 - **1 partija (37):** ūkio ir miško gyvūnai, pirmi jaunikliai, 9 medžiai, lapai ir vaisiai.
-- **2 partija (66):** Lietuvos miško (9), paukščiai (10), vabzdžiai (8), ropliai, varliagyviai, žuvys (6), kitų šalių
-  (12), jaunikliai (9), augalai ir vaisiai (12).
+- **[2 partija (102)](http://localhost:3000/pasaulis-102.html)** · 2026-12-22 importuota 10 kortelių, 66 gyvūnų ir augalų iliustracijos, 9 aplinkos ir žiemojimo ženklai, 12 transporto priemonių ir 5 kiti objektai.
 
-Prompt'ai — `assets/prompts/CODEX.md` (`pnpm images:prompts`).
-
-## Atviri klausimai founderiui
+[Generavimo aprašymai](../../assets/prompts/sprites.json) · [atliktų darbų sąrašas](../../assets/prompts/CODEX.md).

@@ -9,6 +9,7 @@ import { Sprite } from '@/components/Sprite';
 import { StarCount } from '@/components/StarCount';
 import { GoalsChip } from '@/features/goals/GoalsChip';
 import { ParentGate } from '@/features/parent/ParentGate';
+import { HomeProgramFaq } from '@/features/parent/ProgramFaq';
 import { useAppState } from '@/features/progress/store';
 import { audio } from '@/lib/audio';
 
@@ -22,13 +23,15 @@ export function HomeScreen() {
   }
   return (
     <main className="relative isolate flex min-h-full flex-col p-4 md:p-7 short:p-2">
-      <Meadow />
+      <div className="absolute inset-x-0 top-0 -z-10 h-dvh">
+        <Meadow />
+      </div>
       <header className="flex items-center justify-between">
         <StarCount value={loaded ? progress.stars : null} />
         <ParentGate className="rounded-full bg-surface/80 text-ink" />
       </header>
       {/* iPad gulsčiai (768 aukščio) turi tilpti be slinkimo — auditas 2026-12-18: apačia buvo nukirpta */}
-      <div className="my-auto flex flex-col items-center gap-6 pb-6 md:gap-6 short:gap-4 short:pb-2">
+      <div className="my-auto flex flex-col items-center gap-5 pb-4 md:gap-5 short:gap-2 short:pb-3 cramped:gap-4">
         <div className="flex flex-col items-center short:flex-row">
           <div aria-hidden className="flex items-end justify-center">
             <Sprite id="star" className="mb-5 size-12 -rotate-12 md:size-20 short:hidden" />
@@ -71,6 +74,7 @@ export function HomeScreen() {
           <GoalsChip />
         </div>
       </div>
+      <HomeProgramFaq />
     </main>
   );
 }
