@@ -140,7 +140,8 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
                         : // scena („KATĖ ANT LOVOS“): 4 plytelės 2×2 turi tilpti telefone gulsčiai
                           o.item.kind === 'scene' ||
                             o.item.kind === 'face' ||
-                            o.item.kind === 'wasteBin'
+                            o.item.kind === 'wasteBin' ||
+                            o.item.kind === 'sky'
                           ? 'size-24 md:size-40 short:size-20'
                           : // skiemuo („MA“) — mažesnis šriftas, kad tilptų plytelėje
                             o.item.kind === 'letter' && o.item.value.length > 1

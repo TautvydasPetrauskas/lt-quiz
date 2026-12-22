@@ -60,7 +60,11 @@ export type Item =
   /** Atliekų konteineris (SVG, spalva kaip Lietuvoje): popierius, plastikas, stiklas, maisto atliekos. */
   | { kind: 'wasteBin'; bin: WasteBin }
   /** Erdvės figūra (SVG): kubas arba rutulys („Kubas ar rutulys?“). */
-  | { kind: 'solid'; solid: SolidId; color: ColorId };
+  | { kind: 'solid'; solid: SolidId; color: ColorId }
+  /** Paros dalis (SVG dangus): rytas — saulė teka, diena — aukštai, vakaras — leidžiasi, naktis — mėnulis. */
+  | { kind: 'sky'; part: DayPart };
+
+export type DayPart = 'morning' | 'day' | 'evening' | 'night';
 
 export type SolidId = 'cube' | 'sphere';
 

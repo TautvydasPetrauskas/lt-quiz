@@ -9,6 +9,7 @@ import { NumberTile } from './NumberTile';
 import { CardView, SnowmanView } from './PuzzleItems';
 import { SceneView } from './SceneView';
 import { Shape } from './Shape';
+import { SkyView } from './SkyView';
 import { SolidView } from './SolidView';
 import { Sprite } from './Sprite';
 import { WasteBinView } from './WasteBinView';
@@ -74,6 +75,8 @@ export function ItemView({ item, className }: { item: Item; className?: string }
       return <CardView size={item.size} cells={item.cells} className={className} />;
     case 'snowman':
       return <SnowmanView numbers={item.numbers} className={className} />;
+    case 'sky':
+      return <SkyView part={item.part} className={className} />;
     case 'solid':
       return <SolidView solid={item.solid} color={item.color} className={className} />;
     case 'wasteBin':

@@ -45268,5 +45268,299 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T20:27:19.999Z",
     "trimmed": true
+  },
+  "lt-1yqc1gu": {
+    "text": "Kada keliamės?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:28.846Z",
+    "trimmed": true
+  },
+  "lt-4h2u5z": {
+    "text": "Diena ir naktis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:28.898Z",
+    "trimmed": true
+  },
+  "lt-74zozg": {
+    "text": "Diena, o tada vakaras.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:28.984Z",
+    "trimmed": true
+  },
+  "lt-1wzeroe": {
+    "text": "Kada miegame?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:29.181Z",
+    "trimmed": true
+  },
+  "lt-dh4e6d": {
+    "text": "Kada pusryčiaujame?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:29.643Z",
+    "trimmed": true
+  },
+  "lt-19j6zv7": {
+    "text": "Kada saulė leidžiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:29.749Z",
+    "trimmed": true
+  },
+  "lt-iq7epc": {
+    "text": "Kada saulė teka?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:29.806Z",
+    "trimmed": true
+  },
+  "lt-1xvxw4e": {
+    "text": "Kada pietaujame?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:29.963Z",
+    "trimmed": true
+  },
+  "lt-72gtoy": {
+    "text": "Kada vakarieniaujame?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:30.410Z",
+    "trimmed": true
+  },
+  "lt-1wgucx": {
+    "text": "Kada tamsu?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:30.469Z",
+    "trimmed": true
+  },
+  "lt-1rlxc0s": {
+    "text": "Kada šviesu?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:30.512Z",
+    "trimmed": true
+  },
+  "lt-c2vtmn": {
+    "text": "Kada saulė šviečia aukštai?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:30.608Z",
+    "trimmed": true
+  },
+  "lt-1e25bnw": {
+    "text": "Kada šviečia žvaigždės?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:31.073Z",
+    "trimmed": true
+  },
+  "lt-2ps4ve": {
+    "text": "Kas būna po dienos?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:31.122Z",
+    "trimmed": true
+  },
+  "lt-1tscsu7": {
+    "text": "Kada žaidžiame lauke?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:31.168Z",
+    "trimmed": true
+  },
+  "lt-16wlr1x": {
+    "text": "Kas būna po nakties?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:31.214Z",
+    "trimmed": true
+  },
+  "lt-18gvvk4": {
+    "text": "Kas būna po ryto?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:31.659Z",
+    "trimmed": true
+  },
+  "lt-1tngf02": {
+    "text": "Kas būna po vakaro?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:31.703Z",
+    "trimmed": true
+  },
+  "lt-dsi0kt": {
+    "text": "Kas būna prieš naktį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:31.859Z",
+    "trimmed": true
+  },
+  "lt-k06ghx": {
+    "text": "Kas būna prieš dieną?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:31.907Z",
+    "trimmed": true
+  },
+  "lt-dd4yl6": {
+    "text": "Kas būna prieš vakarą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:32.423Z",
+    "trimmed": true
+  },
+  "lt-bu1mo6": {
+    "text": "Keliamės ryte.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:32.467Z",
+    "trimmed": true
+  },
+  "lt-1wbewwg": {
+    "text": "Kas būna prieš rytą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:32.512Z",
+    "trimmed": true
+  },
+  "lt-107c5ej": {
+    "text": "Kur diena?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:32.566Z",
+    "trimmed": true
+  },
+  "lt-1q46dve": {
+    "text": "Kur naktis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:32.979Z",
+    "trimmed": true
+  },
+  "lt-ynfur": {
+    "text": "Kur rytas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:33.025Z",
+    "trimmed": true
+  },
+  "lt-ga0p1p": {
+    "text": "Kur vakaras?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:33.083Z",
+    "trimmed": true
+  },
+  "lt-4tejgq": {
+    "text": "Lauke žaidžiame dieną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:33.263Z",
+    "trimmed": true
+  },
+  "lt-qn1j8n": {
+    "text": "Miegame naktį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:33.507Z",
+    "trimmed": true
+  },
+  "lt-1mm43nh": {
+    "text": "Pietaujame dieną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:33.586Z",
+    "trimmed": true
+  },
+  "lt-1sewunv": {
+    "text": "Naktis, o tada rytas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:33.746Z",
+    "trimmed": true
+  },
+  "lt-19m0ab3": {
+    "text": "Po dienos — vakaras.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:33.971Z",
+    "trimmed": true
+  },
+  "lt-1u4509j": {
+    "text": "Po ryto — diena.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:34.218Z",
+    "trimmed": true
+  },
+  "lt-1d02ygw": {
+    "text": "Po nakties — rytas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:34.267Z",
+    "trimmed": true
+  },
+  "lt-1ps4hly": {
+    "text": "Po vakaro — naktis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:34.313Z",
+    "trimmed": true
+  },
+  "lt-1x9g8lx": {
+    "text": "Pusryčiaujame ryte.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:34.624Z",
+    "trimmed": true
+  },
+  "lt-1uy62vm": {
+    "text": "Rytas, o tada diena.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:34.913Z",
+    "trimmed": true
+  },
+  "lt-ihq6at": {
+    "text": "Saulė leidžiasi vakare.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:34.960Z",
+    "trimmed": true
+  },
+  "lt-dtbnbk": {
+    "text": "Saulė aukštai dieną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:35.010Z",
+    "trimmed": true
+  },
+  "lt-1f8t4wo": {
+    "text": "Saulė teka ryte.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:35.276Z",
+    "trimmed": true
+  },
+  "lt-al3x4w": {
+    "text": "Tamsu naktį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:35.431Z",
+    "trimmed": true
+  },
+  "lt-dhk3z6": {
+    "text": "Vakarieniaujame vakare.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:35.690Z",
+    "trimmed": true
+  },
+  "lt-k8s5pl": {
+    "text": "Vakaras, o tada naktis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:35.739Z",
+    "trimmed": true
+  },
+  "lt-1l3a700": {
+    "text": "Čia diena.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:35.782Z",
+    "trimmed": true
+  },
+  "lt-1jusifp": {
+    "text": "Čia naktis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:36.021Z",
+    "trimmed": true
+  },
+  "lt-1ro0i5u": {
+    "text": "Čia vakaras.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:36.219Z",
+    "trimmed": true
+  },
+  "lt-1kqs5m0": {
+    "text": "Čia rytas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:36.261Z",
+    "trimmed": true
+  },
+  "lt-k8867s": {
+    "text": "Šviesu dieną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:36.382Z",
+    "trimmed": true
+  },
+  "lt-18f9hx6": {
+    "text": "Žvaigždės šviečia naktį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:31:36.874Z",
+    "trimmed": true
   }
 }

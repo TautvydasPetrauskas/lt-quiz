@@ -98,7 +98,7 @@ kad kortelę galima būtų žaisti iškart.
 | 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)           | ✅ 2026-12-22 |
 | 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | kubas ar rutulys, daiktai (kamuolys, kauliukas); cilindro programoje nėra | ✅ 2026-12-22 |
 | 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                                | ✅ 2026-12-22 |
-| 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis                | ⬜            |
+| 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis                | ✅ 2026-12-22 |
 | 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                                | ⬜            |
 | 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md))    | ⬜            |
 | 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                    | ⬜            |
@@ -176,3 +176,10 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   ★ „Kas gesina gaisrus?“ / „Kas naudoja gesintuvą?“ · ★★ daiktas → žmogus · ★★★ „Ką naudoja gydytoja?“ ·
   ★★★★ abu, 4 variantai · ★★★★★ surūšiuok 6 daiktus 3 žmonėms. 17 naujų paveikslėlių — Codex, kol kas emoji.
   51 garsas. [Peržiūra ★★★★★](http://localhost:3000/dev/task?g=jobs&l=5&s=3).
+
+- **🌙 Diena ir naktis** · 2026-12-22 („Claude“). Kortelė skirtuke „Pasaulis“ (`daytime`, įgūdis Paros dalys).
+  Variantai — SVG dangus su nameliu (`components/SkyView.tsx`): rytas — šviesiai rausvas, saulė teka kairėje;
+  diena — mėlynas, saulė aukštai; vakaras — oranžinis, saulė leidžiasi dešinėje; naktis — mėnulis, žvaigždės, šviečia langas.
+  ★ diena ar naktis („Kada miegame?“) · ★★ 4 paros dalys, 3 variantai („Kada pusryčiaujame?“, „Kada saulė leidžiasi?“) ·
+  ★★★ 4 variantai · ★★★★ „Kas būna po vakaro?“, „Kas būna prieš dieną?“ · ★★★★★ viskas. Paveikslėlių nereikia
+  (tik kortelės). 49 garsai. [Peržiūra ★★★](http://localhost:3000/dev/task?g=daytime&l=3&s=3).

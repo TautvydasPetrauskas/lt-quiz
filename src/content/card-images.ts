@@ -51,6 +51,8 @@ export const CARD_IMAGES: Record<string, string> = {
   'kubas-rutulys': 'a colorful toy cube block and a shiny round ball side by side, simple and bold',
   'kas-ka-dirba':
     'a friendly firefighter, a woman doctor and a chef standing side by side and smiling, simple and bold',
+  'diena-naktis':
+    'a round picture split in half: left half a sunny blue day sky with a smiling sun, right half a dark night sky with a crescent moon and stars',
   robotukas:
     'a cute small friendly toy robot standing on a square board grid, with a golden star a few squares away and a row of chunky arrow cards below',
   'sniego-seniai': 'three small cute snowmen standing in a row in the snow',

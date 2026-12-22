@@ -165,6 +165,15 @@
   --color-hill: #c9ec98;
   --color-grass: #a7e1a3;
   --color-sky: #c5eeff;
+  /* paros dalys (SkyView) */
+  --color-sky-morning: #ffd9c2;
+  --color-sky-day: #8fd3ff;
+  --color-sky-evening: #f59e5b;
+  --color-sky-night: #27306b;
+  --color-sun: #ffcf3f;
+  --color-moon: #fff3b0;
+  --color-ground: #6cc070;
+  --color-ground-night: #2f5d3a;
 }
 .meadow {
   background: linear-gradient(var(--color-sky), var(--color-paper) 80%);

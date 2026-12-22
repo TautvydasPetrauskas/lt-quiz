@@ -7,6 +7,7 @@ import { compareNumbers } from './compare-numbers';
 import { connectDots } from './connect-dots';
 import { copyGrid } from './copy-grid';
 import { countObjects } from './count-objects';
+import { daytime } from './daytime';
 import { feelings } from './feelings';
 import { findNumber } from './find-number';
 import { jobs } from './jobs';
@@ -122,6 +123,8 @@ export const GENERATORS: Generator[] = [
   solids,
   // Visuom. B4 — profesijos (20 dok. #7)
   jobs,
+  // Gamt. A1 + Visuom. C2 — paros dalys (20 dok. #8)
+  daytime,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,
