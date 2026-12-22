@@ -36,6 +36,7 @@ import { linePlace } from './place-value';
 import { readCount } from './read-count';
 import { readSentence } from './read-sentence';
 import { shop, shopAfford } from './real-life';
+import { robotPath } from './robot';
 import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
@@ -101,6 +102,8 @@ export const GENERATORS: Generator[] = [
   overlayCards,
   snowmanRule,
   copyGrid,
+  // priešmokyklinio programa, Mat. B2–B3 (20 dok. #1)
+  robotPath,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,

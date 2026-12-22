@@ -52,6 +52,7 @@ type Generator = {
 | `weekdays`         | savaitės dienos   | none                       | choice `week` + ✓             | rodyklė, po/prieš → be skaičių, poryt/užvakar/tarp                    |
 | `what-missing`     | atmintis          | none                       | memory (antklodė)             | 3 daiktai, tuščia vieta → 6 panašūs, „Kas atsirado?“                  |
 | `tangram`          | dėlionės          | none                       | tangram                       | 2–3 dalys su kontūrais → 5–7 be kontūrų, 🔄, + 1 nereikalinga         |
+| `robot-path`       | erdvė             | none                       | program (rodyklės + ▶)        | 3×3 tiesiai 2 → 4×4 su akmenimis 5–6 → pataisyk vieną rodyklę         |
 
 **1 klasė** (`track: grade1`, įgūdis `place-value`, BP 1 kl. 1.1 — skaičiaus sandara; `place-value.ts`):
 

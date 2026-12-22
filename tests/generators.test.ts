@@ -77,6 +77,8 @@ const answerFromSolution = (t: Task): Answer => {
         kind: 'tapPart',
         region: BODY_REGIONS.find((r) => r.parts.includes(s.part as BodyPart))!.id,
       };
+    case 'program':
+      return { kind: 'program', steps: s.steps };
   }
 };
 

@@ -892,3 +892,49 @@ test('Kūno dalys – nosies centras ir kraštai', async ({ page, hasTouch }) =>
     );
   }
 });
+
+test('robotukas: rodyklės → ▶; užkliuvo — grįžta, programa lieka; pataisius — nueina', async ({
+  page,
+}) => {
+  const t = getGenerator('robot-path').generate(7, 3);
+  if (t.interaction.kind !== 'program' || t.solution.kind !== 'program') {
+    throw new Error('program');
+  }
+  const sol = t.solution.steps;
+  await ready(page, '/dev/task?embed=1&g=robot-path&l=3&s=7');
+  const pad = (d: string) => page.locator(`[data-testid="program"] ~ div [data-dir="${d}"]`);
+  // pirma rodyklė neteisinga (priešinga kryptis), kitos — teisingos
+  const opposite = { up: 'down', down: 'up', left: 'right', right: 'left' } as const;
+  await pad(opposite[sol[0]!]).click();
+  for (const d of sol.slice(1)) {
+    await pad(d).click();
+  }
+  await page.getByTestId('run').click();
+  await expect(page.getByTestId('robot-grid')).toHaveAttribute('data-done', 'false');
+  await expect(
+    page.locator(`[data-cell="${t.interaction.start}"] [data-testid="robot"]`),
+  ).toBeVisible();
+  // pataisom pirmą vietą
+  await page.locator('[data-slot="0"]').click();
+  await pad(sol[0]!).click();
+  await expect(page.locator('[data-slot="0"]')).toHaveAttribute('data-dir', sol[0]!);
+  await page.getByTestId('run').click();
+  await expect(page.getByTestId('robot-grid')).toHaveAttribute('data-done', 'true');
+  await expect(
+    page.locator(`[data-cell="${t.interaction.goal}"] [data-testid="robot"]`),
+  ).toBeVisible();
+});
+
+test('robotukas ★★★★★: pakeiti netinkamą rodyklę → nueina', async ({ page }) => {
+  const t = getGenerator('robot-path').generate(7, 5);
+  if (t.interaction.kind !== 'program' || t.solution.kind !== 'program') {
+    throw new Error('program');
+  }
+  const sol = t.solution.steps;
+  const at = t.interaction.given!.findIndex((d, i) => d !== sol[i]);
+  await ready(page, '/dev/task?embed=1&g=robot-path&l=5&s=7');
+  await page.locator(`[data-slot="${at}"]`).click();
+  await page.locator(`[data-testid="program"] ~ div [data-dir="${sol[at]}"]`).click();
+  await page.getByTestId('run').click();
+  await expect(page.getByTestId('robot-grid')).toHaveAttribute('data-done', 'true');
+});

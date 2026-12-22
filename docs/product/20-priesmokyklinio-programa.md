@@ -1,0 +1,123 @@
+# Priešmokyklinio ugdymo programa → užduotys · visas žemėlapis
+
+2026-12-22 · „Claude“. Founderis 2026-12-22: **„darom pagal programą, yra docs, daryk sistemingai“.**
+Dukrai 5 m., todėl pirmiausia jos programa: priešmokyklinio ugdymo. Pagal ją renkamės, ką kurti toliau,
+o ne iš galvos.
+
+**Šaltinis:** [Priešmokyklinio ugdymo bendroji programa](https://emokykla.lt/bendrosios-programos/pradinis-ugdymas/8)
+(2022, galioja nuo 2022-09-01; [PDF](https://emokykla.lt/upload/EMOKYKLA/BP/2022-03-10/2022-04-22%20Prie%C5%A1mokyklinio%20ugdymo%20BP.pdf)).
+Skaityta 2026-12-22. Pasiekimų kodai kaip programoje: raidė yra sritis, skaičius yra pasiekimas.
+Matematikos C ir sveikatos B–D sritis perskaitėme tik santraukoje, todėl prieš kuriant tų sričių užduotis
+jas reikia patikrinti PDF.
+1 klasė: [matematika](18-pirma-klase-matematika.md), [pasaulis](19-pasaulis-programa.md),
+[kalba](http://localhost:3000/kalbos-planas.html).
+
+**Ženklai:** ✅ yra kortelė · 🟡 yra iš dalies · ⬜ spraga, tinka ekranui · ➖ ne ekranui (pokalbis, judesys, rašymas ranka) ·
+❌ founderis atmetė (nesiūlyti iš naujo).
+
+## Matematinis ugdymas
+
+| Kodas | Programa (trumpai)                                                                                      | Mūsų kortelės                                                                  | Būsena                                                |
+| ----- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| A1    | Skaičiuoja pirmyn iki 20, atgal nuo 10; kelintinis; „dvi žvaigždės“; kiekis ↔ skaitmuo iki 20           | Skaičiai, Įdėk tiek, Kelintas eilėje?, Sujunk taškus, Varlytė                  | ✅                                                    |
+| A2    | Sudėtis ir atimtis iki 10 (virš pagr. iki 20); vienu daugiau / mažiau, **po lygiai**; rikiavimas        | Sudėtis ir atimtis, Kiek bus?, Uždaviniai, Daugiau ar mažiau, Kam kuris tinka? | 🟡 „po lygiai“ kaip atsakymo nėra                     |
+| A3    | Matuoja sąlyginiu matu; ilgesnis–trumpesnis, sunkesnis–lengvesnis                                       | Dydžiai                                                                        | ❌ matavimas atmestas 2026-12-14, svarstyklės išimtos |
+| B1    | Kalba apie skaičius; ko daugiau, kiek daugiau                                                           | Daugiau ar mažiau, Uždaviniai                                                  | ✅                                                    |
+| B2    | Dėsningumai; **judėjimo kryptys pirmyn / atgal / kairėn / dešinėn**; padėtis aukščiau, žemiau, prie, už | Dėsningumai, Kur suklydo?, Kur padėti?, 🤖 Nuvesk robotuką (kryptys)           | 🟡 krypčių nėra; „už“, „virš“ nėra                    |
+| B3    | Įvykių seka; vakar, šiandien, rytoj; savaitės dienos; **2–3 žingsnių sekos (algoritmai)**               | Kas po ko?, Savaitės dienos                                                    | 🟡 algoritmų nėra                                     |
+| B4    | Renka ir pateikia duomenis pagal vieną požymį                                                           | Rūšiavimas                                                                     | 🟡 nuo rūšiavimo iki diagramos nėra                   |
+| C1    | Plokštumos figūros ir **erdvės figūros (kubas, rutulys)**; atpažįsta, konstruoja                        | Figūros, Dėlionė, Simetrija, Kopijuok                                          | 🟡 erdvės figūrų nėra                                 |
+| C2    | Paaiškina, kaip sprendė                                                                                 | —                                                                              | ➖ pokalbis su tėvais                                 |
+
+## Kalbinis ugdymas
+
+| Kodas | Programa (trumpai)                                      | Mūsų kortelės                                                                | Būsena                             |
+| ----- | ------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------- |
+| A2    | Klauso; pasisveikina, padėkoja, atsiprašo               | —                                                                            | ➖ (mandagumas — pokalbis)         |
+| A3    | Supranta neilgą tekstą: įvykis, laikas, vieta, veikėjai | —                                                                            | ⬜ klausomas trumpas tekstas       |
+| A4–A5 | Kalba pagal situaciją, pasakoja                         | —                                                                            | ➖                                 |
+| A6    | Žodynas; **sinonimai, antonimai**; perkeltinė prasmė    | —                                                                            | ⬜ priešingybės                    |
+| B1    | Kalbiniai žaidimai: garsai, skiemenys, raidės           | Skiemenys, Kokia raide prasideda?                                            | ✅ (❌ garso vieta žodyje atmesta) |
+| B2    | Raidės, garsas ↔ raidė, žodžiai, trumpi sakiniai        | Rask raidę, Raidžių labirintas, Trūkstama raidė, Perskaityk, Trumpi sakiniai | ✅                                 |
+| B3    | Rašo spausdintinėmis raidėmis, vardą                    | —                                                                            | ❌ vedžiojimas atmestas 2026-12-14 |
+| B4    | Knygos: skaitymo kryptis, pradžia ir pabaiga            | —                                                                            | ➖                                 |
+| B5    | **Pasakos, mįslės**, eilėraščiai                        | —                                                                            | ⬜ mįslės balsu                    |
+| B6–B7 | Kuria tekstus, perteikia jausmus piešiniu               | Piešimo lenta                                                                | ✅ (piešimas)                      |
+
+## Gamtamokslinis ugdymas
+
+| Kodas | Programa (trumpai)                                                | Mūsų kortelės                             | Būsena                            |
+| ----- | ----------------------------------------------------------------- | ----------------------------------------- | --------------------------------- |
+| A1    | Pojūčiai; augalai; gyvūnai; **dangaus kūnai**                     | Kūno dalys ★★★★, Gyvūnai (7), Koks medis? | 🟡 dangaus kūnų, paros dalių nėra |
+| A2    | Gamtos reiškinius stebi, lygina, grupuoja                         | Koks metų laikas?, Gyva ar negyva?        | ✅                                |
+| A3    | Daiktai ir medžiagos: **skęsta / plūduriuoja, tirpsta, magnetas** | —                                         | ⬜                                |
+| A4    | Aptaria tyrimą                                                    | —                                         | ➖                                |
+| B1–B4 | Informacija: renka, perteikia simboliais                          | —                                         | ➖                                |
+| C1    | Gamtos reikšmė žmogui ir sveikatai                                | —                                         | ➖                                |
+| C2    | Atsargumas: nežinomų uogų ir grybų neragauti, pasiklydus, gaisras | —                                         | ➖ geriau pokalbis (19 dok.)      |
+| C3    | Tausojimas, **atliekų rūšiavimas**                                | —                                         | ⬜                                |
+| C4    | Išradimai                                                         | —                                         | ➖                                |
+
+## Visuomeninis ugdymas
+
+| Kodas | Programa (trumpai)                                | Mūsų kortelės               | Būsena                         |
+| ----- | ------------------------------------------------- | --------------------------- | ------------------------------ |
+| A1–A3 | Šeima, grupė, susitarimai                         | —                           | ➖                             |
+| A4    | Lietuvos simboliai                                | —                           | ❌ vėliava ištrinta 2026-12-22 |
+| A5–A6 | Tautinė kultūra, žmonių įvairovė                  | —                           | ➖                             |
+| B1–B3 | Tausojimas, mainai, **pinigai, Lietuvos valiuta** | Parduotuvė, Ką nupirksi?    | ✅                             |
+| B4    | **Profesijos**, darbas                            | —                           | ⬜                             |
+| C1–C2 | Augimas; laiko tėkmė, praeitis–dabartis–ateitis   | Kas po ko?, Savaitės dienos | ✅                             |
+| D1–D2 | Adresas, maršrutas, žemėlapiai                    | Meškiuko lobis              | 🟡                             |
+| D3    | Gamtinė ir žmogaus sukurta aplinka                | Gyva ar negyva? ★★★★–★★★★★  | ✅                             |
+
+## Sveikatos ir fizinis ugdymas (A verbatim, B–D santrauka)
+
+| Kodas | Programa (trumpai)                                                            | Mūsų kortelės | Būsena                            |
+| ----- | ----------------------------------------------------------------------------- | ------------- | --------------------------------- |
+| A1    | Savęs vertinimas                                                              | —             | ➖                                |
+| A2    | **Emocijos**: džiaugsmas, liūdesys, pyktis, baimė, nuostaba; kaip jas valdyti | —             | ⬜ jausmai                        |
+| A3–A5 | Nusiramina, prašo pagalbos, taisyklės, patyčios                               | —             | ➖ pokalbis                       |
+| B     | Sveika mityba, higiena (patikrinti PDF)                                       | —             | ⬜ sveikas maistas, higienos eilė |
+| C–D   | Judėjimas, žaidimai                                                           | —             | ➖                                |
+
+Meninis ugdymas: spalvos, linijos, formos (B1) — piešimas, spalvinimas ✅; muzika, šokis, teatras ➖.
+
+## Spragų eilė · ką darom (eilės tvarka)
+
+Kriterijai: programa tai sako aiškiai; tinka ekranui ir 5-mečiui be skaitymo; geriau manipuliacija nei
+„pasirink iš 3“; kiekvieną kartą reikia galvoti; nereikia naujų paveikslėlių (SVG / emoji / esami sprite'ai),
+kad kortelę galima būtų žaisti iškart.
+
+| #   | Kortelė (darbinis pavadinimas)                              | Kodai                                | Mechanika                                                              | Būsena        |
+| --- | ----------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------- | ------------- |
+| 1   | 🤖 **Nuvesk robotuką** (komandų seka)                       | Mat. B2, B3; skaitmeninė komp.       | sudėlioji rodykles → paleidi → robotukas eina; pataisai klaidą         | ✅ 2026-12-22 |
+| 2   | 😊 **Kaip jaučiasi?** (jausmai)                             | Sveik. A2                            | SVG veidukai; ★ pavadink jausmą → ★★★ situacija → jausmas              | ⬜            |
+| 3   | ↔️ **Priešingybės**                                         | Kalb. A6                             | sujunk poras (didelis–mažas, pilnas–tuščias, diena–naktis)             | ⬜            |
+| 4   | 🛟 **Skęsta ar plūduriuoja?** (+ magnetas)                  | Gamt. A3                             | tempk į vandenį / dugną; ★★★★ ar pritrauks magnetas                    | ⬜            |
+| 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)        | ⬜            |
+| 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | rask kubą / rutulį / cilindrą tarp daiktų (kamuolys, kauliukas)        | ⬜            |
+| 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                             | ⬜            |
+| 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis             | ⬜            |
+| 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                             | ⬜            |
+| 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md)) | ⬜            |
+| 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                 | ⬜            |
+| 12  | 👂 **Klausyk ir atsakyk**                                   | Kalb. A3                             | trumpa istorija balsu → kas? kur? kas po ko?                           | ⬜            |
+| —   | „po lygiai“ į Daugiau ar mažiau; „už“, „virš“ į Kur padėti? | Mat. A2, B2                          | papildyti esamas korteles                                              | ⬜            |
+
+Kiekviena nauja kortelė: atskira, savo skirtuke (`new-tasks-own-cards`), 5 lygiai su ≥ 8 variantais lygyje,
+garsai iš karto (`pnpm audio:gen`), E2E visuose įrenginiuose, šioje lentelėje — būsena ir data.
+Po kelių kortelių — gyvas bandymas su vaiku.
+
+## Padaryta
+
+- **🤖 Nuvesk robotuką** · 2026-12-22 („Claude“). Kortelė skirtuke „Logika ir formos“ (`robot-path`, įgūdis Erdvė).
+  Vaikas pirma sudeda visas rodykles ir tik tada paspaudžia ▶. Vietų tiek, kiek trumpiausias kelias.
+  ★ tiesiai 2 · ★★ 3 su posūkiu · ★★★ 4×4, akmenys trukdo · ★★★★ 5–6 žingsniai · ★★★★★ „pataisyk“ vieną rodyklę.
+  Užkliuvus robotukas grįžta, programa lieka, sudreba kalta rodyklė. Po 3 klaidų rodomos pėdutės teisingu keliu.
+  Testai: `tests/robot.test.ts`, E2E 8 įrenginiai (išdėstymas ir sąveika), garsai sugeneruoti.
+  [Peržiūra ★](http://localhost:3000/dev/task?g=robot-path&l=1&s=7) ·
+  [★★★★](http://localhost:3000/dev/task?g=robot-path&l=4&s=7) ·
+  [★★★★★](http://localhost:3000/dev/task?g=robot-path&l=5&s=7).
+  Kortelės paveikslėlis — Codex (`card-robotukas`), kol kas emoji 🤖. **Su vaiku stebėti:** ar supranta,
+  kad pirma reikia sudėti visas rodykles; ar ★ nuo pirmo karto aišku be paaiškinimo.

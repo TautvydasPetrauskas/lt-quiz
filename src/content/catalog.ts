@@ -214,6 +214,8 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['uzdek', 'overlay-cards', 'Uždėk vieną ant kito', '🪟'],
   ['sniego-seniai', 'snowman-rule', 'Sniego seniai', '⛄'],
   ['kopijuok', 'copy-grid', 'Kopijuok tinklelyje', '🔳'],
+  // priešmokyklinio programa, Mat. B2–B3 + skaitmeninė kompetencija (20 dok. #1, 2026-12-22)
+  ['robotukas', 'robot-path', 'Nuvesk robotuką', '🤖'],
   // pasaulio pažinimas (2026-12-20)
   ['kuno-dalys', 'body-parts', 'Kūno dalys', '👃'],
   // „Kas čia?“ išskaidyta (founderis 2026-12-22: „atskirai paukščiai, atskirai gyvūnai, atskirai vandens“)
@@ -302,6 +304,7 @@ export const CATEGORIES = [
     emoji: '🧩',
     cards: [
       'formos-desningumai',
+      'robotukas',
       'kur-padeti',
       'delione',
       'kur-suklydo',

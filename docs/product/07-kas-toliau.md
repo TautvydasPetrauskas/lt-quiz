@@ -16,6 +16,16 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ## Darbų eilė ir pasiūlymai
 
+### Pagal programą · 2026-12-22 (founderis: „darom pagal programą, yra docs, daryk sistemingai“)
+
+Visas priešmokyklinio ugdymo programos žemėlapis ir spragų eilė — [20-priesmokyklinio-programa.md](20-priesmokyklinio-programa.md).
+Kitas darbas imamas iš ten eilės tvarka.
+
+- [x] **„Claude“ · 2026-12-22 · #1 🤖 Nuvesk robotuką** (Mat. B2–B3, skaitmeninė kompetencija) — padaryta, „Logika ir formos“ skirtuke. Laukia gyvo bandymo ir kortelės paveikslėlio (Codex).
+- [ ] **Toliau #2 😊 Kaip jaučiasi?** (Sveik. A2), tada #3 Priešingybės, #4 Skęsta ar plūduriuoja?, #5 Kur išmesti?
+- Kalėdiniai spalvinimo paveikslėliai — founderis 2026-12-22: „praleidžiam“.
+- „Nuotykių“ skirtukas — founderis pasirinko kaip kitą Codex pasiūlymą, bet tuoj po to pasakė dirbti pagal programą; laukia.
+
 ### Perdavimas „Claude“ ir „Codex“ · 2026-12-22
 
 1. [x] **„Pasaulio“ DUK — padaryta 2026-12-22 („Claude“):** klausimas „Ką vaikas sužino apie gamtą ir pasaulį?“ su „Kur gyvena?“, „Kaip žiemoja?“, „Koks medis?“, „Koks metų laikas?“; tėvų zonoje + priešmokyklinio, gamtos mokslų ir visuomeninio ugdymo nuorodos. Pradinis užrašas: [Programos žemėlapis](19-pasaulis-programa.md) parengtas. Patikrinus [DUK](../../src/features/parent/ProgramFaq.tsx), „Pasaulio“ pavyzdžių dar nėra. Pridėti „Kur gyvena?“, „Koks medis?“ ir „Koks metų laikas?“, paaiškinti, ką stebėti namuose. Atskirti priešmokyklinę programą ir 1–2 klasių turinį. Oficialias nuorodas rodyti tik tėvų zonoje.

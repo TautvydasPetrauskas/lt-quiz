@@ -1,6 +1,7 @@
 import { type BodyPart, regionParts } from '@/content/body';
 import type { ColorId } from '@/content/sprites';
 
+import { runProgram } from './generators/robot';
 import { tangramDone } from './tangram';
 import type { Answer, CheckResult, Task } from './types';
 
@@ -82,6 +83,18 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
           answer.pairs.length === sol.pairs &&
           used.every((id) => ia.cards.some((c) => c.id === id)),
         partial: answer.pairs.length / sol.pairs,
+      };
+    }
+    case 'program': {
+      if (answer.kind !== 'program' || task.interaction.kind !== 'program') {
+        return { correct: false };
+      }
+      const run = runProgram(task.interaction, answer.steps);
+      return {
+        correct:
+          answer.steps.length === task.interaction.slots &&
+          run.stuck < 0 &&
+          run.end === task.interaction.goal,
       };
     }
     case 'pay':

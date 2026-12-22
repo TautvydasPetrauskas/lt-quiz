@@ -12,6 +12,8 @@ export const duration = {
   merge: 0.5,
   /** varlytė: vienas šuoliukas (≤ 6 šuoliai ≈ 0,7 s) */
   hop: 0.12,
+  /** robotukas: vienas langelis (≤ 6 rodyklės ≈ 0,9 s — vaikas neblokuojamas ilgiau nei 1 s) */
+  robotStep: 0.15,
   /** CountUp: visų objektų „sužibimas“ kartu — ne ilgiau */
   countUpMax: 1.2,
 } as const;

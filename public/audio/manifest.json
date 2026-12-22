@@ -42346,5 +42346,47 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T18:51:43.512Z",
     "trimmed": true
+  },
+  "lt-1ypgpcw": {
+    "text": "Nuvesk robotuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:17:17.847Z",
+    "trimmed": true
+  },
+  "lt-1lb3gzb": {
+    "text": "Nuvesk robotuką iki žvaigždutės.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:17:17.906Z",
+    "trimmed": true
+  },
+  "lt-1sjh98y": {
+    "text": "Robotukas pasiklys. Rask netinkamą rodyklę ir pakeisk ją.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:17:17.973Z",
+    "trimmed": true
+  },
+  "lt-11cc630": {
+    "text": "Rask netinkamą rodyklę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:17:18.026Z",
+    "trimmed": true
+  },
+  "lt-1i4lt27": {
+    "text": "Šaunu! Robotukas nuėjo iki žvaigždutės.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:17:19.247Z",
+    "trimmed": true
+  },
+  "lt-pfa1xk": {
+    "text": "Sudėk rodykles, kad robotukas nueitų iki žvaigždutės. Tada paspausk žalią mygtuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:17:19.347Z",
+    "trimmed": true
+  },
+  "lt-ios1rg": {
+    "text": "Sudėk rodykles, kad robotukas nueitų iki žvaigždutės. Per akmenis eiti negalima. Tada paspausk žalią mygtuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:17:20.119Z",
+    "trimmed": true
   }
 }

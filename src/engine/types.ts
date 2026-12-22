@@ -239,7 +239,24 @@ export type Interaction =
    * tiesėje — žymeklis prilimpa prie artimiausio brūkšnelio, ✓ — atsakymas (`hop`: pažymėtas skaičius).
    */
   | { kind: 'markLine'; from: number; to: number; step: number; labels: number[] }
+  /**
+   * „Nuvesk robotuką“: tinklelis `size`×`size` (langeliai eilutėmis), robotukas `start`, žvaigždutė `goal`,
+   * akmenys `rocks`. Vaikas sudeda `slots` rodyklių ir paspaudžia ▶ — robotukas eina. `given` — rodyklės jau
+   * sudėtos, viena netinka (pataisyk); `null` — programa tuščia.
+   */
+  | {
+      kind: 'program';
+      size: number;
+      start: number;
+      goal: number;
+      rocks: number[];
+      slots: number;
+      given: Dir[] | null;
+    }
   | MemoryInteraction;
+
+/** Robotuko komanda (absoliuti kryptis ekrane). */
+export type Dir = 'up' | 'down' | 'left' | 'right';
 
 /**
  * „Kas dingo?“ — vaikas žiūri į `before`, pats paspaudžia „uždenk“ (antklodė; laikmačio nėra), paspaudžia
@@ -282,7 +299,9 @@ export type Answer =
   /** varlytė / „Kur skaičių tiesėje?“: paspaustas (pažymėtas) skaičius tiesėje */
   | { kind: 'hop'; value: number }
   /** kūno dalys: paspaustas figūros plotas (`content/body.ts`) */
-  | { kind: 'tapPart'; region: string };
+  | { kind: 'tapPart'; region: string }
+  /** robotukas: sudėtos rodyklės */
+  | { kind: 'program'; steps: Dir[] };
 
 export type Solution =
   | { kind: 'choice'; optionId: string }
@@ -306,7 +325,9 @@ export type Solution =
   /** vienas teisingas sudėliojimas (pagal vietas; pagalbai); priimamas bet kuris, tiksliai uždengiantis siluetą */
   | { kind: 'tangram'; placement: TanPlacement }
   /** kūno dalys: tinka bet kuris plotas, kuris yra ši dalis (abi ausys; „ranka“ — ir delnas, ir alkūnė) */
-  | { kind: 'tapPart'; part: string };
+  | { kind: 'tapPart'; part: string }
+  /** vienas trumpiausias kelias (pagalbai); priimama bet kuri tiek pat rodyklių programa, nuvedanti iki žvaigždutės */
+  | { kind: 'program'; steps: Dir[] };
 
 // ─── Užduotis ─────────────────────────────────────────────────────────────────
 
