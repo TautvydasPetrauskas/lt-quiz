@@ -270,6 +270,14 @@ const PLACEHOLDER: Record<SpriteId, string> = {
   shovel: '🪏',
   policecar: '🚓',
   whistle: '📯',
+  carrot: '🥕',
+  cucumber: '🥒',
+  donut: '🍩',
+  chocolate: '🍫',
+  lemonade: '🥤',
+  tap: '🚰',
+  soap: '🧼',
+  towel: '🧻',
 };
 
 /** Kurių failų nėra — kad 404 nekartotume kiekvienam objektui (20 obuolių = 1 užklausa). */

@@ -11,6 +11,7 @@ import { countObjects } from './count-objects';
 import { daytime } from './daytime';
 import { feelings } from './feelings';
 import { findNumber } from './find-number';
+import { healthy } from './healthy';
 import { jobs } from './jobs';
 import { layers } from './layers';
 import { letterMaze } from './letter-maze';
@@ -131,6 +132,8 @@ export const GENERATORS: Generator[] = [
   riddles,
   // Mat. B4 — duomenys, paveikslėlių diagrama (20 dok. #10)
   chart,
+  // Pažinimas C1.3, Sveikata B3 — sveikas maistas, rankų plovimas (20 dok. #11)
+  healthy,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,

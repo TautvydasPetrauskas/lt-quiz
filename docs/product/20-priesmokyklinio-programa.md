@@ -101,7 +101,7 @@ kad kortelę galima būtų žaisti iškart.
 | 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis                | ✅ 2026-12-22 |
 | 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                                | ✅ 2026-12-22 |
 | 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md))    | ✅ 2026-12-22 |
-| 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                    | ⬜            |
+| 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                    | ✅ 2026-12-22 |
 | 12  | 👂 **Klausyk ir atsakyk**                                   | Kalb. A3                             | trumpa istorija balsu → kas? kur? kas po ko?                              | ⬜            |
 | —   | „po lygiai“ į Daugiau ar mažiau; „už“, „virš“ į Kur padėti? | Mat. A2, B2                          | papildyti esamas korteles                                                 | ⬜            |
 
@@ -198,3 +198,12 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   18 dok. 1 žingsnis (vaikas pats sudeda balsus) dar nepadarytas, nes balsų rūšiavimas į vienodus stulpelius
   per lengvas — pirma pažiūrėsim, kaip sekasi skaityti diagramą. 65 garsai.
   [Peržiūra ★★★](http://localhost:3000/dev/task?g=chart&l=3&s=3).
+
+- **🍎 Sveika ar tik kartais?** · 2026-12-22 („Claude“). Kortelė skirtuke „Pasaulis“ (`healthy`, įgūdis Sveikata).
+  Programa: pažodžiui patikrinta tik Pažinimo C1.3 „Paaiškina higienos, fizinio aktyvumo, dienos režimo svarbą
+  sveikatai“. Sveikatos B3 („renkasi sveiką maistą“) ir „mokosi teisingai plauti … rankas“ yra tik iš santraukos:
+  PDF tekstas neišsitraukė, o paskutinės ~25 000 puslapio raidžių neperskaitytos.
+  Saldumynai vadinami ne „nesveika“, o „tik kartais“ — vaikas negėdinamas.
+  ★ „Kuris užkandis sveikas?“ · ★★–★★★ surūšiuok 4–6 · ★★★★–★★★★★ surūšiuok 6–8, kartais rankų plovimo eilė
+  (čiaupas → muilas → rankšluostis). 8 nauji paveikslėliai — Codex. 17 garsų.
+  [Peržiūra ★★★](http://localhost:3000/dev/task?g=healthy&l=3&s=3).

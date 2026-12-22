@@ -169,6 +169,8 @@ export const SKILLS: Skill[] = [
   { id: 'daytime', track: 'preschool', topicId: 'pasaulis', title: 'Paros dalys', order: 16 },
   // Kalbinis B5 (20 dok. #9)
   { id: 'riddles', track: 'preschool', topicId: 'pasaulis', title: 'Mįslės', order: 17 },
+  // Pažinimas C1.3, Sveikata B3 (20 dok. #11)
+  { id: 'healthy', track: 'preschool', topicId: 'pasaulis', title: 'Sveikata', order: 18 },
   // Matematinis B4 (20 dok. #10)
   { id: 'chart', track: 'preschool', topicId: 'skaiciai', title: 'Diagrama', order: 20 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
@@ -269,6 +271,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['diena-naktis', 'daytime', 'Diena ir naktis', '🌙'],
   ['misles', 'riddles', 'Mįslės', '🧩'],
   ['iskylautojai', 'chart', 'Ką rinkosi iškylautojai?', '📊'],
+  ['sveika', 'healthy', 'Sveika ar tik kartais?', '🍎'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -407,6 +410,7 @@ export const CATEGORIES = [
       'kur-ismesti',
       'kas-ka-dirba',
       'diena-naktis',
+      'sveika',
       'koks-medis',
       'kuo-keliausi',
       'gyva-negyva',

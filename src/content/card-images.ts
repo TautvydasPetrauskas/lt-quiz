@@ -57,6 +57,8 @@ export const CARD_IMAGES: Record<string, string> = {
     'a curious child with a finger on the chin thinking, a big question mark cloud above with a hidden animal silhouette',
   iskylautojai:
     'a simple picture chart: three columns of stacked fruit, apples, pears and bananas, of different heights standing on one line',
+  sveika:
+    'a basket of fresh apples, carrots and bananas next to a small cupcake, and a bar of soap with bubbles',
   robotukas:
     'a cute small friendly toy robot standing on a square board grid, with a golden star a few squares away and a row of chunky arrow cards below',
   'sniego-seniai': 'three small cute snowmen standing in a row in the snow',

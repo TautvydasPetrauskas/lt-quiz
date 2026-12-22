@@ -2,11 +2,11 @@
 
 > Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
 
-## Partija 2026-12-22 (50)
+## Partija 2026-12-22 (59)
 
-Šioje partijoje: `card-skesta` (Skęsta ar plūduriuoja?), `card-kur-ismesti` (Kur išmesti?), `card-kubas-rutulys` (Kubas ar rutulys?), `card-kas-ka-dirba` (Kas ką dirba?), `card-diena-naktis` (Diena ir naktis), `card-misles` (Mįslės), `card-iskylautojai` (Ką rinkosi iškylautojai?), `key` (raktas), `coin` (moneta), `spoon` (šaukštas), `anchor` (inkaras), `feather` (plunksna), `stick` (pagaliukas), `nail` (vinis), `paperclip` (sąvaržėlė), `magnet` (magnetas), `newspaper` (laikraštis), `cardboard` (kartoninė dėžė), `notebook` (sąsiuvinis), `plasticbottle` (plastikinis butelis), `yogurt` (jogurto indelis), `plasticbag` (plastikinis maišelis), `glassbottle` (stiklinis butelis), `jar` (stiklainis), `bananapeel` (banano žievė), `applecore` (obuolio graužtukas), `eggshell` (kiaušinio lukštas), `dice` (kauliukas), `toyblock` (kaladėlė), `giftbox` (dovanų dėžutė), `orange` (apelsinas), `icecube` (ledo kubelis), `snowball` (sniego gniūžtė), `firefighter` (gaisrininkas), `doctor` (gydytoja), `chef` (virėjas), `builder` (statybininkas), `gardener` (sodininkė), `police` (policininkas), `extinguisher` (gesintuvas), `firetruck` (gaisrinė mašina), `stethoscope` (stetoskopas), `thermometer` (termometras), `pot` (puodas), `fryingpan` (keptuvė), `brick` (plyta), `wateringcan` (laistytuvas), `shovel` (kastuvas), `policecar` (policijos automobilis), `whistle` (švilpukas). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+Šioje partijoje: `card-skesta` (Skęsta ar plūduriuoja?), `card-kur-ismesti` (Kur išmesti?), `card-kubas-rutulys` (Kubas ar rutulys?), `card-kas-ka-dirba` (Kas ką dirba?), `card-diena-naktis` (Diena ir naktis), `card-misles` (Mįslės), `card-iskylautojai` (Ką rinkosi iškylautojai?), `card-sveika` (Sveika ar tik kartais?), `key` (raktas), `coin` (moneta), `spoon` (šaukštas), `anchor` (inkaras), `feather` (plunksna), `stick` (pagaliukas), `nail` (vinis), `paperclip` (sąvaržėlė), `magnet` (magnetas), `newspaper` (laikraštis), `cardboard` (kartoninė dėžė), `notebook` (sąsiuvinis), `plasticbottle` (plastikinis butelis), `yogurt` (jogurto indelis), `plasticbag` (plastikinis maišelis), `glassbottle` (stiklinis butelis), `jar` (stiklainis), `bananapeel` (banano žievė), `applecore` (obuolio graužtukas), `eggshell` (kiaušinio lukštas), `dice` (kauliukas), `toyblock` (kaladėlė), `giftbox` (dovanų dėžutė), `orange` (apelsinas), `icecube` (ledo kubelis), `snowball` (sniego gniūžtė), `firefighter` (gaisrininkas), `doctor` (gydytoja), `chef` (virėjas), `builder` (statybininkas), `gardener` (sodininkė), `police` (policininkas), `extinguisher` (gesintuvas), `firetruck` (gaisrinė mašina), `stethoscope` (stetoskopas), `thermometer` (termometras), `pot` (puodas), `fryingpan` (keptuvė), `brick` (plyta), `wateringcan` (laistytuvas), `shovel` (kastuvas), `policecar` (policijos automobilis), `whistle` (švilpukas), `carrot` (morka), `cucumber` (agurkas), `donut` (spurga), `chocolate` (šokoladas), `lemonade` (limonadas), `tap` (čiaupas), `soap` (muilas), `towel` (rankšluostis). Prompt'ai — skyriuje „Sąrašas“ žemiau.
 
-Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **50** paveikslėlių **vieno stiliaus**:
+Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **59** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
 
 ## Kaip daryti
@@ -33,7 +33,7 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
 - Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
 
-## Sąrašas (50)
+## Sąrašas (59)
 
 ## Temų kortelės
 
@@ -57,6 +57,9 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 - [ ] `card-iskylautojai` (Ką rinkosi iškylautojai?) → `assets/raw/card-iskylautojai.png`
   - prompt: a simple picture chart: three columns of stacked fruit, apples, pears and bananas, of different heights standing on one line. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `card-sveika` (Sveika ar tik kartais?) → `assets/raw/card-sveika.png`
+  - prompt: a basket of fresh apples, carrots and bananas next to a small cupcake, and a bar of soap with bubbles. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 
 ## Kiti objektai
@@ -189,4 +192,28 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 - [ ] `whistle` (švilpukas) → `assets/raw/whistle.png`
   - prompt: a shiny silver whistle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `carrot` (morka) → `assets/raw/carrot.png`
+  - prompt: an orange carrot with green leaves. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `cucumber` (agurkas) → `assets/raw/cucumber.png`
+  - prompt: a green cucumber. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `donut` (spurga) → `assets/raw/donut.png`
+  - prompt: a donut with pink icing and sprinkles. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `chocolate` (šokoladas) → `assets/raw/chocolate.png`
+  - prompt: a bar of chocolate, partly unwrapped. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `lemonade` (limonadas) → `assets/raw/lemonade.png`
+  - prompt: a bottle of bright orange fizzy lemonade. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `tap` (čiaupas) → `assets/raw/tap.png`
+  - prompt: a bathroom water tap with water running. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `soap` (muilas) → `assets/raw/soap.png`
+  - prompt: a bar of soap with bubbles. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `towel` (rankšluostis) → `assets/raw/towel.png`
+  - prompt: a folded soft blue towel. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped

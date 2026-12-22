@@ -61,6 +61,7 @@ type Generator = {
 | `daytime`          | paros dalys        | none                       | choice (SVG dangus)                    | diena/naktis → 4 dalys → po/prieš                                     |
 | `riddles`          | mįslės             | none                       | choice                                 | skirtingos grupės → ta pati grupė → 5 variantai                       |
 | `chart`            | diagrama           | chart                      | choice                                 | daugiausia/mažiausiai → kiek → kiek daugiau → iš viso                 |
+| `healthy`          | sveikata           | none / scatter             | choice / sortToBins / orderSlots       | sveikas užkandis → rūšiuok → + rankų plovimo eilė                     |
 | `robot-path`       | erdvė              | none                       | program (rodyklės + ▶)                 | 3×3 tiesiai 2 → 4×4 su akmenimis 5–6 → pataisyk vieną rodyklę         |
 
 **1 klasė** (`track: grade1`, įgūdis `place-value`, BP 1 kl. 1.1 — skaičiaus sandara; `place-value.ts`):
