@@ -105,9 +105,17 @@ export function PlaceTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
             const between = spotOf('between', f.id);
             const on = spotOf('on', f.id);
             const under = spotOf('under', f.id);
+            const above = spotOf('above', f.id);
             const geo = FURNITURE.find((x) => x.sprite === f.sprite);
             return (
-              <div key={f.id} className="flex items-end gap-1 sm:gap-3">
+              <div
+                key={f.id}
+                // „virš“ vieta kyšo virš baldo — palikti jai vietos
+                className={cn(
+                  'flex items-end gap-1 sm:gap-3',
+                  above && 'pt-14 md:pt-20 short:pt-10',
+                )}
+              >
                 {left ? <SideSpot {...spotProps(left)} /> : null}
                 <div
                   className={cn(
@@ -129,6 +137,11 @@ export function PlaceTask({ task, ia, phase, hint, onAnswer, onStep }: Props) {
                   {on && geo ? (
                     <Anchored at={geo.on} className="z-20">
                       <SpotButton {...spotProps(on)} />
+                    </Anchored>
+                  ) : null}
+                  {above && geo ? (
+                    <Anchored at={geo.above} className="z-20">
+                      <SpotButton {...spotProps(above)} />
                     </Anchored>
                   ) : null}
                   {under && geo && !itemAt(under.id) ? (

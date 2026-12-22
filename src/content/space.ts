@@ -17,6 +17,8 @@ export type Furniture = {
   on: { x: number; y: number };
   /** `s` — padėto daikto dydis (dalis baldo): po lovyte vietos mažai */
   under: { x: number; y: number; s: number };
+  /** „virš“ — ore virš baldo viršaus (gali būti ir šiek tiek virš paveikslėlio rėmo) */
+  above: { x: number; y: number };
 };
 
 export const FURNITURE: Furniture[] = [
@@ -27,6 +29,7 @@ export const FURNITURE: Furniture[] = [
     read: { gen: 'kėdės', ins: 'kėde' },
     on: { x: 0.64, y: 0.34 },
     under: { x: 0.52, y: 0.75, s: 0.32 },
+    above: { x: 0.62, y: -0.1 },
   },
   {
     sprite: 'bed',
@@ -35,6 +38,7 @@ export const FURNITURE: Furniture[] = [
     read: { gen: 'lovos', ins: 'lova' },
     on: { x: 0.62, y: 0.3 },
     under: { x: 0.5, y: 0.75, s: 0.26 },
+    above: { x: 0.55, y: -0.12 },
   },
 ];
 
@@ -51,3 +55,6 @@ export const PLACEABLE: SpriteId[] = [
   'dog',
   'duck',
 ];
+
+/** „Virš“ klausiama tik apie tai, kas natūraliai būna ore (ne „padėk meškiuką virš kėdutės“). */
+export const FLYING: SpriteId[] = ['balloon', 'butterfly', 'bee', 'owl'];

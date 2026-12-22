@@ -150,6 +150,7 @@ describe('Kur padėti? (erdvė)', () => {
       left: 'kairėje|šalia',
       right: 'dešinėje|šalia',
       between: 'tarp',
+      above: 'virš',
     };
     for (const level of LEVELS) {
       const asked = new Map<string, number>();

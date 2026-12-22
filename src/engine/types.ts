@@ -293,7 +293,7 @@ export type MemoryInteraction = {
 /** dėlionė: figūra → kur (kairysis viršutinis kampas, vienetais) ir kaip pasukta */
 export type TanPlacement = Record<string, { x: number; y: number; rot: TanRot }>;
 
-export type SpotRel = 'on' | 'under' | 'left' | 'right' | 'between';
+export type SpotRel = 'on' | 'under' | 'left' | 'right' | 'between' | 'above';
 
 export type Answer =
   | { kind: 'choice'; optionId: string }

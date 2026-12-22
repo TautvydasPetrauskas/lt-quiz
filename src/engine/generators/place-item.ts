@@ -1,4 +1,4 @@
-import { FURNITURE, PLACEABLE, type Furniture } from '@/content/space';
+import { FLYING, FURNITURE, PLACEABLE, type Furniture } from '@/content/space';
 import { SPRITES, type SpriteId } from '@/content/sprites';
 
 import { capitalize } from '../lt';
@@ -15,7 +15,9 @@ const ID = 'place-item';
  * 5-mečiui būtų aišku, kur galima dėti; teisingą reikia suprasti iš žodžio.
  *  L1 vienas baldas, vietos: ant / po
  *  L2 vienas baldas, vietos: ant / po / šalia (vienoje pusėje)
- *  L3 vienas baldas, vietos: ant / po / kairėje / dešinėje — dažniau klausiama kairėje / dešinėje
+ *  L3 vienas baldas, vietos: ant / po / virš / kairėje / dešinėje — dažniau klausiama kairėje / dešinėje;
+ *     „virš“ — tik apie tai, kas skraido (balionas, drugelis, bitė, pelėda; 20 dok. Mat. B2 „virš“).
+ *     „Už“ nedarom: kėdutė ir lovytė nupieštos iš šono, „už“ jose neparodomas.
  *  L4 du baldai: ant / po kiekvieno + tarp jų (5 vietos)
  *  L5 du baldai ir DU daiktai vienu sakiniu: „Padėk kamuolį ant lovytės, o meškiuką po kėdute.“
  * Kad nebūtų triuko: baldų tvarka, daiktai ir klausiama vieta keičiasi; teisinga vieta — tolygiai iš visų.
@@ -40,8 +42,8 @@ const LEVELS: Record<number, P> = {
   },
   3: {
     two: false,
-    rels: ['on', 'under', 'left', 'right'],
-    ask: ['on', 'under', 'left', 'right', 'left', 'right'],
+    rels: ['on', 'under', 'above', 'left', 'right'],
+    ask: ['on', 'under', 'above', 'left', 'right', 'left', 'right'],
     beside: false,
     items: 1,
   },
@@ -74,6 +76,8 @@ export function where(rel: SpotRel, f: Furniture, other?: Furniture, beside = fa
       return beside ? `šalia ${f.gen}` : `dešinėje nuo ${f.gen}`;
     case 'between':
       return `tarp ${f.gen} ir ${other!.gen}`;
+    case 'above':
+      return `virš ${f.gen}`;
   }
 }
 
@@ -136,8 +140,11 @@ export const placeItem: Generator = {
     const q = { ...p, rels, ask: p.beside ? rels : p.ask };
     const furniture = q.two ? rng.shuffle(FURNITURE) : [rng.pick(FURNITURE)];
     const spots = makeSpots(q, furniture);
-    const [a, b] = rng.sample(q.items === 2 ? PAIR_ITEMS : PLACEABLE, 2) as [SpriteId, SpriteId];
     const sa = pickSpot(rng, q, spots);
+    const [a, b] = rng.sample(
+      q.items === 2 ? PAIR_ITEMS : sa.rel === 'above' ? FLYING : PLACEABLE,
+      2,
+    ) as [SpriteId, SpriteId];
     const wa = where(sa.rel, sa.furniture, sa.other, q.beside);
     const items = [{ id: 'i0', item: { kind: 'sprite' as const, sprite: a } }];
     const placement: Record<string, string> = { i0: sa.id };
@@ -186,6 +193,11 @@ export const placeItem: Generator = {
     for (const a of PLACEABLE) {
       for (const w of uniq) {
         out.push(placePrompt(a, w), placeExplain(a, w));
+      }
+    }
+    for (const a of FLYING) {
+      for (const f of FURNITURE) {
+        out.push(placePrompt(a, where('above', f)), placeExplain(a, where('above', f)));
       }
     }
     // L5: du daiktai, dvi vietos (tarp/ant/po iš dviejų baldų)
