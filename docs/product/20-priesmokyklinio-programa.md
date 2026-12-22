@@ -66,7 +66,7 @@ jas reikia patikrinti PDF.
 | A4    | Lietuvos simboliai                                | —                           | ❌ vėliava ištrinta 2026-12-22 |
 | A5–A6 | Tautinė kultūra, žmonių įvairovė                  | —                           | ➖                             |
 | B1–B3 | Tausojimas, mainai, **pinigai, Lietuvos valiuta** | Parduotuvė, Ką nupirksi?    | ✅                             |
-| B4    | **Profesijos**, darbas                            | —                           | ⬜                             |
+| B4    | **Profesijos**, darbas                            | 👩‍🚒 Kas ką dirba?            | ✅                             |
 | C1–C2 | Augimas; laiko tėkmė, praeitis–dabartis–ateitis   | Kas po ko?, Savaitės dienos | ✅                             |
 | D1–D2 | Adresas, maršrutas, žemėlapiai                    | Meškiuko lobis              | 🟡                             |
 | D3    | Gamtinė ir žmogaus sukurta aplinka                | Gyva ar negyva? ★★★★–★★★★★  | ✅                             |
@@ -97,7 +97,7 @@ kad kortelę galima būtų žaisti iškart.
 | 4   | 🛟 **Skęsta ar plūduriuoja?** (+ magnetas)                  | Gamt. A3                             | tempk į vandenį / dugną; ★★★★ ar pritrauks magnetas                       | ✅ 2026-12-22 |
 | 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)           | ✅ 2026-12-22 |
 | 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | kubas ar rutulys, daiktai (kamuolys, kauliukas); cilindro programoje nėra | ✅ 2026-12-22 |
-| 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                                | ⬜            |
+| 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                                | ✅ 2026-12-22 |
 | 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis                | ⬜            |
 | 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                                | ⬜            |
 | 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md))    | ⬜            |
@@ -169,3 +169,10 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   ★★★★★ surūšiuok daiktus: kaip kubas / kaip rutulys. 5 nauji paveikslėliai — Codex. 23 garsai.
   [Peržiūra ★★](http://localhost:3000/dev/task?g=solids&l=2&s=3). Programos citatos patikrintos tik iš santraukos
   (PDF tekstas neišsitraukė) — jei founderis turi PDF, verta peržiūrėti C1.
+
+- **👩‍🚒 Kas ką dirba?** · 2026-12-22 („Claude“). Kortelė skirtuke „Pasaulis“ (`jobs`, įgūdis Profesijos).
+  6 profesijos, tarp jų ir moterys (gaisrininkas, gydytoja, virėjas, statybininkas, sodininkė, policininkas). Kiekviena
+  turi 2 tik jai būdingus daiktus (šaukšto, knygos nėra — juos naudoja visi).
+  ★ „Kas gesina gaisrus?“ / „Kas naudoja gesintuvą?“ · ★★ daiktas → žmogus · ★★★ „Ką naudoja gydytoja?“ ·
+  ★★★★ abu, 4 variantai · ★★★★★ surūšiuok 6 daiktus 3 žmonėms. 17 naujų paveikslėlių — Codex, kol kas emoji.
+  51 garsas. [Peržiūra ★★★★★](http://localhost:3000/dev/task?g=jobs&l=5&s=3).

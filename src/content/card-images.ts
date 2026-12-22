@@ -49,6 +49,8 @@ export const CARD_IMAGES: Record<string, string> = {
   'kur-ismesti':
     'four small colorful recycling bins in a row, blue, yellow, green and brown, with a newspaper, a plastic bottle and a glass jar next to them',
   'kubas-rutulys': 'a colorful toy cube block and a shiny round ball side by side, simple and bold',
+  'kas-ka-dirba':
+    'a friendly firefighter, a woman doctor and a chef standing side by side and smiling, simple and bold',
   robotukas:
     'a cute small friendly toy robot standing on a square board grid, with a golden star a few squares away and a row of chunky arrow cards below',
   'sniego-seniai': 'three small cute snowmen standing in a row in the snow',

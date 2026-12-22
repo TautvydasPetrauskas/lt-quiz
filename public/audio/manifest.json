@@ -44962,5 +44962,311 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T20:21:49.945Z",
     "trimmed": true
+  },
+  "lt-3p1gqk": {
+    "text": "Gaisrininkas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:11.330Z",
+    "trimmed": true
+  },
+  "lt-1shw794": {
+    "text": "Gaisrininkas naudoja gesintuvą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:11.384Z",
+    "trimmed": true
+  },
+  "lt-x46417": {
+    "text": "Gaisrininkas naudoja gaisrinę mašiną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:11.464Z",
+    "trimmed": true
+  },
+  "lt-koj7uh": {
+    "text": "Gaisrininkas gesina gaisrus.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:11.516Z",
+    "trimmed": true
+  },
+  "lt-1715ruw": {
+    "text": "Gydytoja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:12.027Z",
+    "trimmed": true
+  },
+  "lt-1u66497": {
+    "text": "Gydytoja naudoja stetoskopą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:12.085Z",
+    "trimmed": true
+  },
+  "lt-1uhfb1a": {
+    "text": "Gydytoja naudoja termometrą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:12.244Z",
+    "trimmed": true
+  },
+  "lt-1vd4t19": {
+    "text": "Gydytoja gydo žmones.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:12.293Z",
+    "trimmed": true
+  },
+  "lt-12w22dc": {
+    "text": "Kas augina gėles?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:12.643Z",
+    "trimmed": true
+  },
+  "lt-enikzj": {
+    "text": "Kas gaudo vagis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:12.768Z",
+    "trimmed": true
+  },
+  "lt-16vcjoy": {
+    "text": "Kas gesina gaisrus?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:12.988Z",
+    "trimmed": true
+  },
+  "lt-g92c6i": {
+    "text": "Kas gydo žmones?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:13.035Z",
+    "trimmed": true
+  },
+  "lt-10f402t": {
+    "text": "Kas ką dirba?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:13.223Z",
+    "trimmed": true
+  },
+  "lt-59q9qp": {
+    "text": "Kas ką naudoja? Sudėk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:13.609Z",
+    "trimmed": true
+  },
+  "lt-t8j6oc": {
+    "text": "Kas naudoja gaisrinę mašiną?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:13.702Z",
+    "trimmed": true
+  },
+  "lt-13xcvnj": {
+    "text": "Kas naudoja gesintuvą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:13.816Z",
+    "trimmed": true
+  },
+  "lt-hbqybe": {
+    "text": "Kas naudoja kastuvą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:13.902Z",
+    "trimmed": true
+  },
+  "lt-5j4bmx": {
+    "text": "Kas naudoja keptuvę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:14.337Z",
+    "trimmed": true
+  },
+  "lt-f0udlq": {
+    "text": "Kas naudoja plaktuką?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:14.383Z",
+    "trimmed": true
+  },
+  "lt-1vtaah": {
+    "text": "Kas naudoja laistytuvą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:14.504Z",
+    "trimmed": true
+  },
+  "lt-1xgjc8f": {
+    "text": "Kas naudoja plytą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:14.551Z",
+    "trimmed": true
+  },
+  "lt-zufrfa": {
+    "text": "Kas naudoja puodą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:15.007Z",
+    "trimmed": true
+  },
+  "lt-14zhd14": {
+    "text": "Kas naudoja policijos automobilį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:15.081Z",
+    "trimmed": true
+  },
+  "lt-wub369": {
+    "text": "Kas naudoja termometrą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:15.295Z",
+    "trimmed": true
+  },
+  "lt-b2kr5k": {
+    "text": "Kas naudoja stetoskopą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:15.343Z",
+    "trimmed": true
+  },
+  "lt-8z6dqu": {
+    "text": "Kas stato namus?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:15.626Z",
+    "trimmed": true
+  },
+  "lt-vcl11g": {
+    "text": "Kas naudoja švilpuką?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:15.675Z",
+    "trimmed": true
+  },
+  "lt-k3nnki": {
+    "text": "Kas verda valgį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:15.891Z",
+    "trimmed": true
+  },
+  "lt-1krgmyl": {
+    "text": "Ką naudoja gaisrininkas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:16.091Z",
+    "trimmed": true
+  },
+  "lt-1qpzv1t": {
+    "text": "Ką naudoja gydytoja?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:16.366Z",
+    "trimmed": true
+  },
+  "lt-4ynkws": {
+    "text": "Ką naudoja policininkas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:16.414Z",
+    "trimmed": true
+  },
+  "lt-1og5e86": {
+    "text": "Ką naudoja sodininkė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:16.480Z",
+    "trimmed": true
+  },
+  "lt-1a51xho": {
+    "text": "Ką naudoja statybininkas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:16.796Z",
+    "trimmed": true
+  },
+  "lt-1dza24q": {
+    "text": "Ką naudoja virėjas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:17.110Z",
+    "trimmed": true
+  },
+  "lt-1fwj9yd": {
+    "text": "Policininkas gaudo vagis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:17.160Z",
+    "trimmed": true
+  },
+  "lt-12rxfew": {
+    "text": "Policininkas naudoja policijos automobilį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:17.460Z",
+    "trimmed": true
+  },
+  "lt-1yni748": {
+    "text": "Policininkas naudoja švilpuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:17.511Z",
+    "trimmed": true
+  },
+  "lt-3srl2t": {
+    "text": "Policininkas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:17.601Z",
+    "trimmed": true
+  },
+  "lt-1ot7oll": {
+    "text": "Puiku! Kiekvienam darbui — savi daiktai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:18.086Z",
+    "trimmed": true
+  },
+  "lt-sxl59m": {
+    "text": "Sodininkė augina gėles.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:18.305Z",
+    "trimmed": true
+  },
+  "lt-18p5yhq": {
+    "text": "Sodininkė naudoja kastuvą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:18.355Z",
+    "trimmed": true
+  },
+  "lt-1jrtn2n": {
+    "text": "Sodininkė naudoja laistytuvą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:18.406Z",
+    "trimmed": true
+  },
+  "lt-12rv8jf": {
+    "text": "Sodininkė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:18.746Z",
+    "trimmed": true
+  },
+  "lt-etkf96": {
+    "text": "Statybininkas naudoja plaktuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:19.056Z",
+    "trimmed": true
+  },
+  "lt-a6zcgl": {
+    "text": "Statybininkas naudoja plytą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:19.108Z",
+    "trimmed": true
+  },
+  "lt-1mvnk4w": {
+    "text": "Statybininkas stato namus.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:19.182Z",
+    "trimmed": true
+  },
+  "lt-r64oix": {
+    "text": "Statybininkas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:19.293Z",
+    "trimmed": true
+  },
+  "lt-cr5qj9": {
+    "text": "Virėjas naudoja keptuvę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:19.743Z",
+    "trimmed": true
+  },
+  "lt-1cdvyvf": {
+    "text": "Virėjas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:19.800Z",
+    "trimmed": true
+  },
+  "lt-1sr1hie": {
+    "text": "Virėjas naudoja puodą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:19.871Z",
+    "trimmed": true
+  },
+  "lt-17otuyq": {
+    "text": "Virėjas verda valgį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:27:19.999Z",
+    "trimmed": true
   }
 }

@@ -393,6 +393,17 @@
     "status": "todo"
   },
   {
+    "id": "card-kas-ka-dirba",
+    "kind": "card",
+    "title": "Kas ką dirba?",
+    "subject": "a friendly firefighter, a woman doctor and a chef standing side by side and smiling, simple and bold",
+    "prompt": "a friendly firefighter, a woman doctor and a chef standing side by side and smiling, simple and bold. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kas-ka-dirba.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-robotukas",
     "kind": "card",
     "title": "Nuvesk robotuką",
@@ -4481,6 +4492,193 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/snowball.webp",
+    "status": "todo"
+  },
+  {
+    "id": "firefighter",
+    "kind": "sprite",
+    "title": "gaisrininkas",
+    "subject": "a friendly firefighter man in a red helmet and yellow-black uniform, full body",
+    "prompt": "a friendly firefighter man in a red helmet and yellow-black uniform, full body. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/firefighter.webp",
+    "status": "todo"
+  },
+  {
+    "id": "doctor",
+    "kind": "sprite",
+    "title": "gydytoja",
+    "subject": "a friendly woman doctor in a white coat, full body, no tools in hands",
+    "prompt": "a friendly woman doctor in a white coat, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/doctor.webp",
+    "status": "todo"
+  },
+  {
+    "id": "chef",
+    "kind": "sprite",
+    "title": "virėjas",
+    "subject": "a friendly chef man in a tall white chef hat and white jacket, full body, no tools in hands",
+    "prompt": "a friendly chef man in a tall white chef hat and white jacket, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/chef.webp",
+    "status": "todo"
+  },
+  {
+    "id": "builder",
+    "kind": "sprite",
+    "title": "statybininkas",
+    "subject": "a friendly builder man in an orange hard hat and work overalls, full body, no tools in hands",
+    "prompt": "a friendly builder man in an orange hard hat and work overalls, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/builder.webp",
+    "status": "todo"
+  },
+  {
+    "id": "gardener",
+    "kind": "sprite",
+    "title": "sodininkė",
+    "subject": "a friendly gardener woman in a green apron and straw hat, full body, no tools in hands",
+    "prompt": "a friendly gardener woman in a green apron and straw hat, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/gardener.webp",
+    "status": "todo"
+  },
+  {
+    "id": "police",
+    "kind": "sprite",
+    "title": "policininkas",
+    "subject": "a friendly police officer man in a dark blue uniform and cap, full body, no tools in hands",
+    "prompt": "a friendly police officer man in a dark blue uniform and cap, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/police.webp",
+    "status": "todo"
+  },
+  {
+    "id": "extinguisher",
+    "kind": "sprite",
+    "title": "gesintuvas",
+    "subject": "a red fire extinguisher",
+    "prompt": "a red fire extinguisher. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/extinguisher.webp",
+    "status": "todo"
+  },
+  {
+    "id": "firetruck",
+    "kind": "sprite",
+    "title": "gaisrinė mašina",
+    "subject": "a red fire truck with a ladder, side view",
+    "prompt": "a red fire truck with a ladder, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/firetruck.webp",
+    "status": "todo"
+  },
+  {
+    "id": "stethoscope",
+    "kind": "sprite",
+    "title": "stetoskopas",
+    "subject": "a doctor stethoscope",
+    "prompt": "a doctor stethoscope. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/stethoscope.webp",
+    "status": "todo"
+  },
+  {
+    "id": "thermometer",
+    "kind": "sprite",
+    "title": "termometras",
+    "subject": "a simple medical thermometer",
+    "prompt": "a simple medical thermometer. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/thermometer.webp",
+    "status": "todo"
+  },
+  {
+    "id": "pot",
+    "kind": "sprite",
+    "title": "puodas",
+    "subject": "a cooking pot with a lid and two handles",
+    "prompt": "a cooking pot with a lid and two handles. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/pot.webp",
+    "status": "todo"
+  },
+  {
+    "id": "fryingpan",
+    "kind": "sprite",
+    "title": "keptuvė",
+    "subject": "an empty black frying pan with a handle",
+    "prompt": "an empty black frying pan with a handle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/fryingpan.webp",
+    "status": "todo"
+  },
+  {
+    "id": "brick",
+    "kind": "sprite",
+    "title": "plyta",
+    "subject": "a single red brick",
+    "prompt": "a single red brick. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/brick.webp",
+    "status": "todo"
+  },
+  {
+    "id": "wateringcan",
+    "kind": "sprite",
+    "title": "laistytuvas",
+    "subject": "a green garden watering can",
+    "prompt": "a green garden watering can. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/wateringcan.webp",
+    "status": "todo"
+  },
+  {
+    "id": "shovel",
+    "kind": "sprite",
+    "title": "kastuvas",
+    "subject": "a garden shovel with a wooden handle",
+    "prompt": "a garden shovel with a wooden handle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/shovel.webp",
+    "status": "todo"
+  },
+  {
+    "id": "policecar",
+    "kind": "sprite",
+    "title": "policijos automobilis",
+    "subject": "a blue and white police car with a light on top, side view",
+    "prompt": "a blue and white police car with a light on top, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/policecar.webp",
+    "status": "todo"
+  },
+  {
+    "id": "whistle",
+    "kind": "sprite",
+    "title": "švilpukas",
+    "subject": "a shiny silver whistle",
+    "prompt": "a shiny silver whistle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/whistle.webp",
     "status": "todo"
   }
 ]

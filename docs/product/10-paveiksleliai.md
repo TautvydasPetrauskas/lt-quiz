@@ -9,9 +9,9 @@
 
 | Grupė                | Iš viso | Liko sugeneruoti | Kur matosi                                     |
 | -------------------- | ------- | ---------------- | ---------------------------------------------- |
-| 1. Temų kortelės     | 64      | 3                | temų ekranas — pirmas, ką vaikas mato          |
-| 2. Užduočių objektai | 242     | 26               | užduotyse (skaičiavimas, parduotuvė, varlytė…) |
-| **Iš viso**          | **306** | **29**           |                                                |
+| 1. Temų kortelės     | 65      | 4                | temų ekranas — pirmas, ką vaikas mato          |
+| 2. Užduočių objektai | 259     | 43               | užduotyse (skaičiavimas, parduotuvė, varlytė…) |
+| **Iš viso**          | **324** | **47**           |                                                |
 
 ## Kaip generuoti
 
@@ -48,7 +48,7 @@ text, letters, numbers, watermark, signature, background scenery, shadows on gro
 
 ## Suvestinė
 
-### 1. Temų kortelės (64)
+### 1. Temų kortelės (65)
 
 | #   |     | Failas                         | Kas                      |
 | --- | --- | ------------------------------ | ------------------------ |
@@ -79,290 +79,308 @@ text, letters, numbers, watermark, signature, background scenery, shadows on gro
 | 25  | ⬜  | `card-skesta.webp`             | Skęsta ar plūduriuoja?   |
 | 26  | ⬜  | `card-kur-ismesti.webp`        | Kur išmesti?             |
 | 27  | ⬜  | `card-kubas-rutulys.webp`      | Kubas ar rutulys?        |
-| 28  | 🟡  | `card-robotukas.webp`          | Nuvesk robotuką          |
-| 29  | 🟡  | `card-sniego-seniai.webp`      | Sniego seniai            |
-| 30  | 🟡  | `card-spalvink.webp`           | Spalvink pagal skaičių   |
-| 31  | 🟡  | `card-lobis.webp`              | Meškiuko lobis           |
-| 32  | 🟡  | `card-raides.webp`             | Raidės                   |
-| 33  | 🟡  | `card-pasaulis.webp`           | Pasaulis                 |
-| 34  | 🟡  | `card-rask-raide.webp`         | Rask raidę               |
-| 35  | 🟡  | `card-raidziu-labirintas.webp` | Raidžių labirintas       |
-| 36  | 🟡  | `card-pirmoji-raide.webp`      | Kokia raide prasideda?   |
-| 37  | 🟡  | `card-trukstama-raide.webp`    | Trūkstama raidė          |
-| 38  | 🟡  | `card-skiemenys.webp`          | Skiemenys                |
-| 39  | 🟡  | `card-sudek-zodi.webp`         | Sudėk žodį               |
-| 40  | 🟡  | `card-perskaityk.webp`         | Perskaityk               |
-| 41  | 🟡  | `card-trumpi-sakiniai.webp`    | Trumpi sakiniai          |
-| 42  | 🟡  | `card-skaityk-paspausk.webp`   | Perskaityk ir paspausk   |
-| 43  | 🟡  | `card-kur-padeti.webp`         | Kur padėti?              |
-| 44  | 🟡  | `card-simetrija.webp`          | Simetrija                |
-| 45  | 🟡  | `card-delione.webp`            | Dėlionė iš figūrų        |
-| 46  | 🟡  | `card-kur-suklydo.webp`        | Kur suklydo?             |
-| 47  | 🟡  | `card-kas-po-ko.webp`          | Kas po ko?               |
-| 48  | 🟡  | `card-laikrodis.webp`          | Laikrodis                |
-| 49  | 🟡  | `card-savaites-dienos.webp`    | Savaitės dienos          |
-| 50  | 🟡  | `card-kas-dingo.webp`          | Kas dingo?               |
-| 51  | 🟡  | `card-varlyte.webp`            | Varlytė šokinėja         |
-| 52  | 🟡  | `card-poros.webp`              | Rask poras               |
-| 53  | 🟡  | `card-parduotuve.webp`         | Parduotuvė               |
-| 54  | 🟡  | `card-ka-nupirksi.webp`        | Ką nupirksi?             |
-| 55  | 🟡  | `card-sujunk-taskus.webp`      | Sujunk taškus            |
-| 56  | 🟡  | `card-labirintas.webp`         | Skaičių labirintas       |
-| 57  | 🟡  | `card-idek-tiek.webp`          | Įdėk tiek, kiek reikia   |
-| 58  | 🟡  | `card-kelintas.webp`           | Kelintas eilėje?         |
-| 59  | 🟡  | `card-meskiukai.webp`          | Kam kuris tinka?         |
-| 60  | 🟡  | `card-seselis.webp`            | Kieno šešėlis?           |
-| 61  | 🟡  | `card-uzdaviniai.webp`         | Uždaviniai               |
-| 62  | 🟡  | `card-kiek-bus.webp`           | Kiek bus?                |
-| 63  | 🟡  | `card-kur-tieseje.webp`        | Kur skaičius tiesėje?    |
-| 64  | 🟡  | `ill-kuno-dalys.webp`          | Iliustracija: Kūno dalys |
+| 28  | ⬜  | `card-kas-ka-dirba.webp`       | Kas ką dirba?            |
+| 29  | 🟡  | `card-robotukas.webp`          | Nuvesk robotuką          |
+| 30  | 🟡  | `card-sniego-seniai.webp`      | Sniego seniai            |
+| 31  | 🟡  | `card-spalvink.webp`           | Spalvink pagal skaičių   |
+| 32  | 🟡  | `card-lobis.webp`              | Meškiuko lobis           |
+| 33  | 🟡  | `card-raides.webp`             | Raidės                   |
+| 34  | 🟡  | `card-pasaulis.webp`           | Pasaulis                 |
+| 35  | 🟡  | `card-rask-raide.webp`         | Rask raidę               |
+| 36  | 🟡  | `card-raidziu-labirintas.webp` | Raidžių labirintas       |
+| 37  | 🟡  | `card-pirmoji-raide.webp`      | Kokia raide prasideda?   |
+| 38  | 🟡  | `card-trukstama-raide.webp`    | Trūkstama raidė          |
+| 39  | 🟡  | `card-skiemenys.webp`          | Skiemenys                |
+| 40  | 🟡  | `card-sudek-zodi.webp`         | Sudėk žodį               |
+| 41  | 🟡  | `card-perskaityk.webp`         | Perskaityk               |
+| 42  | 🟡  | `card-trumpi-sakiniai.webp`    | Trumpi sakiniai          |
+| 43  | 🟡  | `card-skaityk-paspausk.webp`   | Perskaityk ir paspausk   |
+| 44  | 🟡  | `card-kur-padeti.webp`         | Kur padėti?              |
+| 45  | 🟡  | `card-simetrija.webp`          | Simetrija                |
+| 46  | 🟡  | `card-delione.webp`            | Dėlionė iš figūrų        |
+| 47  | 🟡  | `card-kur-suklydo.webp`        | Kur suklydo?             |
+| 48  | 🟡  | `card-kas-po-ko.webp`          | Kas po ko?               |
+| 49  | 🟡  | `card-laikrodis.webp`          | Laikrodis                |
+| 50  | 🟡  | `card-savaites-dienos.webp`    | Savaitės dienos          |
+| 51  | 🟡  | `card-kas-dingo.webp`          | Kas dingo?               |
+| 52  | 🟡  | `card-varlyte.webp`            | Varlytė šokinėja         |
+| 53  | 🟡  | `card-poros.webp`              | Rask poras               |
+| 54  | 🟡  | `card-parduotuve.webp`         | Parduotuvė               |
+| 55  | 🟡  | `card-ka-nupirksi.webp`        | Ką nupirksi?             |
+| 56  | 🟡  | `card-sujunk-taskus.webp`      | Sujunk taškus            |
+| 57  | 🟡  | `card-labirintas.webp`         | Skaičių labirintas       |
+| 58  | 🟡  | `card-idek-tiek.webp`          | Įdėk tiek, kiek reikia   |
+| 59  | 🟡  | `card-kelintas.webp`           | Kelintas eilėje?         |
+| 60  | 🟡  | `card-meskiukai.webp`          | Kam kuris tinka?         |
+| 61  | 🟡  | `card-seselis.webp`            | Kieno šešėlis?           |
+| 62  | 🟡  | `card-uzdaviniai.webp`         | Uždaviniai               |
+| 63  | 🟡  | `card-kiek-bus.webp`           | Kiek bus?                |
+| 64  | 🟡  | `card-kur-tieseje.webp`        | Kur skaičius tiesėje?    |
+| 65  | 🟡  | `ill-kuno-dalys.webp`          | Iliustracija: Kūno dalys |
 
-### 2. Užduočių objektai (242)
+### 2. Užduočių objektai (259)
 
-| #   |     | Failas               | Kas                  |
-| --- | --- | -------------------- | -------------------- |
-| 1   | 🟡  | `apple.webp`         | obuolys              |
-| 2   | 🟡  | `pear.webp`          | kriaušė              |
-| 3   | 🟡  | `banana.webp`        | bananas              |
-| 4   | 🟡  | `strawberry.webp`    | braškė               |
-| 5   | 🟡  | `cat.webp`           | katinas              |
-| 6   | 🟡  | `dog.webp`           | šuo                  |
-| 7   | 🟡  | `duck.webp`          | antis                |
-| 8   | 🟡  | `fish.webp`          | žuvytė               |
-| 9   | 🟡  | `ladybug.webp`       | boružė               |
-| 10  | 🟡  | `ball.webp`          | kamuolys             |
-| 11  | 🟡  | `balloon.webp`       | balionas             |
-| 12  | 🟡  | `car.webp`           | mašinėlė             |
-| 13  | 🟡  | `star.webp`          | žvaigždutė           |
-| 14  | 🟡  | `flower.webp`        | gėlytė               |
-| 15  | 🟡  | `mushroom.webp`      | grybas               |
-| 16  | 🟡  | `leaf.webp`          | lapas                |
-| 17  | 🟡  | `lollipop.webp`      | ledinukas            |
-| 18  | 🟡  | `cupcake.webp`       | keksiukas            |
-| 19  | 🟡  | `cookie.webp`        | sausainis            |
-| 20  | 🟡  | `candy.webp`         | saldainis            |
-| 21  | 🟡  | `croissant.webp`     | ragelis              |
-| 22  | 🟡  | `teddy.webp`         | meškiukas            |
-| 23  | 🟡  | `bed.webp`           | lovytė               |
-| 24  | 🟡  | `chair.webp`         | kėdutė               |
-| 25  | 🟡  | `bowl.webp`          | dubenėlis            |
-| 26  | 🟡  | `frog.webp`          | varlytė              |
-| 27  | 🟡  | `alarm.webp`         | žadintuvas           |
-| 28  | 🟡  | `kindergarten.webp`  | darželis             |
-| 29  | 🟡  | `egg.webp`           | kiaušinis            |
-| 30  | 🟡  | `hatchling.webp`     | išsiritęs viščiukas  |
-| 31  | 🟡  | `chick.webp`         | viščiukas            |
-| 32  | 🟡  | `hen.webp`           | višta                |
-| 33  | 🟡  | `baby.webp`          | kūdikis              |
-| 34  | 🟡  | `girl.webp`          | mergaitė             |
-| 35  | 🟡  | `mom.webp`           | mama                 |
-| 36  | 🟡  | `grandma.webp`       | močiutė              |
-| 37  | 🟡  | `spring.webp`        | pavasaris            |
-| 38  | 🟡  | `summer.webp`        | vasara               |
-| 39  | 🟡  | `autumn.webp`        | ruduo                |
-| 40  | 🟡  | `winter.webp`        | žiema                |
-| 41  | 🟡  | `seed.webp`          | sėkla                |
-| 42  | 🟡  | `sprout.webp`        | daigas               |
-| 43  | 🟡  | `sunflower.webp`     | saulėgrąža           |
-| 44  | 🟡  | `cloud.webp`         | debesis              |
-| 45  | 🟡  | `rain.webp`          | lietus               |
-| 46  | 🟡  | `rainbow.webp`       | vaivorykštė          |
-| 47  | 🟡  | `pie.webp`           | pyragas              |
-| 48  | 🟡  | `wheat.webp`         | varpa                |
-| 49  | 🟡  | `bread.webp`         | duona                |
-| 50  | 🟡  | `sandwich.webp`      | sumuštinis           |
-| 51  | 🟡  | `cow.webp`           | karvė                |
-| 52  | 🟡  | `horse.webp`         | arklys               |
-| 53  | 🟡  | `pig.webp`           | kiaulė               |
-| 54  | 🟡  | `sheep.webp`         | avis                 |
-| 55  | 🟡  | `goat.webp`          | ožka                 |
-| 56  | 🟡  | `rabbit.webp`        | triušis              |
-| 57  | 🟡  | `fox.webp`           | lapė                 |
-| 58  | 🟡  | `wolf.webp`          | vilkas               |
-| 59  | 🟡  | `hare.webp`          | kiškis               |
-| 60  | 🟡  | `hedgehog.webp`      | ežys                 |
-| 61  | 🟡  | `squirrel.webp`      | voverė               |
-| 62  | 🟡  | `deer.webp`          | stirna               |
-| 63  | 🟡  | `boar.webp`          | šernas               |
-| 64  | 🟡  | `bear.webp`          | meška                |
-| 65  | 🟡  | `stork.webp`         | gandras              |
-| 66  | 🟡  | `tit.webp`           | zylė                 |
-| 67  | 🟡  | `calf.webp`          | veršelis             |
-| 68  | 🟡  | `foal.webp`          | kumeliukas           |
-| 69  | 🟡  | `piglet.webp`        | paršelis             |
-| 70  | 🟡  | `lamb.webp`          | ėriukas              |
-| 71  | 🟡  | `foxcub.webp`        | lapiukas             |
-| 72  | 🟡  | `kid.webp`           | ožiukas              |
-| 73  | 🟡  | `maple.webp`         | klevas               |
-| 74  | 🟡  | `oak.webp`           | ąžuolas              |
-| 75  | 🟡  | `birch.webp`         | beržas               |
-| 76  | 🟡  | `spruce.webp`        | eglė                 |
-| 77  | 🟡  | `pine.webp`          | pušis                |
-| 78  | 🟡  | `linden.webp`        | liepa                |
-| 79  | 🟡  | `chestnut.webp`      | kaštonas             |
-| 80  | 🟡  | `rowan.webp`         | šermukšnis           |
-| 81  | 🟡  | `appletree.webp`     | obelis               |
-| 82  | 🟡  | `oakleaf.webp`       | ąžuolo lapas         |
-| 83  | 🟡  | `mapleleaf.webp`     | klevo lapas          |
-| 84  | 🟡  | `acorn.webp`         | gilė                 |
-| 85  | 🟡  | `cone.webp`          | eglės kankorėžis     |
-| 86  | 🟡  | `conker.webp`        | kaštonas             |
-| 87  | 🟡  | `mapleseed.webp`     | klevo sparnavaisis   |
-| 88  | 🟡  | `badger.webp`        | barsukas             |
-| 89  | 🟡  | `marten.webp`        | kiaunė               |
-| 90  | 🟡  | `otter.webp`         | ūdra                 |
-| 91  | 🟡  | `beaver.webp`        | bebras               |
-| 92  | 🟡  | `elk.webp`           | briedis              |
-| 93  | 🟡  | `lynx.webp`          | lūšis                |
-| 94  | 🟡  | `bat.webp`           | šikšnosparnis        |
-| 95  | 🟡  | `mouse.webp`         | pelė                 |
-| 96  | 🟡  | `mole.webp`          | kurmis               |
-| 97  | 🟡  | `cuckoo.webp`        | gegutė               |
-| 98  | 🟡  | `woodpecker.webp`    | genys                |
-| 99  | 🟡  | `owl.webp`           | pelėda               |
-| 100 | 🟡  | `swallow.webp`       | kregždė              |
-| 101 | 🟡  | `starling.webp`      | varnėnas             |
-| 102 | 🟡  | `sparrow.webp`       | žvirblis             |
-| 103 | 🟡  | `crow.webp`          | varna                |
-| 104 | 🟡  | `swan.webp`          | gulbė                |
-| 105 | 🟡  | `goose.webp`         | žąsis                |
-| 106 | 🟡  | `rooster.webp`       | gaidys               |
-| 107 | 🟡  | `bee.webp`           | bitė                 |
-| 108 | 🟡  | `wasp.webp`          | vapsva               |
-| 109 | 🟡  | `bumblebee.webp`     | kamanė               |
-| 110 | 🟡  | `butterfly.webp`     | drugelis             |
-| 111 | 🟡  | `dragonfly.webp`     | laumžirgis           |
-| 112 | 🟡  | `ant.webp`           | skruzdėlė            |
-| 113 | 🟡  | `grasshopper.webp`   | žiogas               |
-| 114 | 🟡  | `caterpillar.webp`   | vikšras              |
-| 115 | 🟡  | `lizard.webp`        | driežas              |
-| 116 | 🟡  | `grasssnake.webp`    | žaltys               |
-| 117 | 🟡  | `adder.webp`         | angis                |
-| 118 | 🟡  | `tadpole.webp`       | buožgalvis           |
-| 119 | 🟡  | `pike.webp`          | lydeka               |
-| 120 | 🟡  | `perch.webp`         | ešerys               |
-| 121 | 🟡  | `elephant.webp`      | dramblys             |
-| 122 | 🟡  | `giraffe.webp`       | žirafa               |
-| 123 | 🟡  | `lion.webp`          | liūtas               |
-| 124 | 🟡  | `monkey.webp`        | beždžionė            |
-| 125 | 🟡  | `penguin.webp`       | pingvinas            |
-| 126 | 🟡  | `kangaroo.webp`      | kengūra              |
-| 127 | 🟡  | `zebra.webp`         | zebras               |
-| 128 | 🟡  | `polarbear.webp`     | baltasis lokys       |
-| 129 | 🟡  | `camel.webp`         | kupranugaris         |
-| 130 | 🟡  | `seal.webp`          | ruonis               |
-| 131 | 🟡  | `crocodile.webp`     | krokodilas           |
-| 132 | 🟡  | `tiger.webp`         | tigras               |
-| 133 | 🟡  | `pigeon.webp`        | balandis             |
-| 134 | 🟡  | `magpie.webp`        | šarka                |
-| 135 | 🟡  | `bullfinch.webp`     | sniegena             |
-| 136 | 🟡  | `chaffinch.webp`     | kikilis              |
-| 137 | 🟡  | `lark.webp`          | vyturys              |
-| 138 | 🟡  | `heron.webp`         | garnys               |
-| 139 | 🟡  | `crane.webp`         | gervė                |
-| 140 | 🟡  | `eagle.webp`         | erelis               |
-| 141 | 🟡  | `ostrich.webp`       | strutis              |
-| 142 | 🟡  | `parrot.webp`        | papūga               |
-| 143 | 🟡  | `flamingo.webp`      | flamingas            |
-| 144 | 🟡  | `peacock.webp`       | povas                |
-| 145 | 🟡  | `pelican.webp`       | pelikanas            |
-| 146 | 🟡  | `crab.webp`          | krabas               |
-| 147 | 🟡  | `carp.webp`          | karpis               |
-| 148 | 🟡  | `catfish.webp`       | šamas                |
-| 149 | 🟡  | `crayfish.webp`      | vėžys                |
-| 150 | 🟡  | `whale.webp`         | banginis             |
-| 151 | 🟡  | `dolphin.webp`       | delfinas             |
-| 152 | 🟡  | `shark.webp`         | ryklys               |
-| 153 | 🟡  | `octopus.webp`       | aštuonkojis          |
-| 154 | 🟡  | `jellyfish.webp`     | medūza               |
-| 155 | 🟡  | `starfish.webp`      | jūrų žvaigždė        |
-| 156 | 🟡  | `seahorse.webp`      | jūrų arkliukas       |
-| 157 | 🟡  | `turtle.webp`        | vėžlys               |
-| 158 | 🟡  | `snail.webp`         | sraigė               |
-| 159 | 🟡  | `spider.webp`        | voras                |
-| 160 | 🟡  | `worm.webp`          | sliekas              |
-| 161 | 🟡  | `mosquito.webp`      | uodas                |
-| 162 | 🟡  | `fly.webp`           | musė                 |
-| 163 | 🟡  | `stagbeetle.webp`    | elniavabalis         |
-| 164 | 🟡  | `potatobeetle.webp`  | Kolorado vabalas     |
-| 165 | 🟡  | `tick.webp`          | erkė                 |
-| 166 | 🟡  | `hippo.webp`         | begemotas            |
-| 167 | 🟡  | `rhino.webp`         | raganosis            |
-| 168 | 🟡  | `panda.webp`         | panda                |
-| 169 | 🟡  | `koala.webp`         | koala                |
-| 170 | 🟡  | `puppy.webp`         | šuniukas             |
-| 171 | 🟡  | `kitten.webp`        | kačiukas             |
-| 172 | 🟡  | `wolfcub.webp`       | vilkiukas            |
-| 173 | 🟡  | `bearcub.webp`       | meškiukas            |
-| 174 | 🟡  | `leveret.webp`       | kiškiukas            |
-| 175 | 🟡  | `fawn.webp`          | stirniukas           |
-| 176 | 🟡  | `boarlet.webp`       | šerniukas            |
-| 177 | 🟡  | `duckling.webp`      | ančiukas             |
-| 178 | 🟡  | `gosling.webp`       | žąsiukas             |
-| 179 | 🟡  | `pinecone.webp`      | pušies kankorėžis    |
-| 180 | 🟡  | `rowanberry.webp`    | šermukšnio uoga      |
-| 181 | 🟡  | `catkin.webp`        | beržo kačiukas       |
-| 182 | 🟡  | `lindenflower.webp`  | liepos žiedas        |
-| 183 | 🟡  | `hazel.webp`         | lazdynas             |
-| 184 | 🟡  | `lilac.webp`         | alyva                |
-| 185 | 🟡  | `birdcherry.webp`    | ieva                 |
-| 186 | 🟡  | `dandelion.webp`     | kiaulpienė           |
-| 187 | 🟡  | `clover.webp`        | dobilas              |
-| 188 | 🟡  | `hepatica.webp`      | žibuoklė             |
-| 189 | 🟡  | `tulip.webp`         | tulpė                |
-| 190 | 🟡  | `hazelnut.webp`      | riešutas             |
-| 191 | 🟡  | `barn.webp`          | tvartas              |
-| 192 | 🟡  | `forest.webp`        | miškas               |
-| 193 | 🟡  | `pond.webp`          | tvenkinys            |
-| 194 | 🟡  | `globe.webp`         | gaublys              |
-| 195 | 🟡  | `iceberg.webp`       | ledkalnis            |
-| 196 | 🟡  | `desert.webp`        | dykuma               |
-| 197 | 🟡  | `den.webp`           | urvas                |
-| 198 | 🟡  | `feeder.webp`        | lesykla              |
-| 199 | 🟡  | `flock.webp`         | paukščių pulkas      |
-| 200 | 🟡  | `airplane.webp`      | lėktuvas             |
-| 201 | 🟡  | `helicopter.webp`    | sraigtasparnis       |
-| 202 | 🟡  | `hotairballoon.webp` | oro balionas         |
-| 203 | 🟡  | `automobile.webp`    | automobilis          |
-| 204 | 🟡  | `bus.webp`           | autobusas            |
-| 205 | 🟡  | `bicycle.webp`       | dviratis             |
-| 206 | 🟡  | `train.webp`         | traukinys            |
-| 207 | 🟡  | `motorcycle.webp`    | motociklas           |
-| 208 | 🟡  | `tractor.webp`       | traktorius           |
-| 209 | 🟡  | `ship.webp`          | laivas               |
-| 210 | 🟡  | `boat.webp`          | valtis               |
-| 211 | 🟡  | `sailboat.webp`      | burlaivis            |
-| 212 | 🟡  | `road.webp`          | kelias               |
-| 213 | 🟡  | `sea.webp`           | jūra                 |
-| 214 | 🟡  | `stone.webp`         | akmuo                |
-| 215 | 🟡  | `snowflake.webp`     | snaigė               |
-| 216 | 🟡  | `hammer.webp`        | plaktukas            |
-| 217 | ⬜  | `key.webp`           | raktas               |
-| 218 | ⬜  | `coin.webp`          | moneta               |
-| 219 | ⬜  | `spoon.webp`         | šaukštas             |
-| 220 | ⬜  | `anchor.webp`        | inkaras              |
-| 221 | ⬜  | `feather.webp`       | plunksna             |
-| 222 | ⬜  | `stick.webp`         | pagaliukas           |
-| 223 | ⬜  | `nail.webp`          | vinis                |
-| 224 | ⬜  | `paperclip.webp`     | sąvaržėlė            |
-| 225 | ⬜  | `magnet.webp`        | magnetas             |
-| 226 | ⬜  | `newspaper.webp`     | laikraštis           |
-| 227 | ⬜  | `cardboard.webp`     | kartoninė dėžė       |
-| 228 | ⬜  | `notebook.webp`      | sąsiuvinis           |
-| 229 | ⬜  | `plasticbottle.webp` | plastikinis butelis  |
-| 230 | ⬜  | `yogurt.webp`        | jogurto indelis      |
-| 231 | ⬜  | `plasticbag.webp`    | plastikinis maišelis |
-| 232 | ⬜  | `glassbottle.webp`   | stiklinis butelis    |
-| 233 | ⬜  | `jar.webp`           | stiklainis           |
-| 234 | ⬜  | `bananapeel.webp`    | banano žievė         |
-| 235 | ⬜  | `applecore.webp`     | obuolio graužtukas   |
-| 236 | ⬜  | `eggshell.webp`      | kiaušinio lukštas    |
-| 237 | ⬜  | `dice.webp`          | kauliukas            |
-| 238 | ⬜  | `toyblock.webp`      | kaladėlė             |
-| 239 | ⬜  | `giftbox.webp`       | dovanų dėžutė        |
-| 240 | ⬜  | `orange.webp`        | apelsinas            |
-| 241 | ⬜  | `icecube.webp`       | ledo kubelis         |
-| 242 | ⬜  | `snowball.webp`      | sniego gniūžtė       |
+| #   |     | Failas               | Kas                   |
+| --- | --- | -------------------- | --------------------- |
+| 1   | 🟡  | `apple.webp`         | obuolys               |
+| 2   | 🟡  | `pear.webp`          | kriaušė               |
+| 3   | 🟡  | `banana.webp`        | bananas               |
+| 4   | 🟡  | `strawberry.webp`    | braškė                |
+| 5   | 🟡  | `cat.webp`           | katinas               |
+| 6   | 🟡  | `dog.webp`           | šuo                   |
+| 7   | 🟡  | `duck.webp`          | antis                 |
+| 8   | 🟡  | `fish.webp`          | žuvytė                |
+| 9   | 🟡  | `ladybug.webp`       | boružė                |
+| 10  | 🟡  | `ball.webp`          | kamuolys              |
+| 11  | 🟡  | `balloon.webp`       | balionas              |
+| 12  | 🟡  | `car.webp`           | mašinėlė              |
+| 13  | 🟡  | `star.webp`          | žvaigždutė            |
+| 14  | 🟡  | `flower.webp`        | gėlytė                |
+| 15  | 🟡  | `mushroom.webp`      | grybas                |
+| 16  | 🟡  | `leaf.webp`          | lapas                 |
+| 17  | 🟡  | `lollipop.webp`      | ledinukas             |
+| 18  | 🟡  | `cupcake.webp`       | keksiukas             |
+| 19  | 🟡  | `cookie.webp`        | sausainis             |
+| 20  | 🟡  | `candy.webp`         | saldainis             |
+| 21  | 🟡  | `croissant.webp`     | ragelis               |
+| 22  | 🟡  | `teddy.webp`         | meškiukas             |
+| 23  | 🟡  | `bed.webp`           | lovytė                |
+| 24  | 🟡  | `chair.webp`         | kėdutė                |
+| 25  | 🟡  | `bowl.webp`          | dubenėlis             |
+| 26  | 🟡  | `frog.webp`          | varlytė               |
+| 27  | 🟡  | `alarm.webp`         | žadintuvas            |
+| 28  | 🟡  | `kindergarten.webp`  | darželis              |
+| 29  | 🟡  | `egg.webp`           | kiaušinis             |
+| 30  | 🟡  | `hatchling.webp`     | išsiritęs viščiukas   |
+| 31  | 🟡  | `chick.webp`         | viščiukas             |
+| 32  | 🟡  | `hen.webp`           | višta                 |
+| 33  | 🟡  | `baby.webp`          | kūdikis               |
+| 34  | 🟡  | `girl.webp`          | mergaitė              |
+| 35  | 🟡  | `mom.webp`           | mama                  |
+| 36  | 🟡  | `grandma.webp`       | močiutė               |
+| 37  | 🟡  | `spring.webp`        | pavasaris             |
+| 38  | 🟡  | `summer.webp`        | vasara                |
+| 39  | 🟡  | `autumn.webp`        | ruduo                 |
+| 40  | 🟡  | `winter.webp`        | žiema                 |
+| 41  | 🟡  | `seed.webp`          | sėkla                 |
+| 42  | 🟡  | `sprout.webp`        | daigas                |
+| 43  | 🟡  | `sunflower.webp`     | saulėgrąža            |
+| 44  | 🟡  | `cloud.webp`         | debesis               |
+| 45  | 🟡  | `rain.webp`          | lietus                |
+| 46  | 🟡  | `rainbow.webp`       | vaivorykštė           |
+| 47  | 🟡  | `pie.webp`           | pyragas               |
+| 48  | 🟡  | `wheat.webp`         | varpa                 |
+| 49  | 🟡  | `bread.webp`         | duona                 |
+| 50  | 🟡  | `sandwich.webp`      | sumuštinis            |
+| 51  | 🟡  | `cow.webp`           | karvė                 |
+| 52  | 🟡  | `horse.webp`         | arklys                |
+| 53  | 🟡  | `pig.webp`           | kiaulė                |
+| 54  | 🟡  | `sheep.webp`         | avis                  |
+| 55  | 🟡  | `goat.webp`          | ožka                  |
+| 56  | 🟡  | `rabbit.webp`        | triušis               |
+| 57  | 🟡  | `fox.webp`           | lapė                  |
+| 58  | 🟡  | `wolf.webp`          | vilkas                |
+| 59  | 🟡  | `hare.webp`          | kiškis                |
+| 60  | 🟡  | `hedgehog.webp`      | ežys                  |
+| 61  | 🟡  | `squirrel.webp`      | voverė                |
+| 62  | 🟡  | `deer.webp`          | stirna                |
+| 63  | 🟡  | `boar.webp`          | šernas                |
+| 64  | 🟡  | `bear.webp`          | meška                 |
+| 65  | 🟡  | `stork.webp`         | gandras               |
+| 66  | 🟡  | `tit.webp`           | zylė                  |
+| 67  | 🟡  | `calf.webp`          | veršelis              |
+| 68  | 🟡  | `foal.webp`          | kumeliukas            |
+| 69  | 🟡  | `piglet.webp`        | paršelis              |
+| 70  | 🟡  | `lamb.webp`          | ėriukas               |
+| 71  | 🟡  | `foxcub.webp`        | lapiukas              |
+| 72  | 🟡  | `kid.webp`           | ožiukas               |
+| 73  | 🟡  | `maple.webp`         | klevas                |
+| 74  | 🟡  | `oak.webp`           | ąžuolas               |
+| 75  | 🟡  | `birch.webp`         | beržas                |
+| 76  | 🟡  | `spruce.webp`        | eglė                  |
+| 77  | 🟡  | `pine.webp`          | pušis                 |
+| 78  | 🟡  | `linden.webp`        | liepa                 |
+| 79  | 🟡  | `chestnut.webp`      | kaštonas              |
+| 80  | 🟡  | `rowan.webp`         | šermukšnis            |
+| 81  | 🟡  | `appletree.webp`     | obelis                |
+| 82  | 🟡  | `oakleaf.webp`       | ąžuolo lapas          |
+| 83  | 🟡  | `mapleleaf.webp`     | klevo lapas           |
+| 84  | 🟡  | `acorn.webp`         | gilė                  |
+| 85  | 🟡  | `cone.webp`          | eglės kankorėžis      |
+| 86  | 🟡  | `conker.webp`        | kaštonas              |
+| 87  | 🟡  | `mapleseed.webp`     | klevo sparnavaisis    |
+| 88  | 🟡  | `badger.webp`        | barsukas              |
+| 89  | 🟡  | `marten.webp`        | kiaunė                |
+| 90  | 🟡  | `otter.webp`         | ūdra                  |
+| 91  | 🟡  | `beaver.webp`        | bebras                |
+| 92  | 🟡  | `elk.webp`           | briedis               |
+| 93  | 🟡  | `lynx.webp`          | lūšis                 |
+| 94  | 🟡  | `bat.webp`           | šikšnosparnis         |
+| 95  | 🟡  | `mouse.webp`         | pelė                  |
+| 96  | 🟡  | `mole.webp`          | kurmis                |
+| 97  | 🟡  | `cuckoo.webp`        | gegutė                |
+| 98  | 🟡  | `woodpecker.webp`    | genys                 |
+| 99  | 🟡  | `owl.webp`           | pelėda                |
+| 100 | 🟡  | `swallow.webp`       | kregždė               |
+| 101 | 🟡  | `starling.webp`      | varnėnas              |
+| 102 | 🟡  | `sparrow.webp`       | žvirblis              |
+| 103 | 🟡  | `crow.webp`          | varna                 |
+| 104 | 🟡  | `swan.webp`          | gulbė                 |
+| 105 | 🟡  | `goose.webp`         | žąsis                 |
+| 106 | 🟡  | `rooster.webp`       | gaidys                |
+| 107 | 🟡  | `bee.webp`           | bitė                  |
+| 108 | 🟡  | `wasp.webp`          | vapsva                |
+| 109 | 🟡  | `bumblebee.webp`     | kamanė                |
+| 110 | 🟡  | `butterfly.webp`     | drugelis              |
+| 111 | 🟡  | `dragonfly.webp`     | laumžirgis            |
+| 112 | 🟡  | `ant.webp`           | skruzdėlė             |
+| 113 | 🟡  | `grasshopper.webp`   | žiogas                |
+| 114 | 🟡  | `caterpillar.webp`   | vikšras               |
+| 115 | 🟡  | `lizard.webp`        | driežas               |
+| 116 | 🟡  | `grasssnake.webp`    | žaltys                |
+| 117 | 🟡  | `adder.webp`         | angis                 |
+| 118 | 🟡  | `tadpole.webp`       | buožgalvis            |
+| 119 | 🟡  | `pike.webp`          | lydeka                |
+| 120 | 🟡  | `perch.webp`         | ešerys                |
+| 121 | 🟡  | `elephant.webp`      | dramblys              |
+| 122 | 🟡  | `giraffe.webp`       | žirafa                |
+| 123 | 🟡  | `lion.webp`          | liūtas                |
+| 124 | 🟡  | `monkey.webp`        | beždžionė             |
+| 125 | 🟡  | `penguin.webp`       | pingvinas             |
+| 126 | 🟡  | `kangaroo.webp`      | kengūra               |
+| 127 | 🟡  | `zebra.webp`         | zebras                |
+| 128 | 🟡  | `polarbear.webp`     | baltasis lokys        |
+| 129 | 🟡  | `camel.webp`         | kupranugaris          |
+| 130 | 🟡  | `seal.webp`          | ruonis                |
+| 131 | 🟡  | `crocodile.webp`     | krokodilas            |
+| 132 | 🟡  | `tiger.webp`         | tigras                |
+| 133 | 🟡  | `pigeon.webp`        | balandis              |
+| 134 | 🟡  | `magpie.webp`        | šarka                 |
+| 135 | 🟡  | `bullfinch.webp`     | sniegena              |
+| 136 | 🟡  | `chaffinch.webp`     | kikilis               |
+| 137 | 🟡  | `lark.webp`          | vyturys               |
+| 138 | 🟡  | `heron.webp`         | garnys                |
+| 139 | 🟡  | `crane.webp`         | gervė                 |
+| 140 | 🟡  | `eagle.webp`         | erelis                |
+| 141 | 🟡  | `ostrich.webp`       | strutis               |
+| 142 | 🟡  | `parrot.webp`        | papūga                |
+| 143 | 🟡  | `flamingo.webp`      | flamingas             |
+| 144 | 🟡  | `peacock.webp`       | povas                 |
+| 145 | 🟡  | `pelican.webp`       | pelikanas             |
+| 146 | 🟡  | `crab.webp`          | krabas                |
+| 147 | 🟡  | `carp.webp`          | karpis                |
+| 148 | 🟡  | `catfish.webp`       | šamas                 |
+| 149 | 🟡  | `crayfish.webp`      | vėžys                 |
+| 150 | 🟡  | `whale.webp`         | banginis              |
+| 151 | 🟡  | `dolphin.webp`       | delfinas              |
+| 152 | 🟡  | `shark.webp`         | ryklys                |
+| 153 | 🟡  | `octopus.webp`       | aštuonkojis           |
+| 154 | 🟡  | `jellyfish.webp`     | medūza                |
+| 155 | 🟡  | `starfish.webp`      | jūrų žvaigždė         |
+| 156 | 🟡  | `seahorse.webp`      | jūrų arkliukas        |
+| 157 | 🟡  | `turtle.webp`        | vėžlys                |
+| 158 | 🟡  | `snail.webp`         | sraigė                |
+| 159 | 🟡  | `spider.webp`        | voras                 |
+| 160 | 🟡  | `worm.webp`          | sliekas               |
+| 161 | 🟡  | `mosquito.webp`      | uodas                 |
+| 162 | 🟡  | `fly.webp`           | musė                  |
+| 163 | 🟡  | `stagbeetle.webp`    | elniavabalis          |
+| 164 | 🟡  | `potatobeetle.webp`  | Kolorado vabalas      |
+| 165 | 🟡  | `tick.webp`          | erkė                  |
+| 166 | 🟡  | `hippo.webp`         | begemotas             |
+| 167 | 🟡  | `rhino.webp`         | raganosis             |
+| 168 | 🟡  | `panda.webp`         | panda                 |
+| 169 | 🟡  | `koala.webp`         | koala                 |
+| 170 | 🟡  | `puppy.webp`         | šuniukas              |
+| 171 | 🟡  | `kitten.webp`        | kačiukas              |
+| 172 | 🟡  | `wolfcub.webp`       | vilkiukas             |
+| 173 | 🟡  | `bearcub.webp`       | meškiukas             |
+| 174 | 🟡  | `leveret.webp`       | kiškiukas             |
+| 175 | 🟡  | `fawn.webp`          | stirniukas            |
+| 176 | 🟡  | `boarlet.webp`       | šerniukas             |
+| 177 | 🟡  | `duckling.webp`      | ančiukas              |
+| 178 | 🟡  | `gosling.webp`       | žąsiukas              |
+| 179 | 🟡  | `pinecone.webp`      | pušies kankorėžis     |
+| 180 | 🟡  | `rowanberry.webp`    | šermukšnio uoga       |
+| 181 | 🟡  | `catkin.webp`        | beržo kačiukas        |
+| 182 | 🟡  | `lindenflower.webp`  | liepos žiedas         |
+| 183 | 🟡  | `hazel.webp`         | lazdynas              |
+| 184 | 🟡  | `lilac.webp`         | alyva                 |
+| 185 | 🟡  | `birdcherry.webp`    | ieva                  |
+| 186 | 🟡  | `dandelion.webp`     | kiaulpienė            |
+| 187 | 🟡  | `clover.webp`        | dobilas               |
+| 188 | 🟡  | `hepatica.webp`      | žibuoklė              |
+| 189 | 🟡  | `tulip.webp`         | tulpė                 |
+| 190 | 🟡  | `hazelnut.webp`      | riešutas              |
+| 191 | 🟡  | `barn.webp`          | tvartas               |
+| 192 | 🟡  | `forest.webp`        | miškas                |
+| 193 | 🟡  | `pond.webp`          | tvenkinys             |
+| 194 | 🟡  | `globe.webp`         | gaublys               |
+| 195 | 🟡  | `iceberg.webp`       | ledkalnis             |
+| 196 | 🟡  | `desert.webp`        | dykuma                |
+| 197 | 🟡  | `den.webp`           | urvas                 |
+| 198 | 🟡  | `feeder.webp`        | lesykla               |
+| 199 | 🟡  | `flock.webp`         | paukščių pulkas       |
+| 200 | 🟡  | `airplane.webp`      | lėktuvas              |
+| 201 | 🟡  | `helicopter.webp`    | sraigtasparnis        |
+| 202 | 🟡  | `hotairballoon.webp` | oro balionas          |
+| 203 | 🟡  | `automobile.webp`    | automobilis           |
+| 204 | 🟡  | `bus.webp`           | autobusas             |
+| 205 | 🟡  | `bicycle.webp`       | dviratis              |
+| 206 | 🟡  | `train.webp`         | traukinys             |
+| 207 | 🟡  | `motorcycle.webp`    | motociklas            |
+| 208 | 🟡  | `tractor.webp`       | traktorius            |
+| 209 | 🟡  | `ship.webp`          | laivas                |
+| 210 | 🟡  | `boat.webp`          | valtis                |
+| 211 | 🟡  | `sailboat.webp`      | burlaivis             |
+| 212 | 🟡  | `road.webp`          | kelias                |
+| 213 | 🟡  | `sea.webp`           | jūra                  |
+| 214 | 🟡  | `stone.webp`         | akmuo                 |
+| 215 | 🟡  | `snowflake.webp`     | snaigė                |
+| 216 | 🟡  | `hammer.webp`        | plaktukas             |
+| 217 | ⬜  | `key.webp`           | raktas                |
+| 218 | ⬜  | `coin.webp`          | moneta                |
+| 219 | ⬜  | `spoon.webp`         | šaukštas              |
+| 220 | ⬜  | `anchor.webp`        | inkaras               |
+| 221 | ⬜  | `feather.webp`       | plunksna              |
+| 222 | ⬜  | `stick.webp`         | pagaliukas            |
+| 223 | ⬜  | `nail.webp`          | vinis                 |
+| 224 | ⬜  | `paperclip.webp`     | sąvaržėlė             |
+| 225 | ⬜  | `magnet.webp`        | magnetas              |
+| 226 | ⬜  | `newspaper.webp`     | laikraštis            |
+| 227 | ⬜  | `cardboard.webp`     | kartoninė dėžė        |
+| 228 | ⬜  | `notebook.webp`      | sąsiuvinis            |
+| 229 | ⬜  | `plasticbottle.webp` | plastikinis butelis   |
+| 230 | ⬜  | `yogurt.webp`        | jogurto indelis       |
+| 231 | ⬜  | `plasticbag.webp`    | plastikinis maišelis  |
+| 232 | ⬜  | `glassbottle.webp`   | stiklinis butelis     |
+| 233 | ⬜  | `jar.webp`           | stiklainis            |
+| 234 | ⬜  | `bananapeel.webp`    | banano žievė          |
+| 235 | ⬜  | `applecore.webp`     | obuolio graužtukas    |
+| 236 | ⬜  | `eggshell.webp`      | kiaušinio lukštas     |
+| 237 | ⬜  | `dice.webp`          | kauliukas             |
+| 238 | ⬜  | `toyblock.webp`      | kaladėlė              |
+| 239 | ⬜  | `giftbox.webp`       | dovanų dėžutė         |
+| 240 | ⬜  | `orange.webp`        | apelsinas             |
+| 241 | ⬜  | `icecube.webp`       | ledo kubelis          |
+| 242 | ⬜  | `snowball.webp`      | sniego gniūžtė        |
+| 243 | ⬜  | `firefighter.webp`   | gaisrininkas          |
+| 244 | ⬜  | `doctor.webp`        | gydytoja              |
+| 245 | ⬜  | `chef.webp`          | virėjas               |
+| 246 | ⬜  | `builder.webp`       | statybininkas         |
+| 247 | ⬜  | `gardener.webp`      | sodininkė             |
+| 248 | ⬜  | `police.webp`        | policininkas          |
+| 249 | ⬜  | `extinguisher.webp`  | gesintuvas            |
+| 250 | ⬜  | `firetruck.webp`     | gaisrinė mašina       |
+| 251 | ⬜  | `stethoscope.webp`   | stetoskopas           |
+| 252 | ⬜  | `thermometer.webp`   | termometras           |
+| 253 | ⬜  | `pot.webp`           | puodas                |
+| 254 | ⬜  | `fryingpan.webp`     | keptuvė               |
+| 255 | ⬜  | `brick.webp`         | plyta                 |
+| 256 | ⬜  | `wateringcan.webp`   | laistytuvas           |
+| 257 | ⬜  | `shovel.webp`        | kastuvas              |
+| 258 | ⬜  | `policecar.webp`     | policijos automobilis |
+| 259 | ⬜  | `whistle.webp`       | švilpukas             |
 
 ---
 
@@ -584,7 +602,15 @@ Failas: `public/sprites/card-kubas-rutulys.webp`
 a colorful toy cube block and a shiny round ball side by side, simple and bold. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 28. 🟡 `card-robotukas` — Nuvesk robotuką
+### 28. ⬜ `card-kas-ka-dirba` — Kas ką dirba?
+
+Failas: `public/sprites/card-kas-ka-dirba.webp`
+
+```
+a friendly firefighter, a woman doctor and a chef standing side by side and smiling, simple and bold. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 29. 🟡 `card-robotukas` — Nuvesk robotuką
 
 Failas: `public/sprites/card-robotukas.webp`
 
@@ -592,7 +618,7 @@ Failas: `public/sprites/card-robotukas.webp`
 a cute small friendly toy robot standing on a square board grid, with a golden star a few squares away and a row of chunky arrow cards below. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 29. 🟡 `card-sniego-seniai` — Sniego seniai
+### 30. 🟡 `card-sniego-seniai` — Sniego seniai
 
 Failas: `public/sprites/card-sniego-seniai.webp`
 
@@ -600,7 +626,7 @@ Failas: `public/sprites/card-sniego-seniai.webp`
 three small cute snowmen standing in a row in the snow. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 30. 🟡 `card-spalvink` — Spalvink pagal skaičių
+### 31. 🟡 `card-spalvink` — Spalvink pagal skaičių
 
 Failas: `public/sprites/card-spalvink.webp`
 
@@ -608,7 +634,7 @@ Failas: `public/sprites/card-spalvink.webp`
 a coloring page of a simple apple half colored in red with a red crayon lying next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 31. 🟡 `card-lobis` — Meškiuko lobis
+### 32. 🟡 `card-lobis` — Meškiuko lobis
 
 Failas: `public/sprites/card-lobis.webp`
 
@@ -616,7 +642,7 @@ Failas: `public/sprites/card-lobis.webp`
 a cute teddy bear holding a magnifying glass next to a small open wooden treasure chest with a golden star inside. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 32. 🟡 `card-raides` — Raidės
+### 33. 🟡 `card-raides` — Raidės
 
 Failas: `public/sprites/card-raides.webp`
 
@@ -624,7 +650,7 @@ Failas: `public/sprites/card-raides.webp`
 a stack of colorful wooden toy blocks next to an open picture book. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 33. 🟡 `card-pasaulis` — Pasaulis
+### 34. 🟡 `card-pasaulis` — Pasaulis
 
 Failas: `public/sprites/card-pasaulis.webp`
 
@@ -632,7 +658,7 @@ Failas: `public/sprites/card-pasaulis.webp`
 a cheerful globe of the Earth with a small fox, a tree and a Lithuanian flag around it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 34. 🟡 `card-rask-raide` — Rask raidę
+### 35. 🟡 `card-rask-raide` — Rask raidę
 
 Failas: `public/sprites/card-rask-raide.webp`
 
@@ -640,7 +666,7 @@ Failas: `public/sprites/card-rask-raide.webp`
 a magnifying glass over colorful wooden toy blocks. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 35. 🟡 `card-raidziu-labirintas` — Raidžių labirintas
+### 36. 🟡 `card-raidziu-labirintas` — Raidžių labirintas
 
 Failas: `public/sprites/card-raidziu-labirintas.webp`
 
@@ -648,7 +674,7 @@ Failas: `public/sprites/card-raidziu-labirintas.webp`
 a cute ant walking along a path of colorful wooden toy blocks toward a picnic basket. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 36. 🟡 `card-pirmoji-raide` — Kokia raide prasideda?
+### 37. 🟡 `card-pirmoji-raide` — Kokia raide prasideda?
 
 Failas: `public/sprites/card-pirmoji-raide.webp`
 
@@ -656,7 +682,7 @@ Failas: `public/sprites/card-pirmoji-raide.webp`
 a cute cat sitting next to colorful wooden toy blocks. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 37. 🟡 `card-trukstama-raide` — Trūkstama raidė
+### 38. 🟡 `card-trukstama-raide` — Trūkstama raidė
 
 Failas: `public/sprites/card-trukstama-raide.webp`
 
@@ -664,7 +690,7 @@ Failas: `public/sprites/card-trukstama-raide.webp`
 a row of blank colorful wooden toy blocks with one block missing in the middle, a cute cat holding the missing block. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 38. 🟡 `card-skiemenys` — Skiemenys
+### 39. 🟡 `card-skiemenys` — Skiemenys
 
 Failas: `public/sprites/card-skiemenys.webp`
 
@@ -672,7 +698,7 @@ Failas: `public/sprites/card-skiemenys.webp`
 two colorful wooden toy blocks side by side, joined like train cars. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 39. 🟡 `card-sudek-zodi` — Sudėk žodį
+### 40. 🟡 `card-sudek-zodi` — Sudėk žodį
 
 Failas: `public/sprites/card-sudek-zodi.webp`
 
@@ -680,7 +706,7 @@ Failas: `public/sprites/card-sudek-zodi.webp`
 two colorful puzzle pieces joining together next to a cute cat. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 40. 🟡 `card-perskaityk` — Perskaityk
+### 41. 🟡 `card-perskaityk` — Perskaityk
 
 Failas: `public/sprites/card-perskaityk.webp`
 
@@ -688,7 +714,7 @@ Failas: `public/sprites/card-perskaityk.webp`
 an open colorful picture book with a cute cat on the page. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 41. 🟡 `card-trumpi-sakiniai` — Trumpi sakiniai
+### 42. 🟡 `card-trumpi-sakiniai` — Trumpi sakiniai
 
 Failas: `public/sprites/card-trumpi-sakiniai.webp`
 
@@ -696,7 +722,7 @@ Failas: `public/sprites/card-trumpi-sakiniai.webp`
 a cute cat sleeping on top of a small wooden bed with a blue blanket. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 42. 🟡 `card-skaityk-paspausk` — Perskaityk ir paspausk
+### 43. 🟡 `card-skaityk-paspausk` — Perskaityk ir paspausk
 
 Failas: `public/sprites/card-skaityk-paspausk.webp`
 
@@ -704,7 +730,7 @@ Failas: `public/sprites/card-skaityk-paspausk.webp`
 a small wooden sign with blank letters next to two cute red mushrooms. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 43. 🟡 `card-kur-padeti` — Kur padėti?
+### 44. 🟡 `card-kur-padeti` — Kur padėti?
 
 Failas: `public/sprites/card-kur-padeti.webp`
 
@@ -712,7 +738,7 @@ Failas: `public/sprites/card-kur-padeti.webp`
 a small wooden chair with a red ball on the seat and a teddy bear under it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 44. 🟡 `card-simetrija` — Simetrija
+### 45. 🟡 `card-simetrija` — Simetrija
 
 Failas: `public/sprites/card-simetrija.webp`
 
@@ -720,7 +746,7 @@ Failas: `public/sprites/card-simetrija.webp`
 a cute butterfly with perfectly matching left and right wings next to two small towers of colorful toy cubes. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 45. 🟡 `card-delione` — Dėlionė iš figūrų
+### 46. 🟡 `card-delione` — Dėlionė iš figūrų
 
 Failas: `public/sprites/card-delione.webp`
 
@@ -728,7 +754,7 @@ Failas: `public/sprites/card-delione.webp`
 a simple toy house built from flat colorful wooden shapes: a red triangle roof on a blue square, a green triangle lying next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 46. 🟡 `card-kur-suklydo` — Kur suklydo?
+### 47. 🟡 `card-kur-suklydo` — Kur suklydo?
 
 Failas: `public/sprites/card-kur-suklydo.webp`
 
@@ -736,7 +762,7 @@ Failas: `public/sprites/card-kur-suklydo.webp`
 a row of colorful toy blocks with a magnifying glass over one odd block. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 47. 🟡 `card-kas-po-ko` — Kas po ko?
+### 48. 🟡 `card-kas-po-ko` — Kas po ko?
 
 Failas: `public/sprites/card-kas-po-ko.webp`
 
@@ -744,7 +770,7 @@ Failas: `public/sprites/card-kas-po-ko.webp`
 three little picture cards in a row: an egg, a hatching chick, a fluffy chick. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 48. 🟡 `card-laikrodis` — Laikrodis
+### 49. 🟡 `card-laikrodis` — Laikrodis
 
 Failas: `public/sprites/card-laikrodis.webp`
 
@@ -752,7 +778,7 @@ Failas: `public/sprites/card-laikrodis.webp`
 a cheerful round red alarm clock with two bells on top. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 49. 🟡 `card-savaites-dienos` — Savaitės dienos
+### 50. 🟡 `card-savaites-dienos` — Savaitės dienos
 
 Failas: `public/sprites/card-savaites-dienos.webp`
 
@@ -760,7 +786,7 @@ Failas: `public/sprites/card-savaites-dienos.webp`
 a cute toy train with seven small wagons in rainbow colors (red, orange, yellow, green, light blue, blue, purple), no numbers or letters. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 50. 🟡 `card-kas-dingo` — Kas dingo?
+### 51. 🟡 `card-kas-dingo` — Kas dingo?
 
 Failas: `public/sprites/card-kas-dingo.webp`
 
@@ -768,7 +794,7 @@ Failas: `public/sprites/card-kas-dingo.webp`
 a cute cat lifting the corner of a blue blanket, peeking at a ball, an apple and a teddy bear underneath. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 51. 🟡 `card-varlyte` — Varlytė šokinėja
+### 52. 🟡 `card-varlyte` — Varlytė šokinėja
 
 Failas: `public/sprites/card-varlyte.webp`
 
@@ -776,7 +802,7 @@ Failas: `public/sprites/card-varlyte.webp`
 a cute green frog jumping in an arc over round stepping stones. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 52. 🟡 `card-poros` — Rask poras
+### 53. 🟡 `card-poros` — Rask poras
 
 Failas: `public/sprites/card-poros.webp`
 
@@ -784,7 +810,7 @@ Failas: `public/sprites/card-poros.webp`
 two playing cards with dots leaning on each other like friends. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 53. 🟡 `card-parduotuve` — Parduotuvė
+### 54. 🟡 `card-parduotuve` — Parduotuvė
 
 Failas: `public/sprites/card-parduotuve.webp`
 
@@ -792,7 +818,7 @@ Failas: `public/sprites/card-parduotuve.webp`
 a small friendly market stall with a striped awning, sweets and a few coins on the counter. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 54. 🟡 `card-ka-nupirksi` — Ką nupirksi?
+### 55. 🟡 `card-ka-nupirksi` — Ką nupirksi?
 
 Failas: `public/sprites/card-ka-nupirksi.webp`
 
@@ -800,7 +826,7 @@ Failas: `public/sprites/card-ka-nupirksi.webp`
 an open red coin purse with a few copper coins and a lollipop next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 55. 🟡 `card-sujunk-taskus` — Sujunk taškus
+### 56. 🟡 `card-sujunk-taskus` — Sujunk taškus
 
 Failas: `public/sprites/card-sujunk-taskus.webp`
 
@@ -808,7 +834,7 @@ Failas: `public/sprites/card-sujunk-taskus.webp`
 a pencil drawing a star by connecting dots, no numbers. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 56. 🟡 `card-labirintas` — Skaičių labirintas
+### 57. 🟡 `card-labirintas` — Skaičių labirintas
 
 Failas: `public/sprites/card-labirintas.webp`
 
@@ -816,7 +842,7 @@ Failas: `public/sprites/card-labirintas.webp`
 a cute ant walking through a simple maze toward a picnic basket. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 57. 🟡 `card-idek-tiek` — Įdėk tiek, kiek reikia
+### 58. 🟡 `card-idek-tiek` — Įdėk tiek, kiek reikia
 
 Failas: `public/sprites/card-idek-tiek.webp`
 
@@ -824,7 +850,7 @@ Failas: `public/sprites/card-idek-tiek.webp`
 a small cute house with apples visible in its open windows. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 58. 🟡 `card-kelintas` — Kelintas eilėje?
+### 59. 🟡 `card-kelintas` — Kelintas eilėje?
 
 Failas: `public/sprites/card-kelintas.webp`
 
@@ -832,7 +858,7 @@ Failas: `public/sprites/card-kelintas.webp`
 a cute toy steam train with three colorful wagons, an animal in each wagon. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 59. 🟡 `card-meskiukai` — Kam kuris tinka?
+### 60. 🟡 `card-meskiukai` — Kam kuris tinka?
 
 Failas: `public/sprites/card-meskiukai.webp`
 
@@ -840,7 +866,7 @@ Failas: `public/sprites/card-meskiukai.webp`
 three teddy bears of clearly different sizes standing in a row: small, medium and big. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 60. 🟡 `card-seselis` — Kieno šešėlis?
+### 61. 🟡 `card-seselis` — Kieno šešėlis?
 
 Failas: `public/sprites/card-seselis.webp`
 
@@ -848,7 +874,7 @@ Failas: `public/sprites/card-seselis.webp`
 a cute cat sitting next to its black silhouette shadow. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 61. 🟡 `card-uzdaviniai` — Uždaviniai
+### 62. 🟡 `card-uzdaviniai` — Uždaviniai
 
 Failas: `public/sprites/card-uzdaviniai.webp`
 
@@ -856,7 +882,7 @@ Failas: `public/sprites/card-uzdaviniai.webp`
 a red toy car and a wrapped gift box. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 62. 🟡 `card-kiek-bus` — Kiek bus?
+### 63. 🟡 `card-kiek-bus` — Kiek bus?
 
 Failas: `public/sprites/card-kiek-bus.webp`
 
@@ -864,7 +890,7 @@ Failas: `public/sprites/card-kiek-bus.webp`
 a hand putting one more apple into a small basket of apples. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 63. 🟡 `card-kur-tieseje` — Kur skaičius tiesėje?
+### 64. 🟡 `card-kur-tieseje` — Kur skaičius tiesėje?
 
 Failas: `public/sprites/card-kur-tieseje.webp`
 
@@ -872,7 +898,7 @@ Failas: `public/sprites/card-kur-tieseje.webp`
 a cute green frog sitting on a simple ruler-like line with evenly spaced marks, no numbers. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 64. 🟡 `ill-kuno-dalys` — Iliustracija: Kūno dalys
+### 65. 🟡 `ill-kuno-dalys` — Iliustracija: Kūno dalys
 
 Failas: `public/sprites/ill-kuno-dalys.webp`
 
@@ -2816,6 +2842,142 @@ Failas: `public/sprites/snowball.webp`
 
 ```
 a round white snowball. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 243. ⬜ `firefighter` — gaisrininkas
+
+Failas: `public/sprites/firefighter.webp`
+
+```
+a friendly firefighter man in a red helmet and yellow-black uniform, full body. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 244. ⬜ `doctor` — gydytoja
+
+Failas: `public/sprites/doctor.webp`
+
+```
+a friendly woman doctor in a white coat, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 245. ⬜ `chef` — virėjas
+
+Failas: `public/sprites/chef.webp`
+
+```
+a friendly chef man in a tall white chef hat and white jacket, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 246. ⬜ `builder` — statybininkas
+
+Failas: `public/sprites/builder.webp`
+
+```
+a friendly builder man in an orange hard hat and work overalls, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 247. ⬜ `gardener` — sodininkė
+
+Failas: `public/sprites/gardener.webp`
+
+```
+a friendly gardener woman in a green apron and straw hat, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 248. ⬜ `police` — policininkas
+
+Failas: `public/sprites/police.webp`
+
+```
+a friendly police officer man in a dark blue uniform and cap, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 249. ⬜ `extinguisher` — gesintuvas
+
+Failas: `public/sprites/extinguisher.webp`
+
+```
+a red fire extinguisher. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 250. ⬜ `firetruck` — gaisrinė mašina
+
+Failas: `public/sprites/firetruck.webp`
+
+```
+a red fire truck with a ladder, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 251. ⬜ `stethoscope` — stetoskopas
+
+Failas: `public/sprites/stethoscope.webp`
+
+```
+a doctor stethoscope. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 252. ⬜ `thermometer` — termometras
+
+Failas: `public/sprites/thermometer.webp`
+
+```
+a simple medical thermometer. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 253. ⬜ `pot` — puodas
+
+Failas: `public/sprites/pot.webp`
+
+```
+a cooking pot with a lid and two handles. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 254. ⬜ `fryingpan` — keptuvė
+
+Failas: `public/sprites/fryingpan.webp`
+
+```
+an empty black frying pan with a handle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 255. ⬜ `brick` — plyta
+
+Failas: `public/sprites/brick.webp`
+
+```
+a single red brick. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 256. ⬜ `wateringcan` — laistytuvas
+
+Failas: `public/sprites/wateringcan.webp`
+
+```
+a green garden watering can. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 257. ⬜ `shovel` — kastuvas
+
+Failas: `public/sprites/shovel.webp`
+
+```
+a garden shovel with a wooden handle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 258. ⬜ `policecar` — policijos automobilis
+
+Failas: `public/sprites/policecar.webp`
+
+```
+a blue and white police car with a light on top, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 259. ⬜ `whistle` — švilpukas
+
+Failas: `public/sprites/whistle.webp`
+
+```
+a shiny silver whistle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
 ## Vėliau (kai bus tos užduotys)

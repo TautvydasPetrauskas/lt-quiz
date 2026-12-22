@@ -253,6 +253,23 @@ const PLACEHOLDER: Record<SpriteId, string> = {
   orange: '🍊',
   icecube: '🧊',
   snowball: '⚪',
+  firefighter: '👨‍🚒',
+  doctor: '👩‍⚕️',
+  chef: '👨‍🍳',
+  builder: '👷',
+  gardener: '👩‍🌾',
+  police: '👮',
+  extinguisher: '🧯',
+  firetruck: '🚒',
+  stethoscope: '🩺',
+  thermometer: '🌡️',
+  pot: '🍲',
+  fryingpan: '🍳',
+  brick: '🧱',
+  wateringcan: '🚿',
+  shovel: '🪏',
+  policecar: '🚓',
+  whistle: '📯',
 };
 
 /** Kurių failų nėra — kad 404 nekartotume kiekvienam objektui (20 obuolių = 1 užklausa). */

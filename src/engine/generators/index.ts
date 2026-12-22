@@ -9,6 +9,7 @@ import { copyGrid } from './copy-grid';
 import { countObjects } from './count-objects';
 import { feelings } from './feelings';
 import { findNumber } from './find-number';
+import { jobs } from './jobs';
 import { layers } from './layers';
 import { letterMaze } from './letter-maze';
 import {
@@ -119,6 +120,8 @@ export const GENERATORS: Generator[] = [
   wasteSort,
   // Mat. C1 — kubas ir rutulys (20 dok. #6)
   solids,
+  // Visuom. B4 — profesijos (20 dok. #7)
+  jobs,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,
