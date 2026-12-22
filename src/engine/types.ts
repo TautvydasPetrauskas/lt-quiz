@@ -112,6 +112,8 @@ export type Visual =
   /** Dvi permatomos kortelės: A + B = ? („Uždėk vieną ant kito“). */
   | { kind: 'overlay'; a: Item; b: Item }
   /** Tik užduoties tekstas/balsas, be papildomo vaizdo (pvz. „Rask skaičių 7“). */
+  /** Paveikslėlių diagrama („Ką rinkosi iškylautojai?“): stulpeliai auga nuo bendros linijos, 1 balsas = 1 paveikslėlis. */
+  | { kind: 'chart'; columns: { item: Item; count: number }[] }
   | { kind: 'none' };
 
 // ─── Kaip atsakom ─────────────────────────────────────────────────────────────

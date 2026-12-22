@@ -45916,5 +45916,395 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T20:35:55.361Z",
     "trimmed": true
+  },
+  "lt-14470fh": {
+    "text": "Bananą rinkosi du vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:17.068Z",
+    "trimmed": true
+  },
+  "lt-4976hs": {
+    "text": "Bananą rinkosi trys vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:17.126Z",
+    "trimmed": true
+  },
+  "lt-13u98gv": {
+    "text": "Bananą rinkosi penki vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:17.177Z",
+    "trimmed": true
+  },
+  "lt-17ny1xo": {
+    "text": "Bananą rinkosi keturi vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:17.228Z",
+    "trimmed": true
+  },
+  "lt-3niufe": {
+    "text": "Bananą rinkosi šeši vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:17.901Z",
+    "trimmed": true
+  },
+  "lt-yve3dx": {
+    "text": "Braškę rinkosi keturi vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:17.983Z",
+    "trimmed": true
+  },
+  "lt-12fij6": {
+    "text": "Bananą rinkosi vienas vaikas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:18.036Z",
+    "trimmed": true
+  },
+  "lt-dl57po": {
+    "text": "Braškę rinkosi du vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:18.171Z",
+    "trimmed": true
+  },
+  "lt-12vxves": {
+    "text": "Braškę rinkosi penki vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:18.709Z",
+    "trimmed": true
+  },
+  "lt-ztb5y9": {
+    "text": "Braškę rinkosi trys vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:18.759Z",
+    "trimmed": true
+  },
+  "lt-1hhiubz": {
+    "text": "Braškę rinkosi vienas vaikas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:18.837Z",
+    "trimmed": true
+  },
+  "lt-z71fbz": {
+    "text": "Braškę rinkosi šeši vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:18.930Z",
+    "trimmed": true
+  },
+  "lt-258lce": {
+    "text": "Daugiausia vaikų rinkosi bananą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:19.488Z",
+    "trimmed": true
+  },
+  "lt-vaaxmr": {
+    "text": "Daugiausia vaikų rinkosi braškę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:19.539Z",
+    "trimmed": true
+  },
+  "lt-2favf3": {
+    "text": "Daugiausia vaikų rinkosi kriaušę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:19.627Z",
+    "trimmed": true
+  },
+  "lt-wk58sp": {
+    "text": "Daugiausia vaikų rinkosi obuolį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:19.746Z",
+    "trimmed": true
+  },
+  "lt-3chjfa": {
+    "text": "Iš viso aštuoni vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:20.155Z",
+    "trimmed": true
+  },
+  "lt-15teilu": {
+    "text": "Iš viso devyni vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:20.362Z",
+    "trimmed": true
+  },
+  "lt-x54da4": {
+    "text": "Iš viso dvylika vaikų.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:20.476Z",
+    "trimmed": true
+  },
+  "lt-q1bw66": {
+    "text": "Iš viso dešimt vaikų.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:20.544Z",
+    "trimmed": true
+  },
+  "lt-v3p2pr": {
+    "text": "Iš viso keturi vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:20.854Z",
+    "trimmed": true
+  },
+  "lt-13bxave": {
+    "text": "Iš viso penki vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:21.098Z",
+    "trimmed": true
+  },
+  "lt-1c2r92": {
+    "text": "Iš viso keturiolika vaikų.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:21.158Z",
+    "trimmed": true
+  },
+  "lt-1ks80b7": {
+    "text": "Iš viso penkiolika vaikų.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:21.285Z",
+    "trimmed": true
+  },
+  "lt-1eqmcnf": {
+    "text": "Iš viso septyni vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:21.600Z",
+    "trimmed": true
+  },
+  "lt-28kwm3": {
+    "text": "Iš viso trys vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:21.997Z",
+    "trimmed": true
+  },
+  "lt-1bnr96h": {
+    "text": "Iš viso vienuolika vaikų.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:22.047Z",
+    "trimmed": true
+  },
+  "lt-q0vsw0": {
+    "text": "Iš viso trylika vaikų.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:22.097Z",
+    "trimmed": true
+  },
+  "lt-skt6qx": {
+    "text": "Iš viso šeši vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:22.257Z",
+    "trimmed": true
+  },
+  "lt-so6x55": {
+    "text": "Kiek daugiau vaikų rinkosi bananą negu braškę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:22.829Z",
+    "trimmed": true
+  },
+  "lt-1xt5d0b": {
+    "text": "Kiek daugiau vaikų rinkosi bananą negu kriaušę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:22.908Z",
+    "trimmed": true
+  },
+  "lt-1bxdzkz": {
+    "text": "Kiek daugiau vaikų rinkosi bananą negu obuolį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:22.964Z",
+    "trimmed": true
+  },
+  "lt-16acrth": {
+    "text": "Kiek daugiau vaikų rinkosi braškę negu bananą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:23.077Z",
+    "trimmed": true
+  },
+  "lt-k40dfs": {
+    "text": "Kiek daugiau vaikų rinkosi braškę negu kriaušę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:23.708Z",
+    "trimmed": true
+  },
+  "lt-17sobrv": {
+    "text": "Kiek daugiau vaikų rinkosi kriaušę negu bananą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:23.768Z",
+    "trimmed": true
+  },
+  "lt-nsyrtm": {
+    "text": "Kiek daugiau vaikų rinkosi braškę negu obuolį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:23.854Z",
+    "trimmed": true
+  },
+  "lt-1e3ly8a": {
+    "text": "Kiek daugiau vaikų rinkosi kriaušę negu braškę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:24.042Z",
+    "trimmed": true
+  },
+  "lt-tph8zz": {
+    "text": "Kiek daugiau vaikų rinkosi obuolį negu bananą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:24.534Z",
+    "trimmed": true
+  },
+  "lt-i17550": {
+    "text": "Kiek daugiau vaikų rinkosi kriaušę negu obuolį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:24.774Z",
+    "trimmed": true
+  },
+  "lt-1k8r3ea": {
+    "text": "Kiek daugiau vaikų rinkosi obuolį negu kriaušę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:24.829Z",
+    "trimmed": true
+  },
+  "lt-1tx3eti": {
+    "text": "Kiek daugiau vaikų rinkosi obuolį negu braškę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:24.883Z",
+    "trimmed": true
+  },
+  "lt-1h0zumz": {
+    "text": "Kiek vaikų iš viso?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:25.147Z",
+    "trimmed": true
+  },
+  "lt-j013yq": {
+    "text": "Kiek vaikų rinkosi bananą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:25.417Z",
+    "trimmed": true
+  },
+  "lt-6vsq3j": {
+    "text": "Kiek vaikų rinkosi braškę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:25.562Z",
+    "trimmed": true
+  },
+  "lt-osxs1t": {
+    "text": "Kiek vaikų rinkosi kriaušę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:25.662Z",
+    "trimmed": true
+  },
+  "lt-94w8l": {
+    "text": "Kiek vaikų rinkosi obuolį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:25.876Z",
+    "trimmed": true
+  },
+  "lt-19o443k": {
+    "text": "Kriaušę rinkosi du vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:26.174Z",
+    "trimmed": true
+  },
+  "lt-lg4pwh": {
+    "text": "Kriaušę rinkosi keturi vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:26.415Z",
+    "trimmed": true
+  },
+  "lt-qrf0wg": {
+    "text": "Kriaušę rinkosi penki vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:26.466Z",
+    "trimmed": true
+  },
+  "lt-1ckku3h": {
+    "text": "Kriaušę rinkosi trys vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:26.620Z",
+    "trimmed": true
+  },
+  "lt-70fhm3": {
+    "text": "Kriaušę rinkosi vienas vaikas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:26.885Z",
+    "trimmed": true
+  },
+  "lt-pryeu3": {
+    "text": "Kriaušę rinkosi šeši vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:27.195Z",
+    "trimmed": true
+  },
+  "lt-wf0xry": {
+    "text": "Kurį vaisių rinkosi daugiausia vaikų?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:27.313Z",
+    "trimmed": true
+  },
+  "lt-mhmy3i": {
+    "text": "Kurį vaisių rinkosi mažiausiai vaikų?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:27.440Z",
+    "trimmed": true
+  },
+  "lt-678izw": {
+    "text": "Ką rinkosi iškylautojai?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:27.498Z",
+    "trimmed": true
+  },
+  "lt-a8noaj": {
+    "text": "Mažiausiai vaikų rinkosi braškę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:28.007Z",
+    "trimmed": true
+  },
+  "lt-m5ixqe": {
+    "text": "Mažiausiai vaikų rinkosi bananą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:28.057Z",
+    "trimmed": true
+  },
+  "lt-1bn8n3b": {
+    "text": "Mažiausiai vaikų rinkosi kriaušę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:28.122Z",
+    "trimmed": true
+  },
+  "lt-1vdpujl": {
+    "text": "Mažiausiai vaikų rinkosi obuolį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:28.287Z",
+    "trimmed": true
+  },
+  "lt-13zonvi": {
+    "text": "Obuolį rinkosi du vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:28.748Z",
+    "trimmed": true
+  },
+  "lt-1w5kfwa": {
+    "text": "Obuolį rinkosi penki vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:28.799Z",
+    "trimmed": true
+  },
+  "lt-1qivznz": {
+    "text": "Obuolį rinkosi keturi vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:28.872Z",
+    "trimmed": true
+  },
+  "lt-16t2dcb": {
+    "text": "Obuolį rinkosi trys vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:29.174Z",
+    "trimmed": true
+  },
+  "lt-l30jx5": {
+    "text": "Obuolį rinkosi vienas vaikas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:29.518Z",
+    "trimmed": true
+  },
+  "lt-4hlahl": {
+    "text": "Obuolį rinkosi šeši vaikai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:40:29.638Z",
+    "trimmed": true
   }
 }

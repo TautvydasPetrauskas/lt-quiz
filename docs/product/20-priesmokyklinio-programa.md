@@ -25,7 +25,7 @@ jas reikia patikrinti PDF.
 | B1    | Kalba apie skaičius; ko daugiau, kiek daugiau                                                           | Daugiau ar mažiau, Uždaviniai                                                  | ✅                                                    |
 | B2    | Dėsningumai; **judėjimo kryptys pirmyn / atgal / kairėn / dešinėn**; padėtis aukščiau, žemiau, prie, už | Dėsningumai, Kur suklydo?, Kur padėti?, 🤖 Nuvesk robotuką (kryptys)           | 🟡 krypčių nėra; „už“, „virš“ nėra                    |
 | B3    | Įvykių seka; vakar, šiandien, rytoj; savaitės dienos; **2–3 žingsnių sekos (algoritmai)**               | Kas po ko?, Savaitės dienos                                                    | 🟡 algoritmų nėra                                     |
-| B4    | Renka ir pateikia duomenis pagal vieną požymį                                                           | Rūšiavimas                                                                     | 🟡 nuo rūšiavimo iki diagramos nėra                   |
+| B4    | Renka ir pateikia duomenis pagal vieną požymį                                                           | Rūšiavimas, 📊 Ką rinkosi iškylautojai?                                        | ✅                                                    |
 | C1    | Plokštumos figūros ir **erdvės figūros (kubas, rutulys)**; atpažįsta, konstruoja                        | Figūros, Dėlionė, Simetrija, Kopijuok                                          | 🟡 erdvės figūrų nėra                                 |
 | C2    | Paaiškina, kaip sprendė                                                                                 | —                                                                              | ➖ pokalbis su tėvais                                 |
 
@@ -100,7 +100,7 @@ kad kortelę galima būtų žaisti iškart.
 | 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                                | ✅ 2026-12-22 |
 | 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis                | ✅ 2026-12-22 |
 | 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                                | ✅ 2026-12-22 |
-| 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md))    | ⬜            |
+| 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md))    | ✅ 2026-12-22 |
 | 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                    | ⬜            |
 | 12  | 👂 **Klausyk ir atsakyk**                                   | Kalb. A3                             | trumpa istorija balsu → kas? kur? kas po ko?                              | ⬜            |
 | —   | „po lygiai“ į Daugiau ar mažiau; „už“, „virš“ į Kur padėti? | Mat. A2, B2                          | papildyti esamas korteles                                                 | ⬜            |
@@ -190,3 +190,11 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   nereikia. ★ 3 variantai iš skirtingų grupių → ★★★ tos pačios grupės (reikia išklausyti visą mįslę) → ★★★★★ 5 variantai.
   59 garsai. [Peržiūra ★★★★★](http://localhost:3000/dev/task?g=riddles&l=5&s=3). **Founderiui:** jei norite ir
   liaudies mįslių (vyresniems), atsiųskite mėgstamų.
+
+- **📊 Ką rinkosi iškylautojai?** · 2026-12-22 („Claude“). Kortelė skirtuke „Skaičiai“ (`chart`, įgūdis Diagrama).
+  Paveikslėlių diagrama (`features/task/visuals/ChartView.tsx`): 1 balsas = 1 vaisius, stulpeliai auga nuo bendros
+  linijos. ★ „Kurį vaisių rinkosi daugiausia / mažiausiai vaikų?“ · ★★ „Kiek vaikų rinkosi kriaušę?“ ·
+  ★★★ 4 stulpeliai, iki 6 · ★★★★ „Kiek daugiau vaikų rinkosi obuolį negu braškę?“ · ★★★★★ ir „Kiek vaikų iš viso?“.
+  18 dok. 1 žingsnis (vaikas pats sudeda balsus) dar nepadarytas, nes balsų rūšiavimas į vienodus stulpelius
+  per lengvas — pirma pažiūrėsim, kaip sekasi skaityti diagramą. 65 garsai.
+  [Peržiūra ★★★](http://localhost:3000/dev/task?g=chart&l=3&s=3).

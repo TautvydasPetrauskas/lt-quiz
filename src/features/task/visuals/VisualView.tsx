@@ -8,6 +8,7 @@ import { cn } from '@/lib/cn';
 
 import { ScatterField } from '../interactions/ScatterField';
 import { itemSize } from '../layout';
+import { ChartView } from './ChartView';
 import { Equation } from './Equation';
 import { ItemGroup } from './ItemGroup';
 import { NumberLine } from './NumberLine';
@@ -63,6 +64,8 @@ export function VisualView({
           countUp={celebrate && task.skillId === 'counting'}
         />
       );
+    case 'chart':
+      return <ChartView columns={v.columns} />;
     case 'equation':
       return (
         <Equation

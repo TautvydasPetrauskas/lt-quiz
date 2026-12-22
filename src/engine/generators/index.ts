@@ -1,6 +1,7 @@
 import type { Generator } from '../types';
 import { addition, subtraction } from './arithmetic';
 import { bodyParts } from './body-parts';
+import { chart } from './chart';
 import { clockGen } from './clock';
 import { compareGroups } from './compare-groups';
 import { compareNumbers } from './compare-numbers';
@@ -128,6 +129,8 @@ export const GENERATORS: Generator[] = [
   daytime,
   // Kalbinis B5 — mįslės (20 dok. #9)
   riddles,
+  // Mat. B4 — duomenys, paveikslėlių diagrama (20 dok. #10)
+  chart,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,

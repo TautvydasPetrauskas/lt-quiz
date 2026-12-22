@@ -426,6 +426,17 @@
     "status": "todo"
   },
   {
+    "id": "card-iskylautojai",
+    "kind": "card",
+    "title": "Ką rinkosi iškylautojai?",
+    "subject": "a simple picture chart: three columns of stacked fruit, apples, pears and bananas, of different heights standing on one line",
+    "prompt": "a simple picture chart: three columns of stacked fruit, apples, pears and bananas, of different heights standing on one line. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-iskylautojai.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-robotukas",
     "kind": "card",
     "title": "Nuvesk robotuką",

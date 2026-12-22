@@ -67,6 +67,8 @@ const fmtVisual = (v: Visual): string => {
       return `krūvelė (galas → priekis): ${v.items.map((x) => x.sprite).join(' ')}`;
     case 'overlay':
       return `${fmtItem(v.a)} + ${fmtItem(v.b)} = ?`;
+    case 'chart':
+      return v.columns.map((c) => `${fmtItem(c.item)}×${c.count}`).join(' ');
     case 'none':
       return '—';
   }

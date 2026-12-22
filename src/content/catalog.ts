@@ -169,6 +169,8 @@ export const SKILLS: Skill[] = [
   { id: 'daytime', track: 'preschool', topicId: 'pasaulis', title: 'Paros dalys', order: 16 },
   // Kalbinis B5 (20 dok. #9)
   { id: 'riddles', track: 'preschool', topicId: 'pasaulis', title: 'Mįslės', order: 17 },
+  // Matematinis B4 (20 dok. #10)
+  { id: 'chart', track: 'preschool', topicId: 'skaiciai', title: 'Diagrama', order: 20 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -266,6 +268,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kas-ka-dirba', 'jobs', 'Kas ką dirba?', '👩‍🚒'],
   ['diena-naktis', 'daytime', 'Diena ir naktis', '🌙'],
   ['misles', 'riddles', 'Mįslės', '🧩'],
+  ['iskylautojai', 'chart', 'Ką rinkosi iškylautojai?', '📊'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -326,6 +329,7 @@ export const CATEGORIES = [
       'varlyte',
       'kur-tieseje',
       'poros',
+      'iskylautojai',
     ],
   },
   {
