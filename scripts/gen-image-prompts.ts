@@ -37,7 +37,7 @@ const root = process.cwd();
  * Dabartinė partija Codex'ui — visi `todo` (failo dar nėra). Paruošus naują partiją, pakeisti datą:
  * ji matosi CODEX.md viršuje, kad founderis Codex'ui galėtų duoti vieną eilutę.
  */
-const BATCH = '2026-12-20';
+const BATCH = '2026-12-22';
 const style: Style = JSON.parse(readFileSync(join(root, 'assets/prompts/style.json'), 'utf8'));
 const outPath = join(root, 'assets/prompts/sprites.json');
 const existing: Record<string, Entry> = existsSync(outPath)
@@ -123,6 +123,19 @@ function codexBrief(all: Entry[]): string {
   const rank = (e: Entry) =>
     e.kind === 'sprite' && reading.has(e.id) ? 0 : e.kind === 'card' ? 1 : 2;
   const todo = all.filter((e) => e.status === 'todo').toSorted((a, b) => rank(a) - rank(b));
+  if (!todo.length) {
+    const done = all.filter((e) => e.generation?.date === BATCH);
+    return [
+      '# Paveikslėliai · ' + BATCH,
+      '',
+      'Šiuo metu generuoti nieko nereikia. Visi aprašymai yra [kataloge](sprites.json).',
+      '',
+      '## Sugeneruota (' + done.length + ')',
+      '',
+      ...done.map((e) => `- [x] \`${e.id}\` (${e.title}) → \`${e.file}\``),
+      '',
+    ].join('\n');
+  }
   const groups = [
     'Skaitymo užduočių objektai (vaikas mato dabar)',
     'Temų kortelės',

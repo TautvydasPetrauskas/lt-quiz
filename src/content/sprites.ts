@@ -2806,7 +2806,8 @@ export const SPRITES = {
       accSg: 'urvą',
       accPl: 'urvus',
     },
-    imageSubject: 'a cozy burrow den under tree roots covered with snow, with small zzz above it',
+    imageSubject:
+      'a cozy burrow den under tree roots covered with snow, a dark arched entrance with a soft golden straw bed inside',
     category: 'gamta',
     story: true,
   },

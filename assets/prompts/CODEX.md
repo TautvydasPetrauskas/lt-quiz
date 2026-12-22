@@ -1,348 +1,147 @@
-# Codex: sugeneruok programėlės paveikslėlius
+# Paveikslėliai · 2026-12-22
 
-> Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
+Šiuo metu generuoti nieko nereikia. Visi aprašymai yra [kataloge](sprites.json).
 
-## Partija 2026-12-20 (102)
+## Sugeneruota (141)
 
-Šioje partijoje: `card-kas-cia` (Kas čia?), `card-kur-gyvena` (Kur gyvena?), `card-kaip-ziemoja` (Kaip žiemoja?), `card-kieno-vaikas` (Kieno vaikas?), `card-koks-medis` (Koks medis?), `card-kuo-keliausi` (Kuo keliausi?), `card-gyva-negyva` (Gyva ar negyva?), `card-metu-laikai` (Koks metų laikas?), `card-veliava` (Lietuvos vėliava), `card-pasaulis` (Pasaulis), `badger` (barsukas), `marten` (kiaunė), `otter` (ūdra), `beaver` (bebras), `elk` (briedis), `lynx` (lūšis), `bat` (šikšnosparnis), `mouse` (pelė), `mole` (kurmis), `cuckoo` (gegutė), `woodpecker` (genys), `owl` (pelėda), `swallow` (kregždė), `starling` (varnėnas), `sparrow` (žvirblis), `crow` (varna), `swan` (gulbė), `goose` (žąsis), `rooster` (gaidys), `bee` (bitė), `wasp` (vapsva), `bumblebee` (kamanė), `butterfly` (drugelis), `dragonfly` (laumžirgis), `ant` (skruzdėlė), `grasshopper` (žiogas), `caterpillar` (vikšras), `lizard` (driežas), `grasssnake` (žaltys), `adder` (angis), `tadpole` (buožgalvis), `pike` (lydeka), `perch` (ešerys), `elephant` (dramblys), `giraffe` (žirafa), `lion` (liūtas), `monkey` (beždžionė), `penguin` (pingvinas), `kangaroo` (kengūra), `zebra` (zebras), `polarbear` (baltasis lokys), `camel` (kupranugaris), `seal` (ruonis), `crocodile` (krokodilas), `tiger` (tigras), `puppy` (šuniukas), `kitten` (kačiukas), `wolfcub` (vilkiukas), `bearcub` (meškiukas), `leveret` (kiškiukas), `fawn` (stirniukas), `boarlet` (šerniukas), `duckling` (ančiukas), `gosling` (žąsiukas), `pinecone` (pušies kankorėžis), `rowanberry` (šermukšnio uoga), `catkin` (beržo kačiukas), `lindenflower` (liepos žiedas), `hazel` (lazdynas), `lilac` (alyva), `birdcherry` (ieva), `dandelion` (kiaulpienė), `clover` (dobilas), `hepatica` (žibuoklė), `tulip` (tulpė), `hazelnut` (riešutas), `barn` (tvartas), `forest` (miškas), `pond` (tvenkinys), `globe` (gaublys), `iceberg` (ledkalnis), `desert` (dykuma), `den` (urvas), `feeder` (lesykla), `flock` (paukščių pulkas), `airplane` (lėktuvas), `helicopter` (sraigtasparnis), `hotairballoon` (oro balionas), `automobile` (automobilis), `bus` (autobusas), `bicycle` (dviratis), `train` (traukinys), `motorcycle` (motociklas), `tractor` (traktorius), `ship` (laivas), `boat` (valtis), `sailboat` (burlaivis), `road` (kelias), `sea` (jūra), `stone` (akmuo), `snowflake` (snaigė), `hammer` (plaktukas). Prompt'ai — skyriuje „Sąrašas“ žemiau.
-
-Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **102** paveikslėlių **vieno stiliaus**:
-vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
-
-## Kaip daryti
-
-1. Kiekvienam sąrašo punktui sugeneruok paveikslėlį: **1024×1024, permatomas fonas (PNG su alfa)**, promptas — tiksliai
-   kaip parašyta (stilius jau įrašytas), negative — irgi. Jei įrankis turi `background: transparent` — naudok.
-2. Išsaugok **`assets/raw/<id>.png`** (vardas = id iš sąrašo, mažosiomis, be tarpų).
-3. Po kiekvienų ~10 paleisk:
-   ```
-   pnpm images:import     # apkerpa, centruoja ~80 %, pašalina vientisą foną, → public/sprites/<id>.webp
-   pnpm images:check      # dydis, permatomumas, centras; visi greta → .cache/sprites-sheet.png
-   ```
-   `images:check` klaidą rodo → pergeneruok tą paveikslėlį. Pažiūrėk `.cache/sprites-sheet.png`: ar visi atrodo iš vieno
-   rinkinio (vienodas kontūras, spalvos, šviesa iš viršaus kairės). Kitoks — pergeneruok.
-4. Pažymėk `[x]` šiame faile. **Necommitink** — patikrins Claude ir founderis.
-
-## Taisyklės (svarbu vaikui)
-
-- **Vienas objektas** (kortelėse — maža scena), centre, visas matomas, nenukirptas.
-- **Jokio teksto, raidžių, skaičių** paveikslėlyje.
-- Turi būti **atpažįstamas 64×64 px** — paprastas siluetas, be smulkmenų.
-- Gyvūnai draugiški, akys atviros, be dantų.
-- **Neturi būti panašus į kitą sąrašo objektą** (vaikas painioja): antis ≠ viščiukas (antis — suaugusi, balta,
-  oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
-- Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
-
-## Sąrašas (102)
-
-## Temų kortelės
-
-- [ ] `card-kas-cia` (Kas čia?) → `assets/raw/card-kas-cia.png`
-  - prompt: a cute hedgehog, an owl and a fox peeking out from behind a tree in a forest. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-kur-gyvena` (Kur gyvena?) → `assets/raw/card-kur-gyvena.png`
-  - prompt: a red farm barn on the left and a green forest on the right with a small pond between them. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-kaip-ziemoja` (Kaip žiemoja?) → `assets/raw/card-kaip-ziemoja.png`
-  - prompt: a sleeping bear in a snowy den and a little bird at a bird feeder in the snow, storks flying away in the sky. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-kieno-vaikas` (Kieno vaikas?) → `assets/raw/card-kieno-vaikas.png`
-  - prompt: a cow with a small calf standing next to each other on green grass. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-koks-medis` (Koks medis?) → `assets/raw/card-koks-medis.png`
-  - prompt: three different trees side by side: a spruce, a white birch and an apple tree with red apples. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-kuo-keliausi` (Kuo keliausi?) → `assets/raw/card-kuo-keliausi.png`
-  - prompt: a red airplane in the sky, a yellow bus on a road and a white sailboat on blue water. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-gyva-negyva` (Gyva ar negyva?) → `assets/raw/card-gyva-negyva.png`
-  - prompt: a small green sprout growing next to a grey stone and a red toy ball. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-metu-laikai` (Koks metų laikas?) → `assets/raw/card-metu-laikai.png`
-  - prompt: one tree shown in four parts: spring blossoms, green summer leaves, orange autumn leaves and snowy winter branches. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-veliava` (Lietuvos vėliava) → `assets/raw/card-veliava.png`
-  - prompt: a cute child holding a small waving flag with three horizontal stripes: yellow on top, green in the middle, red at the bottom. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `card-pasaulis` (Pasaulis) → `assets/raw/card-pasaulis.png`
-  - prompt: a cheerful globe of the Earth with a small fox, a tree and a Lithuanian flag around it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-
-## Kiti objektai
-
-- [ ] `badger` (barsukas) → `assets/raw/badger.png`
-  - prompt: a European badger with a black-and-white striped face, walking, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `marten` (kiaunė) → `assets/raw/marten.png`
-  - prompt: a pine marten: slim brown body, long bushy tail, cream-yellow throat patch, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `otter` (ūdra) → `assets/raw/otter.png`
-  - prompt: a Eurasian otter: long sleek brown body, long thick pointed tail, small ears, standing by water, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `beaver` (bebras) → `assets/raw/beaver.png`
-  - prompt: a beaver: chunky brown body, big orange front teeth, flat wide scaly paddle tail, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `elk` (briedis) → `assets/raw/elk.png`
-  - prompt: a big dark brown moose (elk) with wide flat palmate antlers, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `lynx` (lūšis) → `assets/raw/lynx.png`
-  - prompt: a Eurasian lynx: spotted beige fur, black ear tufts, short black-tipped tail, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `bat` (šikšnosparnis) → `assets/raw/bat.png`
-  - prompt: a small brown bat with open wings, front view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `mouse` (pelė) → `assets/raw/mouse.png`
-  - prompt: a small grey field mouse sitting, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `mole` (kurmis) → `assets/raw/mole.png`
-  - prompt: a black velvety mole with big pink digging front paws, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `cuckoo` (gegutė) → `assets/raw/cuckoo.png`
-  - prompt: a common cuckoo bird: grey back, striped white belly, long tail, perched. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `woodpecker` (genys) → `assets/raw/woodpecker.png`
-  - prompt: a great spotted woodpecker: black-and-white with a red patch, clinging to a tree trunk. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `owl` (pelėda) → `assets/raw/owl.png`
-  - prompt: a brown tawny owl with big round dark eyes, perched, front view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `swallow` (kregždė) → `assets/raw/swallow.png`
-  - prompt: a barn swallow in flight: dark blue back, red throat, long forked tail. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `starling` (varnėnas) → `assets/raw/starling.png`
-  - prompt: a common starling: small glossy black bird with tiny white speckles and a yellow beak, perched. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `sparrow` (žvirblis) → `assets/raw/sparrow.png`
-  - prompt: a small brown house sparrow, perched. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `crow` (varna) → `assets/raw/crow.png`
-  - prompt: a hooded crow: big bird with grey body and black head and wings, standing. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `swan` (gulbė) → `assets/raw/swan.png`
-  - prompt: a white mute swan with an orange beak swimming, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `goose` (žąsis) → `assets/raw/goose.png`
-  - prompt: a white domestic goose standing, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `rooster` (gaidys) → `assets/raw/rooster.png`
-  - prompt: a colourful rooster with a red comb standing, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `bee` (bitė) → `assets/raw/bee.png`
-  - prompt: a honey bee: small, fuzzy golden-brown with brown stripes, clear wings, top view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `wasp` (vapsva) → `assets/raw/wasp.png`
-  - prompt: a wasp: smooth shiny bright yellow and black stripes, thin waist, no fuzz, top view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `bumblebee` (kamanė) → `assets/raw/bumblebee.png`
-  - prompt: a bumblebee: big round very fuzzy body, black with yellow bands and a white tail, top view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `butterfly` (drugelis) → `assets/raw/butterfly.png`
-  - prompt: a peacock butterfly with red wings and blue eye spots, wings open, top view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `dragonfly` (laumžirgis) → `assets/raw/dragonfly.png`
-  - prompt: a blue dragonfly with long thin body and four clear wings, top view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `ant` (skruzdėlė) → `assets/raw/ant.png`
-  - prompt: a red-brown ant, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `grasshopper` (žiogas) → `assets/raw/grasshopper.png`
-  - prompt: a green grasshopper with long jumping hind legs, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `caterpillar` (vikšras) → `assets/raw/caterpillar.png`
-  - prompt: a green caterpillar on a leaf, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `lizard` (driežas) → `assets/raw/lizard.png`
-  - prompt: a small brown-green sand lizard, top view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `grasssnake` (žaltys) → `assets/raw/grasssnake.png`
-  - prompt: a grass snake: dark grey-green snake with two bright yellow patches behind the head, coiled. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `adder` (angis) → `assets/raw/adder.png`
-  - prompt: a common adder (viper): grey-brown snake with a black zigzag stripe along its back, coiled. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `tadpole` (buožgalvis) → `assets/raw/tadpole.png`
-  - prompt: a dark tadpole with a round head and a long tail, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `pike` (lydeka) → `assets/raw/pike.png`
-  - prompt: a northern pike fish: long green body with light spots and a long flat snout, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `perch` (ešerys) → `assets/raw/perch.png`
-  - prompt: a European perch fish: green-gold with dark vertical stripes and red-orange fins, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `elephant` (dramblys) → `assets/raw/elephant.png`
-  - prompt: a grey elephant with a long trunk, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `giraffe` (žirafa) → `assets/raw/giraffe.png`
-  - prompt: a giraffe with a long neck and brown patches, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `lion` (liūtas) → `assets/raw/lion.png`
-  - prompt: a lion with a big golden mane, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `monkey` (beždžionė) → `assets/raw/monkey.png`
-  - prompt: a brown monkey sitting, front view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `penguin` (pingvinas) → `assets/raw/penguin.png`
-  - prompt: a black-and-white penguin standing, front view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `kangaroo` (kengūra) → `assets/raw/kangaroo.png`
-  - prompt: a kangaroo standing on its hind legs, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `zebra` (zebras) → `assets/raw/zebra.png`
-  - prompt: a zebra with black-and-white stripes, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `polarbear` (baltasis lokys) → `assets/raw/polarbear.png`
-  - prompt: a white polar bear walking, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `camel` (kupranugaris) → `assets/raw/camel.png`
-  - prompt: a camel with two humps, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `seal` (ruonis) → `assets/raw/seal.png`
-  - prompt: a grey seal lying on a rock, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `crocodile` (krokodilas) → `assets/raw/crocodile.png`
-  - prompt: a green crocodile, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `tiger` (tigras) → `assets/raw/tiger.png`
-  - prompt: an orange tiger with black stripes walking, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `puppy` (šuniukas) → `assets/raw/puppy.png`
-  - prompt: a tiny newborn puppy lying down. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `kitten` (kačiukas) → `assets/raw/kitten.png`
-  - prompt: a tiny fluffy kitten sitting. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `wolfcub` (vilkiukas) → `assets/raw/wolfcub.png`
-  - prompt: a small fluffy grey wolf cub sitting. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `bearcub` (meškiukas) → `assets/raw/bearcub.png`
-  - prompt: a small real brown bear cub (wild animal, not a toy) sitting. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `leveret` (kiškiukas) → `assets/raw/leveret.png`
-  - prompt: a small baby brown hare (leveret) sitting. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `fawn` (stirniukas) → `assets/raw/fawn.png`
-  - prompt: a small roe deer fawn with white spots, standing. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `boarlet` (šerniukas) → `assets/raw/boarlet.png`
-  - prompt: a small wild boar piglet with light and dark stripes along its back. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `duckling` (ančiukas) → `assets/raw/duckling.png`
-  - prompt: a small fluffy yellow duckling with an orange flat beak. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `gosling` (žąsiukas) → `assets/raw/gosling.png`
-  - prompt: a small fluffy grey-yellow gosling with a dark beak. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `pinecone` (pušies kankorėžis) → `assets/raw/pinecone.png`
-  - prompt: a single short round-egg-shaped brown pine cone. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `rowanberry` (šermukšnio uoga) → `assets/raw/rowanberry.png`
-  - prompt: a small cluster of red rowan berries with a few green leaves. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `catkin` (beržo kačiukas) → `assets/raw/catkin.png`
-  - prompt: a hanging yellow-brown birch catkin on a thin twig. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `lindenflower` (liepos žiedas) → `assets/raw/lindenflower.png`
-  - prompt: pale yellow linden flowers hanging under a long light-green bract. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `hazel` (lazdynas) → `assets/raw/hazel.png`
-  - prompt: a whole hazel bush with many thin stems from the ground and round leaves. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `lilac` (alyva) → `assets/raw/lilac.png`
-  - prompt: a lilac bush with purple flower clusters. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `birdcherry` (ieva) → `assets/raw/birdcherry.png`
-  - prompt: a bird cherry bush covered in hanging white flower clusters. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `dandelion` (kiaulpienė) → `assets/raw/dandelion.png`
-  - prompt: a yellow dandelion flower with jagged leaves. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `clover` (dobilas) → `assets/raw/clover.png`
-  - prompt: a pink-purple clover flower with three-part leaves. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `hepatica` (žibuoklė) → `assets/raw/hepatica.png`
-  - prompt: a small blue-violet liverwort (hepatica) flower with three-lobed leaves. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `tulip` (tulpė) → `assets/raw/tulip.png`
-  - prompt: a red tulip flower on a green stem. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `hazelnut` (riešutas) → `assets/raw/hazelnut.png`
-  - prompt: a single brown hazelnut. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `barn` (tvartas) → `assets/raw/barn.png`
-  - prompt: a red wooden farm barn with a white door. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `forest` (miškas) → `assets/raw/forest.png`
-  - prompt: a small forest: three green trees together, a spruce, a pine and a round leafy tree. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `pond` (tvenkinys) → `assets/raw/pond.png`
-  - prompt: a small round blue pond with reeds and a water lily. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `globe` (gaublys) → `assets/raw/globe.png`
-  - prompt: a school globe of the Earth on a stand. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `iceberg` (ledkalnis) → `assets/raw/iceberg.png`
-  - prompt: a white snowy iceberg with light blue ice in cold sea. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `desert` (dykuma) → `assets/raw/desert.png`
-  - prompt: a hot yellow sand dune with a green cactus and a big bright sun. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `den` (urvas) → `assets/raw/den.png`
-  - prompt: a cozy burrow den under tree roots covered with snow, with small zzz above it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `feeder` (lesykla) → `assets/raw/feeder.png`
-  - prompt: a small wooden bird feeder with seeds inside and snow on its roof. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `flock` (paukščių pulkas) → `assets/raw/flock.png`
-  - prompt: a flock of small dark birds flying in a V shape towards a warm yellow sun. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `airplane` (lėktuvas) → `assets/raw/airplane.png`
-  - prompt: a white passenger airplane flying, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `helicopter` (sraigtasparnis) → `assets/raw/helicopter.png`
-  - prompt: a red helicopter flying, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `hotairballoon` (oro balionas) → `assets/raw/hotairballoon.png`
-  - prompt: a colorful striped hot air balloon with a wicker basket. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `automobile` (automobilis) → `assets/raw/automobile.png`
-  - prompt: a red family car, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `bus` (autobusas) → `assets/raw/bus.png`
-  - prompt: a yellow city bus, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `bicycle` (dviratis) → `assets/raw/bicycle.png`
-  - prompt: a green bicycle, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `train` (traukinys) → `assets/raw/train.png`
-  - prompt: a short blue passenger train on rails, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `motorcycle` (motociklas) → `assets/raw/motorcycle.png`
-  - prompt: a black motorcycle, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `tractor` (traktorius) → `assets/raw/tractor.png`
-  - prompt: a green farm tractor with big back wheels, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `ship` (laivas) → `assets/raw/ship.png`
-  - prompt: a big white passenger ship on the sea, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `boat` (valtis) → `assets/raw/boat.png`
-  - prompt: a small wooden rowing boat with two oars, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `sailboat` (burlaivis) → `assets/raw/sailboat.png`
-  - prompt: a sailboat with a big white sail, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `road` (kelias) → `assets/raw/road.png`
-  - prompt: a short grey asphalt road with white dashed lines, seen from the side going into the distance. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `sea` (jūra) → `assets/raw/sea.png`
-  - prompt: blue sea waves. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `stone` (akmuo) → `assets/raw/stone.png`
-  - prompt: a smooth grey stone. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `snowflake` (snaigė) → `assets/raw/snowflake.png`
-  - prompt: a light blue six-pointed snowflake. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
-- [ ] `hammer` (plaktukas) → `assets/raw/hammer.png`
-  - prompt: a hammer with a wooden handle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
-  - negative: text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [x] `card-kas-cia` (Koks žvėris?) → `public/sprites/card-kas-cia.webp`
+- [x] `card-koks-paukstis` (Koks paukštis?) → `public/sprites/card-koks-paukstis.webp`
+- [x] `card-vandens-gyvunai` (Kas gyvena vandenyje?) → `public/sprites/card-vandens-gyvunai.webp`
+- [x] `card-vabzdziai` (Vabzdžiai ir mažyliai) → `public/sprites/card-vabzdziai.webp`
+- [x] `card-kur-gyvena` (Kur gyvena?) → `public/sprites/card-kur-gyvena.webp`
+- [x] `card-kaip-ziemoja` (Kaip žiemoja?) → `public/sprites/card-kaip-ziemoja.webp`
+- [x] `card-kieno-vaikas` (Kieno vaikas?) → `public/sprites/card-kieno-vaikas.webp`
+- [x] `card-koks-medis` (Koks medis?) → `public/sprites/card-koks-medis.webp`
+- [x] `card-kuo-keliausi` (Kuo keliausi?) → `public/sprites/card-kuo-keliausi.webp`
+- [x] `card-gyva-negyva` (Gyva ar negyva?) → `public/sprites/card-gyva-negyva.webp`
+- [x] `card-metu-laikai` (Koks metų laikas?) → `public/sprites/card-metu-laikai.webp`
+- [x] `card-pasaulis` (Pasaulis) → `public/sprites/card-pasaulis.webp`
+- [x] `badger` (barsukas) → `public/sprites/badger.webp`
+- [x] `marten` (kiaunė) → `public/sprites/marten.webp`
+- [x] `otter` (ūdra) → `public/sprites/otter.webp`
+- [x] `beaver` (bebras) → `public/sprites/beaver.webp`
+- [x] `elk` (briedis) → `public/sprites/elk.webp`
+- [x] `lynx` (lūšis) → `public/sprites/lynx.webp`
+- [x] `bat` (šikšnosparnis) → `public/sprites/bat.webp`
+- [x] `mouse` (pelė) → `public/sprites/mouse.webp`
+- [x] `mole` (kurmis) → `public/sprites/mole.webp`
+- [x] `cuckoo` (gegutė) → `public/sprites/cuckoo.webp`
+- [x] `woodpecker` (genys) → `public/sprites/woodpecker.webp`
+- [x] `owl` (pelėda) → `public/sprites/owl.webp`
+- [x] `swallow` (kregždė) → `public/sprites/swallow.webp`
+- [x] `starling` (varnėnas) → `public/sprites/starling.webp`
+- [x] `sparrow` (žvirblis) → `public/sprites/sparrow.webp`
+- [x] `crow` (varna) → `public/sprites/crow.webp`
+- [x] `swan` (gulbė) → `public/sprites/swan.webp`
+- [x] `goose` (žąsis) → `public/sprites/goose.webp`
+- [x] `rooster` (gaidys) → `public/sprites/rooster.webp`
+- [x] `bee` (bitė) → `public/sprites/bee.webp`
+- [x] `wasp` (vapsva) → `public/sprites/wasp.webp`
+- [x] `bumblebee` (kamanė) → `public/sprites/bumblebee.webp`
+- [x] `butterfly` (drugelis) → `public/sprites/butterfly.webp`
+- [x] `dragonfly` (laumžirgis) → `public/sprites/dragonfly.webp`
+- [x] `ant` (skruzdėlė) → `public/sprites/ant.webp`
+- [x] `grasshopper` (žiogas) → `public/sprites/grasshopper.webp`
+- [x] `caterpillar` (vikšras) → `public/sprites/caterpillar.webp`
+- [x] `lizard` (driežas) → `public/sprites/lizard.webp`
+- [x] `grasssnake` (žaltys) → `public/sprites/grasssnake.webp`
+- [x] `adder` (angis) → `public/sprites/adder.webp`
+- [x] `tadpole` (buožgalvis) → `public/sprites/tadpole.webp`
+- [x] `pike` (lydeka) → `public/sprites/pike.webp`
+- [x] `perch` (ešerys) → `public/sprites/perch.webp`
+- [x] `elephant` (dramblys) → `public/sprites/elephant.webp`
+- [x] `giraffe` (žirafa) → `public/sprites/giraffe.webp`
+- [x] `lion` (liūtas) → `public/sprites/lion.webp`
+- [x] `monkey` (beždžionė) → `public/sprites/monkey.webp`
+- [x] `penguin` (pingvinas) → `public/sprites/penguin.webp`
+- [x] `kangaroo` (kengūra) → `public/sprites/kangaroo.webp`
+- [x] `zebra` (zebras) → `public/sprites/zebra.webp`
+- [x] `polarbear` (baltasis lokys) → `public/sprites/polarbear.webp`
+- [x] `camel` (kupranugaris) → `public/sprites/camel.webp`
+- [x] `seal` (ruonis) → `public/sprites/seal.webp`
+- [x] `crocodile` (krokodilas) → `public/sprites/crocodile.webp`
+- [x] `tiger` (tigras) → `public/sprites/tiger.webp`
+- [x] `pigeon` (balandis) → `public/sprites/pigeon.webp`
+- [x] `magpie` (šarka) → `public/sprites/magpie.webp`
+- [x] `bullfinch` (sniegena) → `public/sprites/bullfinch.webp`
+- [x] `chaffinch` (kikilis) → `public/sprites/chaffinch.webp`
+- [x] `lark` (vyturys) → `public/sprites/lark.webp`
+- [x] `heron` (garnys) → `public/sprites/heron.webp`
+- [x] `crane` (gervė) → `public/sprites/crane.webp`
+- [x] `eagle` (erelis) → `public/sprites/eagle.webp`
+- [x] `ostrich` (strutis) → `public/sprites/ostrich.webp`
+- [x] `parrot` (papūga) → `public/sprites/parrot.webp`
+- [x] `flamingo` (flamingas) → `public/sprites/flamingo.webp`
+- [x] `peacock` (povas) → `public/sprites/peacock.webp`
+- [x] `pelican` (pelikanas) → `public/sprites/pelican.webp`
+- [x] `crab` (krabas) → `public/sprites/crab.webp`
+- [x] `carp` (karpis) → `public/sprites/carp.webp`
+- [x] `catfish` (šamas) → `public/sprites/catfish.webp`
+- [x] `crayfish` (vėžys) → `public/sprites/crayfish.webp`
+- [x] `whale` (banginis) → `public/sprites/whale.webp`
+- [x] `dolphin` (delfinas) → `public/sprites/dolphin.webp`
+- [x] `shark` (ryklys) → `public/sprites/shark.webp`
+- [x] `octopus` (aštuonkojis) → `public/sprites/octopus.webp`
+- [x] `jellyfish` (medūza) → `public/sprites/jellyfish.webp`
+- [x] `starfish` (jūrų žvaigždė) → `public/sprites/starfish.webp`
+- [x] `seahorse` (jūrų arkliukas) → `public/sprites/seahorse.webp`
+- [x] `turtle` (vėžlys) → `public/sprites/turtle.webp`
+- [x] `snail` (sraigė) → `public/sprites/snail.webp`
+- [x] `spider` (voras) → `public/sprites/spider.webp`
+- [x] `worm` (sliekas) → `public/sprites/worm.webp`
+- [x] `mosquito` (uodas) → `public/sprites/mosquito.webp`
+- [x] `fly` (musė) → `public/sprites/fly.webp`
+- [x] `stagbeetle` (elniavabalis) → `public/sprites/stagbeetle.webp`
+- [x] `potatobeetle` (Kolorado vabalas) → `public/sprites/potatobeetle.webp`
+- [x] `tick` (erkė) → `public/sprites/tick.webp`
+- [x] `hippo` (begemotas) → `public/sprites/hippo.webp`
+- [x] `rhino` (raganosis) → `public/sprites/rhino.webp`
+- [x] `panda` (panda) → `public/sprites/panda.webp`
+- [x] `koala` (koala) → `public/sprites/koala.webp`
+- [x] `puppy` (šuniukas) → `public/sprites/puppy.webp`
+- [x] `kitten` (kačiukas) → `public/sprites/kitten.webp`
+- [x] `wolfcub` (vilkiukas) → `public/sprites/wolfcub.webp`
+- [x] `bearcub` (meškiukas) → `public/sprites/bearcub.webp`
+- [x] `leveret` (kiškiukas) → `public/sprites/leveret.webp`
+- [x] `fawn` (stirniukas) → `public/sprites/fawn.webp`
+- [x] `boarlet` (šerniukas) → `public/sprites/boarlet.webp`
+- [x] `duckling` (ančiukas) → `public/sprites/duckling.webp`
+- [x] `gosling` (žąsiukas) → `public/sprites/gosling.webp`
+- [x] `pinecone` (pušies kankorėžis) → `public/sprites/pinecone.webp`
+- [x] `rowanberry` (šermukšnio uoga) → `public/sprites/rowanberry.webp`
+- [x] `catkin` (beržo kačiukas) → `public/sprites/catkin.webp`
+- [x] `lindenflower` (liepos žiedas) → `public/sprites/lindenflower.webp`
+- [x] `hazel` (lazdynas) → `public/sprites/hazel.webp`
+- [x] `lilac` (alyva) → `public/sprites/lilac.webp`
+- [x] `birdcherry` (ieva) → `public/sprites/birdcherry.webp`
+- [x] `dandelion` (kiaulpienė) → `public/sprites/dandelion.webp`
+- [x] `clover` (dobilas) → `public/sprites/clover.webp`
+- [x] `hepatica` (žibuoklė) → `public/sprites/hepatica.webp`
+- [x] `tulip` (tulpė) → `public/sprites/tulip.webp`
+- [x] `hazelnut` (riešutas) → `public/sprites/hazelnut.webp`
+- [x] `barn` (tvartas) → `public/sprites/barn.webp`
+- [x] `forest` (miškas) → `public/sprites/forest.webp`
+- [x] `pond` (tvenkinys) → `public/sprites/pond.webp`
+- [x] `globe` (gaublys) → `public/sprites/globe.webp`
+- [x] `iceberg` (ledkalnis) → `public/sprites/iceberg.webp`
+- [x] `desert` (dykuma) → `public/sprites/desert.webp`
+- [x] `den` (urvas) → `public/sprites/den.webp`
+- [x] `feeder` (lesykla) → `public/sprites/feeder.webp`
+- [x] `flock` (paukščių pulkas) → `public/sprites/flock.webp`
+- [x] `airplane` (lėktuvas) → `public/sprites/airplane.webp`
+- [x] `helicopter` (sraigtasparnis) → `public/sprites/helicopter.webp`
+- [x] `hotairballoon` (oro balionas) → `public/sprites/hotairballoon.webp`
+- [x] `automobile` (automobilis) → `public/sprites/automobile.webp`
+- [x] `bus` (autobusas) → `public/sprites/bus.webp`
+- [x] `bicycle` (dviratis) → `public/sprites/bicycle.webp`
+- [x] `train` (traukinys) → `public/sprites/train.webp`
+- [x] `motorcycle` (motociklas) → `public/sprites/motorcycle.webp`
+- [x] `tractor` (traktorius) → `public/sprites/tractor.webp`
+- [x] `ship` (laivas) → `public/sprites/ship.webp`
+- [x] `boat` (valtis) → `public/sprites/boat.webp`
+- [x] `sailboat` (burlaivis) → `public/sprites/sailboat.webp`
+- [x] `road` (kelias) → `public/sprites/road.webp`
+- [x] `sea` (jūra) → `public/sprites/sea.webp`
+- [x] `stone` (akmuo) → `public/sprites/stone.webp`
+- [x] `snowflake` (snaigė) → `public/sprites/snowflake.webp`
+- [x] `hammer` (plaktukas) → `public/sprites/hammer.webp`

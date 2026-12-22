@@ -152,13 +152,62 @@
   {
     "id": "card-kas-cia",
     "kind": "card",
-    "title": "Kas čia?",
+    "title": "Koks žvėris?",
     "subject": "a cute hedgehog, an owl and a fox peeking out from behind a tree in a forest",
     "prompt": "a cute hedgehog, an owl and a fox peeking out from behind a tree in a forest. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kas-cia.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "card-koks-paukstis",
+    "kind": "card",
+    "title": "Koks paukštis?",
+    "subject": "three different birds sitting on one branch: a red-breasted bullfinch, a yellow-black tit and a black-white magpie",
+    "prompt": "three different birds sitting on one branch: a red-breasted bullfinch, a yellow-black tit and a black-white magpie. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-koks-paukstis.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "card-vandens-gyvunai",
+    "kind": "card",
+    "title": "Kas gyvena vandenyje?",
+    "subject": "under water: a friendly fish, an orange octopus and a red crab on the sandy bottom with seaweed",
+    "prompt": "under water: a friendly fish, an orange octopus and a red crab on the sandy bottom with seaweed. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-vandens-gyvunai.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "card-vabzdziai",
+    "kind": "card",
+    "title": "Vabzdžiai ir mažyliai",
+    "subject": "a ladybug, a bee and a butterfly around a big daisy flower, a snail on a leaf below",
+    "prompt": "a ladybug, a bee and a butterfly around a big daisy flower, a snail on a leaf below. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-vabzdziai.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "card-kur-gyvena",
@@ -169,7 +218,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kur-gyvena.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "card-kaip-ziemoja",
@@ -180,7 +233,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kaip-ziemoja.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "card-kieno-vaikas",
@@ -191,7 +248,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kieno-vaikas.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "card-koks-medis",
@@ -202,7 +263,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-koks-medis.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "card-kuo-keliausi",
@@ -213,7 +278,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kuo-keliausi.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "card-gyva-negyva",
@@ -224,7 +293,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-gyva-negyva.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "card-metu-laikai",
@@ -235,18 +308,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-metu-laikai.webp",
-    "status": "todo"
-  },
-  {
-    "id": "card-veliava",
-    "kind": "card",
-    "title": "Lietuvos vėliava",
-    "subject": "a cute child holding a small waving flag with three horizontal stripes: yellow on top, green in the middle, red at the bottom",
-    "prompt": "a cute child holding a small waving flag with three horizontal stripes: yellow on top, green in the middle, red at the bottom. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
-    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
-    "styleId": "style-v1",
-    "file": "public/sprites/card-veliava.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "card-kopijuok",
@@ -332,7 +398,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-pasaulis.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "card-rask-raide",
@@ -2123,18 +2193,26 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/badger.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "marten",
     "kind": "sprite",
     "title": "kiaunė",
-    "subject": "a pine marten: slim brown body, long bushy tail, cream-yellow throat patch, side view",
-    "prompt": "a pine marten: slim brown body, long bushy tail, cream-yellow throat patch, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "subject": "a pine marten climbing up a tree trunk: dark brown fur, big bright yellow-orange throat patch, very fluffy bushy tail, big round ears — must not look like an otter",
+    "prompt": "a pine marten climbing up a tree trunk: dark brown fur, big bright yellow-orange throat patch, very fluffy bushy tail, big round ears — must not look like an otter. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/marten.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "otter",
@@ -2145,7 +2223,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/otter.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "beaver",
@@ -2156,7 +2238,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/beaver.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "elk",
@@ -2167,7 +2253,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/elk.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "lynx",
@@ -2178,7 +2268,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/lynx.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "bat",
@@ -2189,7 +2283,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/bat.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "mouse",
@@ -2200,7 +2298,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/mouse.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "mole",
@@ -2211,7 +2313,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/mole.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "cuckoo",
@@ -2222,7 +2328,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/cuckoo.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "woodpecker",
@@ -2233,7 +2343,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/woodpecker.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "owl",
@@ -2244,7 +2358,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/owl.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "swallow",
@@ -2255,7 +2373,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/swallow.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "starling",
@@ -2266,7 +2388,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/starling.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "sparrow",
@@ -2277,7 +2403,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/sparrow.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "crow",
@@ -2288,7 +2418,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/crow.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "swan",
@@ -2299,7 +2433,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/swan.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "goose",
@@ -2310,7 +2448,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/goose.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "rooster",
@@ -2321,7 +2463,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/rooster.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "bee",
@@ -2332,7 +2478,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/bee.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "wasp",
@@ -2343,7 +2493,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/wasp.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "bumblebee",
@@ -2354,7 +2508,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/bumblebee.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "butterfly",
@@ -2365,7 +2523,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/butterfly.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "dragonfly",
@@ -2376,7 +2538,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/dragonfly.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "ant",
@@ -2387,7 +2553,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/ant.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "grasshopper",
@@ -2398,7 +2568,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/grasshopper.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "caterpillar",
@@ -2409,7 +2583,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/caterpillar.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "lizard",
@@ -2420,7 +2598,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/lizard.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "grasssnake",
@@ -2431,7 +2613,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/grasssnake.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "adder",
@@ -2442,7 +2628,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/adder.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "tadpole",
@@ -2453,7 +2643,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/tadpole.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "pike",
@@ -2464,7 +2658,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/pike.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "perch",
@@ -2475,7 +2673,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/perch.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "elephant",
@@ -2486,7 +2688,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/elephant.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "giraffe",
@@ -2497,7 +2703,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/giraffe.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "lion",
@@ -2508,7 +2718,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/lion.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "monkey",
@@ -2519,7 +2733,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/monkey.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "penguin",
@@ -2530,7 +2748,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/penguin.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "kangaroo",
@@ -2541,7 +2763,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/kangaroo.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "zebra",
@@ -2552,7 +2778,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/zebra.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "polarbear",
@@ -2563,7 +2793,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/polarbear.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "camel",
@@ -2574,7 +2808,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/camel.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "seal",
@@ -2585,7 +2823,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/seal.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "crocodile",
@@ -2596,7 +2838,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/crocodile.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "tiger",
@@ -2607,7 +2853,566 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/tiger.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "pigeon",
+    "kind": "sprite",
+    "title": "balandis",
+    "subject": "a grey city pigeon with a shiny green-purple neck, standing, side view",
+    "prompt": "a grey city pigeon with a shiny green-purple neck, standing, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/pigeon.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "magpie",
+    "kind": "sprite",
+    "title": "šarka",
+    "subject": "a magpie: black and white bird with a very long black tail, standing, side view",
+    "prompt": "a magpie: black and white bird with a very long black tail, standing, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/magpie.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "bullfinch",
+    "kind": "sprite",
+    "title": "sniegena",
+    "subject": "a bullfinch: round bird with bright red-pink belly, black cap and grey back, sitting on a twig",
+    "prompt": "a bullfinch: round bird with bright red-pink belly, black cap and grey back, sitting on a twig. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/bullfinch.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "chaffinch",
+    "kind": "sprite",
+    "title": "kikilis",
+    "subject": "a chaffinch: small bird with rusty-pink chest, blue-grey head and white wing stripes, sitting on a twig",
+    "prompt": "a chaffinch: small bird with rusty-pink chest, blue-grey head and white wing stripes, sitting on a twig. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/chaffinch.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "lark",
+    "kind": "sprite",
+    "title": "vyturys",
+    "subject": "a skylark: small streaky brown field bird with a little crest on its head, standing on the ground",
+    "prompt": "a skylark: small streaky brown field bird with a little crest on its head, standing on the ground. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/lark.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "heron",
+    "kind": "sprite",
+    "title": "garnys",
+    "subject": "a grey heron: tall grey bird with long neck, long yellow beak and a black stripe on its head, standing in shallow water",
+    "prompt": "a grey heron: tall grey bird with long neck, long yellow beak and a black stripe on its head, standing in shallow water. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/heron.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "crane",
+    "kind": "sprite",
+    "title": "gervė",
+    "subject": "a common crane: tall grey bird with black and white neck and a small red patch on its head, standing",
+    "prompt": "a common crane: tall grey bird with black and white neck and a small red patch on its head, standing. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/crane.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "eagle",
+    "kind": "sprite",
+    "title": "erelis",
+    "subject": "a brown eagle with a hooked yellow beak and big yellow claws, sitting on a rock",
+    "prompt": "a brown eagle with a hooked yellow beak and big yellow claws, sitting on a rock. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/eagle.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "ostrich",
+    "kind": "sprite",
+    "title": "strutis",
+    "subject": "an ostrich: very big bird with black feathers, long bare pink neck and long legs, standing",
+    "prompt": "an ostrich: very big bird with black feathers, long bare pink neck and long legs, standing. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/ostrich.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "parrot",
+    "kind": "sprite",
+    "title": "papūga",
+    "subject": "a bright red, yellow and blue macaw parrot sitting on a branch",
+    "prompt": "a bright red, yellow and blue macaw parrot sitting on a branch. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/parrot.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "flamingo",
+    "kind": "sprite",
+    "title": "flamingas",
+    "subject": "a pink flamingo standing on one leg",
+    "prompt": "a pink flamingo standing on one leg. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/flamingo.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "peacock",
+    "kind": "sprite",
+    "title": "povas",
+    "subject": "a blue peacock with its big green tail fan open",
+    "prompt": "a blue peacock with its big green tail fan open. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/peacock.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "pelican",
+    "kind": "sprite",
+    "title": "pelikanas",
+    "subject": "a white pelican with a big orange beak pouch, standing",
+    "prompt": "a white pelican with a big orange beak pouch, standing. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/pelican.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "crab",
+    "kind": "sprite",
+    "title": "krabas",
+    "subject": "a red crab with two big claws, front view",
+    "prompt": "a red crab with two big claws, front view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/crab.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "carp",
+    "kind": "sprite",
+    "title": "karpis",
+    "subject": "a golden-brown carp fish with big scales and small whiskers, side view",
+    "prompt": "a golden-brown carp fish with big scales and small whiskers, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/carp.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "catfish",
+    "kind": "sprite",
+    "title": "šamas",
+    "subject": "a big dark grey catfish with a wide mouth and long whiskers, side view",
+    "prompt": "a big dark grey catfish with a wide mouth and long whiskers, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/catfish.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "crayfish",
+    "kind": "sprite",
+    "title": "vėžys",
+    "subject": "a brown-green river crayfish with two claws, top view",
+    "prompt": "a brown-green river crayfish with two claws, top view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/crayfish.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "whale",
+    "kind": "sprite",
+    "title": "banginis",
+    "subject": "a big blue whale with a water spout above its head",
+    "prompt": "a big blue whale with a water spout above its head. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/whale.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "dolphin",
+    "kind": "sprite",
+    "title": "delfinas",
+    "subject": "a grey dolphin jumping, side view",
+    "prompt": "a grey dolphin jumping, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/dolphin.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "shark",
+    "kind": "sprite",
+    "title": "ryklys",
+    "subject": "a grey shark with a big fin on its back, friendly smile, side view",
+    "prompt": "a grey shark with a big fin on its back, friendly smile, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/shark.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "octopus",
+    "kind": "sprite",
+    "title": "aštuonkojis",
+    "subject": "an orange octopus with eight curly arms",
+    "prompt": "an orange octopus with eight curly arms. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/octopus.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "jellyfish",
+    "kind": "sprite",
+    "title": "medūza",
+    "subject": "a light purple see-through jellyfish with long wavy tentacles",
+    "prompt": "a light purple see-through jellyfish with long wavy tentacles. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/jellyfish.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "starfish",
+    "kind": "sprite",
+    "title": "jūrų žvaigždė",
+    "subject": "an orange starfish with five arms",
+    "prompt": "an orange starfish with five arms. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/starfish.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "seahorse",
+    "kind": "sprite",
+    "title": "jūrų arkliukas",
+    "subject": "a yellow seahorse with a curled tail, side view",
+    "prompt": "a yellow seahorse with a curled tail, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/seahorse.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "turtle",
+    "kind": "sprite",
+    "title": "vėžlys",
+    "subject": "a green turtle with a brown patterned shell, side view",
+    "prompt": "a green turtle with a brown patterned shell, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/turtle.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "snail",
+    "kind": "sprite",
+    "title": "sraigė",
+    "subject": "a garden snail with a brown spiral shell, side view",
+    "prompt": "a garden snail with a brown spiral shell, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/snail.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "spider",
+    "kind": "sprite",
+    "title": "voras",
+    "subject": "a friendly black spider with eight legs, top view",
+    "prompt": "a friendly black spider with eight legs, top view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/spider.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "worm",
+    "kind": "sprite",
+    "title": "sliekas",
+    "subject": "a pink earthworm on a little pile of soil",
+    "prompt": "a pink earthworm on a little pile of soil. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/worm.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "mosquito",
+    "kind": "sprite",
+    "title": "uodas",
+    "subject": "a mosquito with thin long legs, see-through wings and a long thin nose",
+    "prompt": "a mosquito with thin long legs, see-through wings and a long thin nose. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/mosquito.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "fly",
+    "kind": "sprite",
+    "title": "musė",
+    "subject": "a housefly: dark grey fly with big red eyes and see-through wings",
+    "prompt": "a housefly: dark grey fly with big red eyes and see-through wings. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/fly.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "stagbeetle",
+    "kind": "sprite",
+    "title": "elniavabalis",
+    "subject": "a stag beetle: big dark brown beetle with huge antler-like jaws, top view",
+    "prompt": "a stag beetle: big dark brown beetle with huge antler-like jaws, top view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/stagbeetle.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "potatobeetle",
+    "kind": "sprite",
+    "title": "Kolorado vabalas",
+    "subject": "a Colorado potato beetle: round yellow beetle with black stripes on its back, top view",
+    "prompt": "a Colorado potato beetle: round yellow beetle with black stripes on its back, top view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/potatobeetle.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "tick",
+    "kind": "sprite",
+    "title": "erkė",
+    "subject": "a tick: tiny round dark red-brown bug with eight short legs, top view, shown big",
+    "prompt": "a tick: tiny round dark red-brown bug with eight short legs, top view, shown big. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/tick.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "hippo",
+    "kind": "sprite",
+    "title": "begemotas",
+    "subject": "a grey hippopotamus standing, side view",
+    "prompt": "a grey hippopotamus standing, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/hippo.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "rhino",
+    "kind": "sprite",
+    "title": "raganosis",
+    "subject": "a grey rhinoceros with a big horn on its nose, side view",
+    "prompt": "a grey rhinoceros with a big horn on its nose, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/rhino.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "panda",
+    "kind": "sprite",
+    "title": "panda",
+    "subject": "a black and white giant panda sitting and eating bamboo",
+    "prompt": "a black and white giant panda sitting and eating bamboo. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/panda.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "koala",
+    "kind": "sprite",
+    "title": "koala",
+    "subject": "a grey koala hugging a eucalyptus branch",
+    "prompt": "a grey koala hugging a eucalyptus branch. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/koala.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "puppy",
@@ -2618,7 +3423,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/puppy.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "kitten",
@@ -2629,7 +3438,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/kitten.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "wolfcub",
@@ -2640,7 +3453,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/wolfcub.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "bearcub",
@@ -2651,7 +3468,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/bearcub.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "leveret",
@@ -2662,7 +3483,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/leveret.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "fawn",
@@ -2673,7 +3498,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/fawn.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "boarlet",
@@ -2684,7 +3513,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/boarlet.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "duckling",
@@ -2695,7 +3528,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/duckling.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "gosling",
@@ -2706,7 +3543,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/gosling.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "pinecone",
@@ -2717,7 +3558,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/pinecone.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "rowanberry",
@@ -2728,7 +3573,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/rowanberry.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "catkin",
@@ -2739,7 +3588,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/catkin.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "lindenflower",
@@ -2750,7 +3603,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/lindenflower.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "hazel",
@@ -2761,7 +3618,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/hazel.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "lilac",
@@ -2772,7 +3633,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/lilac.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "birdcherry",
@@ -2783,7 +3648,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/birdcherry.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "dandelion",
@@ -2794,7 +3663,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/dandelion.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "clover",
@@ -2805,7 +3678,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/clover.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "hepatica",
@@ -2816,7 +3693,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/hepatica.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "tulip",
@@ -2827,7 +3708,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/tulip.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "hazelnut",
@@ -2838,7 +3723,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/hazelnut.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "barn",
@@ -2849,7 +3738,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/barn.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "forest",
@@ -2860,7 +3753,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/forest.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "pond",
@@ -2871,7 +3768,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/pond.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "globe",
@@ -2882,7 +3783,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/globe.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "iceberg",
@@ -2893,7 +3798,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/iceberg.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "desert",
@@ -2904,18 +3813,26 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/desert.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "den",
     "kind": "sprite",
     "title": "urvas",
-    "subject": "a cozy burrow den under tree roots covered with snow, with small zzz above it",
-    "prompt": "a cozy burrow den under tree roots covered with snow, with small zzz above it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "subject": "a cozy burrow den under tree roots covered with snow, a dark arched entrance with a soft golden straw bed inside",
+    "prompt": "a cozy burrow den under tree roots covered with snow, a dark arched entrance with a soft golden straw bed inside. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/den.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "feeder",
@@ -2926,7 +3843,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/feeder.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "flock",
@@ -2937,7 +3858,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/flock.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "airplane",
@@ -2948,7 +3873,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/airplane.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "helicopter",
@@ -2959,7 +3888,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/helicopter.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "hotairballoon",
@@ -2970,7 +3903,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/hotairballoon.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "automobile",
@@ -2981,7 +3918,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/automobile.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "bus",
@@ -2992,7 +3933,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/bus.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "bicycle",
@@ -3003,7 +3948,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/bicycle.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "train",
@@ -3014,7 +3963,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/train.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "motorcycle",
@@ -3025,7 +3978,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/motorcycle.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "tractor",
@@ -3036,7 +3993,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/tractor.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "ship",
@@ -3047,7 +4008,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/ship.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "boat",
@@ -3058,7 +4023,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/boat.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "sailboat",
@@ -3069,7 +4038,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/sailboat.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "road",
@@ -3080,7 +4053,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/road.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "sea",
@@ -3091,7 +4068,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/sea.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "stone",
@@ -3102,7 +4083,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/stone.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "snowflake",
@@ -3113,7 +4098,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/snowflake.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "hammer",
@@ -3124,6 +4113,10 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/hammer.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   }
 ]
