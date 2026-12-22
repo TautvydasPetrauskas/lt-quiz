@@ -448,6 +448,17 @@
     "status": "todo"
   },
   {
+    "id": "card-klausyk",
+    "kind": "card",
+    "title": "Klausyk ir atsakyk",
+    "subject": "a happy hare with big ears listening carefully, holding an apple, with small sound waves near its ear",
+    "prompt": "a happy hare with big ears listening carefully, holding an apple, with small sound waves near its ear. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-klausyk.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-robotukas",
     "kind": "card",
     "title": "Nuvesk robotuką",

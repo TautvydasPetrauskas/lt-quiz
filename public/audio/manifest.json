@@ -46408,5 +46408,935 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T20:45:37.106Z",
     "trimmed": true
+  },
+  "lt-likucs": {
+    "text": "Ežys valgo braškę. Kas valgo braškę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:18.587Z",
+    "trimmed": true
+  },
+  "lt-aiwg9r": {
+    "text": "Ežys valgo kriaušę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:18.652Z",
+    "trimmed": true
+  },
+  "lt-19sxgib": {
+    "text": "Ežys valgo braškę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:18.701Z",
+    "trimmed": true
+  },
+  "lt-1k4iog": {
+    "text": "Ežys valgo braškę. Ką valgo ežys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:18.763Z",
+    "trimmed": true
+  },
+  "lt-6dqu": {
+    "text": "Katinas valgo duoną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:19.520Z",
+    "trimmed": true
+  },
+  "lt-dfyfa": {
+    "text": "Ežys valgo sausainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:19.570Z",
+    "trimmed": true
+  },
+  "lt-1m1zkao": {
+    "text": "Ežys valgo sausainį. Kas valgo sausainį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:19.630Z",
+    "trimmed": true
+  },
+  "lt-yrdkin": {
+    "text": "Ežys valgo sausainį. Ką valgo ežys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:19.691Z",
+    "trimmed": true
+  },
+  "lt-p2ct58": {
+    "text": "Katinas valgo duoną. Kas valgo duoną?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:20.324Z",
+    "trimmed": true
+  },
+  "lt-bdfawl": {
+    "text": "Katinas valgo duoną. Ką valgo katinas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:20.487Z",
+    "trimmed": true
+  },
+  "lt-1oaj7ow": {
+    "text": "Katinas valgo duoną. Šuo valgo kriaušę. Kas valgo kriaušę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:21.134Z",
+    "trimmed": true
+  },
+  "lt-x77rdn": {
+    "text": "Katinas valgo duoną. Šuo valgo kriaušę. Kas valgo duoną?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:21.207Z",
+    "trimmed": true
+  },
+  "lt-hmcatc": {
+    "text": "Katinas valgo duoną. Šuo valgo kriaušę. Ką valgo katinas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:21.535Z",
+    "trimmed": true
+  },
+  "lt-16r9y60": {
+    "text": "Katinas valgo duoną. Šuo valgo kriaušę. Ką valgo šuo?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:21.803Z",
+    "trimmed": true
+  },
+  "lt-gprgd8": {
+    "text": "Katinas valgo sausainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:21.852Z",
+    "trimmed": true
+  },
+  "lt-1wyjiz1": {
+    "text": "Katinas valgo sausainį. Kiaulė valgo kriaušę. Kas valgo kriaušę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:22.620Z",
+    "trimmed": true
+  },
+  "lt-1f62v9p": {
+    "text": "Katinas valgo sausainį. Kiaulė valgo kriaušę. Ką valgo kiaulė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:23.086Z",
+    "trimmed": true
+  },
+  "lt-tl9nhe": {
+    "text": "Katinas valgo sausainį. Kiaulė valgo kriaušę. Kas valgo sausainį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:23.233Z",
+    "trimmed": true
+  },
+  "lt-tpmz68": {
+    "text": "Kiaulė valgo duoną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:23.282Z",
+    "trimmed": true
+  },
+  "lt-1fwsv": {
+    "text": "Katinas valgo sausainį. Kiaulė valgo kriaušę. Ką valgo katinas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:23.352Z",
+    "trimmed": true
+  },
+  "lt-1bq5rsr": {
+    "text": "Kiaulė valgo kriaušę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:23.912Z",
+    "trimmed": true
+  },
+  "lt-rby7mi": {
+    "text": "Kiaulė valgo duoną. Kas valgo duoną?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:23.999Z",
+    "trimmed": true
+  },
+  "lt-19deqy5": {
+    "text": "Kiaulė valgo obuolį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:24.160Z",
+    "trimmed": true
+  },
+  "lt-rrtmph": {
+    "text": "Kiaulė valgo duoną. Ką valgo kiaulė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:24.221Z",
+    "trimmed": true
+  },
+  "lt-1vdl7sn": {
+    "text": "Kiaulė valgo obuolį. Lapė valgo keksiuką. Kas valgo obuolį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:25.568Z",
+    "trimmed": true
+  },
+  "lt-1n3kglv": {
+    "text": "Kiaulė valgo obuolį. Lapė valgo keksiuką. Kas valgo keksiuką?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:25.640Z",
+    "trimmed": true
+  },
+  "lt-vs92hf": {
+    "text": "Kiaulė valgo obuolį. Lapė valgo keksiuką. Ką valgo kiaulė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:25.705Z",
+    "trimmed": true
+  },
+  "lt-72bcbw": {
+    "text": "Kiaulė valgo obuolį. Lapė valgo keksiuką. Ką valgo lapė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:25.773Z",
+    "trimmed": true
+  },
+  "lt-ywak56": {
+    "text": "Kiaulė valgo sausainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:26.230Z",
+    "trimmed": true
+  },
+  "lt-1t9lm5q": {
+    "text": "Kiaulė valgo saldainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:26.318Z",
+    "trimmed": true
+  },
+  "lt-1puc96n": {
+    "text": "Kiaulė valgo sausainį. Ką valgo kiaulė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:26.573Z",
+    "trimmed": true
+  },
+  "lt-17mc3ro": {
+    "text": "Kiaulė valgo sausainį. Kas valgo sausainį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:26.755Z",
+    "trimmed": true
+  },
+  "lt-48c95e": {
+    "text": "Kiškis valgo keksiuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:26.911Z",
+    "trimmed": true
+  },
+  "lt-8oi9c2": {
+    "text": "Kiškis valgo kriaušę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:27.002Z",
+    "trimmed": true
+  },
+  "lt-1abcm5a": {
+    "text": "Kiškis valgo obuolį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:27.239Z",
+    "trimmed": true
+  },
+  "lt-15x6lrg": {
+    "text": "Klausyk ir atsakyk.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:27.637Z",
+    "trimmed": true
+  },
+  "lt-1wvgj93": {
+    "text": "Kiškis valgo obuolį. Kas valgo obuolį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:27.694Z",
+    "trimmed": true
+  },
+  "lt-jthccm": {
+    "text": "Kiškis valgo obuolį. Ką valgo kiškis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:27.757Z",
+    "trimmed": true
+  },
+  "lt-1ikrgs8": {
+    "text": "Lapė valgo keksiuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:28.006Z",
+    "trimmed": true
+  },
+  "lt-2sbcly": {
+    "text": "Lapė valgo keksiuką. Kiškis valgo kriaušę. Kas valgo kriaušę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:28.895Z",
+    "trimmed": true
+  },
+  "lt-1xgk3k": {
+    "text": "Lapė valgo keksiuką. Kiškis valgo kriaušę. Kas valgo keksiuką?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:29.122Z",
+    "trimmed": true
+  },
+  "lt-19vki9f": {
+    "text": "Lapė valgo keksiuką. Kiškis valgo kriaušę. Ką valgo kiškis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:29.304Z",
+    "trimmed": true
+  },
+  "lt-1arcall": {
+    "text": "Lapė valgo keksiuką. Kiškis valgo kriaušę. Ką valgo lapė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:29.383Z",
+    "trimmed": true
+  },
+  "lt-mwzvkc": {
+    "text": "Lapė valgo kriaušę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:29.627Z",
+    "trimmed": true
+  },
+  "lt-pgavo1": {
+    "text": "Lapė valgo kriaušę. Šuo valgo braškę. Ką valgo lapė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:30.625Z",
+    "trimmed": true
+  },
+  "lt-18y2w0u": {
+    "text": "Lapė valgo kriaušę. Šuo valgo braškę. Kas valgo kriaušę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:30.841Z",
+    "trimmed": true
+  },
+  "lt-7f1phe": {
+    "text": "Lapė valgo kriaušę. Šuo valgo braškę. Kas valgo braškę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:30.914Z",
+    "trimmed": true
+  },
+  "lt-p9g91e": {
+    "text": "Lapė valgo kriaušę. Šuo valgo braškę. Ką valgo šuo?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:31.263Z",
+    "trimmed": true
+  },
+  "lt-1rmo76r": {
+    "text": "Lapė valgo sausainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:31.519Z",
+    "trimmed": true
+  },
+  "lt-1kvjis4": {
+    "text": "Meška valgo duoną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:31.954Z",
+    "trimmed": true
+  },
+  "lt-1bw4pe3": {
+    "text": "Lapė valgo sausainį. Ką valgo lapė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:32.024Z",
+    "trimmed": true
+  },
+  "lt-sv7llp": {
+    "text": "Lapė valgo sausainį. Kas valgo sausainį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:32.084Z",
+    "trimmed": true
+  },
+  "lt-yw7hdi": {
+    "text": "Meška valgo duoną. Kas valgo duoną?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:32.696Z",
+    "trimmed": true
+  },
+  "lt-3sxqf": {
+    "text": "Meška valgo duoną. Kiaulė valgo saldainį. Kas valgo duoną?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:33.338Z",
+    "trimmed": true
+  },
+  "lt-k34rat": {
+    "text": "Meška valgo duoną. Kiaulė valgo saldainį. Kas valgo saldainį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:33.450Z",
+    "trimmed": true
+  },
+  "lt-x2khc4": {
+    "text": "Meška valgo duoną. Kiaulė valgo saldainį. Ką valgo kiaulė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:33.670Z",
+    "trimmed": true
+  },
+  "lt-1vnpb2n": {
+    "text": "Meška valgo kriaušę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:33.972Z",
+    "trimmed": true
+  },
+  "lt-1gs48fy": {
+    "text": "Meška valgo duoną. Kiaulė valgo saldainį. Ką valgo meška?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:34.039Z",
+    "trimmed": true
+  },
+  "lt-t9s6yt": {
+    "text": "Meška valgo duoną. Ką valgo meška?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:34.107Z",
+    "trimmed": true
+  },
+  "lt-1y3dojg": {
+    "text": "Meška valgo kriaušę. Kas valgo kriaušę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:34.688Z",
+    "trimmed": true
+  },
+  "lt-1yurikd": {
+    "text": "Pabaigoje — braškę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:34.773Z",
+    "trimmed": true
+  },
+  "lt-1nofonc": {
+    "text": "Pabaigoje — bananą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:34.819Z",
+    "trimmed": true
+  },
+  "lt-1j3fiu6": {
+    "text": "Meška valgo kriaušę. Ką valgo meška?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:34.931Z",
+    "trimmed": true
+  },
+  "lt-10quesm": {
+    "text": "Pabaigoje — duoną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:35.333Z",
+    "trimmed": true
+  },
+  "lt-1y2xml5": {
+    "text": "Pabaigoje — kriaušę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:35.379Z",
+    "trimmed": true
+  },
+  "lt-1cx278": {
+    "text": "Pabaigoje — saldainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:35.515Z",
+    "trimmed": true
+  },
+  "lt-c2aj64": {
+    "text": "Pabaigoje — sausainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:35.676Z",
+    "trimmed": true
+  },
+  "lt-1goe6qf": {
+    "text": "Paskui — bananą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:35.899Z",
+    "trimmed": true
+  },
+  "lt-1l7iyla": {
+    "text": "Paskui — braškę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:35.993Z",
+    "trimmed": true
+  },
+  "lt-vmfzlf": {
+    "text": "Paskui — duoną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:36.152Z",
+    "trimmed": true
+  },
+  "lt-1cmgc8k": {
+    "text": "Paskui — keksiuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:36.197Z",
+    "trimmed": true
+  },
+  "lt-lkslan": {
+    "text": "Paskui — saldainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:36.569Z",
+    "trimmed": true
+  },
+  "lt-f6dixz": {
+    "text": "Pelė valgo bananą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:36.791Z",
+    "trimmed": true
+  },
+  "lt-1c90eh5": {
+    "text": "Pelė valgo bananą. Šuo valgo sausainį. Kas valgo sausainį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:37.722Z",
+    "trimmed": true
+  },
+  "lt-qt53j5": {
+    "text": "Pelė valgo bananą. Šuo valgo sausainį. Kas valgo bananą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:37.795Z",
+    "trimmed": true
+  },
+  "lt-16fxtek": {
+    "text": "Pelė valgo bananą. Šuo valgo sausainį. Ką valgo šuo?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:37.997Z",
+    "trimmed": true
+  },
+  "lt-1pimoj7": {
+    "text": "Pelė valgo bananą. Šuo valgo sausainį. Ką valgo pelė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:38.166Z",
+    "trimmed": true
+  },
+  "lt-qm3vs": {
+    "text": "Pelė valgo obuolį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:38.428Z",
+    "trimmed": true
+  },
+  "lt-lxmgjt": {
+    "text": "Pelė valgo obuolį. Kas valgo obuolį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:38.710Z",
+    "trimmed": true
+  },
+  "lt-cx6bym": {
+    "text": "Pelė valgo obuolį. Ką valgo pelė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:38.929Z",
+    "trimmed": true
+  },
+  "lt-12we8an": {
+    "text": "Pelė valgo saldainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:38.977Z",
+    "trimmed": true
+  },
+  "lt-15zggqt": {
+    "text": "Pelė valgo saldainį. Kas valgo saldainį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:39.577Z",
+    "trimmed": true
+  },
+  "lt-1j0l343": {
+    "text": "Pelė valgo saldainį. Ką valgo pelė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:39.677Z",
+    "trimmed": true
+  },
+  "lt-oo5wtr": {
+    "text": "Pirma ežys suvalgė bananą, paskui saldainį, o pabaigoje — braškę. Ką ežys suvalgė pabaigoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:40.821Z",
+    "trimmed": true
+  },
+  "lt-1jt0qn6": {
+    "text": "Pirma ežys suvalgė bananą, paskui saldainį, o pabaigoje — braškę. Ką ežys suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:40.909Z",
+    "trimmed": true
+  },
+  "lt-1o752mr": {
+    "text": "Pirma ežys suvalgė kriaušę, o paskui — bananą. Ką ežys suvalgė paskui?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:41.085Z",
+    "trimmed": true
+  },
+  "lt-1n23jpn": {
+    "text": "Pirma ežys suvalgė kriaušę, o paskui — bananą. Ką ežys suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:41.300Z",
+    "trimmed": true
+  },
+  "lt-2ygeme": {
+    "text": "Pirma ežys suvalgė obuolį, paskui keksiuką, o pabaigoje — sausainį. Ką ežys suvalgė pabaigoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:42.512Z",
+    "trimmed": true
+  },
+  "lt-1pqdqm5": {
+    "text": "Pirma katinas suvalgė keksiuką, o paskui — bananą. Ką katinas suvalgė paskui?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:42.586Z",
+    "trimmed": true
+  },
+  "lt-1glwgxz": {
+    "text": "Pirma ežys suvalgė obuolį, paskui keksiuką, o pabaigoje — sausainį. Ką ežys suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:42.668Z",
+    "trimmed": true
+  },
+  "lt-1kmp6ph": {
+    "text": "Pirma katinas suvalgė keksiuką, o paskui — bananą. Ką katinas suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:42.744Z",
+    "trimmed": true
+  },
+  "lt-13nrqzp": {
+    "text": "Pirma katinas suvalgė kriaušę, o paskui — bananą. Ką katinas suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:43.946Z",
+    "trimmed": true
+  },
+  "lt-1nqea0d": {
+    "text": "Pirma katinas suvalgė kriaušę, o paskui — bananą. Ką katinas suvalgė paskui?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:44.020Z",
+    "trimmed": true
+  },
+  "lt-ib3nal": {
+    "text": "Pirma kiaulė suvalgė saldainį, o paskui — keksiuką. Ką kiaulė suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:44.091Z",
+    "trimmed": true
+  },
+  "lt-1jyw3c5": {
+    "text": "Pirma kiaulė suvalgė saldainį, o paskui — keksiuką. Ką kiaulė suvalgė paskui?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:44.504Z",
+    "trimmed": true
+  },
+  "lt-77k53z": {
+    "text": "Pirma kiškis suvalgė saldainį, o paskui — keksiuką. Ką kiškis suvalgė paskui?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:45.504Z",
+    "trimmed": true
+  },
+  "lt-p34wgq": {
+    "text": "Pirma kiškis suvalgė saldainį, o paskui — duoną. Ką kiškis suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:45.575Z",
+    "trimmed": true
+  },
+  "lt-r0sbnc": {
+    "text": "Pirma kiškis suvalgė saldainį, o paskui — duoną. Ką kiškis suvalgė paskui?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:45.644Z",
+    "trimmed": true
+  },
+  "lt-11gahf3": {
+    "text": "Pirma kiškis suvalgė saldainį, o paskui — keksiuką. Ką kiškis suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:45.885Z",
+    "trimmed": true
+  },
+  "lt-1heqa45": {
+    "text": "Pirma lapė suvalgė bananą, o paskui — braškę. Ką lapė suvalgė paskui?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:47.043Z",
+    "trimmed": true
+  },
+  "lt-1itk19n": {
+    "text": "Pirma lapė suvalgė bananą, paskui duoną, o pabaigoje — braškę. Ką lapė suvalgė pabaigoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:47.140Z",
+    "trimmed": true
+  },
+  "lt-2lmz0d": {
+    "text": "Pirma lapė suvalgė bananą, o paskui — braškę. Ką lapė suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:47.214Z",
+    "trimmed": true
+  },
+  "lt-1ujsh0e": {
+    "text": "Pirma lapė suvalgė bananą, paskui duoną, o pabaigoje — braškę. Ką lapė suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:47.782Z",
+    "trimmed": true
+  },
+  "lt-3m1knn": {
+    "text": "Pirma lapė suvalgė sausainį, o paskui — keksiuką. Ką lapė suvalgė paskui?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:48.739Z",
+    "trimmed": true
+  },
+  "lt-1gctsvt": {
+    "text": "Pirma lapė suvalgė saldainį, paskui duoną, o pabaigoje — bananą. Ką lapė suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:48.980Z",
+    "trimmed": true
+  },
+  "lt-1jnbqbw": {
+    "text": "Pirma lapė suvalgė saldainį, paskui duoną, o pabaigoje — bananą. Ką lapė suvalgė pabaigoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:49.061Z",
+    "trimmed": true
+  },
+  "lt-16pv8wb": {
+    "text": "Pirma lapė suvalgė sausainį, o paskui — keksiuką. Ką lapė suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:49.239Z",
+    "trimmed": true
+  },
+  "lt-ltkc6f": {
+    "text": "Pirma meška suvalgė obuolį, paskui keksiuką, o pabaigoje — kriaušę. Ką meška suvalgė pabaigoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:50.262Z",
+    "trimmed": true
+  },
+  "lt-1throui": {
+    "text": "Pirma meška suvalgė obuolį, paskui keksiuką, o pabaigoje — kriaušę. Ką meška suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:50.606Z",
+    "trimmed": true
+  },
+  "lt-10a6ife": {
+    "text": "Pirma meška suvalgė obuolį, paskui kriaušę, o pabaigoje — bananą. Ką meška suvalgė pabaigoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:50.737Z",
+    "trimmed": true
+  },
+  "lt-q11evf": {
+    "text": "Pirma meška suvalgė obuolį, paskui kriaušę, o pabaigoje — bananą. Ką meška suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:50.879Z",
+    "trimmed": true
+  },
+  "lt-e4hf4g": {
+    "text": "Pirma pelė suvalgė saldainį, o paskui — duoną. Ką pelė suvalgė paskui?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:52.032Z",
+    "trimmed": true
+  },
+  "lt-1ah5c6p": {
+    "text": "Pirma pelė suvalgė kriaušę, paskui braškę, o pabaigoje — saldainį. Ką pelė suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:52.105Z",
+    "trimmed": true
+  },
+  "lt-u4tb78": {
+    "text": "Pirma pelė suvalgė kriaušę, paskui braškę, o pabaigoje — saldainį. Ką pelė suvalgė pabaigoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:52.186Z",
+    "trimmed": true
+  },
+  "lt-c0g0w2": {
+    "text": "Pirma pelė suvalgė saldainį, o paskui — duoną. Ką pelė suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:52.436Z",
+    "trimmed": true
+  },
+  "lt-1v6r4pr": {
+    "text": "Pirma voverė suvalgė obuolį, o paskui — saldainį. Ką voverė suvalgė paskui?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:53.703Z",
+    "trimmed": true
+  },
+  "lt-1tr3ms5": {
+    "text": "Pirma voverė suvalgė bananą, paskui kriaušę, o pabaigoje — sausainį. Ką voverė suvalgė pabaigoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:53.804Z",
+    "trimmed": true
+  },
+  "lt-ygikes": {
+    "text": "Pirma voverė suvalgė bananą, paskui kriaušę, o pabaigoje — sausainį. Ką voverė suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:53.884Z",
+    "trimmed": true
+  },
+  "lt-clpu27": {
+    "text": "Pirma voverė suvalgė obuolį, o paskui — saldainį. Ką voverė suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:53.958Z",
+    "trimmed": true
+  },
+  "lt-1jcdku2": {
+    "text": "Pirma šuo suvalgė obuolį, paskui braškę, o pabaigoje — bananą. Ką šuo suvalgė pabaigoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:55.322Z",
+    "trimmed": true
+  },
+  "lt-12cfpgb": {
+    "text": "Pirma šuo suvalgė obuolį, paskui braškę, o pabaigoje — bananą. Ką šuo suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:55.397Z",
+    "trimmed": true
+  },
+  "lt-179lk9w": {
+    "text": "Pirma šuo suvalgė sausainį, paskui braškę, o pabaigoje — duoną. Ką šuo suvalgė pirma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:55.578Z",
+    "trimmed": true
+  },
+  "lt-8f26md": {
+    "text": "Pirma šuo suvalgė sausainį, paskui braškę, o pabaigoje — duoną. Ką šuo suvalgė pabaigoje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:55.723Z",
+    "trimmed": true
+  },
+  "lt-11kp63b": {
+    "text": "Pirma — bananą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:55.856Z",
+    "trimmed": true
+  },
+  "lt-e0w4ms": {
+    "text": "Pirma — keksiuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:56.217Z",
+    "trimmed": true
+  },
+  "lt-1o8dyds": {
+    "text": "Pirma — kriaušę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:56.268Z",
+    "trimmed": true
+  },
+  "lt-1jjqa60": {
+    "text": "Pirma — obuolį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:56.320Z",
+    "trimmed": true
+  },
+  "lt-1j9bwi7": {
+    "text": "Pirma — saldainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:56.511Z",
+    "trimmed": true
+  },
+  "lt-q5l4sv": {
+    "text": "Pirma — sausainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:56.901Z",
+    "trimmed": true
+  },
+  "lt-r0kna0": {
+    "text": "Voverė valgo bananą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:56.994Z",
+    "trimmed": true
+  },
+  "lt-uxq50z": {
+    "text": "Voverė valgo keksiuką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:57.080Z",
+    "trimmed": true
+  },
+  "lt-y1vu46": {
+    "text": "Voverė valgo keksiuką. Kas valgo keksiuką?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:57.525Z",
+    "trimmed": true
+  },
+  "lt-aopy87": {
+    "text": "Voverė valgo obuolį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:57.822Z",
+    "trimmed": true
+  },
+  "lt-1n4t2ja": {
+    "text": "Voverė valgo keksiuką. Ką valgo voverė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:57.933Z",
+    "trimmed": true
+  },
+  "lt-1hqwhos": {
+    "text": "Voverė valgo obuolį. Ežys valgo kriaušę. Kas valgo kriaušę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:58.474Z",
+    "trimmed": true
+  },
+  "lt-d07746": {
+    "text": "Voverė valgo obuolį. Ežys valgo kriaušę. Kas valgo obuolį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:58.920Z",
+    "trimmed": true
+  },
+  "lt-6diftj": {
+    "text": "Šuo valgo bananą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:59.016Z",
+    "trimmed": true
+  },
+  "lt-18ryxw": {
+    "text": "Voverė valgo obuolį. Ežys valgo kriaušę. Ką valgo ežys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:59.233Z",
+    "trimmed": true
+  },
+  "lt-1xmehya": {
+    "text": "Voverė valgo obuolį. Ežys valgo kriaušę. Ką valgo voverė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:49:59.354Z",
+    "trimmed": true
+  },
+  "lt-nb99uc": {
+    "text": "Šuo valgo bananą. Kiškis valgo keksiuką. Kas valgo bananą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:00.423Z",
+    "trimmed": true
+  },
+  "lt-1yykaf": {
+    "text": "Šuo valgo bananą. Kiškis valgo keksiuką. Kas valgo keksiuką?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:00.733Z",
+    "trimmed": true
+  },
+  "lt-v6bp42": {
+    "text": "Šuo valgo bananą. Kiškis valgo keksiuką. Ką valgo kiškis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:00.804Z",
+    "trimmed": true
+  },
+  "lt-10fv6ix": {
+    "text": "Šuo valgo bananą. Kiškis valgo keksiuką. Ką valgo šuo?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:00.872Z",
+    "trimmed": true
+  },
+  "lt-awn7oe": {
+    "text": "Šuo valgo braškę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:01.135Z",
+    "trimmed": true
+  },
+  "lt-1361249": {
+    "text": "Šuo valgo braškę. Voverė valgo bananą. Kas valgo bananą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:02.416Z",
+    "trimmed": true
+  },
+  "lt-4g7nbe": {
+    "text": "Šuo valgo braškę. Voverė valgo bananą. Ką valgo voverė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:02.553Z",
+    "trimmed": true
+  },
+  "lt-12ed52g": {
+    "text": "Šuo valgo braškę. Voverė valgo bananą. Kas valgo braškę?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:02.622Z",
+    "trimmed": true
+  },
+  "lt-715sdg": {
+    "text": "Šuo valgo braškę. Voverė valgo bananą. Ką valgo šuo?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:02.689Z",
+    "trimmed": true
+  },
+  "lt-1h6rlkj": {
+    "text": "Šuo valgo duoną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:03.114Z",
+    "trimmed": true
+  },
+  "lt-nqfjkg": {
+    "text": "Šuo valgo kriaušę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:03.332Z",
+    "trimmed": true
+  },
+  "lt-yp8jq8": {
+    "text": "Šuo valgo duoną. Ką valgo šuo?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:03.606Z",
+    "trimmed": true
+  },
+  "lt-ee1fj7": {
+    "text": "Šuo valgo duoną. Kas valgo duoną?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:03.665Z",
+    "trimmed": true
+  },
+  "lt-1k28ob3": {
+    "text": "Šuo valgo sausainį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:03.876Z",
+    "trimmed": true
+  },
+  "lt-1rbv3pl": {
+    "text": "Šuo valgo sausainį. Kas valgo sausainį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:04.409Z",
+    "trimmed": true
+  },
+  "lt-5ja924": {
+    "text": "Šuo valgo sausainį. Ką valgo šuo?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T20:50:04.648Z",
+    "trimmed": true
   }
 }

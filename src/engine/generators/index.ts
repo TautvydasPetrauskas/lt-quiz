@@ -23,6 +23,7 @@ import {
   missingLetter,
   readWord,
 } from './letters';
+import { listen } from './listen';
 import { matchSame, oddOneOut } from './logic';
 import { makeCount } from './make-count';
 import { sinkFloat } from './materials';
@@ -134,6 +135,8 @@ export const GENERATORS: Generator[] = [
   chart,
   // Pažinimas C1.3, Sveikata B3 — sveikas maistas, rankų plovimas (20 dok. #11)
   healthy,
+  // Kalbinis A3 — klausyk ir atsakyk (20 dok. #12)
+  listen,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,

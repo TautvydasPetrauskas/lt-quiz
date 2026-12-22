@@ -2,11 +2,11 @@
 
 > Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
 
-## Partija 2026-12-22 (59)
+## Partija 2026-12-22 (60)
 
-Šioje partijoje: `card-skesta` (Skęsta ar plūduriuoja?), `card-kur-ismesti` (Kur išmesti?), `card-kubas-rutulys` (Kubas ar rutulys?), `card-kas-ka-dirba` (Kas ką dirba?), `card-diena-naktis` (Diena ir naktis), `card-misles` (Mįslės), `card-iskylautojai` (Ką rinkosi iškylautojai?), `card-sveika` (Sveika ar tik kartais?), `key` (raktas), `coin` (moneta), `spoon` (šaukštas), `anchor` (inkaras), `feather` (plunksna), `stick` (pagaliukas), `nail` (vinis), `paperclip` (sąvaržėlė), `magnet` (magnetas), `newspaper` (laikraštis), `cardboard` (kartoninė dėžė), `notebook` (sąsiuvinis), `plasticbottle` (plastikinis butelis), `yogurt` (jogurto indelis), `plasticbag` (plastikinis maišelis), `glassbottle` (stiklinis butelis), `jar` (stiklainis), `bananapeel` (banano žievė), `applecore` (obuolio graužtukas), `eggshell` (kiaušinio lukštas), `dice` (kauliukas), `toyblock` (kaladėlė), `giftbox` (dovanų dėžutė), `orange` (apelsinas), `icecube` (ledo kubelis), `snowball` (sniego gniūžtė), `firefighter` (gaisrininkas), `doctor` (gydytoja), `chef` (virėjas), `builder` (statybininkas), `gardener` (sodininkė), `police` (policininkas), `extinguisher` (gesintuvas), `firetruck` (gaisrinė mašina), `stethoscope` (stetoskopas), `thermometer` (termometras), `pot` (puodas), `fryingpan` (keptuvė), `brick` (plyta), `wateringcan` (laistytuvas), `shovel` (kastuvas), `policecar` (policijos automobilis), `whistle` (švilpukas), `carrot` (morka), `cucumber` (agurkas), `donut` (spurga), `chocolate` (šokoladas), `lemonade` (limonadas), `tap` (čiaupas), `soap` (muilas), `towel` (rankšluostis). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+Šioje partijoje: `card-skesta` (Skęsta ar plūduriuoja?), `card-kur-ismesti` (Kur išmesti?), `card-kubas-rutulys` (Kubas ar rutulys?), `card-kas-ka-dirba` (Kas ką dirba?), `card-diena-naktis` (Diena ir naktis), `card-misles` (Mįslės), `card-iskylautojai` (Ką rinkosi iškylautojai?), `card-sveika` (Sveika ar tik kartais?), `card-klausyk` (Klausyk ir atsakyk), `key` (raktas), `coin` (moneta), `spoon` (šaukštas), `anchor` (inkaras), `feather` (plunksna), `stick` (pagaliukas), `nail` (vinis), `paperclip` (sąvaržėlė), `magnet` (magnetas), `newspaper` (laikraštis), `cardboard` (kartoninė dėžė), `notebook` (sąsiuvinis), `plasticbottle` (plastikinis butelis), `yogurt` (jogurto indelis), `plasticbag` (plastikinis maišelis), `glassbottle` (stiklinis butelis), `jar` (stiklainis), `bananapeel` (banano žievė), `applecore` (obuolio graužtukas), `eggshell` (kiaušinio lukštas), `dice` (kauliukas), `toyblock` (kaladėlė), `giftbox` (dovanų dėžutė), `orange` (apelsinas), `icecube` (ledo kubelis), `snowball` (sniego gniūžtė), `firefighter` (gaisrininkas), `doctor` (gydytoja), `chef` (virėjas), `builder` (statybininkas), `gardener` (sodininkė), `police` (policininkas), `extinguisher` (gesintuvas), `firetruck` (gaisrinė mašina), `stethoscope` (stetoskopas), `thermometer` (termometras), `pot` (puodas), `fryingpan` (keptuvė), `brick` (plyta), `wateringcan` (laistytuvas), `shovel` (kastuvas), `policecar` (policijos automobilis), `whistle` (švilpukas), `carrot` (morka), `cucumber` (agurkas), `donut` (spurga), `chocolate` (šokoladas), `lemonade` (limonadas), `tap` (čiaupas), `soap` (muilas), `towel` (rankšluostis). Prompt'ai — skyriuje „Sąrašas“ žemiau.
 
-Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **59** paveikslėlių **vieno stiliaus**:
+Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **60** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
 
 ## Kaip daryti
@@ -33,7 +33,7 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
 - Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
 
-## Sąrašas (59)
+## Sąrašas (60)
 
 ## Temų kortelės
 
@@ -60,6 +60,9 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 - [ ] `card-sveika` (Sveika ar tik kartais?) → `assets/raw/card-sveika.png`
   - prompt: a basket of fresh apples, carrots and bananas next to a small cupcake, and a bar of soap with bubbles. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `card-klausyk` (Klausyk ir atsakyk) → `assets/raw/card-klausyk.png`
+  - prompt: a happy hare with big ears listening carefully, holding an apple, with small sound waves near its ear. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 
 ## Kiti objektai

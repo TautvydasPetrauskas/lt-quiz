@@ -102,7 +102,7 @@ kad kortelę galima būtų žaisti iškart.
 | 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                                | ✅ 2026-12-22 |
 | 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md))    | ✅ 2026-12-22 |
 | 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                    | ✅ 2026-12-22 |
-| 12  | 👂 **Klausyk ir atsakyk**                                   | Kalb. A3                             | trumpa istorija balsu → kas? kur? kas po ko?                              | ⬜            |
+| 12  | 👂 **Klausyk ir atsakyk**                                   | Kalb. A3                             | trumpa istorija balsu → kas? kur? kas po ko?                              | ✅ 2026-12-22 |
 | —   | „po lygiai“ į Daugiau ar mažiau; „už“, „virš“ į Kur padėti? | Mat. A2, B2                          | papildyti esamas korteles                                                 | ⬜            |
 
 Kiekviena nauja kortelė: atskira, savo skirtuke (`new-tasks-own-cards`), 5 lygiai su ≥ 8 variantais lygyje,
@@ -207,3 +207,10 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   ★ „Kuris užkandis sveikas?“ · ★★–★★★ surūšiuok 4–6 · ★★★★–★★★★★ surūšiuok 6–8, kartais rankų plovimo eilė
   (čiaupas → muilas → rankšluostis). 8 nauji paveikslėliai — Codex. 17 garsų.
   [Peržiūra ★★★](http://localhost:3000/dev/task?g=healthy&l=3&s=3).
+
+- **👂 Klausyk ir atsakyk** · 2026-12-22 („Claude“). Kortelė skirtuke „Pasaulis“ (`listen`, įgūdis Klausymas).
+  Balsas pasako trumpą istoriją ir klausimą; istorija paveikslėliais nerodoma, todėl ją reikia atsiminti. Paminėtas,
+  bet neteisingas daiktas visada yra tarp variantų.
+  ★ „Kiškis valgo obuolį. Ką valgo kiškis?“ · ★★ du veikėjai · ★★★ ir „Kas valgo kriaušę?“, 4 variantai ·
+  ★★★★ „Pirma … o paskui …“ · ★★★★★ trys daiktai, „pirma / pabaigoje“. Istorijų sąrašai fiksuoti (44 istorijos),
+  155 garsai, paveikslėliai — esami. [Peržiūra ★★★★](http://localhost:3000/dev/task?g=listen&l=4&s=3).
