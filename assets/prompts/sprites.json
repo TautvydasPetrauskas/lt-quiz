@@ -330,6 +330,36 @@
     }
   },
   {
+    "id": "card-jausmai",
+    "kind": "card",
+    "title": "Kaip jaučiasi?",
+    "subject": "four small round cartoon faces in a two by two grid: a happy smiling one, a sad one with a tear, an angry one with frowning brows and a surprised one with an open round mouth",
+    "prompt": "four small round cartoon faces in a two by two grid: a happy smiling one, a sad one with a tear, an angry one with frowning brows and a surprised one with an open round mouth. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-jausmai.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
+    "id": "card-priesingybes",
+    "kind": "card",
+    "title": "Priešingybės",
+    "subject": "a big friendly elephant standing next to a tiny cute mouse, both smiling, showing big versus small",
+    "prompt": "a big friendly elephant standing next to a tiny cute mouse, both smiling, showing big versus small. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-priesingybes.webp",
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
+  },
+  {
     "id": "card-robotukas",
     "kind": "card",
     "title": "Nuvesk robotuką",
@@ -338,7 +368,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-robotukas.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-22"
+    }
   },
   {
     "id": "card-sniego-seniai",
