@@ -257,9 +257,9 @@ function nameGenerator(
   id: string,
   skillId: string,
   title: string,
-  levels: Record<Level, NameLevel>,
+  levels: Record<Level, NameLevel | NameLevel[]>,
 ): Generator {
-  const all = Object.values(levels);
+  const all = Object.values(levels).flat();
   return {
     id,
     skillId,
@@ -267,7 +267,8 @@ function nameGenerator(
     levels: [1, 2, 3, 4, 5],
     generate(seed, level: Level) {
       const rng = createRng(seed);
-      const p = levelParams(levels, level, id);
+      const modes = levelParams(levels, level, id);
+      const p = Array.isArray(modes) ? rng.pick(modes) : modes;
       const base = head(id, skillId, seed, level);
       switch (p.kind) {
         case 'name': {
@@ -366,6 +367,16 @@ export const animalName = nameGenerator('animal-name', 'animal-name', 'Koks žv�
 });
 
 // 🐦 Koks paukštis?
+const BIRD_HARD: SpriteId[] = [
+  'bullfinch',
+  'chaffinch',
+  'lark',
+  'heron',
+  'crane',
+  'starling',
+  'cuckoo',
+  'magpie',
+];
 const BIRD_ABROAD: SpriteId[] = [
   'penguin',
   'ostrich',
@@ -397,22 +408,9 @@ export const birdName = nameGenerator('bird-name', 'birds', 'Koks paukštis?', {
     ],
     n: 4,
   },
-  3: {
-    kind: 'name',
-    pool: [
-      'bullfinch',
-      'chaffinch',
-      'lark',
-      'heron',
-      'crane',
-      'eagle',
-      'starling',
-      'cuckoo',
-      'magpie',
-    ],
-    n: 4,
-  },
-  4: { kind: 'name', pool: BIRD_ABROAD, n: 4 },
+  3: { kind: 'name', pool: BIRD_HARD, n: 4 },
+  // kitų šalių (7) + ★★★ — kad 8 klausimai nesikartotų
+  4: { kind: 'name', pool: [...BIRD_ABROAD, ...BIRD_HARD], n: 4 },
   5: {
     kind: 'alike',
     n: 4,
@@ -485,6 +483,17 @@ export const waterName = nameGenerator('water-name', 'water-animals', 'Kas gyven
 });
 
 // 🐞 Vabzdžiai ir kiti mažyliai
+const BUG_HARD: SpriteId[] = [
+  'stagbeetle',
+  'potatobeetle',
+  'tick',
+  'lizard',
+  'grasssnake',
+  'adder',
+  'mosquito',
+  'dragonfly',
+  'grasshopper',
+];
 const INSECTS: SpriteId[] = [
   'ladybug',
   'butterfly',
@@ -521,29 +530,19 @@ export const bugName = nameGenerator('bug-name', 'bugs', 'Vabzdžiai ir mažylia
     ],
     n: 4,
   },
-  3: {
-    kind: 'name',
-    pool: [
-      'stagbeetle',
-      'potatobeetle',
-      'tick',
-      'lizard',
-      'grasssnake',
-      'adder',
-      'mosquito',
-      'dragonfly',
-      'grasshopper',
-    ],
-    n: 4,
-  },
-  4: {
-    kind: 'odd',
-    n: 4,
-    prompt: 'Kuris čia ne vabzdys?',
-    why: 'ne vabzdys. Vabzdžiai turi šešias kojas.',
-    odd: ['spider', 'snail', 'worm', 'tick', 'lizard'],
-    rest: INSECTS,
-  },
+  3: { kind: 'name', pool: BUG_HARD, n: 4 },
+  // „kuris ne vabzdys?“ (5 atsakymai) + ★★★ atpažinimas — kad 8 klausimai nesikartotų
+  4: [
+    { kind: 'name', pool: BUG_HARD, n: 4 },
+    {
+      kind: 'odd',
+      n: 4,
+      prompt: 'Kuris čia ne vabzdys?',
+      why: 'ne vabzdys. Vabzdžiai turi šešias kojas.',
+      odd: ['spider', 'snail', 'worm', 'tick', 'lizard'],
+      rest: INSECTS,
+    },
+  ],
   5: {
     kind: 'alike',
     n: 4,
@@ -740,8 +739,8 @@ export const animalWinter: Generator = {
     const rng = createRng(seed);
     const p = levelParams(WINTER_LEVELS, level, WINTER_ID);
     const bins: Bin[] = [
-      { ...W.sleep, pool: SLEEP.slice(0, p.n[0]) as SpriteId[] },
-      { ...W.fly, pool: FLY.slice(0, p.n[1]) as SpriteId[] },
+      { ...W.sleep, pool: SLEEP.slice(0, p.n[0]) },
+      { ...W.fly, pool: FLY.slice(0, p.n[1]) },
       ...(p.three ? [{ ...W.stay, pool: STAY.slice(0, p.n[2]) as SpriteId[] }] : []),
     ];
     return sortOrPick(
@@ -815,11 +814,12 @@ const GROW: Grow[] = [
   { from: 'conker', gen: 'kaštono', to: 'chestnut', others: ['oak', 'maple', 'linden'] },
   { from: 'seed', gen: 'sėklos', to: 'sunflower', others: ['tulip', 'dandelion', 'clover'] },
 ];
+/** Kiekviename lygyje ≥ 8 skirtingi klausimai — sesijoje tas pats „Kur vištos vaikas?“ nesikartoja (2026-12-22). */
 const BABY_LEVELS: Record<Level, { pairs: Pair[]; n: number; grow: number }> = {
-  1: { pairs: FARM_PAIRS, n: 3, grow: 0 },
-  2: { pairs: [...FARM_PAIRS, ...HOME_PAIRS], n: 3, grow: 0 },
-  3: { pairs: WILD_PAIRS, n: 4, grow: 0 },
-  4: { pairs: [...WILD_PAIRS, ...HARD_PAIRS, ...HOME_PAIRS], n: 4, grow: 0 },
+  1: { pairs: [...FARM_PAIRS, ...HOME_PAIRS], n: 3, grow: 0 },
+  2: { pairs: [...HOME_PAIRS, ...WILD_PAIRS], n: 4, grow: 0 },
+  3: { pairs: [...WILD_PAIRS, ...HARD_PAIRS], n: 4, grow: 0.3 },
+  4: { pairs: [...WILD_PAIRS, ...HARD_PAIRS, ...HOME_PAIRS], n: 4, grow: 0.3 },
   5: { pairs: [...WILD_PAIRS, ...HARD_PAIRS], n: 4, grow: 0.6 },
 };
 const ALL_PAIRS = [...FARM_PAIRS, ...HOME_PAIRS, ...WILD_PAIRS, ...HARD_PAIRS];
@@ -892,6 +892,7 @@ const ON_TREE: { what: SpriteId; tree: SpriteId; hard: boolean }[] = [
   { what: 'catkin', tree: 'birch', hard: true },
   { what: 'lindenflower', tree: 'linden', hard: true },
 ];
+const FRUIT: SpriteId[] = ['apple', 'rowanberry', 'conker'];
 const TREE_BINS: Bin[] = [
   {
     id: 'tree',
@@ -915,10 +916,11 @@ const TREE_BINS: Bin[] = [
     pool: ['dandelion', 'clover', 'hepatica', 'sunflower'],
   },
 ];
-type TreeMode = 'name' | 'on' | 'onHard' | 'sort';
+type TreeMode = 'name' | 'onFruit' | 'on' | 'onHard' | 'sort';
 const TREE_LEVELS: Record<Level, { modes: TreeMode[]; pool: SpriteId[]; n: number }> = {
-  1: { modes: ['name'], pool: TREES_EASY.slice(0, 4), n: 3 },
-  2: { modes: ['name'], pool: [...TREES_EASY, 'pine'], n: 4 },
+  // ★ — visi aiškiai skirtingi (6), kad sesijoje tas pats „Kur eglė?“ nesikartotų
+  1: { modes: ['name', 'name', 'onFruit'], pool: [...TREES_EASY, 'pine'], n: 3 },
+  2: { modes: ['name', 'name', 'onFruit'], pool: [...TREES_EASY, 'pine'], n: 4 },
   3: { modes: ['on', 'name'], pool: [...TREES_EASY, 'pine'], n: 3 },
   4: { modes: ['onHard', 'on'], pool: TREES_ALL, n: 4 },
   5: { modes: ['onHard', 'sort'], pool: TREES_ALL, n: 4 },
@@ -955,9 +957,15 @@ export const treeName: Generator = {
     if (mode === 'sort') {
       return sortOrPick(rng, base, SORT_PROMPT, TREE_BINS, 7, SORT_EXPLAIN, 4);
     }
-    if (mode === 'on' || mode === 'onHard') {
-      const o = rng.pick(ON_TREE.filter((x) => x.hard === (mode === 'onHard')));
-      return pickTask(rng, base, ON_PROMPT, o.tree, TREES_ALL, p.n, onExplain(o.tree), {
+    if (mode === 'on' || mode === 'onHard' || mode === 'onFruit') {
+      const o = rng.pick(
+        mode === 'onFruit'
+          ? ON_TREE.filter((x) => FRUIT.includes(x.what))
+          : ON_TREE.filter((x) => x.hard === (mode === 'onHard')),
+      );
+      // ★: tik vaisiai (obuolys, šermukšnio uogos, kaštonas), kiti — aiškiai skirtingi medžiai
+      const others = mode === 'onFruit' ? p.pool : TREES_ALL;
+      return pickTask(rng, base, ON_PROMPT, o.tree, others, p.n, onExplain(o.tree), {
         kind: 'group',
         item: sprite(o.what),
         count: 1,
@@ -1237,10 +1245,19 @@ const SEASON_ID = 'seasons';
 type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 const SEASONS: Season[] = ['spring', 'summer', 'autumn', 'winter'];
 const SIGNS: Record<Season, { easy: SpriteId[]; more: SpriteId[]; hard: SpriteId[] }> = {
-  spring: { easy: ['sprout'], more: ['tulip'], hard: ['hepatica', 'birdcherry', 'lilac'] },
+  spring: {
+    easy: ['sprout'],
+    more: ['tulip'],
+    hard: ['hepatica', 'birdcherry', 'lilac', 'catkin'],
+  },
   summer: { easy: ['strawberry'], more: ['sunflower'], hard: ['grasshopper'] },
-  autumn: { easy: ['leaf'], more: ['mushroom'], hard: ['acorn', 'conker', 'rowanberry', 'flock'] },
-  winter: { easy: ['snowflake'], more: ['feeder'], hard: ['den'] },
+  autumn: {
+    easy: ['leaf'],
+    more: ['mushroom'],
+    hard: ['acorn', 'conker', 'rowanberry', 'flock', 'mapleseed'],
+  },
+  // sniegena — žiemos paukštis (pas mus atskrenda iš šiaurės)
+  winter: { easy: ['snowflake'], more: ['feeder'], hard: ['den', 'bullfinch'] },
 };
 const SEASON_BINS = (pools: Record<Season, SpriteId[]>): Bin[] =>
   SEASONS.map((s) => ({
@@ -1262,8 +1279,9 @@ const signsOf = (keys: ('easy' | 'more' | 'hard')[]) =>
     SpriteId[]
   >;
 const SEASON_LEVELS: Record<Level, { pick?: ('easy' | 'more' | 'hard')[]; sort?: number }> = {
-  1: { pick: ['easy'] },
-  2: { pick: ['easy', 'more'] },
+  // ≥ 8 požymiai lygyje — kad sesijoje tas pats klausimas nesikartotų (2026-12-22)
+  1: { pick: ['easy', 'more'] },
+  2: { pick: ['more', 'hard'] },
   3: { pick: ['hard'] },
   4: { sort: 5 },
   5: { sort: 8 },

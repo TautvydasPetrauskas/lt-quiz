@@ -100,6 +100,16 @@ function canon(x: unknown): unknown {
   return x;
 }
 
+/** Pasirinkimo užduotyje: balso klausimas + vaizdas + teisingo varianto turinys (be klaidingų variantų). */
+export function sameAnswer(t: Task): string | undefined {
+  if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+    return undefined;
+  }
+  const id = t.solution.optionId;
+  const answer = t.interaction.options.find((o) => o.id === id)?.item;
+  return `${t.prompt.text}|${JSON.stringify(t.visual)}|${JSON.stringify(answer)}`;
+}
+
 function pickVaried(
   history: Task[],
   recent: Task[],
@@ -111,6 +121,8 @@ function pickVaried(
   const score = (t: Task) =>
     (last && taskWhat(t) === taskWhat(last) ? 1000 : 0) +
     history.filter((h) => taskWhat(h) === taskWhat(t)).length * 100 +
+    // tas pats klausimas su tuo pačiu atsakymu, tik kiti klaidingi variantai — vaikas jau žino (vėliava 2026-12-22)
+    (sameAnswer(t) ? history.filter((h) => sameAnswer(h) === sameAnswer(t)).length * 100 : 0) +
     (last && t.prompt.text === last.prompt.text ? 10 : 0) +
     history.filter((h) => h.prompt.text === t.prompt.text).length +
     // ankstesnės sesijos: geriau kito, bet ne svarbiau nei šios sesijos įvairovė

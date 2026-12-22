@@ -42256,5 +42256,23 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T17:15:28.725Z",
     "trimmed": true
+  },
+  "lt-o9jof8": {
+    "text": "Taip, sniegena!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:21:28.598Z",
+    "trimmed": true
+  },
+  "lt-a63xwe": {
+    "text": "Taip, beržo kačiukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:21:28.690Z",
+    "trimmed": true
+  },
+  "lt-dp8a17": {
+    "text": "Taip, klevo sparnavaisis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T17:21:28.834Z",
+    "trimmed": true
   }
 }
