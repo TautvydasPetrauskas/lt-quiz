@@ -21,8 +21,10 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 Visas priešmokyklinio ugdymo programos žemėlapis ir spragų eilė — [20-priesmokyklinio-programa.md](20-priesmokyklinio-programa.md).
 Kitas darbas imamas iš ten eilės tvarka.
 
-- [x] **„Claude“ · 2026-12-22 · #1 🤖 Nuvesk robotuką** (Mat. B2–B3, skaitmeninė kompetencija) — padaryta, „Logika ir formos“ skirtuke. Laukia gyvo bandymo ir kortelės paveikslėlio (Codex).
-- [ ] **Toliau #2 😊 Kaip jaučiasi?** (Sveik. A2), tada #3 Priešingybės, #4 Skęsta ar plūduriuoja?, #5 Kur išmesti?
+- [x] **„Claude“ · 2026-12-22 · #1 🤖 Nuvesk robotuką** (Mat. B2–B3, skaitmeninė kompetencija) — padaryta, „Logika ir formos“ skirtuke. [Kortelės paveikslėlis įkeltas](http://localhost:3000/sprites/card-robotukas.webp). Liko bandymas su vaiku.
+- [x] **„Claude“ · 2026-12-22 · #2 😊 Kaip jaučiasi?** (Sveik. A2) — padaryta, „Pasaulio“ skirtuke; veidukai SVG.
+- [ ] **Toliau #3 ↔️ Priešingybės** (Kalb. A6), tada #4 Skęsta ar plūduriuoja?, #5 Kur išmesti?
+- [ ] Codex · 2026-12-22 · Generuojamas „Kaip jaučiasi?“ kortelės paveikslėlis.
 - Kalėdiniai spalvinimo paveikslėliai — founderis 2026-12-22: „praleidžiam“.
 - „Nuotykių“ skirtukas — founderis pasirinko kaip kitą Codex pasiūlymą, bet tuoj po to pasakė dirbti pagal programą; laukia.
 
@@ -71,6 +73,8 @@ Vartotojas pasiūlė atskirai išskirti veiklas, kuriose reikia ką nors padaryt
 [MVP planas](notion/00-mvp.md) · [Ankstesnė „Claude“ peržiūra](notion/01-06b.md) · [Konkurentai](notion/02-konkurentai.md) · [Synthesis, Dino ir animacijos](notion/03-synthesis-dino.md) · [Šeimos misijos](notion/04-misijos.md) · [51 užduoties auditas](notion/05-auditas.md). Tai vienkartinė kopija. Dabartinę eigą atnaujiname čia.
 
 ## Darbų istorija
+
+2026-12-22 · „Codex“ sugeneravo ir importavo „Nuvesk robotuką“ iliustraciją. Dvi rodyklės atitinka du žingsnius iki žvaigždės. Palyginta su penkiomis „Logikos ir formų“ kortelėmis. „images:check“ praėjo 275/275, paveikslėlis ir temų ekranas grąžina HTTP 200. Toliau su vaiku išbandyti pirmą lygį.
 
 2026-12-22 · „Codex“ importavo 3 korteles, 37 naujus gyvūnus ir atnaujintą kiaunę. Patikslintos garnio, aštuonkojo, musės ir uodo iliustracijos. Visi 41 PNG su alfa yra 1024 × 1024. „images:check“ patikrino 274 iš 274 WebP, klaidų 0. Galerija ir visi 41 paveikslėlis grąžina HTTP 200.
 

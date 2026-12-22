@@ -141,6 +141,8 @@ export const SKILLS: Skill[] = [
   { id: 'transport', track: 'preschool', topicId: 'pasaulis', title: 'Transportas', order: 8 },
   { id: 'living', track: 'preschool', topicId: 'pasaulis', title: 'Gyva ir negyva', order: 9 },
   { id: 'seasons', track: 'preschool', topicId: 'pasaulis', title: 'Metų laikai', order: 10 },
+  // priešmokyklinio programa, Sveikata A2 (20 dok. #2)
+  { id: 'feelings', track: 'preschool', topicId: 'pasaulis', title: 'Jausmai', order: 11 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -230,6 +232,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kuo-keliausi', 'transport', 'Kuo keliausi?', '✈️'],
   ['gyva-negyva', 'living', 'Gyva ar negyva?', '🌱'],
   ['metu-laikai', 'seasons', 'Koks metų laikas?', '🍂'],
+  ['jausmai', 'feelings', 'Kaip jaučiasi?', '😊'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -356,7 +359,15 @@ export const CATEGORIES = [
     title: 'Pasaulis',
     emoji: '🌍',
     // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md); „pasaulis“ — visos kartu
-    cards: ['pasaulis', 'kuno-dalys', 'koks-medis', 'kuo-keliausi', 'gyva-negyva', 'metu-laikai'],
+    cards: [
+      'pasaulis',
+      'kuno-dalys',
+      'jausmai',
+      'koks-medis',
+      'kuo-keliausi',
+      'gyva-negyva',
+      'metu-laikai',
+    ],
   },
   {
     // founderis 2026-12-22: „atskirai paukščiai, atskirai gyvūnai, atskirai vandens… išplėsti stipriai“

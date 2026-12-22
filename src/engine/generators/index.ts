@@ -7,6 +7,7 @@ import { compareNumbers } from './compare-numbers';
 import { connectDots } from './connect-dots';
 import { copyGrid } from './copy-grid';
 import { countObjects } from './count-objects';
+import { feelings } from './feelings';
 import { findNumber } from './find-number';
 import { layers } from './layers';
 import { letterMaze } from './letter-maze';
@@ -104,6 +105,8 @@ export const GENERATORS: Generator[] = [
   copyGrid,
   // priešmokyklinio programa, Mat. B2–B3 (20 dok. #1)
   robotPath,
+  // Sveikata A2 — jausmai (20 dok. #2)
+  feelings,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,

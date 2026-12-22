@@ -3,6 +3,7 @@ import { cn } from '@/lib/cn';
 
 import { ClockFace } from './ClockFace';
 import { DayCar } from './DayCar';
+import { FaceView } from './FaceView';
 import { FlagView } from './FlagView';
 import { NumberTile } from './NumberTile';
 import { CardView, SnowmanView } from './PuzzleItems';
@@ -71,6 +72,8 @@ export function ItemView({ item, className }: { item: Item; className?: string }
       return <CardView size={item.size} cells={item.cells} className={className} />;
     case 'snowman':
       return <SnowmanView numbers={item.numbers} className={className} />;
+    case 'face':
+      return <FaceView who={item.who} feeling={item.feeling} className={className} />;
     case 'scene':
       return (
         <SceneView

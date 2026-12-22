@@ -1,3 +1,4 @@
+import type { Feeling, Who } from '@/content/feelings';
 import type { ColorId, ShapeId, SpriteId } from '@/content/sprites';
 import type { TanRot, TanShape } from '@/content/tangram';
 
@@ -53,7 +54,9 @@ export type Item =
   /** Permatoma kortelė `size`×`size` su figūromis langeliuose („Uždėk vieną ant kito“). */
   | { kind: 'card'; size: number; cells: ({ shape: ShapeId; color: ColorId } | null)[] }
   /** Sniego senis su skaičiais (viršus → apačia); null — „?“ („Sniego seniai“). */
-  | { kind: 'snowman'; numbers: (number | null)[] };
+  | { kind: 'snowman'; numbers: (number | null)[] }
+  /** Veidukas su jausmu (SVG, „Kaip jaučiasi?“). */
+  | { kind: 'face'; who: Who; feeling: Feeling };
 
 export type Visual =
   /** N vienodų objektų grupė (skaičiavimas). layout padeda UI: eilė / „kauliukas“ / išbarstyta. */

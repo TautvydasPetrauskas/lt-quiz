@@ -40,6 +40,8 @@ export const CARD_IMAGES: Record<string, string> = {
     'one tree shown in four parts: spring blossoms, green summer leaves, orange autumn leaves and snowy winter branches',
   kopijuok:
     'two small square grids side by side, the left one with a few colored squares and the right one being colored the same way with a crayon',
+  jausmai:
+    'four small round cartoon faces in a two by two grid: a happy smiling one, a sad one with a tear, an angry one with frowning brows and a surprised one with an open round mouth',
   robotukas:
     'a cute small friendly toy robot standing on a square board grid, with a golden star a few squares away and a row of chunky arrow cards below',
   'sniego-seniai': 'three small cute snowmen standing in a row in the snow',

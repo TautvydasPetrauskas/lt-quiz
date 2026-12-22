@@ -42388,5 +42388,473 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T19:17:20.119Z",
     "trimmed": true
+  },
+  "lt-oexvh1": {
+    "text": "Abu liūdni!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:21.788Z",
+    "trimmed": true
+  },
+  "lt-103e281": {
+    "text": "Abu išsigandę!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:21.838Z",
+    "trimmed": true
+  },
+  "lt-1v35ae1": {
+    "text": "Abu linksmi!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:21.885Z",
+    "trimmed": true
+  },
+  "lt-jqd79o": {
+    "text": "Abu nustebę!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:21.933Z",
+    "trimmed": true
+  },
+  "lt-t6wy3p": {
+    "text": "Abu pikti!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:22.750Z",
+    "trimmed": true
+  },
+  "lt-k9j0tp": {
+    "text": "Berniuko ledai nukrito ant žemės. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:23.284Z",
+    "trimmed": true
+  },
+  "lt-umjgky": {
+    "text": "Berniukas atidarė dėžutę, o joje dar viena dėžutė! Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:23.524Z",
+    "trimmed": true
+  },
+  "lt-1s0bzth": {
+    "text": "Berniukas pažiūrėjo pro langą, o kieme stovi dramblys! Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:23.596Z",
+    "trimmed": true
+  },
+  "lt-10af7lg": {
+    "text": "Berniuko mėgstamas žaislas sulūžo. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:24.076Z",
+    "trimmed": true
+  },
+  "lt-937e8x": {
+    "text": "Berniukui padovanojo šuniuką. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:24.464Z",
+    "trimmed": true
+  },
+  "lt-x4ugzv": {
+    "text": "Berniukui šiandien gimtadienis, atėjo draugai. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:24.823Z",
+    "trimmed": true
+  },
+  "lt-1dgbupe": {
+    "text": "Brolis atėmė iš berniuko žaislą ir nebeduoda. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:24.958Z",
+    "trimmed": true
+  },
+  "lt-aflusz": {
+    "text": "Brolis atėmė iš mergaitės žaislą ir nebeduoda. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:25.603Z",
+    "trimmed": true
+  },
+  "lt-1lls1tb": {
+    "text": "Draugas išvažiavo, ir mergaitei nėra su kuo žaisti. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:26.022Z",
+    "trimmed": true
+  },
+  "lt-1w6tm07": {
+    "text": "Draugas išvažiavo, ir berniukui nėra su kuo žaisti. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:26.198Z",
+    "trimmed": true
+  },
+  "lt-28q4ng": {
+    "text": "Draugas tyčia suplėšė berniuko piešinį. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:26.266Z",
+    "trimmed": true
+  },
+  "lt-v8s360": {
+    "text": "Kaip jaučiasi?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:26.568Z",
+    "trimmed": true
+  },
+  "lt-lkxt5f": {
+    "text": "Draugas tyčia suplėšė mergaitės piešinį. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:27.012Z",
+    "trimmed": true
+  },
+  "lt-17lxgxe": {
+    "text": "Kuri mergaitė išsigandusi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:27.221Z",
+    "trimmed": true
+  },
+  "lt-1k8udic": {
+    "text": "Kažkas tyčia sugriovė berniuko bokštą. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:27.365Z",
+    "trimmed": true
+  },
+  "lt-122pfs5": {
+    "text": "Kažkas tyčia sugriovė mergaitės bokštą. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:27.638Z",
+    "trimmed": true
+  },
+  "lt-ei3at4": {
+    "text": "Kuri mergaitė jaučiasi taip pat kaip berniukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:28.049Z",
+    "trimmed": true
+  },
+  "lt-mls504": {
+    "text": "Kuri mergaitė jaučiasi taip pat kaip kačiukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:28.172Z",
+    "trimmed": true
+  },
+  "lt-12wi0qv": {
+    "text": "Kuri mergaitė jaučiasi taip pat kaip meškiukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:28.252Z",
+    "trimmed": true
+  },
+  "lt-om4d2m": {
+    "text": "Kuri mergaitė linksma?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:28.314Z",
+    "trimmed": true
+  },
+  "lt-1mfxd4g": {
+    "text": "Kuri mergaitė liūdna?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:28.702Z",
+    "trimmed": true
+  },
+  "lt-8vwcce": {
+    "text": "Kuri mergaitė pikta?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:28.819Z",
+    "trimmed": true
+  },
+  "lt-wvsc4n": {
+    "text": "Kuri mergaitė nustebusi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:28.919Z",
+    "trimmed": true
+  },
+  "lt-exzzh4": {
+    "text": "Kuris berniukas išsigandęs?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:29.064Z",
+    "trimmed": true
+  },
+  "lt-kjb0mw": {
+    "text": "Kuris berniukas linksmas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:29.715Z",
+    "trimmed": true
+  },
+  "lt-1p3xs29": {
+    "text": "Kuris berniukas jaučiasi taip pat kaip kačiukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:29.821Z",
+    "trimmed": true
+  },
+  "lt-1p4vxgx": {
+    "text": "Kuris berniukas jaučiasi taip pat kaip mergaitė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:29.887Z",
+    "trimmed": true
+  },
+  "lt-8w1sp4": {
+    "text": "Kuris berniukas jaučiasi taip pat kaip meškiukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:29.996Z",
+    "trimmed": true
+  },
+  "lt-tiy32z": {
+    "text": "Kuris berniukas nustebęs?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:30.464Z",
+    "trimmed": true
+  },
+  "lt-pxnocc": {
+    "text": "Kuris berniukas liūdnas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:30.667Z",
+    "trimmed": true
+  },
+  "lt-k3sl04": {
+    "text": "Kuris berniukas piktas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:30.868Z",
+    "trimmed": true
+  },
+  "lt-gj49ds": {
+    "text": "Kuris kačiukas išsigandęs?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:30.961Z",
+    "trimmed": true
+  },
+  "lt-1rgy67b": {
+    "text": "Kuris kačiukas jaučiasi taip pat kaip berniukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:31.208Z",
+    "trimmed": true
+  },
+  "lt-jcjx6h": {
+    "text": "Kuris kačiukas jaučiasi taip pat kaip mergaitė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:31.559Z",
+    "trimmed": true
+  },
+  "lt-1spanps": {
+    "text": "Kuris kačiukas linksmas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:31.608Z",
+    "trimmed": true
+  },
+  "lt-126qdj4": {
+    "text": "Kuris kačiukas jaučiasi taip pat kaip meškiukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:31.934Z",
+    "trimmed": true
+  },
+  "lt-1neawd0": {
+    "text": "Kuris kačiukas liūdnas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:32.021Z",
+    "trimmed": true
+  },
+  "lt-1sy0myk": {
+    "text": "Kuris kačiukas piktas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:32.268Z",
+    "trimmed": true
+  },
+  "lt-1b9wxhf": {
+    "text": "Kuris kačiukas nustebęs?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:32.318Z",
+    "trimmed": true
+  },
+  "lt-1x4a3ft": {
+    "text": "Kuris meškiukas išsigandęs?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:32.624Z",
+    "trimmed": true
+  },
+  "lt-1u6wbk6": {
+    "text": "Kuris meškiukas jaučiasi taip pat kaip berniukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:32.870Z",
+    "trimmed": true
+  },
+  "lt-1psv0ni": {
+    "text": "Kuris meškiukas jaučiasi taip pat kaip mergaitė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:33.163Z",
+    "trimmed": true
+  },
+  "lt-his5q6": {
+    "text": "Kuris meškiukas jaučiasi taip pat kaip kačiukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:33.219Z",
+    "trimmed": true
+  },
+  "lt-1xh8pql": {
+    "text": "Kuris meškiukas linksmas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:33.267Z",
+    "trimmed": true
+  },
+  "lt-npv6af": {
+    "text": "Kuris meškiukas liūdnas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:33.507Z",
+    "trimmed": true
+  },
+  "lt-10jpd1e": {
+    "text": "Kuris meškiukas nustebęs?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:33.944Z",
+    "trimmed": true
+  },
+  "lt-16teyct": {
+    "text": "Kuris meškiukas piktas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:34.000Z",
+    "trimmed": true
+  },
+  "lt-oa5j6p": {
+    "text": "Mergaitei padovanojo šuniuką. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:34.143Z",
+    "trimmed": true
+  },
+  "lt-e5zomd": {
+    "text": "Mergaitei šiandien gimtadienis, atėjo draugai. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:35.030Z",
+    "trimmed": true
+  },
+  "lt-qpkczw": {
+    "text": "Mergaitės ledai nukrito ant žemės. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:35.122Z",
+    "trimmed": true
+  },
+  "lt-q1ecsk": {
+    "text": "Mergaitė pažiūrėjo pro langą, o kieme stovi dramblys! Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:35.502Z",
+    "trimmed": true
+  },
+  "lt-97xh5t": {
+    "text": "Mergaitė atidarė dėžutę, o joje dar viena dėžutė! Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:35.597Z",
+    "trimmed": true
+  },
+  "lt-1pyxuar": {
+    "text": "Mergaitės mėgstamas žaislas sulūžo. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:36.028Z",
+    "trimmed": true
+  },
+  "lt-utn649": {
+    "text": "Naktį berniukui prisisapnavo baisus sapnas. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:36.391Z",
+    "trimmed": true
+  },
+  "lt-1ggjctl": {
+    "text": "Naktį mergaitei prisisapnavo baisus sapnas. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:36.766Z",
+    "trimmed": true
+  },
+  "lt-1qjyl74": {
+    "text": "Prie berniuko pribėgo didelis lojantis šuo. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:36.841Z",
+    "trimmed": true
+  },
+  "lt-op7qho": {
+    "text": "Taip, ji išsigandusi!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:37.006Z",
+    "trimmed": true
+  },
+  "lt-ewjn53": {
+    "text": "Prie mergaitės pribėgo didelis lojantis šuo. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:37.196Z",
+    "trimmed": true
+  },
+  "lt-9zjf3s": {
+    "text": "Taip, ji linksma!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:37.332Z",
+    "trimmed": true
+  },
+  "lt-vv2n3y": {
+    "text": "Taip, ji liūdna!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:37.378Z",
+    "trimmed": true
+  },
+  "lt-z724ed": {
+    "text": "Taip, ji nustebusi!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:37.664Z",
+    "trimmed": true
+  },
+  "lt-gzjbdk": {
+    "text": "Taip, ji pikta!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:37.722Z",
+    "trimmed": true
+  },
+  "lt-12xzhu0": {
+    "text": "Taip, jis linksmas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:37.962Z",
+    "trimmed": true
+  },
+  "lt-qii4m8": {
+    "text": "Taip, jis išsigandęs!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:38.047Z",
+    "trimmed": true
+  },
+  "lt-1avlmyj": {
+    "text": "Taip, jis nustebęs!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:38.458Z",
+    "trimmed": true
+  },
+  "lt-mlb490": {
+    "text": "Taip, jis piktas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:38.517Z",
+    "trimmed": true
+  },
+  "lt-1uvpcr0": {
+    "text": "Taip, jis liūdnas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:38.574Z",
+    "trimmed": true
+  },
+  "lt-v402df": {
+    "text": "Tamsoje berniukas išgirdo keistą garsą. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:39.409Z",
+    "trimmed": true
+  },
+  "lt-kdth5v": {
+    "text": "Tėtis supa berniuką sūpuoklėse. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:39.490Z",
+    "trimmed": true
+  },
+  "lt-earnmp": {
+    "text": "Tėtis supa mergaitę sūpuoklėse. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:39.661Z",
+    "trimmed": true
+  },
+  "lt-1716lco": {
+    "text": "Tamsoje mergaitė išgirdo keistą garsą. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:39.865Z",
+    "trimmed": true
+  },
+  "lt-72mds2": {
+    "text": "Žiemą berniukas pamatė sniege žydinčią gėlę. Kaip jis jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:40.718Z",
+    "trimmed": true
+  },
+  "lt-zv6e6f": {
+    "text": "Žiemą mergaitė pamatė sniege žydinčią gėlę. Kaip ji jaučiasi?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T19:58:40.829Z",
+    "trimmed": true
   }
 }

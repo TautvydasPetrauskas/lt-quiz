@@ -75,6 +75,14 @@
   --color-day-6: #3e63dd;
   --color-day-7: #8e4ec6;
   /* antklodė „Kas dingo?“ */
+  /* veidukai („Kaip jaučiasi?“) */
+  --color-skin: #f8d5b4;
+  --color-hair: #8a5a2b;
+  --color-bear: #c98c55;
+  --color-bear-light: #efd6b6;
+  --color-cat: #f5a65b;
+  --color-cheek: #ff9db0;
+  --color-tear: #5cb8ff;
   --color-blanket: #7ec8e3;
   --color-blanket-deep: #4a9fc2;
 
