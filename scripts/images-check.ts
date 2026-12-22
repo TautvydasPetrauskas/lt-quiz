@@ -1,6 +1,7 @@
 /**
  * Patikrina public/sprites/*.webp techniškai (ne stilių — tą žiūri žmogus / Claude akimis):
  *  - 512×512, yra alfa kanalas, kampai permatomi (nėra fono);
+ *  - nėra pusiau permatomo „rūko“ aplink objektą (goat 2026-12-22: baltas stačiakampis, alfa ~35);
  *  - objektas užima 60–90 % ilgesnės kraštinės ir yra centre (±8 %);
  *  - failas < 150 KB;
  *  - nėra failų su nežinomu id.
@@ -48,6 +49,13 @@ for (const f of files) {
     );
     if (a > 0.1) {
       issues.push('kampai nepermatomi — liko fonas');
+    }
+    // pusiau permatomas fonas (0 < alfa < 25 %): įprastai tik kraštų glotninimas ≤ 3 %
+    const haze = Number(
+      magick(p, '-alpha', 'extract', '-fx', 'u>0 && u<0.25', '-format', '%[fx:mean]', 'info:'),
+    );
+    if (haze > 0.1) {
+      issues.push(`pusiau permatomas fonas ${Math.round(haze * 100)} % — liko „rūkas“`);
     }
     // objekto rėmas (nepermatomi pikseliai)
     const bbox = magick(p, '-alpha', 'extract', '-threshold', '10%', '-format', '%@', 'info:');
