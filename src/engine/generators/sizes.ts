@@ -17,25 +17,32 @@ const SIZE_ID = 'size-order';
  *  L3 3, klausiama ir vidutinio, visi daiktai · L4 3, dydžiai artimesni · L5 3, dar artimesni.
  */
 type Size = 'small' | 'mid' | 'big';
+/**
+ * Kamuolys ir mašinėlė — kad ★–★★ (2 dydžiai) būtų 10 skirtingų klausimų, ne 6: sesijoje (8) tas pats
+ * „Ant kurios kėdutės sės mažasis meškiukas?“ kartojosi (2026-12-22).
+ */
+const ALL_THINGS: Thing[] = ['bed', 'chair', 'bowl', 'ball', 'car'];
 const SIZE_LEVELS: Record<number, { scales: number[]; asks: Size[]; things: Thing[] }> = {
   // visi daiktai nuo L1 — kitaip ★ turėjo tik 2 skirtingas užduotis (founderis 2026-12-14: „kartojasi“)
-  1: { scales: [0.5, 1], asks: ['small', 'big'], things: ['bed', 'chair', 'bowl'] },
-  2: { scales: [0.45, 0.72, 1], asks: ['small', 'big'], things: ['bed', 'chair', 'bowl'] },
-  3: { scales: [0.45, 0.72, 1], asks: ['small', 'mid', 'big'], things: ['bed', 'chair', 'bowl'] },
-  4: { scales: [0.55, 0.78, 1], asks: ['small', 'mid', 'big'], things: ['bed', 'chair', 'bowl'] },
+  1: { scales: [0.5, 1], asks: ['small', 'big'], things: ALL_THINGS },
+  2: { scales: [0.45, 0.72, 1], asks: ['small', 'big'], things: ALL_THINGS },
+  3: { scales: [0.45, 0.72, 1], asks: ['small', 'mid', 'big'], things: ALL_THINGS },
+  4: { scales: [0.55, 0.78, 1], asks: ['small', 'mid', 'big'], things: ALL_THINGS },
   5: {
     scales: [0.65, 0.83, 1],
     asks: ['mid', 'mid', 'small', 'big'],
-    things: ['bed', 'chair', 'bowl'],
+    things: ALL_THINGS,
   },
 };
-type Thing = 'bed' | 'chair' | 'bowl';
+type Thing = 'bed' | 'chair' | 'bowl' | 'ball' | 'car';
 /** Įvardžiuotinė forma: „mažasis meškiukas“ */
 const BEAR: Record<Size, string> = { small: 'mažasis', mid: 'vidutinis', big: 'didysis' };
 const THING_PROMPT: Record<Thing, (who: string) => string> = {
   bed: (w) => `Kurioje lovytėje miegos ${w} meškiukas?`,
   chair: (w) => `Ant kurios kėdutės sės ${w} meškiukas?`,
   bowl: (w) => `Iš kurio dubenėlio valgys ${w} meškiukas?`,
+  ball: (w) => `Kuriuo kamuoliu žais ${w} meškiukas?`,
+  car: (w) => `Kuria mašinėle važiuos ${w} meškiukas?`,
 };
 const sizePrompt = (thing: Thing, size: Size) => THING_PROMPT[thing](BEAR[size]);
 /** „Mažam meškiukui – maža lovytė!“ */
@@ -88,7 +95,7 @@ export const sizeOrder: Generator = {
     };
   },
   phrases() {
-    const things: Thing[] = ['bed', 'chair', 'bowl'];
+    const things = ALL_THINGS;
     const sizes: Size[] = ['small', 'mid', 'big'];
     return things.flatMap((t) => sizes.flatMap((z) => [sizePrompt(t, z), sizeExplain(t, z)]));
   },

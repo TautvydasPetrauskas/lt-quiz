@@ -14,23 +14,12 @@ const LEVELS: Level[] = [1, 2, 3, 4, 5];
 const SEEDS = 6;
 
 describe('sesijoje nesikartoja tas pats klausimas su tuo pačiu atsakymu', () => {
-  // „Pasaulis“ ir „Gyvūnai“ — turinio kortelės (vienas faktas = vienas klausimas)
-  const WORLD = new Set([
-    'body-parts',
-    'animal-name',
-    'bird-name',
-    'water-name',
-    'bug-name',
-    'animal-home',
-    'animal-winter',
-    'animal-baby',
-    'tree-name',
-    'transport',
-    'living',
-    'seasons',
-  ]);
-  for (const card of NEW_TOPICS.filter((c) => WORLD.has(c.generatorId))) {
-    const gen = GENERATORS.find((g) => g.id === card.generatorId)!;
+  // visos kortelės (2026-12-22: iš pradžių tik Pasaulis/Gyvūnai, vėliau rasta ir „Meškiukai“)
+  for (const card of NEW_TOPICS) {
+    const gen = GENERATORS.find((g) => g.id === card.generatorId);
+    if (!gen) {
+      continue;
+    }
     it(`${card.title}`, () => {
       for (const level of LEVELS) {
         for (let seed = 1; seed <= SEEDS; seed++) {
