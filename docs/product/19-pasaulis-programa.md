@@ -43,7 +43,19 @@ Taisyklės: manipuliacija geriau nei pasirinkimas iš 3; kiekvieną kartą reiki
 
 Lietuvos vėliavos žaidimas **ištrintas 2026-12-22** (founderis: „ta LT vėliava lengva vaikui, trink“). Nesiūlyti iš naujo.
 
-### 2. 🦔 Kas čia? (atpažink gyvūną) — „Kur ūdra?“, pasirink iš 4
+### 2. 🦊 Atpažink gyvūną — 4 kortelės skirtuke „Gyvūnai“ (2026-12-22)
+
+Founderis 2026-12-22: „geras žaidimas, bet daugiau įvairovės… atskirai paukščiai, atskirai gyvūnai, atskirai
+vandens… išplėsti stipriai“; kiaunė ir ūdra paveikslėliuose per panašios — **niekada kartu** (`NEVER_TOGETHER`).
+
+| Kortelė                  | ★                           | ★★                                   | ★★★                                                      | ★★★★                   | ★★★★★         |
+| ------------------------ | --------------------------- | ------------------------------------ | -------------------------------------------------------- | ---------------------- | ------------- |
+| 🦊 Koks žvėris?          | ūkio                        | miško                                | retesni miško (kiaunė, barsukas, lūšis, briedis, kurmis) | kitų šalių             | panašūs kartu |
+| 🐦 Koks paukštis?        | kiemo, didieji              | kregždė, zylė, šarka…                | sniegena, kikilis, vyturys, garnys, gervė, erelis        | kitų šalių             | panašūs kartu |
+| 🐟 Kas gyvena vandenyje? | žuvytė, varlė, krabas…      | ežero (lydeka, karpis, šamas, vėžys) | jūros (banginis, aštuonkojis…)                           | rūšiuok: ežeras / jūra | panašūs kartu |
+| 🐞 Vabzdžiai ir mažyliai | boružė, bitė, sraigė, voras | laumžirgis, uodas, musė…             | elniavabalis, Kolorado vabalas, erkė, gyvatės            | kuris ne vabzdys?      | panašūs kartu |
+
+Ankstesnis planas (vienoje kortelėje):
 
 | ★                                        | ★★                                                                             | ★★★                                                                                        | ★★★★                                                                                                                   | ★★★★★                                                                                                                 |
 | ---------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |

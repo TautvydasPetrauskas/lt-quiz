@@ -124,7 +124,16 @@ export const SKILLS: Skill[] = [
   { id: 'copy', track: 'preschool', topicId: 'formos-desningumai', title: 'Kopijuok', order: 12 },
   // Pasaulio pažinimas (2026-12-20)
   { id: 'body', track: 'preschool', topicId: 'pasaulis', title: 'Kūno dalys', order: 1 },
-  { id: 'animal-name', track: 'preschool', topicId: 'pasaulis', title: 'Gyvūnai', order: 3 },
+  { id: 'animal-name', track: 'preschool', topicId: 'pasaulis', title: 'Žvėrys', order: 2 },
+  { id: 'birds', track: 'preschool', topicId: 'pasaulis', title: 'Paukščiai', order: 3 },
+  {
+    id: 'water-animals',
+    track: 'preschool',
+    topicId: 'pasaulis',
+    title: 'Vandens gyvūnai',
+    order: 3,
+  },
+  { id: 'bugs', track: 'preschool', topicId: 'pasaulis', title: 'Vabzdžiai', order: 3 },
   { id: 'animal-home', track: 'preschool', topicId: 'pasaulis', title: 'Kur gyvena', order: 4 },
   { id: 'animal-winter', track: 'preschool', topicId: 'pasaulis', title: 'Kaip žiemoja', order: 5 },
   { id: 'animal-baby', track: 'preschool', topicId: 'pasaulis', title: 'Kieno vaikas', order: 6 },
@@ -207,7 +216,11 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kopijuok', 'copy-grid', 'Kopijuok tinklelyje', '🔳'],
   // pasaulio pažinimas (2026-12-20)
   ['kuno-dalys', 'body-parts', 'Kūno dalys', '👃'],
-  ['kas-cia', 'animal-name', 'Kas čia?', '🦔'],
+  // „Kas čia?“ išskaidyta (founderis 2026-12-22: „atskirai paukščiai, atskirai gyvūnai, atskirai vandens“)
+  ['kas-cia', 'animal-name', 'Koks žvėris?', '🦊'],
+  ['koks-paukstis', 'bird-name', 'Koks paukštis?', '🐦'],
+  ['vandens-gyvunai', 'water-name', 'Kas gyvena vandenyje?', '🐟'],
+  ['vabzdziai', 'bug-name', 'Vabzdžiai ir mažyliai', '🐞'],
   ['kur-gyvena', 'animal-home', 'Kur gyvena?', '🏡'],
   ['kaip-ziemoja', 'animal-winter', 'Kaip žiemoja?', '❄️'],
   ['kieno-vaikas', 'animal-baby', 'Kieno vaikas?', '🐣'],
@@ -340,17 +353,21 @@ export const CATEGORIES = [
     title: 'Pasaulis',
     emoji: '🌍',
     // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md); „pasaulis“ — visos kartu
+    cards: ['pasaulis', 'kuno-dalys', 'koks-medis', 'kuo-keliausi', 'gyva-negyva', 'metu-laikai'],
+  },
+  {
+    // founderis 2026-12-22: „atskirai paukščiai, atskirai gyvūnai, atskirai vandens… išplėsti stipriai“
+    id: 'gyvunai',
+    title: 'Gyvūnai',
+    emoji: '🦊',
     cards: [
-      'pasaulis',
-      'kuno-dalys',
       'kas-cia',
+      'koks-paukstis',
+      'vandens-gyvunai',
+      'vabzdziai',
       'kur-gyvena',
       'kaip-ziemoja',
       'kieno-vaikas',
-      'koks-medis',
-      'kuo-keliausi',
-      'gyva-negyva',
-      'metu-laikai',
     ],
   },
   {

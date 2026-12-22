@@ -127,37 +127,6 @@ const FOREST_EASY: SpriteId[] = [
 ];
 const FOREST_HARD: SpriteId[] = ['badger', 'marten', 'lynx', 'elk', 'owl', 'woodpecker', 'mole'];
 const WATER: SpriteId[] = ['fish', 'pike', 'perch', 'otter', 'beaver', 'swan', 'tadpole'];
-const BIRDS: SpriteId[] = [
-  'cuckoo',
-  'woodpecker',
-  'owl',
-  'swallow',
-  'starling',
-  'sparrow',
-  'crow',
-  'swan',
-  'stork',
-  'tit',
-];
-const SMALL: SpriteId[] = [
-  'bee',
-  'wasp',
-  'bumblebee',
-  'dragonfly',
-  'grasshopper',
-  'ant',
-  'butterfly',
-  'caterpillar',
-  'lizard',
-  'grasssnake',
-  'adder',
-  'pike',
-  'perch',
-  'tadpole',
-  'bat',
-  'mole',
-  'mouse',
-];
 /** Kitų šalių (2 kl.: „dažnai matomus informacijos šaltiniuose kitų šalių gyvūnus“). */
 const ABROAD: SpriteId[] = [
   'elephant',
@@ -185,70 +154,370 @@ const LITHUANIA: SpriteId[] = [
   'swan',
   'tit',
 ];
-/** ★★★★★ „Kas čia?“ — panašūs, lengva supainioti (rodomi kartu). */
-const LOOKALIKE: SpriteId[][] = [
-  ['hare', 'rabbit', 'squirrel'],
-  ['deer', 'elk', 'goat'],
-  ['grasssnake', 'adder', 'lizard'],
-  ['bee', 'wasp', 'bumblebee'],
-  ['crow', 'starling', 'sparrow'],
-  ['otter', 'beaver', 'marten'],
-  ['wolf', 'fox', 'lynx'],
-  ['pike', 'perch', 'fish'],
-  ['swallow', 'tit', 'cuckoo'],
-  ['dragonfly', 'butterfly', 'grasshopper'],
-];
+/**
+ * Per daug panašūs paveikslėliuose — **niekada kartu** (founderis 2026-12-22 apie kiaunę ir ūdrą: „kuo skiriasi
+ * pirmas ir paskutinis?“).
+ */
+const NEVER_TOGETHER: [SpriteId, SpriteId][] = [['marten', 'otter']];
+const clash = (a: SpriteId, b: SpriteId) =>
+  NEVER_TOGETHER.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
 
-// ─── 1. Kas čia? ──────────────────────────────────────────────────────────────
+// ─── 1. „Kur …?“ — atpažink: žvėrys, paukščiai, vandens gyvūnai, vabzdžiai ────────────────
+//
+// Founderis 2026-12-22: „geras žaidimas, bet daugiau įvairovės… atskirai paukščiai, atskirai gyvūnai, atskirai
+// vandens… išplėsti stipriai“. Kiekviena grupė — sava kortelė, 5 lygiai: ★ pažįstami → ★★★★★ panašūs kartu.
 
-const NAME_ID = 'animal-name';
-const NAME_LEVELS: Record<Level, { pool: SpriteId[]; n: number; lookalike?: boolean }> = {
-  1: { pool: [...FARM.slice(0, 5), 'fox', 'hedgehog', 'squirrel', 'bear', 'hen'], n: 3 },
-  2: {
-    pool: [...FOREST_HARD.slice(0, 4), 'otter', 'beaver', 'boar', 'deer', 'wolf', 'hare'],
-    n: 4,
-  },
-  3: { pool: BIRDS, n: 4 },
-  4: { pool: SMALL, n: 4 },
-  5: { pool: [], n: 4, lookalike: true },
-};
-const NAME_ALL = [...new Set(Object.values(NAME_LEVELS).flatMap((l) => l.pool))];
-const LOOKALIKE_ALL = [...new Set(LOOKALIKE.flat())];
+type NameLevel =
+  /** „Kur ūdra?“ — vienas iš `n` */
+  | { kind: 'name'; pool: SpriteId[]; n: number }
+  /** ★★★★★ — rodoma panaši grupė (+ papildomi iki `n`), klausiama vieno iš jų */
+  | { kind: 'alike'; groups: SpriteId[][]; n: number }
+  /** „Kuris čia ne vabzdys?“ — vienas iš `odd`, kiti iš `rest` */
+  | { kind: 'odd'; odd: SpriteId[]; rest: SpriteId[]; n: number; prompt: string; why: string }
+  /** Rūšiuok į dvi grupes */
+  | { kind: 'sort'; bins: Bin[]; total: number; prompt: string; explain: string };
+
 const namePrompt = (id: SpriteId) => `Kur ${nom(id)}?`;
 const nameExplain = (id: SpriteId) => `Čia ${nom(id)}!`;
 
-export const animalName: Generator = {
-  id: NAME_ID,
-  skillId: 'animal-name',
-  title: 'Kas čia?',
-  levels: [1, 2, 3, 4, 5],
-  generate(seed, level: Level) {
-    const rng = createRng(seed);
-    const p = levelParams(NAME_LEVELS, level, NAME_ID);
-    const base = head(NAME_ID, this.skillId, seed, level);
-    if (p.lookalike) {
-      const group = rng.pick(LOOKALIKE);
-      const target = rng.pick(group);
-      const extra = rng.pick(LOOKALIKE_ALL.filter((s) => !group.includes(s)));
-      const ids = rng.shuffle([...group, extra]);
-      return {
-        ...base,
-        prompt: speak(namePrompt(target)),
-        visual: { kind: 'none' },
-        interaction: { kind: 'choice', options: ids.map((id) => ({ id, item: sprite(id) })) },
-        solution: { kind: 'choice', optionId: target },
-        explain: speak(nameExplain(target)),
-        variety: `${target}|${ids.join(',')}`,
-      };
+/** `n` skirtingų iš `pool`, be `clash` porų su jau parinktais. */
+function sampleApart(rng: Rng, chosen: SpriteId[], pool: SpriteId[], n: number): SpriteId[] {
+  const out = [...chosen];
+  for (const s of rng.shuffle(pool)) {
+    if (out.length >= n) {
+      break;
     }
-    const target = rng.pick(p.pool);
-    return pickTask(rng, base, namePrompt(target), target, p.pool, p.n, nameExplain(target));
+    if (!out.includes(s) && !out.some((o) => clash(o, s))) {
+      out.push(s);
+    }
+  }
+  return out;
+}
+
+function choiceOf(
+  base: ReturnType<typeof head>,
+  rng: Rng,
+  prompt: string,
+  target: SpriteId,
+  ids: SpriteId[],
+  explain: string,
+): Task {
+  const shown = rng.shuffle(ids);
+  return {
+    ...base,
+    prompt: speak(prompt),
+    visual: { kind: 'none' },
+    interaction: { kind: 'choice', options: shown.map((id) => ({ id, item: sprite(id) })) },
+    solution: { kind: 'choice', optionId: target },
+    explain: speak(explain),
+    variety: `${prompt}|${shown.toSorted().join(',')}`,
+  };
+}
+
+function nameGenerator(
+  id: string,
+  skillId: string,
+  title: string,
+  levels: Record<Level, NameLevel>,
+): Generator {
+  const all = Object.values(levels);
+  return {
+    id,
+    skillId,
+    title,
+    levels: [1, 2, 3, 4, 5],
+    generate(seed, level: Level) {
+      const rng = createRng(seed);
+      const p = levelParams(levels, level, id);
+      const base = head(id, skillId, seed, level);
+      switch (p.kind) {
+        case 'name': {
+          const target = rng.pick(p.pool);
+          const ids = sampleApart(rng, [target], p.pool, p.n);
+          return choiceOf(base, rng, namePrompt(target), target, ids, nameExplain(target));
+        }
+        case 'alike': {
+          const group = rng.pick(p.groups);
+          const target = rng.pick(group);
+          const others = [...new Set(p.groups.flat())].filter((s) => !group.includes(s));
+          const ids = sampleApart(rng, sampleApart(rng, [target], group, p.n), others, p.n);
+          return choiceOf(base, rng, namePrompt(target), target, ids, nameExplain(target));
+        }
+        case 'odd': {
+          const target = rng.pick(p.odd);
+          const ids = sampleApart(rng, [target], p.rest, p.n);
+          return choiceOf(
+            base,
+            rng,
+            p.prompt,
+            target,
+            ids,
+            `${capitalize(nom(target))} – ${p.why}`,
+          );
+        }
+        case 'sort':
+          return sortTask(rng, base, p.prompt, p.bins, p.total, p.explain);
+      }
+    },
+    phrases() {
+      return all.flatMap((l): string[] => {
+        switch (l.kind) {
+          case 'name':
+            return l.pool.flatMap((s) => [namePrompt(s), nameExplain(s)]);
+          case 'alike':
+            return l.groups.flat().flatMap((s) => [namePrompt(s), nameExplain(s)]);
+          case 'odd':
+            return [l.prompt, ...l.odd.map((s) => `${capitalize(nom(s))} – ${l.why}`)];
+          case 'sort':
+            return [l.prompt, l.explain, ...l.bins.map((b) => b.label)];
+        }
+      });
+    },
+  };
+}
+
+// 🦊 Koks žvėris?
+const MAMMAL_FARM: SpriteId[] = ['cow', 'horse', 'pig', 'sheep', 'goat', 'rabbit', 'cat', 'dog'];
+const MAMMAL_HARD: SpriteId[] = [
+  'badger',
+  'marten',
+  'lynx',
+  'elk',
+  'mole',
+  'otter',
+  'beaver',
+  'bat',
+  'mouse',
+];
+const MAMMAL_ABROAD: SpriteId[] = [
+  'elephant',
+  'giraffe',
+  'lion',
+  'tiger',
+  'monkey',
+  'kangaroo',
+  'zebra',
+  'polarbear',
+  'camel',
+  'hippo',
+  'rhino',
+  'panda',
+  'koala',
+];
+export const animalName = nameGenerator('animal-name', 'animal-name', 'Koks žvėris?', {
+  1: { kind: 'name', pool: MAMMAL_FARM, n: 3 },
+  2: { kind: 'name', pool: FOREST_EASY, n: 4 },
+  3: { kind: 'name', pool: MAMMAL_HARD, n: 4 },
+  4: { kind: 'name', pool: MAMMAL_ABROAD, n: 4 },
+  5: {
+    kind: 'alike',
+    n: 4,
+    groups: [
+      ['hare', 'rabbit', 'squirrel'],
+      ['deer', 'elk', 'goat'],
+      ['wolf', 'fox', 'lynx', 'dog'],
+      ['otter', 'beaver', 'mole'],
+      ['lion', 'tiger', 'lynx'],
+      ['badger', 'hedgehog', 'mole'],
+      ['hippo', 'rhino', 'elephant'],
+      ['panda', 'polarbear', 'bear', 'koala'],
+      ['marten', 'squirrel', 'mouse'],
+    ],
   },
-  phrases() {
-    const all = [...new Set([...NAME_ALL, ...LOOKALIKE_ALL])];
-    return all.flatMap((id) => [namePrompt(id), nameExplain(id)]);
+});
+
+// 🐦 Koks paukštis?
+const BIRD_ABROAD: SpriteId[] = [
+  'penguin',
+  'ostrich',
+  'parrot',
+  'flamingo',
+  'peacock',
+  'pelican',
+  'eagle',
+];
+export const birdName = nameGenerator('bird-name', 'birds', 'Koks paukštis?', {
+  1: {
+    kind: 'name',
+    pool: ['hen', 'rooster', 'duck', 'goose', 'swan', 'stork', 'owl', 'crow', 'woodpecker'],
+    n: 3,
   },
-};
+  2: {
+    kind: 'name',
+    pool: [
+      'swallow',
+      'sparrow',
+      'tit',
+      'cuckoo',
+      'pigeon',
+      'magpie',
+      'woodpecker',
+      'starling',
+      'stork',
+      'owl',
+    ],
+    n: 4,
+  },
+  3: {
+    kind: 'name',
+    pool: [
+      'bullfinch',
+      'chaffinch',
+      'lark',
+      'heron',
+      'crane',
+      'eagle',
+      'starling',
+      'cuckoo',
+      'magpie',
+    ],
+    n: 4,
+  },
+  4: { kind: 'name', pool: BIRD_ABROAD, n: 4 },
+  5: {
+    kind: 'alike',
+    n: 4,
+    groups: [
+      ['stork', 'heron', 'crane', 'flamingo'],
+      ['sparrow', 'tit', 'chaffinch', 'lark'],
+      ['swan', 'goose', 'duck', 'pelican'],
+      ['crow', 'magpie', 'starling', 'pigeon'],
+      ['bullfinch', 'tit', 'chaffinch'],
+      ['owl', 'eagle', 'cuckoo'],
+      ['hen', 'rooster', 'peacock'],
+      ['swallow', 'starling', 'sparrow'],
+    ],
+  },
+});
+
+// 🐟 Kas gyvena vandenyje?
+const LAKE: SpriteId[] = [
+  'pike',
+  'perch',
+  'carp',
+  'catfish',
+  'crayfish',
+  'tadpole',
+  'frog',
+  'otter',
+  'beaver',
+];
+const SEA_LIFE: SpriteId[] = [
+  'whale',
+  'dolphin',
+  'shark',
+  'octopus',
+  'jellyfish',
+  'starfish',
+  'seahorse',
+  'crab',
+  'seal',
+];
+export const waterName = nameGenerator('water-name', 'water-animals', 'Kas gyvena vandenyje?', {
+  1: {
+    kind: 'name',
+    pool: ['fish', 'frog', 'duck', 'swan', 'crab', 'turtle', 'beaver', 'seal'],
+    n: 3,
+  },
+  2: { kind: 'name', pool: LAKE, n: 4 },
+  3: { kind: 'name', pool: [...SEA_LIFE, 'turtle'], n: 4 },
+  4: {
+    kind: 'sort',
+    total: 6,
+    prompt: 'Kas gyvena ežere, o kas jūroje? Sudėliok.',
+    explain: 'Lydeka ežere, banginis jūroje!',
+    bins: [
+      { id: 'lake', label: 'Ežeras.', icon: sprite('pond'), pool: LAKE },
+      { id: 'sea', label: 'Jūra.', icon: sprite('sea'), pool: SEA_LIFE },
+    ],
+  },
+  5: {
+    kind: 'alike',
+    n: 4,
+    groups: [
+      ['pike', 'perch', 'carp', 'catfish'],
+      ['whale', 'dolphin', 'shark', 'seal'],
+      ['crayfish', 'crab', 'starfish'],
+      ['octopus', 'jellyfish', 'starfish', 'seahorse'],
+      ['frog', 'tadpole', 'turtle'],
+      ['otter', 'beaver', 'seal'],
+    ],
+  },
+});
+
+// 🐞 Vabzdžiai ir kiti mažyliai
+const INSECTS: SpriteId[] = [
+  'ladybug',
+  'butterfly',
+  'bee',
+  'ant',
+  'dragonfly',
+  'grasshopper',
+  'wasp',
+  'bumblebee',
+  'fly',
+  'mosquito',
+  'stagbeetle',
+  'potatobeetle',
+];
+export const bugName = nameGenerator('bug-name', 'bugs', 'Vabzdžiai ir mažyliai', {
+  1: {
+    kind: 'name',
+    pool: ['ladybug', 'butterfly', 'bee', 'ant', 'snail', 'spider', 'caterpillar', 'worm'],
+    n: 3,
+  },
+  2: {
+    kind: 'name',
+    pool: [
+      'dragonfly',
+      'grasshopper',
+      'wasp',
+      'bumblebee',
+      'fly',
+      'mosquito',
+      'snail',
+      'spider',
+      'caterpillar',
+      'worm',
+    ],
+    n: 4,
+  },
+  3: {
+    kind: 'name',
+    pool: [
+      'stagbeetle',
+      'potatobeetle',
+      'tick',
+      'lizard',
+      'grasssnake',
+      'adder',
+      'mosquito',
+      'dragonfly',
+      'grasshopper',
+    ],
+    n: 4,
+  },
+  4: {
+    kind: 'odd',
+    n: 4,
+    prompt: 'Kuris čia ne vabzdys?',
+    why: 'ne vabzdys. Vabzdžiai turi šešias kojas.',
+    odd: ['spider', 'snail', 'worm', 'tick', 'lizard'],
+    rest: INSECTS,
+  },
+  5: {
+    kind: 'alike',
+    n: 4,
+    groups: [
+      ['bee', 'wasp', 'bumblebee', 'fly'],
+      ['ladybug', 'potatobeetle', 'stagbeetle'],
+      ['spider', 'tick', 'ant'],
+      ['grasssnake', 'adder', 'lizard', 'worm'],
+      ['dragonfly', 'mosquito', 'butterfly'],
+      ['caterpillar', 'worm', 'snail'],
+    ],
+  },
+});
 
 // ─── 2. Kur gyvena? ───────────────────────────────────────────────────────────
 
@@ -623,7 +892,7 @@ const TRANSPORT_ID = 'transport';
  */
 const AIR: SpriteId[] = ['airplane', 'helicopter', 'hotairballoon'];
 const LAND: SpriteId[] = ['automobile', 'bus', 'bicycle', 'train', 'motorcycle', 'tractor'];
-const SEA: SpriteId[] = ['ship', 'boat', 'sailboat'];
+const SEA_TRANSPORT: SpriteId[] = ['ship', 'boat', 'sailboat'];
 const TB = {
   air: { id: 'air', label: 'Skrenda.', icon: sprite('cloud') },
   land: { id: 'land', label: 'Važiuoja.', icon: sprite('road') },
@@ -680,7 +949,7 @@ export const transport: Generator = {
     const bins: Bin[] = [
       { ...TB.air, pool: p.easy ? AIR.slice(0, 2) : AIR },
       { ...TB.land, pool: p.easy ? LAND.slice(0, 4) : LAND },
-      ...(p.three ? [{ ...TB.sea, pool: p.easy ? SEA.slice(0, 2) : SEA }] : []),
+      ...(p.three ? [{ ...TB.sea, pool: p.easy ? SEA_TRANSPORT.slice(0, 2) : SEA_TRANSPORT }] : []),
     ];
     return sortTask(rng, base, p.three ? T_PROMPT_3 : T_PROMPT_2, bins, p.total, T_EXPLAIN);
   },

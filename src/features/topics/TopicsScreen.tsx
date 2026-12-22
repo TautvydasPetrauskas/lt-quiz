@@ -41,6 +41,7 @@ const CATEGORY_TONE: Record<CategoryId, Tone> = {
   gyvenimas: 'topic-mix',
   raides: 'primary',
   pasaulis: 'correct',
+  gyvunai: 'hint',
   kita: 'topic-draw',
 };
 

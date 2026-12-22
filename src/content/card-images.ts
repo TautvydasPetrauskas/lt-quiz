@@ -21,6 +21,11 @@ export const CARD_IMAGES: Record<string, string> = {
     'two transparent plastic cards stacked on top of each other, one with a red circle and one with a blue star',
   'kuno-dalys': 'a cute smiling child waving, pointing at own nose',
   'kas-cia': 'a cute hedgehog, an owl and a fox peeking out from behind a tree in a forest',
+  'koks-paukstis':
+    'three different birds sitting on one branch: a red-breasted bullfinch, a yellow-black tit and a black-white magpie',
+  'vandens-gyvunai':
+    'under water: a friendly fish, an orange octopus and a red crab on the sandy bottom with seaweed',
+  vabzdziai: 'a ladybug, a bee and a butterfly around a big daisy flower, a snail on a leaf below',
   'kur-gyvena':
     'a red farm barn on the left and a green forest on the right with a small pond between them',
   'kaip-ziemoja':

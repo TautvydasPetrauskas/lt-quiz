@@ -40624,5 +40624,749 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T16:43:08.322Z",
     "trimmed": true
+  },
+  "lt-xm9spt": {
+    "text": "Ežeras.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:32.544Z",
+    "trimmed": true
+  },
+  "lt-7iyf1z": {
+    "text": "Jūra.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:32.581Z",
+    "trimmed": true
+  },
+  "lt-1oyb6g3": {
+    "text": "Erkė – ne vabzdys. Vabzdžiai turi šešias kojas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:33.265Z",
+    "trimmed": true
+  },
+  "lt-1nhnqix": {
+    "text": "Kas gyvena vandenyje?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:33.316Z",
+    "trimmed": true
+  },
+  "lt-1f4mtts": {
+    "text": "Driežas – ne vabzdys. Vabzdžiai turi šešias kojas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:33.371Z",
+    "trimmed": true
+  },
+  "lt-b4344j": {
+    "text": "Kas gyvena ežere, o kas jūroje? Sudėliok.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:33.857Z",
+    "trimmed": true
+  },
+  "lt-cayx0w": {
+    "text": "Koks paukštis?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:33.907Z",
+    "trimmed": true
+  },
+  "lt-87a737": {
+    "text": "Koks žvėris?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:33.953Z",
+    "trimmed": true
+  },
+  "lt-1bnwo7h": {
+    "text": "Kur Kolorado vabalas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:34.224Z",
+    "trimmed": true
+  },
+  "lt-183uxnp": {
+    "text": "Kur antis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:34.410Z",
+    "trimmed": true
+  },
+  "lt-qgi8dk": {
+    "text": "Kur balandis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:34.447Z",
+    "trimmed": true
+  },
+  "lt-13p2gky": {
+    "text": "Kur aštuonkojis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:34.679Z",
+    "trimmed": true
+  },
+  "lt-bwqxcd": {
+    "text": "Kur baltasis lokys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:34.826Z",
+    "trimmed": true
+  },
+  "lt-11nu7vz": {
+    "text": "Kur begemotas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:34.982Z",
+    "trimmed": true
+  },
+  "lt-1hvjd2j": {
+    "text": "Kur banginis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:35.014Z",
+    "trimmed": true
+  },
+  "lt-14dzu2u": {
+    "text": "Kur beždžionė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:35.242Z",
+    "trimmed": true
+  },
+  "lt-npr51n": {
+    "text": "Kur boružė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:35.275Z",
+    "trimmed": true
+  },
+  "lt-rkwv3q": {
+    "text": "Kur delfinas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:35.433Z",
+    "trimmed": true
+  },
+  "lt-rx7m0y": {
+    "text": "Kur dramblys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:35.614Z",
+    "trimmed": true
+  },
+  "lt-vl2qri": {
+    "text": "Kur erelis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:35.800Z",
+    "trimmed": true
+  },
+  "lt-1ymd697": {
+    "text": "Kur erkė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:35.945Z",
+    "trimmed": true
+  },
+  "lt-198yvrj": {
+    "text": "Kur elniavabalis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:35.978Z",
+    "trimmed": true
+  },
+  "lt-7ldecu": {
+    "text": "Kur flamingas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:36.197Z",
+    "trimmed": true
+  },
+  "lt-b6w3cn": {
+    "text": "Kur gaidys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:36.361Z",
+    "trimmed": true
+  },
+  "lt-1gfs3nd": {
+    "text": "Kur gervė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:36.469Z",
+    "trimmed": true
+  },
+  "lt-1yd87u4": {
+    "text": "Kur garnys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:36.573Z",
+    "trimmed": true
+  },
+  "lt-1gqgy21": {
+    "text": "Kur jūrų arkliukas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:36.753Z",
+    "trimmed": true
+  },
+  "lt-gm434e": {
+    "text": "Kur karpis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:36.929Z",
+    "trimmed": true
+  },
+  "lt-vjkyhw": {
+    "text": "Kur jūrų žvaigždė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:36.965Z",
+    "trimmed": true
+  },
+  "lt-fwg377": {
+    "text": "Kur katinas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:37.164Z",
+    "trimmed": true
+  },
+  "lt-17e8e79": {
+    "text": "Kur kengūra?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:37.392Z",
+    "trimmed": true
+  },
+  "lt-1yvml7u": {
+    "text": "Kur kikilis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:37.433Z",
+    "trimmed": true
+  },
+  "lt-1j2en1c": {
+    "text": "Kur koala?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:37.462Z",
+    "trimmed": true
+  },
+  "lt-1tvrtqq": {
+    "text": "Kur krabas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:37.749Z",
+    "trimmed": true
+  },
+  "lt-hv6qg4": {
+    "text": "Kur liūtas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:37.965Z",
+    "trimmed": true
+  },
+  "lt-16v73xu": {
+    "text": "Kur medūza?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:37.994Z",
+    "trimmed": true
+  },
+  "lt-nuky1y": {
+    "text": "Kur kupranugaris?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:38.022Z",
+    "trimmed": true
+  },
+  "lt-qs0s3o": {
+    "text": "Kur musė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:38.322Z",
+    "trimmed": true
+  },
+  "lt-rpjmum": {
+    "text": "Kur panda?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:38.463Z",
+    "trimmed": true
+  },
+  "lt-1bvoz86": {
+    "text": "Kur papūga?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:38.600Z",
+    "trimmed": true
+  },
+  "lt-re6v9c": {
+    "text": "Kur pelikanas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:38.632Z",
+    "trimmed": true
+  },
+  "lt-dq3ljt": {
+    "text": "Kur pingvinas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:38.898Z",
+    "trimmed": true
+  },
+  "lt-wtzzol": {
+    "text": "Kur povas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:39.148Z",
+    "trimmed": true
+  },
+  "lt-u5qesf": {
+    "text": "Kur raganosis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:39.183Z",
+    "trimmed": true
+  },
+  "lt-n05aho": {
+    "text": "Kur ruonis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:39.358Z",
+    "trimmed": true
+  },
+  "lt-viwp9a": {
+    "text": "Kur ryklys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:39.419Z",
+    "trimmed": true
+  },
+  "lt-7sxyqq": {
+    "text": "Kur sniegena?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:39.746Z",
+    "trimmed": true
+  },
+  "lt-h3j50g": {
+    "text": "Kur sliekas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:39.823Z",
+    "trimmed": true
+  },
+  "lt-acb60z": {
+    "text": "Kur sraigė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:39.853Z",
+    "trimmed": true
+  },
+  "lt-5icyxw": {
+    "text": "Kur strutis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:39.921Z",
+    "trimmed": true
+  },
+  "lt-ojxk5y": {
+    "text": "Kur tigras?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:40.261Z",
+    "trimmed": true
+  },
+  "lt-1ba4sha": {
+    "text": "Kur uodas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:40.306Z",
+    "trimmed": true
+  },
+  "lt-1h6snwz": {
+    "text": "Kur varlytė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:40.345Z",
+    "trimmed": true
+  },
+  "lt-1bzzxib": {
+    "text": "Kur voras?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:40.485Z",
+    "trimmed": true
+  },
+  "lt-boctwi": {
+    "text": "Kur vyturys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:40.746Z",
+    "trimmed": true
+  },
+  "lt-1mqrms7": {
+    "text": "Kur vėžlys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:40.892Z",
+    "trimmed": true
+  },
+  "lt-jj9d0v": {
+    "text": "Kur vėžys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:40.925Z",
+    "trimmed": true
+  },
+  "lt-azvahn": {
+    "text": "Kur zebras?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:41.001Z",
+    "trimmed": true
+  },
+  "lt-yy5l95": {
+    "text": "Kur šamas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:41.259Z",
+    "trimmed": true
+  },
+  "lt-c60cg6": {
+    "text": "Kur šarka?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:41.454Z",
+    "trimmed": true
+  },
+  "lt-1ii0e1v": {
+    "text": "Kur šuo?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:41.526Z",
+    "trimmed": true
+  },
+  "lt-1monj9n": {
+    "text": "Kur žirafa?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:41.582Z",
+    "trimmed": true
+  },
+  "lt-1y3z9s0": {
+    "text": "Kur žąsis?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:41.846Z",
+    "trimmed": true
+  },
+  "lt-1netvyn": {
+    "text": "Kuris čia ne vabzdys?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:42.095Z",
+    "trimmed": true
+  },
+  "lt-vsqcx3": {
+    "text": "Lydeka ežere, banginis jūroje!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:42.414Z",
+    "trimmed": true
+  },
+  "lt-qzw1bk": {
+    "text": "Sliekas – ne vabzdys. Vabzdžiai turi šešias kojas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:42.723Z",
+    "trimmed": true
+  },
+  "lt-1rd0hpy": {
+    "text": "Vabzdžiai ir mažyliai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:42.808Z",
+    "trimmed": true
+  },
+  "lt-1apia5z": {
+    "text": "Sraigė – ne vabzdys. Vabzdžiai turi šešias kojas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:43.143Z",
+    "trimmed": true
+  },
+  "lt-njd9mr": {
+    "text": "Čia antis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:43.480Z",
+    "trimmed": true
+  },
+  "lt-x5z0vf": {
+    "text": "Čia Kolorado vabalas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:43.517Z",
+    "trimmed": true
+  },
+  "lt-b8iw7n": {
+    "text": "Voras – ne vabzdys. Vabzdžiai turi šešias kojas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:43.641Z",
+    "trimmed": true
+  },
+  "lt-1bcbaa8": {
+    "text": "Čia aštuonkojis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:43.800Z",
+    "trimmed": true
+  },
+  "lt-uzjh7e": {
+    "text": "Čia balandis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:44.069Z",
+    "trimmed": true
+  },
+  "lt-1ht2n0r": {
+    "text": "Čia baltasis lokys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:44.145Z",
+    "trimmed": true
+  },
+  "lt-md0zhp": {
+    "text": "Čia banginis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:44.220Z",
+    "trimmed": true
+  },
+  "lt-84yet5": {
+    "text": "Čia begemotas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:44.366Z",
+    "trimmed": true
+  },
+  "lt-d8xrgt": {
+    "text": "Čia boružė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:44.669Z",
+    "trimmed": true
+  },
+  "lt-19nnydo": {
+    "text": "Čia beždžionė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:44.704Z",
+    "trimmed": true
+  },
+  "lt-w8kung": {
+    "text": "Čia delfinas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:44.733Z",
+    "trimmed": true
+  },
+  "lt-7l0ta8": {
+    "text": "Čia dramblys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:45.082Z",
+    "trimmed": true
+  },
+  "lt-1xy1yex": {
+    "text": "Čia elniavabalis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:45.302Z",
+    "trimmed": true
+  },
+  "lt-1b67j4k": {
+    "text": "Čia erelis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:45.337Z",
+    "trimmed": true
+  },
+  "lt-1lp6ebh": {
+    "text": "Čia erkė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:45.394Z",
+    "trimmed": true
+  },
+  "lt-1ao2it0": {
+    "text": "Čia flamingas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:45.730Z",
+    "trimmed": true
+  },
+  "lt-eyl669": {
+    "text": "Čia gaidys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:45.958Z",
+    "trimmed": true
+  },
+  "lt-hg2glr": {
+    "text": "Čia gervė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:46.036Z",
+    "trimmed": true
+  },
+  "lt-1b5adgm": {
+    "text": "Čia garnys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:46.066Z",
+    "trimmed": true
+  },
+  "lt-1x6etk4": {
+    "text": "Čia karpis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:46.510Z",
+    "trimmed": true
+  },
+  "lt-1oe2k9a": {
+    "text": "Čia jūrų žvaigždė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:46.572Z",
+    "trimmed": true
+  },
+  "lt-1ko1kzz": {
+    "text": "Čia jūrų arkliukas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:46.605Z",
+    "trimmed": true
+  },
+  "lt-2aiyjp": {
+    "text": "Čia katinas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:46.652Z",
+    "trimmed": true
+  },
+  "lt-vvrwig": {
+    "text": "Čia kikilis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:47.108Z",
+    "trimmed": true
+  },
+  "lt-10a1d83": {
+    "text": "Čia kengūra!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:47.147Z",
+    "trimmed": true
+  },
+  "lt-16n1wxc": {
+    "text": "Čia krabas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:47.178Z",
+    "trimmed": true
+  },
+  "lt-nqysuq": {
+    "text": "Čia koala!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:47.312Z",
+    "trimmed": true
+  },
+  "lt-18dxqi8": {
+    "text": "Čia medūza!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:47.740Z",
+    "trimmed": true
+  },
+  "lt-1g6g7z2": {
+    "text": "Čia liūtas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:47.772Z",
+    "trimmed": true
+  },
+  "lt-153q62k": {
+    "text": "Čia kupranugaris!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:47.806Z",
+    "trimmed": true
+  },
+  "lt-16jx7cu": {
+    "text": "Čia musė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:47.836Z",
+    "trimmed": true
+  },
+  "lt-1a64vb8": {
+    "text": "Čia panda!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:48.348Z",
+    "trimmed": true
+  },
+  "lt-r7kaqq": {
+    "text": "Čia pelikanas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:48.395Z",
+    "trimmed": true
+  },
+  "lt-1n8e17w": {
+    "text": "Čia papūga!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:48.428Z",
+    "trimmed": true
+  },
+  "lt-1r43ei7": {
+    "text": "Čia pingvinas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:48.463Z",
+    "trimmed": true
+  },
+  "lt-297qr7": {
+    "text": "Čia povas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:48.904Z",
+    "trimmed": true
+  },
+  "lt-1s6t9rt": {
+    "text": "Čia raganosis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:48.947Z",
+    "trimmed": true
+  },
+  "lt-14gp9ba": {
+    "text": "Čia ruonis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:48.982Z",
+    "trimmed": true
+  },
+  "lt-1djqmtw": {
+    "text": "Čia ryklys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:49.227Z",
+    "trimmed": true
+  },
+  "lt-1rjiz4w": {
+    "text": "Čia sniegena!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:49.408Z",
+    "trimmed": true
+  },
+  "lt-1um63z9": {
+    "text": "Čia sraigė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:49.447Z",
+    "trimmed": true
+  },
+  "lt-10gr8sy": {
+    "text": "Čia sliekas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:49.510Z",
+    "trimmed": true
+  },
+  "lt-v1v6r2": {
+    "text": "Čia strutis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:49.744Z",
+    "trimmed": true
+  },
+  "lt-1mypvdw": {
+    "text": "Čia uodas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:50.002Z",
+    "trimmed": true
+  },
+  "lt-14ejkr0": {
+    "text": "Čia tigras!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:50.152Z",
+    "trimmed": true
+  },
+  "lt-1vssbyt": {
+    "text": "Čia varlytė!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:50.185Z",
+    "trimmed": true
+  },
+  "lt-7fd8et": {
+    "text": "Čia voras!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:50.289Z",
+    "trimmed": true
+  },
+  "lt-1lopzy8": {
+    "text": "Čia vyturys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:50.628Z",
+    "trimmed": true
+  },
+  "lt-1lhti55": {
+    "text": "Čia vėžys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:50.714Z",
+    "trimmed": true
+  },
+  "lt-tupf1": {
+    "text": "Čia zebras!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:50.787Z",
+    "trimmed": true
+  },
+  "lt-3poqup": {
+    "text": "Čia vėžlys!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:50.816Z",
+    "trimmed": true
+  },
+  "lt-c1cwy4": {
+    "text": "Čia šarka!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:51.158Z",
+    "trimmed": true
+  },
+  "lt-y0bvj3": {
+    "text": "Čia šamas!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:51.193Z",
+    "trimmed": true
+  },
+  "lt-27wd6d": {
+    "text": "Čia šuo!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:51.242Z",
+    "trimmed": true
+  },
+  "lt-1rt2prh": {
+    "text": "Čia žirafa!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:51.331Z",
+    "trimmed": true
+  },
+  "lt-11ap26a": {
+    "text": "Čia žąsis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T16:57:51.728Z",
+    "trimmed": true
   }
 }
