@@ -23,8 +23,8 @@ Kitas darbas imamas iš ten eilės tvarka.
 
 - [x] **„Claude“ · 2026-12-22 · #1 🤖 Nuvesk robotuką** (Mat. B2–B3, skaitmeninė kompetencija) — padaryta, „Logika ir formos“ skirtuke. [Kortelės paveikslėlis įkeltas](http://localhost:3000/sprites/card-robotukas.webp). Liko bandymas su vaiku.
 - [x] **„Claude“ · 2026-12-22 · #2 😊 Kaip jaučiasi?** (Sveik. A2) — padaryta, „Pasaulio“ skirtuke; veidukai SVG.
-- [ ] **Toliau #3 ↔️ Priešingybės** (Kalb. A6), tada #4 Skęsta ar plūduriuoja?, #5 Kur išmesti?
-- [ ] Codex · 2026-12-22 · Generuojamas „Kaip jaučiasi?“ kortelės paveikslėlis.
+- [x] **„Claude“ · 2026-12-22 · #3 ↔️ Priešingybės** (Kalb. A6) — padaryta, „Pasaulio“ skirtuke.
+- [ ] **Toliau #4 🛟 Skęsta ar plūduriuoja?** (Gamt. A3), tada #5 Kur išmesti?, #6 Erdvės figūros
 - Kalėdiniai spalvinimo paveikslėliai — founderis 2026-12-22: „praleidžiam“.
 - „Nuotykių“ skirtukas — founderis pasirinko kaip kitą Codex pasiūlymą, bet tuoj po to pasakė dirbti pagal programą; laukia.
 
@@ -73,6 +73,8 @@ Vartotojas pasiūlė atskirai išskirti veiklas, kuriose reikia ką nors padaryt
 [MVP planas](notion/00-mvp.md) · [Ankstesnė „Claude“ peržiūra](notion/01-06b.md) · [Konkurentai](notion/02-konkurentai.md) · [Synthesis, Dino ir animacijos](notion/03-synthesis-dino.md) · [Šeimos misijos](notion/04-misijos.md) · [51 užduoties auditas](notion/05-auditas.md). Tai vienkartinė kopija. Dabartinę eigą atnaujiname čia.
 
 ## Darbų istorija
+
+2026-12-22 · „Codex“ įkėlė kortelių [„Kaip jaučiasi?“](http://localhost:3000/sprites/card-jausmai.webp) ir [„Priešingybės“](http://localhost:3000/sprites/card-priesingybes.webp) iliustracijas. Abi 512×512 su alfa, abi nuorodos grąžina HTTP 200. Kataloge yra 277 iš 277 failų. Toliau – naujų temų iliustracijos, kai atsiras aprašymai.
 
 2026-12-22 · „Codex“ sugeneravo ir importavo „Nuvesk robotuką“ iliustraciją. Dvi rodyklės atitinka du žingsnius iki žvaigždės. Palyginta su penkiomis „Logikos ir formų“ kortelėmis. „images:check“ praėjo 275/275, paveikslėlis ir temų ekranas grąžina HTTP 200. Toliau su vaiku išbandyti pirmą lygį.
 

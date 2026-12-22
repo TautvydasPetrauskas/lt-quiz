@@ -93,7 +93,7 @@ kad kortelę galima būtų žaisti iškart.
 | --- | ----------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------------- | ------------- |
 | 1   | 🤖 **Nuvesk robotuką** (komandų seka)                       | Mat. B2, B3; skaitmeninė komp.       | sudėlioji rodykles → paleidi → robotukas eina; pataisai klaidą         | ✅ 2026-12-22 |
 | 2   | 😊 **Kaip jaučiasi?** (jausmai)                             | Sveik. A2                            | SVG veidukai; ★ pavadink jausmą → ★★★ situacija → jausmas              | ✅ 2026-12-22 |
-| 3   | ↔️ **Priešingybės**                                         | Kalb. A6                             | sujunk poras (didelis–mažas, pilnas–tuščias, diena–naktis)             | ⬜            |
+| 3   | ↔️ **Priešingybės**                                         | Kalb. A6                             | sujunk poras (didelis–mažas, pilnas–tuščias, diena–naktis)             | ✅ 2026-12-22 |
 | 4   | 🛟 **Skęsta ar plūduriuoja?** (+ magnetas)                  | Gamt. A3                             | tempk į vandenį / dugną; ★★★★ ar pritrauks magnetas                    | ⬜            |
 | 5   | ♻️ **Kur išmesti?**                                         | Gamt. C3                             | rūšiuok į konteinerius (popierius, plastikas, stiklas, maistas)        | ⬜            |
 | 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | rask kubą / rutulį / cilindrą tarp daiktų (kamuolys, kauliukas)        | ⬜            |
@@ -131,3 +131,12 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   Testai, 78 garsai. [Peržiūra ★★](http://localhost:3000/dev/task?g=feelings&l=2&s=1) ·
   [★★★★](http://localhost:3000/dev/task?g=feelings&l=4&s=3). **Su vaiku stebėti:** ar atskiria išsigandusį nuo
   nustebusio. Emocijų valdymas (programoje A2–A3) — pokalbis su tėvais, ne ekranas.
+
+- **↔️ Priešingybės** · 2026-12-22 („Claude“). Kortelė skirtuke „Pasaulis“ (`opposites`, įgūdis Priešingybės).
+  Didelis–mažas, sunkus–lengvas, greitas–lėtas, karštas–šaltas, jaunas–senas, rodomi esamais paveikslėliais
+  (`content/opposites.ts`: kiekvienam daiktui — visos jo savybės).
+  ★ „Dramblys didelis. O kas mažas?“ · ★★–★★★ „… Rask priešingą.“ (3 → 4 variantai) ·
+  ★★★★–★★★★★ „Kas priešinga žodžiui didelis?“ be paveikslėlio. Klaidingi variantai turi tą pačią savybę
+  (visi dideli, tik vienas mažas), todėl reikia suprasti žodį, ne spėti. Pagyrimas sujungia abu žodžius:
+  „Dramblys didelis, o pelė maža.“ 266 garsai. [Peržiūra ★★](http://localhost:3000/dev/task?g=opposites&l=2&s=2).
+  Sąvokoms pilnas–tuščias ir atidarytas–uždarytas reikia naujų paveikslėlių, jos paliktos vėlesniam laikui.

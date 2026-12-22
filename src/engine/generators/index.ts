@@ -28,6 +28,7 @@ import { numberBonds } from './number-bonds';
 import { numberLineHop } from './number-line-hop';
 import { numberMaze } from './number-maze';
 import { numberPairs } from './number-pairs';
+import { opposites } from './opposites';
 import { ordinalPosition } from './ordinal-position';
 import { overlayCards } from './overlay';
 import { patternError } from './pattern-error';
@@ -107,6 +108,8 @@ export const GENERATORS: Generator[] = [
   robotPath,
   // Sveikata A2 — jausmai (20 dok. #2)
   feelings,
+  // Kalbinis A6 — priešingybės (20 dok. #3)
+  opposites,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,
