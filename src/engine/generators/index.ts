@@ -41,6 +41,7 @@ import { linePlace } from './place-value';
 import { readCount } from './read-count';
 import { readSentence } from './read-sentence';
 import { shop, shopAfford } from './real-life';
+import { riddles } from './riddles';
 import { robotPath } from './robot';
 import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
@@ -125,6 +126,8 @@ export const GENERATORS: Generator[] = [
   jobs,
   // Gamt. A1 + Visuom. C2 — paros dalys (20 dok. #8)
   daytime,
+  // Kalbinis B5 — mįslės (20 dok. #9)
+  riddles,
   // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md)
   bodyParts,
   animalName,

@@ -99,7 +99,7 @@ kad kortelę galima būtų žaisti iškart.
 | 6   | 🧊 **Erdvės figūros**                                       | Mat. C1                              | kubas ar rutulys, daiktai (kamuolys, kauliukas); cilindro programoje nėra | ✅ 2026-12-22 |
 | 7   | 👩‍🚒 **Kas ką dirba?**                                        | Visuom. B4                           | profesija ↔ įrankis, poros                                                | ✅ 2026-12-22 |
 | 8   | 🌙 **Diena ir naktis**                                      | Gamt. A1 (dangaus kūnai), Visuom. C2 | paros dalys: rytas, diena, vakaras, naktis; saulė, mėnulis                | ✅ 2026-12-22 |
-| 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                                | ⬜            |
+| 9   | 🧩 **Mįslės**                                               | Kalb. B5                             | balsas pasako mįslę → paspausk paveikslėlį                                | ✅ 2026-12-22 |
 | 10  | 📊 **Ką rinkosi iškylautojai?**                             | Mat. B4                              | balsai → stulpelinė diagrama ([18 dok.](18-pirma-klase-matematika.md))    | ⬜            |
 | 11  | 🍎 **Sveika ar nesveika?** + rankų plovimo eilė             | Sveik. B (patikrinti PDF)            | rūšiuok; sudėliok eilę                                                    | ⬜            |
 | 12  | 👂 **Klausyk ir atsakyk**                                   | Kalb. A3                             | trumpa istorija balsu → kas? kur? kas po ko?                              | ⬜            |
@@ -183,3 +183,10 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   ★ diena ar naktis („Kada miegame?“) · ★★ 4 paros dalys, 3 variantai („Kada pusryčiaujame?“, „Kada saulė leidžiasi?“) ·
   ★★★ 4 variantai · ★★★★ „Kas būna po vakaro?“, „Kas būna prieš dieną?“ · ★★★★★ viskas. Paveikslėlių nereikia
   (tik kortelės). 49 garsai. [Peržiūra ★★★](http://localhost:3000/dev/task?g=daytime&l=3&s=3).
+
+- **🧩 Mįslės** · 2026-12-22 („Claude“). Kortelė skirtuke „Pasaulis“ (`riddles`, įgūdis Mįslės).
+  30 savų aprašomųjų mįslių („Turiu ilgas ausis ir greitai šokinėju. Kas aš?“). Liaudies mįslės 5-mečiui per sunkios,
+  nes jose perkeltinė prasmė. Naudojami tik jau sugeneruoti paveikslėliai (gyvūnai, vaisiai, daiktai), todėl naujų
+  nereikia. ★ 3 variantai iš skirtingų grupių → ★★★ tos pačios grupės (reikia išklausyti visą mįslę) → ★★★★★ 5 variantai.
+  59 garsai. [Peržiūra ★★★★★](http://localhost:3000/dev/task?g=riddles&l=5&s=3). **Founderiui:** jei norite ir
+  liaudies mįslių (vyresniems), atsiųskite mėgstamų.

@@ -167,6 +167,8 @@ export const SKILLS: Skill[] = [
   { id: 'jobs', track: 'preschool', topicId: 'pasaulis', title: 'Profesijos', order: 15 },
   // Gamtamokslinis A1, Visuomeninis C2 (20 dok. #8)
   { id: 'daytime', track: 'preschool', topicId: 'pasaulis', title: 'Paros dalys', order: 16 },
+  // Kalbinis B5 (20 dok. #9)
+  { id: 'riddles', track: 'preschool', topicId: 'pasaulis', title: 'Mįslės', order: 17 },
   // Iš gyvenimo (founderis 2026-11-29: „ypač užduotys su realiu panaudojimu“, 09-uzduociu-planas.md G1)
   { id: 'money', track: 'preschool', topicId: 'sudetis-atimtis', title: 'Pinigai', order: 5 },
   // Raidės ir skaitymas (founderis 2026-12-13, 07-kas-toliau.md 3 skyrius)
@@ -263,6 +265,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kur-ismesti', 'waste-sort', 'Kur išmesti?', '♻️'],
   ['kas-ka-dirba', 'jobs', 'Kas ką dirba?', '👩‍🚒'],
   ['diena-naktis', 'daytime', 'Diena ir naktis', '🌙'],
+  ['misles', 'riddles', 'Mįslės', '🧩'],
   // iš gyvenimo (2026-11-29)
   ['kas-po-ko', 'sequence-order', 'Kas po ko?', '🐣'],
   ['savaites-dienos', 'weekdays', 'Savaitės dienos', '📅'],
@@ -395,6 +398,7 @@ export const CATEGORIES = [
       'kuno-dalys',
       'jausmai',
       'priesingybes',
+      'misles',
       'skesta',
       'kur-ismesti',
       'kas-ka-dirba',

@@ -59,6 +59,7 @@ type Generator = {
 | `solids`           | erdvės figūros     | none / group / scatter     | choice / multiSelect / sortToBins      | kubas ar rutulys (+ plokščias giminaitis) → daiktai → rūšiuok         |
 | `jobs`             | profesijos         | none / group / scatter     | choice / sortToBins                    | kas ką veikia → daiktas ↔ žmogus → rūšiuok 3 žmonėms                  |
 | `daytime`          | paros dalys        | none                       | choice (SVG dangus)                    | diena/naktis → 4 dalys → po/prieš                                     |
+| `riddles`          | mįslės             | none                       | choice                                 | skirtingos grupės → ta pati grupė → 5 variantai                       |
 | `robot-path`       | erdvė              | none                       | program (rodyklės + ▶)                 | 3×3 tiesiai 2 → 4×4 su akmenimis 5–6 → pataisyk vieną rodyklę         |
 
 **1 klasė** (`track: grade1`, įgūdis `place-value`, BP 1 kl. 1.1 — skaičiaus sandara; `place-value.ts`):
