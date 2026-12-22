@@ -40564,5 +40564,11 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-21T21:51:50.289Z",
     "trimmed": true
+  },
+  "lt-hlfwb8": {
+    "text": "Nuspalvink Lietuvos vėliavą. Prisimink, kokia spalva viršuje, kokia viduryje ir kokia apačioje.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-22T05:43:22.076Z",
+    "trimmed": true
   }
 }

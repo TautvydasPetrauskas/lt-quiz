@@ -218,6 +218,8 @@ export type Interaction =
        * rodyklė, ne ašis). Sprendimą sudaro generatorius; UI ir `mirrorStep` tikrina tik `solution.cells`.
        */
       copy?: boolean;
+      /** pavyzdžio pusė nerodoma (spalvinama iš atminties, „Lietuvos vėliava“ ★★★★★); tikrinama kaip įprasta */
+      hideModel?: boolean;
     }
   /**
    * „Dėlionė iš figūrų“: siluetas `w`×`h` vienetų iš vietų (`slots`, kiekviena — figūra su pasukimu ir vieta;

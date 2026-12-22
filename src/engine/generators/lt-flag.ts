@@ -19,7 +19,7 @@ import { levelParams } from './helpers';
  *  ★★    rask iš 4 tų pačių spalvų (Bolivija, Etiopija, Gvinėja, Malis — kai kurios stačios) · trūksta (3 spalvos)
  *  ★★★   nuspalvink (3 spalvos) · trūksta (4 spalvos) · rask iš tų pačių spalvų
  *  ★★★★  nuspalvink, paletėje + mėlyna · rask, kai visos gulsčios, tik spalvų tvarka kita · trūksta (5 spalvos)
- *  ★★★★★ nuspalvink, paletėje + oranžinė (panaši į geltoną) · rask pagal tvarką · trūksta (6 spalvos)
+ *  ★★★★★ nuspalvink **be pavyzdžio** (iš atminties), paletėje + oranžinė · rask pagal tvarką · trūksta (6)
  * Founderis 2026-12-21: „sunkesniame lygyje iškart sudėtingesnius“ — ★★★★–★★★★★ reikia tikrai atsiminti tvarką
  * (geltona viršuje, žalia viduryje, raudona apačioje), ne tik spalvas.
  */
@@ -54,7 +54,7 @@ const ORDER: Flag[] = [
 
 type Mode =
   | { kind: 'find'; from: Flag[]; options: number }
-  | { kind: 'copy'; palette: ColorId[] }
+  | { kind: 'copy'; palette: ColorId[]; memory?: boolean }
   | { kind: 'miss'; palette: ColorId[] };
 const LEVELS: Record<Level, Mode[]> = {
   1: [{ kind: 'find', from: OTHER, options: 3 }],
@@ -73,8 +73,8 @@ const LEVELS: Record<Level, Mode[]> = {
     { kind: 'miss', palette: [...LT, 'orange', 'blue'] },
   ],
   5: [
-    // oranžinė — lengva supainioti su geltona; daugiau nei 4 spalvos paletėje netelpa telefone
-    { kind: 'copy', palette: [...LT, 'orange'] },
+    // be pavyzdžio — iš atminties; oranžinė lengva supainioti su geltona (> 4 spalvų netelpa telefone)
+    { kind: 'copy', palette: [...LT, 'orange'], memory: true },
     { kind: 'find', from: ORDER, options: 4 },
     { kind: 'miss', palette: ['yellow', 'green', 'red', 'blue', 'orange', 'purple'] },
   ],
@@ -84,6 +84,8 @@ const FIND = 'Rask Lietuvos vėliavą.';
 const FIND_ORDER = 'Rask Lietuvos vėliavą. Gerai įsižiūrėk, kaip eina spalvos.';
 const COPY = 'Nuspalvink Lietuvos vėliavą kaip pavyzdyje.';
 const COPY_MORE = 'Nuspalvink Lietuvos vėliavą kaip pavyzdyje. Pasirink tinkamas spalvas.';
+const COPY_MEMORY =
+  'Nuspalvink Lietuvos vėliavą. Prisimink, kokia spalva viršuje, kokia viduryje ir kokia apačioje.';
 const MISS = 'Kokios spalvos juostos trūksta Lietuvos vėliavoje?';
 const EXPLAIN = 'Geltona, žalia, raudona – Lietuvos vėliava!';
 
@@ -122,7 +124,7 @@ function copy(rng: Rng, seed: number, level: Level, m: Extract<Mode, { kind: 'co
   const palette = rng.shuffle(m.palette);
   return {
     ...base(seed, level),
-    prompt: speak(m.palette.length > LT.length ? COPY_MORE : COPY),
+    prompt: speak(m.memory ? COPY_MEMORY : m.palette.length > LT.length ? COPY_MORE : COPY),
     visual: { kind: 'none' },
     interaction: {
       kind: 'mirror',
@@ -134,9 +136,10 @@ function copy(rng: Rng, seed: number, level: Level, m: Extract<Mode, { kind: 'co
       colors: palette,
       cubes: false,
       copy: true,
+      hideModel: m.memory,
     },
     solution: { kind: 'mirror', cells: solution },
-    variety: `copy:${palette.join(',')}`,
+    variety: `${m.memory ? 'memory' : 'copy'}:${palette.join(',')}`,
   };
 }
 
@@ -176,7 +179,7 @@ export const ltFlag: Generator = {
     }
   },
   phrases() {
-    return [FIND, FIND_ORDER, COPY, COPY_MORE, MISS, EXPLAIN];
+    return [FIND, FIND_ORDER, COPY, COPY_MORE, COPY_MEMORY, MISS, EXPLAIN];
   },
 };
 

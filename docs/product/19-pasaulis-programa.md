@@ -44,7 +44,7 @@ Taisyklės: manipuliacija geriau nei pasirinkimas iš 3; kiekvieną kartą reiki
 ### 1. 🇱🇹 Lietuvos vėliava (PU A4.1) — ✅ padaryta 2026-12-21 (`lt-flag`, kortelė „Pasaulis“)
 
 Kiekviename lygyje maišomi 3 būdai (rask / nuspalvink kaip pavyzdyje / kokios spalvos trūksta), kad 8 iš eilės
-nesikartotų. Spalvinimas be pavyzdžio — kai bus atskira sąsaja (dabar ★★★★★ — rask pagal spalvų tvarką).
+nesikartotų. ★★★★★ — nuspalvink **be pavyzdžio** (iš atminties, 2026-12-22).
 
 | ★                            | ★★                                                                                      | ★★★                                  | ★★★★                    | ★★★★★                                                  |
 | ---------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------ | ----------------------- | ------------------------------------------------------ |
