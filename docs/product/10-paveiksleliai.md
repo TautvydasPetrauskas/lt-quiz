@@ -10,8 +10,8 @@
 | Grupė                | Iš viso | Liko sugeneruoti | Kur matosi                                     |
 | -------------------- | ------- | ---------------- | ---------------------------------------------- |
 | 1. Temų kortelės     | 70      | 0                | temų ekranas — pirmas, ką vaikas mato          |
-| 2. Užduočių objektai | 267     | 20               | užduotyse (skaičiavimas, parduotuvė, varlytė…) |
-| **Iš viso**          | **337** | **20**           |                                                |
+| 2. Užduočių objektai | 267     | 0                | užduotyse (skaičiavimas, parduotuvė, varlytė…) |
+| **Iš viso**          | **337** | **0**            |                                                |
 
 ## Kaip generuoti
 
@@ -374,26 +374,26 @@ text, letters, numbers, watermark, signature, background scenery, shadows on gro
 | 245 | 🟡  | `chef.webp`          | virėjas               |
 | 246 | 🟡  | `builder.webp`       | statybininkas         |
 | 247 | 🟡  | `gardener.webp`      | sodininkė             |
-| 248 | ⬜  | `police.webp`        | policininkas          |
-| 249 | ⬜  | `extinguisher.webp`  | gesintuvas            |
-| 250 | ⬜  | `firetruck.webp`     | gaisrinė mašina       |
-| 251 | ⬜  | `stethoscope.webp`   | stetoskopas           |
-| 252 | ⬜  | `thermometer.webp`   | termometras           |
-| 253 | ⬜  | `pot.webp`           | puodas                |
-| 254 | ⬜  | `fryingpan.webp`     | keptuvė               |
-| 255 | ⬜  | `brick.webp`         | plyta                 |
-| 256 | ⬜  | `wateringcan.webp`   | laistytuvas           |
-| 257 | ⬜  | `shovel.webp`        | kastuvas              |
-| 258 | ⬜  | `policecar.webp`     | policijos automobilis |
-| 259 | ⬜  | `whistle.webp`       | švilpukas             |
-| 260 | ⬜  | `carrot.webp`        | morka                 |
-| 261 | ⬜  | `cucumber.webp`      | agurkas               |
-| 262 | ⬜  | `donut.webp`         | spurga                |
-| 263 | ⬜  | `chocolate.webp`     | šokoladas             |
-| 264 | ⬜  | `lemonade.webp`      | limonadas             |
-| 265 | ⬜  | `tap.webp`           | čiaupas               |
-| 266 | ⬜  | `soap.webp`          | muilas                |
-| 267 | ⬜  | `towel.webp`         | rankšluostis          |
+| 248 | 🟡  | `police.webp`        | policininkas          |
+| 249 | 🟡  | `extinguisher.webp`  | gesintuvas            |
+| 250 | 🟡  | `firetruck.webp`     | gaisrinė mašina       |
+| 251 | 🟡  | `stethoscope.webp`   | stetoskopas           |
+| 252 | 🟡  | `thermometer.webp`   | termometras           |
+| 253 | 🟡  | `pot.webp`           | puodas                |
+| 254 | 🟡  | `fryingpan.webp`     | keptuvė               |
+| 255 | 🟡  | `brick.webp`         | plyta                 |
+| 256 | 🟡  | `wateringcan.webp`   | laistytuvas           |
+| 257 | 🟡  | `shovel.webp`        | kastuvas              |
+| 258 | 🟡  | `policecar.webp`     | policijos automobilis |
+| 259 | 🟡  | `whistle.webp`       | švilpukas             |
+| 260 | 🟡  | `carrot.webp`        | morka                 |
+| 261 | 🟡  | `cucumber.webp`      | agurkas               |
+| 262 | 🟡  | `donut.webp`         | spurga                |
+| 263 | 🟡  | `chocolate.webp`     | šokoladas             |
+| 264 | 🟡  | `lemonade.webp`      | limonadas             |
+| 265 | 🟡  | `tap.webp`           | čiaupas               |
+| 266 | 🟡  | `soap.webp`          | muilas                |
+| 267 | 🟡  | `towel.webp`         | rankšluostis          |
 
 ---
 
@@ -2937,7 +2937,7 @@ Failas: `public/sprites/gardener.webp`
 a friendly gardener woman in a green apron and straw hat, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 248. ⬜ `police` — policininkas
+### 248. 🟡 `police` — policininkas
 
 Failas: `public/sprites/police.webp`
 
@@ -2945,7 +2945,7 @@ Failas: `public/sprites/police.webp`
 a friendly police officer man in a dark blue uniform and cap, full body, no tools in hands. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 249. ⬜ `extinguisher` — gesintuvas
+### 249. 🟡 `extinguisher` — gesintuvas
 
 Failas: `public/sprites/extinguisher.webp`
 
@@ -2953,7 +2953,7 @@ Failas: `public/sprites/extinguisher.webp`
 a red fire extinguisher. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 250. ⬜ `firetruck` — gaisrinė mašina
+### 250. 🟡 `firetruck` — gaisrinė mašina
 
 Failas: `public/sprites/firetruck.webp`
 
@@ -2961,7 +2961,7 @@ Failas: `public/sprites/firetruck.webp`
 a red fire truck with a ladder, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 251. ⬜ `stethoscope` — stetoskopas
+### 251. 🟡 `stethoscope` — stetoskopas
 
 Failas: `public/sprites/stethoscope.webp`
 
@@ -2969,7 +2969,7 @@ Failas: `public/sprites/stethoscope.webp`
 a doctor stethoscope. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 252. ⬜ `thermometer` — termometras
+### 252. 🟡 `thermometer` — termometras
 
 Failas: `public/sprites/thermometer.webp`
 
@@ -2977,7 +2977,7 @@ Failas: `public/sprites/thermometer.webp`
 a simple medical thermometer. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 253. ⬜ `pot` — puodas
+### 253. 🟡 `pot` — puodas
 
 Failas: `public/sprites/pot.webp`
 
@@ -2985,7 +2985,7 @@ Failas: `public/sprites/pot.webp`
 a cooking pot with a lid and two handles. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 254. ⬜ `fryingpan` — keptuvė
+### 254. 🟡 `fryingpan` — keptuvė
 
 Failas: `public/sprites/fryingpan.webp`
 
@@ -2993,7 +2993,7 @@ Failas: `public/sprites/fryingpan.webp`
 an empty black frying pan with a handle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 255. ⬜ `brick` — plyta
+### 255. 🟡 `brick` — plyta
 
 Failas: `public/sprites/brick.webp`
 
@@ -3001,7 +3001,7 @@ Failas: `public/sprites/brick.webp`
 a single red brick. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 256. ⬜ `wateringcan` — laistytuvas
+### 256. 🟡 `wateringcan` — laistytuvas
 
 Failas: `public/sprites/wateringcan.webp`
 
@@ -3009,7 +3009,7 @@ Failas: `public/sprites/wateringcan.webp`
 a green garden watering can. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 257. ⬜ `shovel` — kastuvas
+### 257. 🟡 `shovel` — kastuvas
 
 Failas: `public/sprites/shovel.webp`
 
@@ -3017,7 +3017,7 @@ Failas: `public/sprites/shovel.webp`
 a garden shovel with a wooden handle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 258. ⬜ `policecar` — policijos automobilis
+### 258. 🟡 `policecar` — policijos automobilis
 
 Failas: `public/sprites/policecar.webp`
 
@@ -3025,7 +3025,7 @@ Failas: `public/sprites/policecar.webp`
 a blue and white police car with a light on top, side view. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 259. ⬜ `whistle` — švilpukas
+### 259. 🟡 `whistle` — švilpukas
 
 Failas: `public/sprites/whistle.webp`
 
@@ -3033,7 +3033,7 @@ Failas: `public/sprites/whistle.webp`
 a shiny silver whistle. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 260. ⬜ `carrot` — morka
+### 260. 🟡 `carrot` — morka
 
 Failas: `public/sprites/carrot.webp`
 
@@ -3041,7 +3041,7 @@ Failas: `public/sprites/carrot.webp`
 an orange carrot with green leaves. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 261. ⬜ `cucumber` — agurkas
+### 261. 🟡 `cucumber` — agurkas
 
 Failas: `public/sprites/cucumber.webp`
 
@@ -3049,7 +3049,7 @@ Failas: `public/sprites/cucumber.webp`
 a green cucumber. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 262. ⬜ `donut` — spurga
+### 262. 🟡 `donut` — spurga
 
 Failas: `public/sprites/donut.webp`
 
@@ -3057,7 +3057,7 @@ Failas: `public/sprites/donut.webp`
 a donut with pink icing and sprinkles. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 263. ⬜ `chocolate` — šokoladas
+### 263. 🟡 `chocolate` — šokoladas
 
 Failas: `public/sprites/chocolate.webp`
 
@@ -3065,7 +3065,7 @@ Failas: `public/sprites/chocolate.webp`
 a bar of chocolate, partly unwrapped. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 264. ⬜ `lemonade` — limonadas
+### 264. 🟡 `lemonade` — limonadas
 
 Failas: `public/sprites/lemonade.webp`
 
@@ -3073,7 +3073,7 @@ Failas: `public/sprites/lemonade.webp`
 a bottle of bright orange fizzy lemonade. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 265. ⬜ `tap` — čiaupas
+### 265. 🟡 `tap` — čiaupas
 
 Failas: `public/sprites/tap.webp`
 
@@ -3081,7 +3081,7 @@ Failas: `public/sprites/tap.webp`
 a bathroom water tap with water running. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 266. ⬜ `soap` — muilas
+### 266. 🟡 `soap` — muilas
 
 Failas: `public/sprites/soap.webp`
 
@@ -3089,7 +3089,7 @@ Failas: `public/sprites/soap.webp`
 a bar of soap with bubbles. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, centered single object, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 267. ⬜ `towel` — rankšluostis
+### 267. 🟡 `towel` — rankšluostis
 
 Failas: `public/sprites/towel.webp`
 

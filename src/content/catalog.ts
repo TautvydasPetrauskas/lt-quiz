@@ -367,10 +367,7 @@ export const CATEGORIES = [
     id: 'gyvenimas',
     title: 'Iš gyvenimo',
     emoji: '🛒',
-    // `iskyla`, `lobis` — ne sesija, o nuotykiai (`ADVENTURES`)
     cards: [
-      'iskyla',
-      'lobis',
       'parduotuve',
       'ka-nupirksi',
       'laikrodis',
@@ -379,6 +376,14 @@ export const CATEGORIES = [
       // daiktai vienas ant kito — kaip kasdien (logikoje telefone netilpo)
       'kas-priekyje',
     ],
+  },
+  {
+    // founderis 2026-12-22 išsirinko Codex pasiūlymą: kelių veiksmų misijos su bendra pabaiga (07 dok.)
+    // `iskyla`, `lobis` — ne sesija, o nuotykiai (`ADVENTURES`)
+    id: 'nuotykiai',
+    title: 'Nuotykiai',
+    emoji: '🧭',
+    cards: ['iskyla', 'lobis'],
   },
   {
     id: 'raides',

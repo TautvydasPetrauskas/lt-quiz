@@ -31,32 +31,32 @@ jas reikia patikrinti PDF.
 
 ## Kalbinis ugdymas
 
-| Kodas | Programa (trumpai)                                      | Mūsų kortelės                                                                | Būsena                             |
-| ----- | ------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------- |
-| A2    | Klauso; pasisveikina, padėkoja, atsiprašo               | —                                                                            | ➖ (mandagumas — pokalbis)         |
-| A3    | Supranta neilgą tekstą: įvykis, laikas, vieta, veikėjai | 👂 Klausyk ir atsakyk                                                        | ✅                                 |
-| A4–A5 | Kalba pagal situaciją, pasakoja                         | —                                                                            | ➖                                 |
-| A6    | Žodynas; **sinonimai, antonimai**; perkeltinė prasmė    | ↔️ Priešingybės                                                              | ✅ antonimai; sinonimai ⬜         |
-| B1    | Kalbiniai žaidimai: garsai, skiemenys, raidės           | Skiemenys, Kokia raide prasideda?                                            | ✅ (❌ garso vieta žodyje atmesta) |
-| B2    | Raidės, garsas ↔ raidė, žodžiai, trumpi sakiniai        | Rask raidę, Raidžių labirintas, Trūkstama raidė, Perskaityk, Trumpi sakiniai | ✅                                 |
-| B3    | Rašo spausdintinėmis raidėmis, vardą                    | —                                                                            | ❌ vedžiojimas atmestas 2026-12-14 |
-| B4    | Knygos: skaitymo kryptis, pradžia ir pabaiga            | —                                                                            | ➖                                 |
-| B5    | **Pasakos, mįslės**, eilėraščiai                        | 🧩 Mįslės                                                                    | ✅ mįslės                          |
-| B6–B7 | Kuria tekstus, perteikia jausmus piešiniu               | Piešimo lenta                                                                | ✅ (piešimas)                      |
+| Kodas | Programa (trumpai)                                      | Mūsų kortelės                                                                | Būsena                                               |
+| ----- | ------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------- |
+| A2    | Klauso; pasisveikina, padėkoja, atsiprašo               | —                                                                            | ➖ (mandagumas — pokalbis)                           |
+| A3    | Supranta neilgą tekstą: įvykis, laikas, vieta, veikėjai | 👂 Klausyk ir atsakyk                                                        | ✅                                                   |
+| A4–A5 | Kalba pagal situaciją, pasakoja                         | —                                                                            | ➖                                                   |
+| A6    | Žodynas; **sinonimai, antonimai**; perkeltinė prasmė    | ↔️ Priešingybės                                                              | ✅ antonimai; sinonimai ➖ (paveikslėliu neparodomi) |
+| B1    | Kalbiniai žaidimai: garsai, skiemenys, raidės           | Skiemenys, Kokia raide prasideda?                                            | ✅ (❌ garso vieta žodyje atmesta)                   |
+| B2    | Raidės, garsas ↔ raidė, žodžiai, trumpi sakiniai        | Rask raidę, Raidžių labirintas, Trūkstama raidė, Perskaityk, Trumpi sakiniai | ✅                                                   |
+| B3    | Rašo spausdintinėmis raidėmis, vardą                    | —                                                                            | ❌ vedžiojimas atmestas 2026-12-14                   |
+| B4    | Knygos: skaitymo kryptis, pradžia ir pabaiga            | —                                                                            | ➖                                                   |
+| B5    | **Pasakos, mįslės**, eilėraščiai                        | 🧩 Mįslės                                                                    | ✅ mįslės                                            |
+| B6–B7 | Kuria tekstus, perteikia jausmus piešiniu               | Piešimo lenta                                                                | ✅ (piešimas)                                        |
 
 ## Gamtamokslinis ugdymas
 
-| Kodas | Programa (trumpai)                                                | Mūsų kortelės                                                 | Būsena                          |
-| ----- | ----------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------- |
-| A1    | Pojūčiai; augalai; gyvūnai; **dangaus kūnai**                     | Kūno dalys ★★★★, Gyvūnai (7), Koks medis?, 🌙 Diena ir naktis | ✅                              |
-| A2    | Gamtos reiškinius stebi, lygina, grupuoja                         | Koks metų laikas?, Gyva ar negyva?                            | ✅                              |
-| A3    | Daiktai ir medžiagos: **skęsta / plūduriuoja, tirpsta, magnetas** | 🛟 Skęsta ar plūduriuoja?                                     | ✅ skęsta, magnetas; tirpsta ⬜ |
-| A4    | Aptaria tyrimą                                                    | —                                                             | ➖                              |
-| B1–B4 | Informacija: renka, perteikia simboliais                          | —                                                             | ➖                              |
-| C1    | Gamtos reikšmė žmogui ir sveikatai                                | —                                                             | ➖                              |
-| C2    | Atsargumas: nežinomų uogų ir grybų neragauti, pasiklydus, gaisras | —                                                             | ➖ geriau pokalbis (19 dok.)    |
-| C3    | Tausojimas, **atliekų rūšiavimas**                                | ♻️ Kur išmesti?                                               | ✅                              |
-| C4    | Išradimai                                                         | —                                                             | ➖                              |
+| Kodas | Programa (trumpai)                                                | Mūsų kortelės                                                 | Būsena                                          |
+| ----- | ----------------------------------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------- |
+| A1    | Pojūčiai; augalai; gyvūnai; **dangaus kūnai**                     | Kūno dalys ★★★★, Gyvūnai (7), Koks medis?, 🌙 Diena ir naktis | ✅                                              |
+| A2    | Gamtos reiškinius stebi, lygina, grupuoja                         | Koks metų laikas?, Gyva ar negyva?                            | ✅                                              |
+| A3    | Daiktai ir medžiagos: **skęsta / plūduriuoja, tirpsta, magnetas** | 🛟 Skęsta ar plūduriuoja?                                     | ✅ skęsta, magnetas; tirpsta ➖ (bandyti namie) |
+| A4    | Aptaria tyrimą                                                    | —                                                             | ➖                                              |
+| B1–B4 | Informacija: renka, perteikia simboliais                          | —                                                             | ➖                                              |
+| C1    | Gamtos reikšmė žmogui ir sveikatai                                | —                                                             | ➖                                              |
+| C2    | Atsargumas: nežinomų uogų ir grybų neragauti, pasiklydus, gaisras | —                                                             | ➖ geriau pokalbis (19 dok.)                    |
+| C3    | Tausojimas, **atliekų rūšiavimas**                                | ♻️ Kur išmesti?                                               | ✅                                              |
+| C4    | Išradimai                                                         | —                                                             | ➖                                              |
 
 ## Visuomeninis ugdymas
 
@@ -147,7 +147,7 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   ★★★★ „Ką pritrauks magnetas?“ · ★★★★★ viskas kartu. Pusė užduočių yra rūšiavimas, kita pusė — pasirinkimas.
   Moneta į magneto užduotis neįtraukta: vieni euro centai pritraukiami, kiti ne.
   9 nauji paveikslėliai (raktas, moneta, šaukštas, inkaras, plunksna, pagaliukas, vinis, sąvaržėlė, magnetas) —
-  Codex partija `assets/prompts/CODEX.md`, kol kas rodomi emoji. 33 garsai.
+  [įkelti 2026-12-23](http://localhost:3000/uzduotys-60.html#g9). 33 garsai.
   [Peržiūra ★★★](http://localhost:3000/dev/task?g=sink-float&l=3&s=3). **Tėvams:** geriausia išbandyti namie
   dubenyje — vaikas pirma spėja programėlėje, tada tikrina. „Tirpsta“ (cukrus, ledukas) dar nepadaryta.
 
@@ -155,7 +155,7 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   Konteineriai piešiami SVG (`components/WasteBinView.tsx`) Lietuvoje įprastomis spalvomis (popierius — mėlynas,
   plastikas — geltonas, stiklas — žalias, maisto atliekos — rudas), ant kiekvieno baltas ženklas.
   ★ 2 konteineriai → ★★ 3 → ★★★–★★★★★ 4, nuo 4 iki 8 šiukšlių. Pusė užduočių yra rūšiavimas, pusė —
-  „Kur išmesti laikraštį?“ 11 naujų šiukšlių paveikslėlių — Codex, kol kas rodomi emoji. 29 garsai.
+  „Kur išmesti laikraštį?“ [11 atliekų iliustracijų](http://localhost:3000/uzduotys-60.html#g18) įkelta 2026-12-23. 29 garsai.
   [Peržiūra ★★★★★](http://localhost:3000/dev/task?g=waste-sort&l=5&s=3). **Tėvams:** jei jūsų savivaldybėje
   konteinerių spalvos kitos, pasakykite — pakeisime.
 
@@ -166,7 +166,7 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   figūra visada yra tarp variantų.
   ★ „Kuris yra kubas?“ iš 3 · ★★ „Rask rutulį.“ iš 4 · ★★★ „Kuris daiktas panašus į kubą?“ (kauliukas, kaladėlė,
   dovanų dėžutė, ledo kubelis / kamuolys, gaublys, apelsinas, sniego gniūžtė) · ★★★★ „Rask visus rutulius.“ ·
-  ★★★★★ surūšiuok daiktus: kaip kubas / kaip rutulys. 5 nauji paveikslėliai — Codex. 23 garsai.
+  ★★★★★ surūšiuok daiktus: kaip kubas / kaip rutulys. [6 naujos iliustracijos](http://localhost:3000/uzduotys-60.html#g29) įkeltos 2026-12-23. 23 garsai.
   [Peržiūra ★★](http://localhost:3000/dev/task?g=solids&l=2&s=3). Programos citatos patikrintos tik iš santraukos
   (PDF tekstas neišsitraukė) — jei founderis turi PDF, verta peržiūrėti C1.
 
@@ -174,7 +174,7 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   6 profesijos, tarp jų ir moterys (gaisrininkas, gydytoja, virėjas, statybininkas, sodininkė, policininkas). Kiekviena
   turi 2 tik jai būdingus daiktus (šaukšto, knygos nėra — juos naudoja visi).
   ★ „Kas gesina gaisrus?“ / „Kas naudoja gesintuvą?“ · ★★ daiktas → žmogus · ★★★ „Ką naudoja gydytoja?“ ·
-  ★★★★ abu, 4 variantai · ★★★★★ surūšiuok 6 daiktus 3 žmonėms. 17 naujų paveikslėlių — Codex, kol kas emoji.
+  ★★★★ abu, 4 variantai · ★★★★★ surūšiuok 6 daiktus 3 žmonėms. [17 profesijų ir darbo priemonių iliustracijų](http://localhost:3000/uzduotys-60.html#g35) įkelta 2026-12-23.
   51 garsas. [Peržiūra ★★★★★](http://localhost:3000/dev/task?g=jobs&l=5&s=3).
 
 - **🌙 Diena ir naktis** · 2026-12-22 („Claude“). Kortelė skirtuke „Pasaulis“ (`daytime`, įgūdis Paros dalys).
@@ -205,7 +205,7 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   PDF tekstas neišsitraukė, o paskutinės ~25 000 puslapio raidžių neperskaitytos.
   Saldumynai vadinami ne „nesveika“, o „tik kartais“ — vaikas negėdinamas.
   ★ „Kuris užkandis sveikas?“ · ★★–★★★ surūšiuok 4–6 · ★★★★–★★★★★ surūšiuok 6–8, kartais rankų plovimo eilė
-  (čiaupas → muilas → rankšluostis). 8 nauji paveikslėliai — Codex. 17 garsų.
+  (čiaupas → muilas → rankšluostis). [8 naujos iliustracijos](http://localhost:3000/uzduotys-60.html#g52) įkeltos 2026-12-23. 17 garsų.
   [Peržiūra ★★★](http://localhost:3000/dev/task?g=healthy&l=3&s=3).
 
 - **👂 Klausyk ir atsakyk** · 2026-12-22 („Claude“). Kortelė skirtuke „Pasaulis“ (`listen`, įgūdis Klausymas).
@@ -223,3 +223,9 @@ Po kelių kortelių — gyvas bandymas su vaiku.
   klausiama tik apie tai, kas natūraliai būna ore: balioną, drugelį, bitę, pelėdą („Padėk balioną virš lovytės.“).
   „Už“ nedaryta: kėdutė ir lovytė nupieštos iš šono, todėl „už“ jose neparodomas. Reikėtų baldo, nupiešto iš priekio
   (pvz. spintos ar sofos) — **founderiui:** ar verta?
+
+- **Sprendimai dėl likusių eilučių** · 2026-12-23 („Claude“).
+  - „Tirpsta“ ➖: ištirpusio cukraus ar druskos paveikslėlyje nesimato, o „cukraus gabaliukas“ susiplaka su ledo kubeliu
+    ir kaladėle. Geriau išbandyti namie stiklinėje — tai irgi parašyta tėvams prie „Skęsta ar plūduriuoja?“.
+  - Sinonimai ➖: penkiamečiui paveikslėliais neparodomi („didelis“ = „stambus“). Tinka pokalbiui.
+  - Žemėlapiai 🟡: maršrutą jau moko 🤖 robotukas ir 🗝️ Meškiuko lobis. Naujų kortelių nedarome, kol nebus playtest'o.

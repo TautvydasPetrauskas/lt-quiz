@@ -4773,7 +4773,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/police.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "extinguisher",
@@ -4784,7 +4788,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/extinguisher.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "firetruck",
@@ -4795,7 +4803,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/firetruck.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "stethoscope",
@@ -4806,7 +4818,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/stethoscope.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "thermometer",
@@ -4817,7 +4833,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/thermometer.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "pot",
@@ -4828,7 +4848,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/pot.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "fryingpan",
@@ -4839,7 +4863,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/fryingpan.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "brick",
@@ -4850,7 +4878,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/brick.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "wateringcan",
@@ -4861,7 +4893,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/wateringcan.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "shovel",
@@ -4872,7 +4908,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/shovel.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "policecar",
@@ -4883,7 +4923,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/policecar.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "whistle",
@@ -4894,7 +4938,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/whistle.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "carrot",
@@ -4905,7 +4953,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/carrot.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "cucumber",
@@ -4916,7 +4968,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/cucumber.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "donut",
@@ -4927,7 +4983,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/donut.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "chocolate",
@@ -4938,7 +4998,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/chocolate.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "lemonade",
@@ -4949,7 +5013,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/lemonade.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "tap",
@@ -4960,7 +5028,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/tap.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "soap",
@@ -4971,7 +5043,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/soap.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "towel",
@@ -4982,6 +5058,10 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/towel.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   }
 ]

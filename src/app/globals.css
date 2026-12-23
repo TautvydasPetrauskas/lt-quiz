@@ -67,6 +67,8 @@
   --color-topic-draw-deep: #e0901a;
   --color-topic-people: #4dd0c8; /* „Aš ir kiti“ */
   --color-topic-people-deep: #2a9f98;
+  --color-topic-adventure: #ff8a65; /* „Nuotykiai“ */
+  --color-topic-adventure-deep: #e0603a;
 
   /* savaitės dienos (vaivorykštės tvarka, kiekviena diena visada ta pati spalva) — „Savaitės dienos“ */
   --color-day-1: #e5484d;

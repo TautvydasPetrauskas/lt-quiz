@@ -21,28 +21,28 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 Visas priešmokyklinio ugdymo programos žemėlapis ir spragų eilė — [20-priesmokyklinio-programa.md](20-priesmokyklinio-programa.md).
 Kitas darbas imamas iš ten eilės tvarka.
 
-- [ ] „Codex“ · 2026-12-23 · Generuojamos 9 kortelės ir 51 objektas užduotims #4–12.
+- [ ] **„Codex“ · 2026-12-23 · Baigiamoji 60 iliustracijų patikra:** tikrinami originalai, importuoti failai ir galerijos nuorodos. Toliau – gyvas bandymas su vaiku.
 
 - [x] **„Claude“ · 2026-12-22 · #1 🤖 Nuvesk robotuką** (Mat. B2–B3, skaitmeninė kompetencija) — padaryta, „Logika ir formos“ skirtuke. [Kortelės paveikslėlis įkeltas](http://localhost:3000/sprites/card-robotukas.webp). Liko bandymas su vaiku.
-- [x] **„Claude“ · 2026-12-22 · #2 😊 Kaip jaučiasi?** (Sveik. A2) — padaryta, „Pasaulio“ skirtuke; veidukai SVG.
-- [x] **„Claude“ · 2026-12-22 · #3 ↔️ Priešingybės** (Kalb. A6) — padaryta, „Pasaulio“ skirtuke.
-- [x] **„Claude“ · 2026-12-22 · #4 🛟 Skęsta ar plūduriuoja?** (Gamt. A3) — padaryta, „Pasaulio“ skirtuke. **Codex:** 10 paveikslėlių (`assets/prompts/CODEX.md`).
-- [x] **„Claude“ · 2026-12-22 · #5 ♻️ Kur išmesti?** (Gamt. C3) — padaryta, „Pasaulio“ skirtuke. **Codex:** 11 šiukšlių paveikslėlių + kortelė. **Founderiui:** ar konteinerių spalvos tokios kaip jūsų kieme (mėlynas popierius, geltonas plastikas, žalias stiklas, rudas maistas)?
-- [x] **„Claude“ · 2026-12-22 · #6 🧊 Kubas ar rutulys?** (Mat. C1.2) — padaryta, „Logikos“ skirtuke. **Codex:** 6 paveikslėliai + kortelė.
-- [x] **„Claude“ · 2026-12-22 · #7 👩‍🚒 Kas ką dirba?** (Visuom. B4) — padaryta, „Pasaulio“ skirtuke. **Codex:** 17 paveikslėlių + kortelė.
-- [x] **„Claude“ · 2026-12-22 · #8 🌙 Diena ir naktis** (Gamt. A1, Visuom. C2) — padaryta, „Pasaulio“ skirtuke. **Codex:** tik kortelė.
-- [x] **„Claude“ · 2026-12-22 · #9 🧩 Mįslės** (Kalb. B5) — padaryta, „Pasaulio“ skirtuke. **Codex:** tik kortelė.
-- [x] **„Claude“ · 2026-12-22 · #10 📊 Ką rinkosi iškylautojai?** (Mat. B4) — padaryta, „Skaičių“ skirtuke. **Codex:** tik kortelė.
-- [x] **„Claude“ · 2026-12-22 · #11 🍎 Sveika ar tik kartais?** (Pažinimas C1.3, Sveik. B3) — padaryta, „Pasaulio“ skirtuke. **Codex:** 8 paveikslėliai + kortelė.
-- [x] **„Claude“ · 2026-12-22 · #12 👂 Klausyk ir atsakyk** (Kalb. A3) — padaryta, „Pasaulio“ skirtuke. **Codex:** tik kortelė.
+- [x] **„Claude“ · 2026-12-22 · #2 😊 Kaip jaučiasi?** (Sveik. A2) — padaryta, „Aš ir kiti“ skirtuke; veidukai SVG.
+- [x] **„Claude“ · 2026-12-22 · #3 ↔️ Priešingybės** (Kalb. A6) — padaryta, „Gamta“ skirtuke.
+- [x] **„Claude“ · 2026-12-22 · #4 🛟 Skęsta ar plūduriuoja?** (Gamt. A3) — padaryta, „Gamta“ skirtuke.
+- [x] **„Claude“ · 2026-12-22 · #5 ♻️ Kur išmesti?** (Gamt. C3) — padaryta, „Gamta“ skirtuke. **Founderiui:** ar konteinerių spalvos tokios kaip jūsų kieme (mėlynas popierius, geltonas plastikas, žalias stiklas, rudas maistas)?
+- [x] **„Claude“ · 2026-12-22 · #6 🧊 Kubas ar rutulys?** (Mat. C1.2) — padaryta, „Logikos“ skirtuke.
+- [x] **„Claude“ · 2026-12-22 · #7 👩‍🚒 Kas ką dirba?** (Visuom. B4) — padaryta, „Aš ir kiti“ skirtuke.
+- [x] **„Claude“ · 2026-12-22 · #8 🌙 Diena ir naktis** (Gamt. A1, Visuom. C2) — padaryta, „Gamta“ skirtuke.
+- [x] **„Claude“ · 2026-12-22 · #9 🧩 Mįslės** (Kalb. B5) — padaryta, „Gamta“ skirtuke.
+- [x] **„Claude“ · 2026-12-22 · #10 📊 Ką rinkosi iškylautojai?** (Mat. B4) — padaryta, „Skaičių“ skirtuke.
+- [x] **„Claude“ · 2026-12-22 · #11 🍎 Sveika ar tik kartais?** (Pažinimas C1.3, Sveik. B3) — padaryta, „Aš ir kiti“ skirtuke.
+- [x] **„Claude“ · 2026-12-22 · #12 👂 Klausyk ir atsakyk** (Kalb. A3) — padaryta, „Aš ir kiti“ skirtuke.
 - [x] „Po lygiai“ (Daugiau ar mažiau, nuo ★★★) — padaryta 2026-12-22.
 - [x] „Virš“ (Kur padėti?, nuo ★★★) — padaryta 2026-12-22. „Už“ — reikia baldo iš priekio, laukia founderio.
 - [x] 20 dok. lentelės atnaujintos 2026-12-22. Liko: „tirpsta“ (prie Skęsta ar plūduriuoja?), sinonimai (5-mečiui sunku — po playtest'o), žemėlapiai (🟡 Meškiuko lobis).
-- [ ] **Founderiui (playtest):** 12 naujų kortelių — robotukas, jausmai, priešingybės, skęsta, kur išmesti, kubas ar rutulys, kas ką dirba, diena ir naktis, mįslės, iškylautojai, sveika ar tik kartais, klausyk ir atsakyk; ir „po lygiai“, „virš“. Kurios patiko, kurios per lengvos ar sunkios? **Codex:** paveikslėlių partija `assets/prompts/CODEX.md`.
+- [ ] **Founderiui (playtest):** 12 naujų kortelių — robotukas, jausmai, priešingybės, skęsta, kur išmesti, kubas ar rutulys, kas ką dirba, diena ir naktis, mįslės, iškylautojai, sveika ar tik kartais, klausyk ir atsakyk; ir „po lygiai“, „virš“. Kurios patiko, kurios per lengvos ar sunkios?
 - [x] **„Claude“ · 2026-12-23 · „Pasaulis“ padalintas** (founderis: „padalinti“). 🌳 **Gamta**: visos kartu, koks medis, gyva ar negyva, metų laikai, diena ir naktis, skęsta, kur išmesti, priešingybės, mįslės. 🧒 **Aš ir kiti**: kūno dalys, jausmai, sveika, kas ką dirba, kuo keliausi, klausyk ir atsakyk. (Bandyta kalbines korteles dėti į „Raides“ — 13 kortelių netelpa be slinkimo.) Skirtukų juosta suspausta — iPad'e gulsčiai 9 skirtukai telpa vienoje eilėje.
 - `pnpm images:import` be argumentų dabar importuoja tik naujus raw failus. 2026-12-22 pilnas importas buvo perrašęs rankomis pataisytą `goat.webp` ir visų įrašų datas. Iš naujo importuoti visus: `--all`.
 - Kalėdiniai spalvinimo paveikslėliai — founderis 2026-12-22: „praleidžiam“.
-- „Nuotykių“ skirtukas — founderis pasirinko kaip kitą Codex pasiūlymą, bet tuoj po to pasakė dirbti pagal programą; laukia.
+- [x] **„Claude“ · 2026-12-23 · 🧭 „Nuotykių“ skirtukas** (founderio pasirinktas Codex pasiūlymas): „Iškyla“ ir „Meškiuko lobis“ perkelti iš „Iš gyvenimo“. Skirtukai planšetėje vienodo pločio (ilgi pavadinimai dviem eilutėm) — iPad'e gulsčiai 10 telpa vienoje eilėje. Kol nuotykių tik du; naujų — po playtest'o.
 
 ### Perdavimas „Claude“ ir „Codex“ · 2026-12-22
 
@@ -57,6 +57,8 @@ Likę penki punktai yra „Codex“ pasiūlymai. Vartotojas jų įgyvendinimo da
 6. **Pažangos ataskaita tėvams.** Dabar matomi įgūdžio lygis, bandymai ir teisingų atsakymų iš pirmo karto dalis. Siūloma paaiškinti, kas vaikui pavyksta savarankiškai, kur dažniau prireikia pagalbos ir kurią kortelę išbandyti toliau. Pirmiausia išsiaiškinti, ką galima pagrįsti turimais duomenimis.
 
 ### Dabartinė būklė ir peržiūros
+
+- **[9 kortelės ir 51 objektas](http://localhost:3000/uzduotys-60.html)** · „Codex“ · 2026-12-23 · Įkelta. Toliau su vaiku išbandyti [naujas užduotis](http://localhost:3000/temos). Programos lentelėse liko tirpimas ir sinonimai. Žemėlapius iš dalies apima „Meškiuko lobis“.
 
 - **[„Gyvūnai“ · 41 iliustracija](http://localhost:3000/gyvunai-41.html)** · 2026-12-22 įkelta. Toliau su vaiku palyginti garnį ir gervę, sniegeną ir kikilį. Kiaunė ir ūdra užduotyje kartu nerodomos.
 
@@ -89,6 +91,8 @@ Vartotojas pasiūlė atskirai išskirti veiklas, kuriose reikia ką nors padaryt
 [MVP planas](notion/00-mvp.md) · [Ankstesnė „Claude“ peržiūra](notion/01-06b.md) · [Konkurentai](notion/02-konkurentai.md) · [Synthesis, Dino ir animacijos](notion/03-synthesis-dino.md) · [Šeimos misijos](notion/04-misijos.md) · [51 užduoties auditas](notion/05-auditas.md). Tai vienkartinė kopija. Dabartinę eigą atnaujiname čia.
 
 ## Darbų istorija
+
+2026-12-23 · „Codex“ sugeneravo ir importavo 60 iliustracijų užduotims #4–12. Importuojant permatomus PNG, objekto ribos nustatomos pagal 5 % alfa slenkstį. Beveik nematomi taškai nebeišstumia piešinio iš centro. Moneta, sniego gniūžtė ir muilas pergeneruoti. Patikra praėjo visiems 337 failams, galerija ir 60 naujų WebP nuorodų grąžina HTTP 200.
 
 2026-12-22 · „Codex“ įkėlė kortelių [„Kaip jaučiasi?“](http://localhost:3000/sprites/card-jausmai.webp) ir [„Priešingybės“](http://localhost:3000/sprites/card-priesingybes.webp) iliustracijas. Abi 512×512 su alfa, abi nuorodos grąžina HTTP 200. Kataloge yra 277 iš 277 failų. Toliau – naujų temų iliustracijos, kai atsiras aprašymai.
 

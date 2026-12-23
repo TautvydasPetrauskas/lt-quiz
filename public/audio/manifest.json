@@ -47458,5 +47458,11 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-23T14:41:29.642Z",
     "trimmed": true
+  },
+  "lt-yq6kfq": {
+    "text": "Nuotykiai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-23T21:01:33.741Z",
+    "trimmed": true
   }
 }
