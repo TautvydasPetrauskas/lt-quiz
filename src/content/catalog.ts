@@ -400,26 +400,27 @@ export const CATEGORIES = [
   },
   {
     id: 'pasaulis',
-    title: 'Pasaulis',
-    emoji: '🌍',
-    // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md); „pasaulis“ — visos kartu
+    title: 'Gamta',
+    emoji: '🌳',
+    // pasaulio pažinimas (founderis 2026-12-20; 19-pasaulis-programa.md); 2026-12-23 padalinta į „Gamta“ ir
+    // „Aš ir kiti“ — buvo 15 kortelių. Kortelė „pasaulis“ — visos pasaulio užduotys kartu.
     cards: [
       'pasaulis',
-      'kuno-dalys',
-      'jausmai',
-      'priesingybes',
-      'misles',
-      'klausyk',
-      'skesta',
-      'kur-ismesti',
-      'kas-ka-dirba',
-      'diena-naktis',
-      'sveika',
       'koks-medis',
-      'kuo-keliausi',
       'gyva-negyva',
       'metu-laikai',
+      'diena-naktis',
+      'skesta',
+      'kur-ismesti',
+      'priesingybes',
+      'misles',
     ],
+  },
+  {
+    id: 'as-ir-kiti',
+    title: 'Aš ir kiti',
+    emoji: '🧒',
+    cards: ['kuno-dalys', 'jausmai', 'sveika', 'kas-ka-dirba', 'kuo-keliausi', 'klausyk'],
   },
   {
     // founderis 2026-12-22: „atskirai paukščiai, atskirai gyvūnai, atskirai vandens… išplėsti stipriai“

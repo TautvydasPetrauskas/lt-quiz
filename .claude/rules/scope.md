@@ -18,7 +18,7 @@ Greitesnis lygių kilimas, nauji užduočių tipai, esamų įvairinimas, tema �
 **Piešimas** (founderis 2026-11-28: „mažoji nori piešti“): piešimo lenta + spalvinimo knygelė — padaryta. Toliau: sujunk taškus, spalvink pagal skaičių. Eiga — `docs/product/07-kas-toliau.md`.
 
 **Pasaulio pažinimas** (founderis 2026-12-20: „reikia kūno dalių 5 metų vaikui… tada jau pradėsim daugiau? Lietuva?
-vėliava, žodžiu pasaulio pažinimas? medžiai? koks medis? koks gyvūnas“): atskiras skirtukas „Pasaulis“. Pirma kūno dalys,
+vėliava, žodžiu pasaulio pažinimas? medžiai? koks medis? koks gyvūnas“): atskiras skirtukas „Pasaulis“ (2026-12-23 padalintas į „Gamta“ ir „Aš ir kiti“). Pirma kūno dalys,
 gyvūnai, medžiai (Lietuvos vėliava ištrinta 2026-12-22 — per lengva); kitos temos (`docs/product/08-ka-ismokti.md`) — po playtest'o.
 
 **Tikslų lenta** (founderis 2026-12-17): tėvai nustato tikslą + prizą, vaikas klijuoja lipdukus; IndexedDB, vėliau online — `docs/product/14-tikslai.md`.

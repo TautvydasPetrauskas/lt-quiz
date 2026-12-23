@@ -41,6 +41,7 @@ const CATEGORY_TONE: Record<CategoryId, Tone> = {
   gyvenimas: 'topic-mix',
   raides: 'primary',
   pasaulis: 'correct',
+  'as-ir-kiti': 'topic-people',
   gyvunai: 'hint',
   kita: 'topic-draw',
 };
@@ -101,10 +102,10 @@ export function TopicsScreen() {
       </header>
 
       {/* kategorijų skirtukai */}
-      {/* 7 skirtukai: siaurame telefone (< 480 px) — 2 eilės po 4, kad nebūtų slinkimo į šoną
+      {/* 9 skirtukai (2026-12-23 + „Aš ir kiti“; planšetėje turi tilpti į vieną eilę): siaurame telefone (< 480 px) — 2 eilės po 5 (320 px: 5 × 56 + 4 × 4 = 296 telpa), kad nebūtų slinkimo į šoną
           (founderis 2026-12-14: 329 px lange skirtukai išlindo) */}
       <nav
-        className="grid grid-cols-4 gap-2 min-[480px]:flex min-[480px]:flex-wrap min-[480px]:justify-center min-[480px]:gap-1 sm:gap-2 md:gap-3"
+        className="grid grid-cols-5 gap-1 min-[360px]:gap-2 min-[480px]:flex min-[480px]:flex-wrap min-[480px]:justify-center min-[480px]:gap-1 sm:gap-2"
         aria-label="Kategorijos"
       >
         {CATEGORIES.map((c) => {
@@ -119,14 +120,14 @@ export function TopicsScreen() {
               data-category={c.id}
               onClick={() => choose(c.id)}
               className={cn(
-                'flex min-h-14 min-w-14 flex-col items-center justify-center gap-0.5 px-1 py-1 sm:min-h-16 sm:min-w-16 sm:px-2 md:min-w-20 md:px-1.5 md:py-2 lg:min-w-24',
+                'flex min-h-14 min-w-14 flex-col items-center justify-center gap-0.5 px-1 py-1 sm:min-h-16 sm:min-w-16 sm:px-2 md:min-w-20 md:px-1.5 md:py-2',
                 active ? '-translate-y-1 shadow-lift' : 'opacity-80',
               )}
             >
               <span aria-hidden className="text-2xl leading-none sm:text-3xl md:text-5xl">
                 {c.emoji}
               </span>
-              <span className="hidden text-xs font-extrabold md:block lg:text-sm">{c.title}</span>
+              <span className="hidden text-xs font-extrabold md:block">{c.title}</span>
               {c.cards.some(isNew) && <NewDot />}
             </Pressable>
           );

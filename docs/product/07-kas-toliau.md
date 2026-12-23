@@ -1,6 +1,6 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-22. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-23. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ## Aktyvūs sprendimai · 2026-12-21
@@ -21,6 +21,8 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 Visas priešmokyklinio ugdymo programos žemėlapis ir spragų eilė — [20-priesmokyklinio-programa.md](20-priesmokyklinio-programa.md).
 Kitas darbas imamas iš ten eilės tvarka.
 
+- [ ] „Codex“ · 2026-12-23 · Generuojamos 9 kortelės ir 51 objektas užduotims #4–12.
+
 - [x] **„Claude“ · 2026-12-22 · #1 🤖 Nuvesk robotuką** (Mat. B2–B3, skaitmeninė kompetencija) — padaryta, „Logika ir formos“ skirtuke. [Kortelės paveikslėlis įkeltas](http://localhost:3000/sprites/card-robotukas.webp). Liko bandymas su vaiku.
 - [x] **„Claude“ · 2026-12-22 · #2 😊 Kaip jaučiasi?** (Sveik. A2) — padaryta, „Pasaulio“ skirtuke; veidukai SVG.
 - [x] **„Claude“ · 2026-12-22 · #3 ↔️ Priešingybės** (Kalb. A6) — padaryta, „Pasaulio“ skirtuke.
@@ -36,7 +38,8 @@ Kitas darbas imamas iš ten eilės tvarka.
 - [x] „Po lygiai“ (Daugiau ar mažiau, nuo ★★★) — padaryta 2026-12-22.
 - [x] „Virš“ (Kur padėti?, nuo ★★★) — padaryta 2026-12-22. „Už“ — reikia baldo iš priekio, laukia founderio.
 - [x] 20 dok. lentelės atnaujintos 2026-12-22. Liko: „tirpsta“ (prie Skęsta ar plūduriuoja?), sinonimai (5-mečiui sunku — po playtest'o), žemėlapiai (🟡 Meškiuko lobis).
-- [ ] **Founderiui (playtest):** 12 naujų kortelių — robotukas, jausmai, priešingybės, skęsta, kur išmesti, kubas ar rutulys, kas ką dirba, diena ir naktis, mįslės, iškylautojai, sveika ar tik kartais, klausyk ir atsakyk; ir „po lygiai“, „virš“. Kurios patiko, kurios per lengvos ar sunkios? **Codex:** paveikslėlių partija `assets/prompts/CODEX.md`.; tada peržiūrėti 20 dok. lenteles, ar liko ⬜. **Founderiui:** „Pasaulio“ skirtuke dabar daug kortelių — gal verta jį padalinti (pvz. „Gamta“ ir „Aš ir kiti“)?
+- [ ] **Founderiui (playtest):** 12 naujų kortelių — robotukas, jausmai, priešingybės, skęsta, kur išmesti, kubas ar rutulys, kas ką dirba, diena ir naktis, mįslės, iškylautojai, sveika ar tik kartais, klausyk ir atsakyk; ir „po lygiai“, „virš“. Kurios patiko, kurios per lengvos ar sunkios? **Codex:** paveikslėlių partija `assets/prompts/CODEX.md`.
+- [x] **„Claude“ · 2026-12-23 · „Pasaulis“ padalintas** (founderis: „padalinti“). 🌳 **Gamta**: visos kartu, koks medis, gyva ar negyva, metų laikai, diena ir naktis, skęsta, kur išmesti, priešingybės, mįslės. 🧒 **Aš ir kiti**: kūno dalys, jausmai, sveika, kas ką dirba, kuo keliausi, klausyk ir atsakyk. (Bandyta kalbines korteles dėti į „Raides“ — 13 kortelių netelpa be slinkimo.) Skirtukų juosta suspausta — iPad'e gulsčiai 9 skirtukai telpa vienoje eilėje.
 - `pnpm images:import` be argumentų dabar importuoja tik naujus raw failus. 2026-12-22 pilnas importas buvo perrašęs rankomis pataisytą `goat.webp` ir visų įrašų datas. Iš naujo importuoti visus: `--all`.
 - Kalėdiniai spalvinimo paveikslėliai — founderis 2026-12-22: „praleidžiam“.
 - „Nuotykių“ skirtukas — founderis pasirinko kaip kitą Codex pasiūlymą, bet tuoj po to pasakė dirbti pagal programą; laukia.

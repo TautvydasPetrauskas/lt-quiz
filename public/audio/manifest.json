@@ -47452,5 +47452,11 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-22T21:09:24.440Z",
     "trimmed": true
+  },
+  "lt-rudw5h": {
+    "text": "Aš ir kiti.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-23T14:41:29.642Z",
+    "trimmed": true
   }
 }

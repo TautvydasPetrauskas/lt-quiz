@@ -85,12 +85,27 @@ for (const f of todo) {
   const fill = alpha.some((a) => a > 0.5)
     ? corners.flatMap(([x, y]) => ['-draw', `color ${x},${y} floodfill`])
     : [];
+  // Pavieniai beveik permatomi taškai išplečia -trim rėmą ir nustumia objektą.
+  // Rėmą matuojame pagal alfa kaukę, o kerpame originalą su glotniais kraštais.
+  const bounds = fill.length
+    ? ''
+    : magick(
+        `${src}[0]`,
+        '+repage',
+        '-alpha',
+        'extract',
+        '-threshold',
+        '5%',
+        '-format',
+        '%@',
+        'info:',
+      );
   magick(
     `${src}[0]`,
     '-alpha',
     'set',
     ...(fill.length ? ['-fuzz', '8%', '-fill', 'none', ...fill] : []),
-    '-trim',
+    ...(bounds && !bounds.startsWith('0x0') ? ['+repage', '-crop', bounds] : ['-trim']),
     '+repage',
     '-resize',
     `${FIT}x${FIT}`,

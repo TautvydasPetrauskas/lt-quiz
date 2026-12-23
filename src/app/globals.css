@@ -65,6 +65,8 @@
   --color-topic-mix-deep: #23955a;
   --color-topic-draw: #ffb84d; /* „Piešti“ — ne sesija, atskira kortelė */
   --color-topic-draw-deep: #e0901a;
+  --color-topic-people: #4dd0c8; /* „Aš ir kiti“ */
+  --color-topic-people-deep: #2a9f98;
 
   /* savaitės dienos (vaivorykštės tvarka, kiekviena diena visada ta pati spalva) — „Savaitės dienos“ */
   --color-day-1: #e5484d;

@@ -37,7 +37,7 @@ const root = process.cwd();
  * Dabartinė partija Codex'ui — visi `todo` (failo dar nėra). Paruošus naują partiją, pakeisti datą:
  * ji matosi CODEX.md viršuje, kad founderis Codex'ui galėtų duoti vieną eilutę.
  */
-const BATCH = '2026-12-22';
+const BATCH = '2026-12-23';
 const style: Style = JSON.parse(readFileSync(join(root, 'assets/prompts/style.json'), 'utf8'));
 const outPath = join(root, 'assets/prompts/sprites.json');
 const existing: Record<string, Entry> = existsSync(outPath)

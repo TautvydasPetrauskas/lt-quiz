@@ -368,7 +368,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-skesta.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "card-kur-ismesti",
@@ -379,7 +383,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kur-ismesti.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "card-kubas-rutulys",
@@ -390,7 +398,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kubas-rutulys.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "card-kas-ka-dirba",
@@ -401,7 +413,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kas-ka-dirba.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "card-diena-naktis",
@@ -412,7 +428,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-diena-naktis.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "card-misles",
@@ -423,7 +443,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-misles.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "card-iskylautojai",
@@ -434,7 +458,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-iskylautojai.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "card-sveika",
@@ -445,7 +473,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-sveika.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "card-klausyk",
@@ -456,7 +488,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-klausyk.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "card-robotukas",
@@ -4272,7 +4308,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/key.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "coin",
@@ -4283,7 +4323,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/coin.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "spoon",
@@ -4294,7 +4338,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/spoon.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "anchor",
@@ -4305,7 +4353,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/anchor.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "feather",
@@ -4316,7 +4368,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/feather.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "stick",
@@ -4327,7 +4383,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/stick.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "nail",
@@ -4338,7 +4398,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/nail.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "paperclip",
@@ -4349,7 +4413,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/paperclip.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "magnet",
@@ -4360,7 +4428,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/magnet.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "newspaper",
@@ -4371,7 +4443,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/newspaper.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "cardboard",
@@ -4382,7 +4458,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/cardboard.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "notebook",
@@ -4393,7 +4473,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/notebook.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "plasticbottle",
@@ -4404,7 +4488,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/plasticbottle.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "yogurt",
@@ -4415,7 +4503,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/yogurt.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "plasticbag",
@@ -4426,7 +4518,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/plasticbag.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "glassbottle",
@@ -4437,7 +4533,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/glassbottle.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "jar",
@@ -4448,7 +4548,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/jar.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "bananapeel",
@@ -4459,7 +4563,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/bananapeel.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "applecore",
@@ -4470,7 +4578,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/applecore.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "eggshell",
@@ -4481,7 +4593,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/eggshell.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "dice",
@@ -4492,7 +4608,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/dice.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "toyblock",
@@ -4503,7 +4623,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/toyblock.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "giftbox",
@@ -4514,7 +4638,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/giftbox.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "orange",
@@ -4525,7 +4653,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/orange.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "icecube",
@@ -4536,7 +4668,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/icecube.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "snowball",
@@ -4547,7 +4683,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/snowball.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "firefighter",
@@ -4558,7 +4698,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/firefighter.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "doctor",
@@ -4569,7 +4713,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/doctor.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "chef",
@@ -4580,7 +4728,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/chef.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "builder",
@@ -4591,7 +4743,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/builder.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "gardener",
@@ -4602,7 +4758,11 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, multiple objects, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/gardener.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "codex-imagegen",
+      "date": "2026-12-23"
+    }
   },
   {
     "id": "police",
