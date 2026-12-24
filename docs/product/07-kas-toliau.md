@@ -1,6 +1,6 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-23. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-24. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ## Aktyvūs sprendimai · 2026-12-21
@@ -21,8 +21,6 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 Visas priešmokyklinio ugdymo programos žemėlapis ir spragų eilė — [20-priesmokyklinio-programa.md](20-priesmokyklinio-programa.md).
 Kitas darbas imamas iš ten eilės tvarka.
 
-- [ ] **„Codex“ · 2026-12-23 · Baigiamoji 60 iliustracijų patikra:** tikrinami originalai, importuoti failai ir galerijos nuorodos. Toliau – gyvas bandymas su vaiku.
-
 - [x] **„Claude“ · 2026-12-22 · #1 🤖 Nuvesk robotuką** (Mat. B2–B3, skaitmeninė kompetencija) — padaryta, „Logika ir formos“ skirtuke. [Kortelės paveikslėlis įkeltas](http://localhost:3000/sprites/card-robotukas.webp). Liko bandymas su vaiku.
 - [x] **„Claude“ · 2026-12-22 · #2 😊 Kaip jaučiasi?** (Sveik. A2) — padaryta, „Aš ir kiti“ skirtuke; veidukai SVG.
 - [x] **„Claude“ · 2026-12-22 · #3 ↔️ Priešingybės** (Kalb. A6) — padaryta, „Gamta“ skirtuke.
@@ -37,7 +35,7 @@ Kitas darbas imamas iš ten eilės tvarka.
 - [x] **„Claude“ · 2026-12-22 · #12 👂 Klausyk ir atsakyk** (Kalb. A3) — padaryta, „Aš ir kiti“ skirtuke.
 - [x] „Po lygiai“ (Daugiau ar mažiau, nuo ★★★) — padaryta 2026-12-22.
 - [x] „Virš“ (Kur padėti?, nuo ★★★) — padaryta 2026-12-22. „Už“ — reikia baldo iš priekio, laukia founderio.
-- [x] 20 dok. lentelės atnaujintos 2026-12-22. Liko: „tirpsta“ (prie Skęsta ar plūduriuoja?), sinonimai (5-mečiui sunku — po playtest'o), žemėlapiai (🟡 Meškiuko lobis).
+- [x] 20 dok. lentelės atnaujintos 2026-12-23. Tirpimas paliktas bandymui namie, sinonimai – pokalbiui. Žemėlapius iš dalies apima „Meškiuko lobis“ ir robotukas; naujos kortelės laukia playtest'o.
 - [ ] **Founderiui (playtest):** 12 naujų kortelių — robotukas, jausmai, priešingybės, skęsta, kur išmesti, kubas ar rutulys, kas ką dirba, diena ir naktis, mįslės, iškylautojai, sveika ar tik kartais, klausyk ir atsakyk; ir „po lygiai“, „virš“. Kurios patiko, kurios per lengvos ar sunkios?
 - [x] **„Claude“ · 2026-12-23 · „Pasaulis“ padalintas** (founderis: „padalinti“). 🌳 **Gamta**: visos kartu, koks medis, gyva ar negyva, metų laikai, diena ir naktis, skęsta, kur išmesti, priešingybės, mįslės. 🧒 **Aš ir kiti**: kūno dalys, jausmai, sveika, kas ką dirba, kuo keliausi, klausyk ir atsakyk. (Bandyta kalbines korteles dėti į „Raides“ — 13 kortelių netelpa be slinkimo.) Skirtukų juosta suspausta — iPad'e gulsčiai 9 skirtukai telpa vienoje eilėje.
 - `pnpm images:import` be argumentų dabar importuoja tik naujus raw failus. 2026-12-22 pilnas importas buvo perrašęs rankomis pataisytą `goat.webp` ir visų įrašų datas. Iš naujo importuoti visus: `--all`.
@@ -48,17 +46,17 @@ Kitas darbas imamas iš ten eilės tvarka.
 
 1. [x] **„Pasaulio“ DUK — padaryta 2026-12-22 („Claude“):** klausimas „Ką vaikas sužino apie gamtą ir pasaulį?“ su „Kur gyvena?“, „Kaip žiemoja?“, „Koks medis?“, „Koks metų laikas?“; tėvų zonoje + priešmokyklinio, gamtos mokslų ir visuomeninio ugdymo nuorodos. Pradinis užrašas: [Programos žemėlapis](19-pasaulis-programa.md) parengtas. Patikrinus [DUK](../../src/features/parent/ProgramFaq.tsx), „Pasaulio“ pavyzdžių dar nėra. Pridėti „Kur gyvena?“, „Koks medis?“ ir „Koks metų laikas?“, paaiškinti, ką stebėti namuose. Atskirti priešmokyklinę programą ir 1–2 klasių turinį. Oficialias nuorodas rodyti tik tėvų zonoje.
 
-Likę penki punktai yra „Codex“ pasiūlymai. Vartotojas jų įgyvendinimo dar nepatvirtino.
+2, 3, 4 ir 6 punktai yra „Codex“ pasiūlymai. Vartotojas jų įgyvendinimo dar nepatvirtino. 5 punktas patvirtintas ir įgyvendintas 2026-12-23.
 
 2. **Pagalba pagal klaidą.** Pirmiausia siūloma „Trumpuose sakiniuose“ išbandyti garsinę užuominą ir trumpą animaciją, kai vaikas supainioja ANT ir PO.
 3. **Skaitymo supratimas.** Pagal [„Kas turi kamuolį?“](http://localhost:3000/kalbos-planas.html#istorija) pasiūlyti vaikui perskaityti trumpą istoriją, atsakyti į klausimą ir atkurti įvykių eilę.
 4. **Matematika.** [Plane](18-pirma-klase-matematika.md) aprašyta balsų diagrama, skaičių lentelė iki 100 ir matavimas liniuote. Ankstesnė „Kiek kaladėlių?“ idėja atmesta 2026-12-14.
-5. **Nuotykiai.** Siūlomas atskiras skirtukas kelių veiksmų misijoms „Iškyla“ ir „Meškiuko lobis“. Atrankos kriterijai pateikti žemiau.
+5. **Nuotykiai – padaryta („Claude“, 2026-12-23).** Atskiras skirtukas kelių veiksmų misijoms „Iškyla“ ir „Meškiuko lobis“. Toliau – gyvas bandymas su vaiku.
 6. **Pažangos ataskaita tėvams.** Dabar matomi įgūdžio lygis, bandymai ir teisingų atsakymų iš pirmo karto dalis. Siūloma paaiškinti, kas vaikui pavyksta savarankiškai, kur dažniau prireikia pagalbos ir kurią kortelę išbandyti toliau. Pirmiausia išsiaiškinti, ką galima pagrįsti turimais duomenimis.
 
 ### Dabartinė būklė ir peržiūros
 
-- **[9 kortelės ir 51 objektas](http://localhost:3000/uzduotys-60.html)** · „Codex“ · 2026-12-23 · Įkelta. Toliau su vaiku išbandyti [naujas užduotis](http://localhost:3000/temos). Programos lentelėse liko tirpimas ir sinonimai. Žemėlapius iš dalies apima „Meškiuko lobis“.
+- **[9 kortelės ir 51 objektas](http://localhost:3000/uzduotys-60.html)** · „Codex“ · Patikrinta 2026-12-24: visi 60 originalų 1024 × 1024 su alfa, 337/337 importuotų failų be klaidų; galerija ir 60 paveikslėlių grąžina HTTP 200. Toliau su vaiku išbandyti [naujas užduotis](http://localhost:3000/temos). Tirpimas skirtas bandymui namie, sinonimai – pokalbiui; nauji žemėlapiai laukia playtest'o.
 
 - **[„Gyvūnai“ · 41 iliustracija](http://localhost:3000/gyvunai-41.html)** · 2026-12-22 įkelta. Toliau su vaiku palyginti garnį ir gervę, sniegeną ir kikilį. Kiaunė ir ūdra užduotyje kartu nerodomos.
 
@@ -74,9 +72,9 @@ Likę penki punktai yra „Codex“ pasiūlymai. Vartotojas jų įgyvendinimo da
 - [x] **„Claude“ · 2026-12-21 · Tikslų lenta: savas dienų skaičius, pradžia praeityje, „neįvykdyta“ diena — padaryta.** Founderis: „reikia savo skaičių įrašyti dienų… pasirenku kada pradėta… pažymėti, kad viena diena neįvykdžiau, ir toliau vykdyti“. Tėvų zonoje: laukelis „savas“ (1–30), „Pradėta“ data, dienų juostoje tuščia → lipdukas → ✕ neįvykdyta → tuščia ([14-tikslai.md](14-tikslai.md)). ✕ vaikui nerodomas, nieko nenunulina. Testai: `tests/goals.test.ts`, E2E 8 įrenginiai. Pataisyta po founderio pastabų: laukelio ↑/↓ nebenunulina (laukelis turi savo tekstą); pradžią perkėlus prieš „iš naujo“ dieną senas bandymas sujungiamas su dabartiniu (dienos nebeskaičiuojamos dukart; seni įrašai pataisomi įkeliant); rekordas tėvams ir vaikui vienodas; dienų juostoje visada data. Vaiko lenta rodo tas pačias dienas kaip tėvų zona (lipdukas / ✕ / tuščia, su data; founderis: „kur sekmadienis?“) — telpa visuose 8 įrenginiuose ir su 21 lipduko lenta.
 - [x] **„Claude“ · 2026-12-20 · Kūno dalys — padaryta.** Spaudžiamos sritys sudėtos ant `ill-kuno-dalys` (`content/body.ts` `BODY_HOTSPOTS`, patikrinta akimis uždėjus ant paveikslėlio). Neužsikrovus — piešta figūra. Testas: kiekviena dalis pasiekiama. E2E — 8 įrenginiai.
 
-### Naujausias vartotojo klausimas · veiklos su misija
+### Įgyvendintas sprendimas · veiklos su misija
 
-Vartotojas pasiūlė atskirai išskirti veiklas, kuriose reikia ką nors padaryti. **Siūloma „Nuotykių“ kategorija** su „Iškyla“ ir „Meškiuko lobiu“. Atrankos požymis – kelių veiksmų misija su bendra pabaiga. „Parduotuvė“ lieka „Iš gyvenimo“, „Spalvink pagal skaičių“ lieka „Skaičiuose“. Vien atskiras maršrutas ar tempimas nėra pakankama priežastis perkelti veiklą. Jei įgyvendinama, įgarsinti skirtuką, patikrinti abi nuorodas, vienintelę kiekvienos kortelės vietą ir telpamumą abiem ekrano kryptimis. Kol kas tai pasiūlymas.
+Vartotojas pasirinko **„Nuotykių“ kategoriją** su „Iškyla“ ir „Meškiuko lobiu“; „Claude“ ją įgyvendino 2026-12-23. Atrankos požymis – kelių veiksmų misija su bendra pabaiga. „Parduotuvė“ lieka „Iš gyvenimo“, „Spalvink pagal skaičių“ lieka „Skaičiuose“. Vien atskiras maršrutas ar tempimas nėra pakankama priežastis perkelti veiklą. Toliau – gyvas bandymas su vaiku, naujos misijos po jo.
 
 ### Atviri patikros darbai · išsamūs [atkūrimo žingsniai](notion/05-auditas.md)
 
@@ -91,6 +89,8 @@ Vartotojas pasiūlė atskirai išskirti veiklas, kuriose reikia ką nors padaryt
 [MVP planas](notion/00-mvp.md) · [Ankstesnė „Claude“ peržiūra](notion/01-06b.md) · [Konkurentai](notion/02-konkurentai.md) · [Synthesis, Dino ir animacijos](notion/03-synthesis-dino.md) · [Šeimos misijos](notion/04-misijos.md) · [51 užduoties auditas](notion/05-auditas.md). Tai vienkartinė kopija. Dabartinę eigą atnaujiname čia.
 
 ## Darbų istorija
+
+2026-12-24 · „Codex“ užbaigė 60 iliustracijų patikrą: visi originalai 1024 × 1024 su alfa, partija peržiūrėta kontaktiniame lape, viso katalogo patikra 337/337 be klaidų. Galerija ir visi 60 WebP grąžina HTTP 200. Sutvarkytas sugeneruotos paveikslėlių lentelės formatavimas; `pnpm check` praėjo, 996 testai, liko esami lint perspėjimai. Plane pašalinti pasenę teiginiai apie dar siūlomą „Nuotykių“ skirtuką ir likusias programos korteles. Toliau – gyvas bandymas su vaiku; naujų patvirtintų paveikslėlių aprašymų nėra.
 
 2026-12-23 · „Codex“ sugeneravo ir importavo 60 iliustracijų užduotims #4–12. Importuojant permatomus PNG, objekto ribos nustatomos pagal 5 % alfa slenkstį. Beveik nematomi taškai nebeišstumia piešinio iš centro. Moneta, sniego gniūžtė ir muilas pergeneruoti. Patikra praėjo visiems 337 failams, galerija ir 60 naujų WebP nuorodų grąžina HTTP 200.
 
