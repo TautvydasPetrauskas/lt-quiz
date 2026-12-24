@@ -70,9 +70,11 @@ export function useAppState(): State {
 export const getAppState = getSnapshot;
 
 export const actions = {
-  recordAttempt(skillId: string, firstTry: boolean, generatorId?: string) {
+  recordAttempt(skillId: string, firstTry: boolean, generatorId?: string, hinted = false) {
     ensureLoaded();
-    set({ progress: recordAttempt(state.progress, skillId, firstTry, generatorId) });
+    set({
+      progress: recordAttempt(state.progress, skillId, firstTry, generatorId, new Date(), hinted),
+    });
   },
   /** Sesijos pabaiga: lygiai keičiami čia (ne per sesiją). Grąžina įgūdžius, kurių lygis pakilo. */
   recordSessionDone(results: readonly SessionResult[]): string[] {

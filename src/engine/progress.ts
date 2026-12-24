@@ -30,7 +30,13 @@ export type ProgressV1 = {
   types?: Record<string, TypeStats>;
 };
 
-export type TypeStats = { attempts: number; firstTry: number; lastPlayedAt: string };
+export type TypeStats = {
+  attempts: number;
+  firstTry: number;
+  lastPlayedAt: string;
+  /** Kiek kartų buvo paryškintas teisingas atsakymas (po 3 klaidų) — tėvų ataskaitai. Seni duomenys — be jo. */
+  hinted?: number;
+};
 
 export interface KeyValueStore {
   get(key: string): string | null;
@@ -109,6 +115,7 @@ export function recordAttempt(
   firstTry: boolean,
   generatorId?: string,
   now = new Date(),
+  hinted = false,
 ): ProgressV1 {
   const prev = p.skills[skillId] ?? initialSkillState();
   const played = generatorId
@@ -122,6 +129,7 @@ export function recordAttempt(
           attempts: (t?.attempts ?? 0) + 1,
           firstTry: (t?.firstTry ?? 0) + (firstTry ? 1 : 0),
           lastPlayedAt: now.toISOString(),
+          hinted: (t?.hinted ?? 0) + (hinted ? 1 : 0),
         },
       }
     : p.types;

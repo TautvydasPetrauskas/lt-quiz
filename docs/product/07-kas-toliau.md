@@ -46,13 +46,17 @@ Kitas darbas imamas iš ten eilės tvarka.
 
 1. [x] **„Pasaulio“ DUK — padaryta 2026-12-22 („Claude“):** klausimas „Ką vaikas sužino apie gamtą ir pasaulį?“ su „Kur gyvena?“, „Kaip žiemoja?“, „Koks medis?“, „Koks metų laikas?“; tėvų zonoje + priešmokyklinio, gamtos mokslų ir visuomeninio ugdymo nuorodos. Pradinis užrašas: [Programos žemėlapis](19-pasaulis-programa.md) parengtas. Patikrinus [DUK](../../src/features/parent/ProgramFaq.tsx), „Pasaulio“ pavyzdžių dar nėra. Pridėti „Kur gyvena?“, „Koks medis?“ ir „Koks metų laikas?“, paaiškinti, ką stebėti namuose. Atskirti priešmokyklinę programą ir 1–2 klasių turinį. Oficialias nuorodas rodyti tik tėvų zonoje.
 
-2, 3, 4 ir 6 punktai yra „Codex“ pasiūlymai. Vartotojas jų įgyvendinimo dar nepatvirtino. 5 punktas patvirtintas ir įgyvendintas 2026-12-23.
+2, 3 ir 4 punktai yra „Codex“ pasiūlymai. 5 ir 6 įgyvendinti (founderis 2026-12-24: „kol išbandysim, vis tiek daryk kitas užduotis pagal docs“).
 
 2. **Pagalba pagal klaidą.** Pirmiausia siūloma „Trumpuose sakiniuose“ išbandyti garsinę užuominą ir trumpą animaciją, kai vaikas supainioja ANT ir PO.
 3. **Skaitymo supratimas.** Pagal [„Kas turi kamuolį?“](http://localhost:3000/kalbos-planas.html#istorija) pasiūlyti vaikui perskaityti trumpą istoriją, atsakyti į klausimą ir atkurti įvykių eilę.
-4. **Matematika.** [Plane](18-pirma-klase-matematika.md) aprašyta balsų diagrama, skaičių lentelė iki 100 ir matavimas liniuote. Ankstesnė „Kiek kaladėlių?“ idėja atmesta 2026-12-14.
+4. **Matematika.** [Plane](18-pirma-klase-matematika.md) aprašyta skaičių lentelė iki 100 (balsų diagrama padaryta — „Iškylautojai“). 1 klasę plečiam tik po playtest'o.
 5. **Nuotykiai – padaryta („Claude“, 2026-12-23).** Atskiras skirtukas kelių veiksmų misijoms „Iškyla“ ir „Meškiuko lobis“. Toliau – gyvas bandymas su vaiku.
-6. **Pažangos ataskaita tėvams.** Dabar matomi įgūdžio lygis, bandymai ir teisingų atsakymų iš pirmo karto dalis. Siūloma paaiškinti, kas vaikui pavyksta savarankiškai, kur dažniau prireikia pagalbos ir kurią kortelę išbandyti toliau. Pirmiausia išsiaiškinti, ką galima pagrįsti turimais duomenimis.
+6. [x] **Pažangos ataskaita tėvams — padaryta („Claude“, 2026-12-24).** Tėvų zonoje skyrius „Kaip sekasi“ (`content/report.ts`, `features/parent/ProgressReport.tsx`, testas `tests/report.test.ts`). Remiasi tik įrenginio duomenimis, per visą laiką:
+   - **Sekasi be pagalbos** — ≥ 4 užduotys ir ≥ 75 % iš pirmo karto (ta pati riba, kaip lygiui kilti);
+   - **Dažniau prireikia pagalbos** — < 50 % iš pirmo karto arba ≥ ketvirtadalyje užduočių buvo paryškintas teisingas atsakymas (naujas laukas `types.*.hinted`, skaičiuojamas nuo 2026-12-24; seni duomenys be jo) + patarimas „pažaiskite kartu“;
+   - **Išbandyti toliau** — 3 dar nežaistos kortelės, po vieną iš skirtukų, kuriuose vaikas jau žaidžia; nuoroda veda tiesiai į kortelę.
+     Rodoma „7 iš 8“, ne procentai. Mažiau nei 8 užduotys — „per mažai duomenų“. Ribota: skaičiai kaupiami nuo pradžios, todėl pagerėjimas matosi lėtai. **Founderiui:** ar tokia ataskaita naudinga, ar trūksta „per paskutinę savaitę“?
 
 ### Dabartinė būklė ir peržiūros
 

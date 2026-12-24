@@ -14,6 +14,7 @@ import { cn } from '@/lib/cn';
 import { ADVANCE_OPTIONS, SESSION_LENGTHS } from '@/lib/storage';
 
 import { ProgramFaq } from './ProgramFaq';
+import { ProgressReport } from './ProgressReport';
 import { useParentGuard } from './unlock';
 
 /** Papildomus įgūdžius grupuojame pagal turinį, kol nėra atskiros klasės programos. */
@@ -60,6 +61,13 @@ export function ParentSettings() {
         >
           🎯 Tikslų lenta →
         </Link>
+      </Section>
+
+      <Section
+        title="Kaip sekasi"
+        note="Pagal visas išspręstas užduotis šiame įrenginyje. Niekur nesiunčiama."
+      >
+        <ProgressReport progress={progress} />
       </Section>
 
       <Section title="Sesija">

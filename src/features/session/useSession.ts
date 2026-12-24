@@ -50,6 +50,8 @@ export type SessionState = {
   mistakes: number;
   /** klaidos nuo paskutinio teisingo žingsnio — pagalbai */
   misses: number;
+  /** Šioje užduotyje jau buvo paryškintas teisingas (tėvų ataskaitai). */
+  hinted: boolean;
   /** žvaigždutės šioje sesijoje (teisingai iš pirmo karto) */
   stars: number;
   /** kiekvienos išspręstos užduoties įgūdis ir ar iš pirmo karto — lygiams sesijos pabaigoje */
@@ -104,6 +106,7 @@ function newSession(topicId: string): SessionState {
     phase: 'task',
     mistakes: 0,
     misses: 0,
+    hinted: false,
     stars: 0,
     results: [],
     levelUp: false,
@@ -166,7 +169,7 @@ export function useSession(topicId: string) {
     // ta pati užduotis antrą kartą — ilgo įvado nekartojam (`Task.again`)
     const repeat = history.current.at(-1)?.generatorId === task.generatorId;
     history.current.push(task);
-    commit({ ...cur, index, task, phase: 'task', mistakes: 0, misses: 0 });
+    commit({ ...cur, index, task, phase: 'task', mistakes: 0, misses: 0, hinted: false });
     void preloadTask(task, 400).then(() => {
       if (ref.current?.task === task) {
         void audio.say(repeat && task.again ? task.again : task.prompt);
@@ -182,7 +185,13 @@ export function useSession(topicId: string) {
     }
     const mistakes = cur.mistakes + 1;
     const misses = cur.misses + 1;
-    commit({ ...cur, mistakes, misses, wrongTick: cur.wrongTick + 1 });
+    commit({
+      ...cur,
+      mistakes,
+      misses,
+      hinted: cur.hinted || misses >= HINT_AFTER_MISTAKES,
+      wrongTick: cur.wrongTick + 1,
+    });
     audio.sfx('wrong');
     // 2-a klaida: pagalba — užduotis perskaitoma dar kartą, renderis paryškina teisingą
     void audio.sayAll([
@@ -209,7 +218,7 @@ export function useSession(topicId: string) {
         return false;
       }
       const firstTry = cur.mistakes === 0;
-      actions.recordAttempt(cur.task.skillId, firstTry, cur.task.generatorId);
+      actions.recordAttempt(cur.task.skillId, firstTry, cur.task.generatorId, cur.hinted);
       const next: SessionState = {
         ...cur,
         phase: 'correct',
