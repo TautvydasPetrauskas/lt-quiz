@@ -698,7 +698,13 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-taskas-klaustukas.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with built-in image_gen; exact model/version and seed not exposed. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP.",
+      "prompt": "a cute puppy looking curiously at a big friendly question-mark-shaped balloon and a small round dot balloon. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 PNG, genuinely transparent background with alpha. Full uncropped scene. Simple readable silhouettes at 64×64 pixels. Friendly animals with open eyes and no teeth. The punctuation is formed by the balloon silhouettes: one question-mark-shaped balloon and one small round dot balloon. No written labels."
+    }
   },
   {
     "id": "card-iki-simto",
@@ -709,7 +715,13 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-iki-simto.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with built-in image_gen; exact model/version and seed not exposed. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP.",
+      "prompt": "a cute smiling owl holding a small chalk slate board next to a stack of colorful wooden counting blocks. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 PNG, genuinely transparent background with alpha. Full uncropped scene. Simple readable silhouettes at 64×64 pixels. Friendly animals with open eyes and no teeth."
+    }
   },
   {
     "id": "card-du-budai",
@@ -720,7 +732,14 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-du-budai.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with built-in image_gen; exact model/version and seed not exposed. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP. Edited to remove colored background glow.",
+      "prompt": "a small red toy car with two neat piles of play money next to it: one big blank green banknote, and two small blank coins with a blank blue banknote. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 PNG, genuinely transparent background with alpha. Full uncropped scene. Simple readable silhouettes at 64×64 pixels. Friendly animals with open eyes and no teeth.",
+      "editPrompt": "Edit this illustration. Remove the colored glow, halos, bloom, mist, shadows, and every background pixel around the objects. The background must be genuinely transparent with alpha zero all around and between the objects. Use clean, sharp, thick dark outlines and flat cheerful children's picture-book colors with only subtle shading, matching the original requested flat-vector style. Preserve the subject and composition: exactly one small red toy car above two separate payment groups, the left group with exactly one large blank green banknote, the right group with exactly one blank blue banknote and two small blank gold coins. Keep all money completely blank, with no text, numbers, letters, currency symbols, or watermarks. All objects fully visible and not cropped. Square 1024×1024 transparent PNG."
+    }
   },
   {
     "id": "card-kur-vardas",
@@ -731,7 +750,13 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-kur-vardas.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with built-in image_gen; exact model/version and seed not exposed. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP.",
+      "prompt": "a cute puppy wearing a round blank name tag on its collar, sitting next to a small blank notebook. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 PNG, genuinely transparent background with alpha. Full uncropped scene. Simple readable silhouettes at 64×64 pixels. Friendly animals with open eyes and no teeth."
+    }
   },
   {
     "id": "card-simtalente",
@@ -742,7 +767,13 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-simtalente.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with built-in image_gen; exact model/version and seed not exposed. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP. Ten rows and ten columns checked visually; one corner tile lifted.",
+      "prompt": "a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 PNG, genuinely transparent background with alpha. Full uncropped scene. Simple readable silhouettes at 64×64 pixels. Friendly animals with open eyes and no teeth. The square board has exactly ten columns and ten rows of blank square tile positions, all visibly countable; one corner tile is raised by the owl. No numerals or letters on any tile. The board faces straight forward, with the owl beside it rather than covering the grid."
+    }
   },
   {
     "id": "card-trumpi-sakiniai",
