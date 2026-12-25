@@ -11,6 +11,7 @@ import { copyGrid } from './copy-grid';
 import { countObjects } from './count-objects';
 import { daytime } from './daytime';
 import { feelings } from './feelings';
+import { findName } from './find-name';
 import { findNumber } from './find-number';
 import { healthy } from './healthy';
 import { hundredChart } from './hundred-chart';
@@ -171,6 +172,7 @@ export const GENERATORS: Generator[] = [
   sentenceEnd,
   arith100,
   payTwice,
+  findName,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

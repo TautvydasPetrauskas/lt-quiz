@@ -250,6 +250,13 @@ export const SKILLS: Skill[] = [
       url: 'https://emokykla.lt/upload/files/2025/10/02/matematikos-bp-1-4-kl-savokos-zymenys-formules.pdf',
     },
   },
+  {
+    id: 'capitals',
+    track: 'grade1',
+    topicId: 'klase1',
+    title: 'Didžioji raidė',
+    order: 6,
+  },
 ];
 
 /**
@@ -353,6 +360,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['simtalente', 'hundred-chart', 'Skaičių lentelė', '💯', 'grade1'],
   ['iki-simto', 'arith-100', 'Sudėtis ir atimtis iki 100', '➕', 'grade1'],
   ['du-budai', 'pay-twice', 'Sumokėk dviem būdais', '💶', 'grade1'],
+  ['kur-vardas', 'find-name', 'Kur vardas?', '🔠', 'grade1'],
   // 1–2 kl. kalba D: „Šuo miega.“ ar „Ar šuo miega?“ (2026-12-25)
   ['taskas-klaustukas', 'sentence-end', 'Taškas ar klaustukas?', '❓', 'grade1'],
 ].map(([id, generatorId, title, emoji, track], i) => ({
@@ -527,7 +535,7 @@ export const GRADE1_CATEGORIES = [
     id: 'k1-kalba',
     title: 'Lietuvių kalba',
     emoji: '📖',
-    cards: ['kas-turi-kamuoli', 'taskas-klaustukas'],
+    cards: ['kas-turi-kamuoli', 'taskas-klaustukas', 'kur-vardas'],
   },
 ] as const;
 

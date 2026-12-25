@@ -87,6 +87,8 @@ export const CARD_IMAGES: Record<string, string> = {
     'a cute smiling owl holding a small chalk slate board next to a stack of colorful wooden counting blocks',
   'du-budai':
     'a small red toy car with two neat piles of play money next to it: one big blank green banknote, and two small blank coins with a blank blue banknote',
+  'kur-vardas':
+    'a cute puppy wearing a round blank name tag on its collar, sitting next to a small blank notebook',
   simtalente:
     'a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl',
   'trumpi-sakiniai': 'a cute cat sleeping on top of a small wooden bed with a blue blanket',

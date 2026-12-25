@@ -723,6 +723,17 @@
     "status": "todo"
   },
   {
+    "id": "card-kur-vardas",
+    "kind": "card",
+    "title": "Kur vardas?",
+    "subject": "a cute puppy wearing a round blank name tag on its collar, sitting next to a small blank notebook",
+    "prompt": "a cute puppy wearing a round blank name tag on its collar, sitting next to a small blank notebook. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kur-vardas.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-simtalente",
     "kind": "card",
     "title": "Skaičių lentelė",

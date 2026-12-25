@@ -65,6 +65,17 @@ export function ItemView({ item, className }: { item: Item; className?: string }
           {item.value}
         </span>
       );
+    case 'word':
+      return (
+        <span
+          className={cn(
+            'inline-flex items-center justify-center px-1 text-3xl leading-none font-black whitespace-nowrap text-ink max-[380px]:text-2xl md:text-4xl short:text-xl',
+            className,
+          )}
+        >
+          {item.value}
+        </span>
+      );
     case 'clock':
       return <ClockFace hour={item.hour} minute={item.minute} className={className} />;
     case 'flag':

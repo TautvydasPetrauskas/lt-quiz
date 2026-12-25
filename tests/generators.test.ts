@@ -1291,3 +1291,32 @@ describe('Sumokėk dviem būdais', () => {
     expect(payStep(7, [5, 1], [5, 2])).toBe('sum');
   });
 });
+
+describe('Kur vardas?', () => {
+  it('≥ 3 skirtingi variantai, sakinio pradžia (ne vardas) nerodoma, teisingas — vardas', () => {
+    const gen = getGenerator('find-name');
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+          throw new Error('netikėta');
+        }
+        const values = t.interaction.options.map((o) =>
+          o.item.kind === 'word' ? o.item.value : '',
+        );
+        expect(values.length).toBeGreaterThanOrEqual(3);
+        expect(new Set(values).size).toBe(values.length);
+        const sol = t.solution;
+        const name = t.interaction.options.find((o) => o.id === sol.optionId)!;
+        // explain — taisyklingas sakinys: vardas jame su didžiąja raide
+        const word = name.item.kind === 'word' ? name.item.value : '';
+        expect(t.explain!.text).toContain(word.charAt(0).toLocaleUpperCase('lt') + word.slice(1));
+        for (const o of t.interaction.options) {
+          if (o.id !== sol.optionId) {
+            expect(o.id).not.toBe('w0');
+          }
+        }
+      }
+    }
+  });
+});

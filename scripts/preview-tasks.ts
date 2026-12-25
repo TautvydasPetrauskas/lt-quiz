@@ -37,7 +37,9 @@ const fmtItem = (i: Item): string =>
                           ? `🗑${i.bin}`
                           : i.kind === 'face'
                             ? `☺${i.who}:${i.feeling}`
-                            : `<${i.color} ${i.shape}>`;
+                            : i.kind === 'word'
+                              ? `«${i.value}»`
+                              : `<${i.color} ${i.shape}>`;
 
 const fmtVisual = (v: Visual): string => {
   switch (v.kind) {

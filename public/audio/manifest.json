@@ -48910,5 +48910,269 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-25T10:29:23.539Z",
     "trimmed": true
+  },
+  "lt-10vkxlb": {
+    "text": "Ar Jūratė matė jūrą?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:30.224Z",
+    "trimmed": true
+  },
+  "lt-bp8xx4": {
+    "text": "Ant žolės Rasa mato rasą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:30.364Z",
+    "trimmed": true
+  },
+  "lt-pl5yxx": {
+    "text": "Ar tu jau buvai Trakuose?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:30.472Z",
+    "trimmed": true
+  },
+  "lt-1ecx49i": {
+    "text": "Arklys Bėris ėda šieną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:30.590Z",
+    "trimmed": true
+  },
+  "lt-ej9pv6": {
+    "text": "Brolis Matas miega lovoje.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:31.183Z",
+    "trimmed": true
+  },
+  "lt-y71dnc": {
+    "text": "Aušra matė aušrą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:31.560Z",
+    "trimmed": true
+  },
+  "lt-1swngna": {
+    "text": "Gintaras rado gintarą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:31.614Z",
+    "trimmed": true
+  },
+  "lt-t04xz": {
+    "text": "Karvė Margė ganosi pievoje.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:31.672Z",
+    "trimmed": true
+  },
+  "lt-jodelx": {
+    "text": "Katinas Murkis gaudo pelę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:31.920Z",
+    "trimmed": true
+  },
+  "lt-fnn7ci": {
+    "text": "Kur dingo mūsų Ugnė?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:32.322Z",
+    "trimmed": true
+  },
+  "lt-1t03xqp": {
+    "text": "Kur vardas?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:32.443Z",
+    "trimmed": true
+  },
+  "lt-moh2h9": {
+    "text": "Klaipėda yra prie jūros.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:32.539Z",
+    "trimmed": true
+  },
+  "lt-wqi61z": {
+    "text": "Lietuva yra mūsų šalis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:32.771Z",
+    "trimmed": true
+  },
+  "lt-6wvd6q": {
+    "text": "Linas pasėjo liną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:33.100Z",
+    "trimmed": true
+  },
+  "lt-1h6qk14": {
+    "text": "Lukas žaidžia kieme.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:33.233Z",
+    "trimmed": true
+  },
+  "lt-1i6klme": {
+    "text": "Lėktuvas skrenda į Latviją.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:33.343Z",
+    "trimmed": true
+  },
+  "lt-1xcrmry": {
+    "text": "Mama Daina dainuoja dainą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:33.522Z",
+    "trimmed": true
+  },
+  "lt-39v9z1": {
+    "text": "Mano draugas Jonas bėga.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:33.943Z",
+    "trimmed": true
+  },
+  "lt-1vrpfmf": {
+    "text": "Mano draugė gyvena Lenkijoje.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:34.131Z",
+    "trimmed": true
+  },
+  "lt-197frdq": {
+    "text": "Mano dėdė dirba Alytuje.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:34.214Z",
+    "trimmed": true
+  },
+  "lt-1y62cas": {
+    "text": "Mano močiutė gyvena Kaune.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:34.318Z",
+    "trimmed": true
+  },
+  "lt-q7z2z8": {
+    "text": "Mano triušis Pūkas baltas.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:34.720Z",
+    "trimmed": true
+  },
+  "lt-ynv2jw": {
+    "text": "Mūsų šuo Rudis miega.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:35.027Z",
+    "trimmed": true
+  },
+  "lt-1bbgvgx": {
+    "text": "Mes važiuojame traukiniu į Vilnių.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:35.079Z",
+    "trimmed": true
+  },
+  "lt-14x9f7d": {
+    "text": "Nemunas yra didelė upė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:35.129Z",
+    "trimmed": true
+  },
+  "lt-1m6d3zv": {
+    "text": "Neris teka pro miestą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:35.664Z",
+    "trimmed": true
+  },
+  "lt-xzeotb": {
+    "text": "Papūga Kiki gražiai kalba.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:35.803Z",
+    "trimmed": true
+  },
+  "lt-1hopevn": {
+    "text": "Panevėžys labai gražus.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:35.960Z",
+    "trimmed": true
+  },
+  "lt-v4y9yu": {
+    "text": "Perskaityk. Kurį žodį visada rašome didžiąja raide?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:36.132Z",
+    "trimmed": true
+  },
+  "lt-78q36c": {
+    "text": "Prie Šventosios auga ąžuolai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:36.487Z",
+    "trimmed": true
+  },
+  "lt-1euoxzk": {
+    "text": "Rasa piešia namą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:36.536Z",
+    "trimmed": true
+  },
+  "lt-1pcmyu0": {
+    "text": "Rūta pasodino rūtą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:36.588Z",
+    "trimmed": true
+  },
+  "lt-1w75g6e": {
+    "text": "Senelis Petras taiso dviratį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:36.998Z",
+    "trimmed": true
+  },
+  "lt-1ubjm6r": {
+    "text": "Teta atvažiavo traukiniu iš Šiaulių.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:37.329Z",
+    "trimmed": true
+  },
+  "lt-1qd1s5p": {
+    "text": "Senelis dažnai žvejoja Dusioje.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:37.383Z",
+    "trimmed": true
+  },
+  "lt-uleqf4": {
+    "text": "Teta Giedrė kepa pyragą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:37.432Z",
+    "trimmed": true
+  },
+  "lt-1cxuyt": {
+    "text": "Vakar Tomas valgė obuolį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:37.783Z",
+    "trimmed": true
+  },
+  "lt-lgork8": {
+    "text": "Vasarą mes būsime Palangoje.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:38.201Z",
+    "trimmed": true
+  },
+  "lt-n0rrci": {
+    "text": "Vasarą mes maudėmės Plateliuose.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:38.265Z",
+    "trimmed": true
+  },
+  "lt-1bs4tv2": {
+    "text": "Vėjas pūtė, o Vėjūnas bėgo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:38.321Z",
+    "trimmed": true
+  },
+  "lt-18mji8l": {
+    "text": "Šiandien Ema skaito knygą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:38.696Z",
+    "trimmed": true
+  },
+  "lt-1t83ttc": {
+    "text": "Šuniukas Reksas garsiai loja.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:39.099Z",
+    "trimmed": true
+  },
+  "lt-lwfren": {
+    "text": "Žiogas Šokis šokinėja pievoje.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:38:39.181Z",
+    "trimmed": true
+  },
+  "lt-13mj5gq": {
+    "text": "Didelis lėktuvas skrenda į Latviją.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T10:39:57.189Z",
+    "trimmed": true
   }
 }

@@ -37,6 +37,8 @@ export type Item =
   | { kind: 'number'; value: number }
   /** Raidė (šriftu, kaip skaičius): „A“, „m“ */
   | { kind: 'letter'; value: string }
+  /** Žodis plytelėje („Kur vardas?“, 1 kl.) — mažesnis šriftas nei raidė, telpa iki ~10 raidžių. */
+  | { kind: 'word'; value: string }
   /** Rodyklinis laikrodis (SVG): `hour` 1–12, `minute` 0–55 (kas 5). */
   | { kind: 'clock'; hour: number; minute: number }
   /**

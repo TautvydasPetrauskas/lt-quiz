@@ -9,9 +9,9 @@
 
 | Grupė                | Iš viso | Liko sugeneruoti | Kur matosi                                     |
 | -------------------- | ------- | ---------------- | ---------------------------------------------- |
-| 1. Temų kortelės     | 75      | 4                | temų ekranas — pirmas, ką vaikas mato          |
+| 1. Temų kortelės     | 76      | 5                | temų ekranas — pirmas, ką vaikas mato          |
 | 2. Užduočių objektai | 267     | 0                | užduotyse (skaičiavimas, parduotuvė, varlytė…) |
-| **Iš viso**          | **342** | **4**            |                                                |
+| **Iš viso**          | **343** | **5**            |                                                |
 
 ## Kaip generuoti
 
@@ -48,7 +48,7 @@ text, letters, numbers, watermark, signature, background scenery, shadows on gro
 
 ## Suvestinė
 
-### 1. Temų kortelės (75)
+### 1. Temų kortelės (76)
 
 | #   |     | Failas                         | Kas                        |
 | --- | --- | ------------------------------ | -------------------------- |
@@ -101,32 +101,33 @@ text, letters, numbers, watermark, signature, background scenery, shadows on gro
 | 47  | ⬜  | `card-taskas-klaustukas.webp`  | Taškas ar klaustukas?      |
 | 48  | ⬜  | `card-iki-simto.webp`          | Sudėtis ir atimtis iki 100 |
 | 49  | ⬜  | `card-du-budai.webp`           | Sumokėk dviem būdais       |
-| 50  | ⬜  | `card-simtalente.webp`         | Skaičių lentelė            |
-| 51  | 🟡  | `card-trumpi-sakiniai.webp`    | Trumpi sakiniai            |
-| 52  | 🟡  | `card-kas-turi-kamuoli.webp`   | Kas turi kamuolį?          |
-| 53  | 🟡  | `card-skaityk-paspausk.webp`   | Perskaityk ir paspausk     |
-| 54  | 🟡  | `card-kur-padeti.webp`         | Kur padėti?                |
-| 55  | 🟡  | `card-simetrija.webp`          | Simetrija                  |
-| 56  | 🟡  | `card-delione.webp`            | Dėlionė iš figūrų          |
-| 57  | 🟡  | `card-kur-suklydo.webp`        | Kur suklydo?               |
-| 58  | 🟡  | `card-kas-po-ko.webp`          | Kas po ko?                 |
-| 59  | 🟡  | `card-laikrodis.webp`          | Laikrodis                  |
-| 60  | 🟡  | `card-savaites-dienos.webp`    | Savaitės dienos            |
-| 61  | 🟡  | `card-kas-dingo.webp`          | Kas dingo?                 |
-| 62  | 🟡  | `card-varlyte.webp`            | Varlytė šokinėja           |
-| 63  | 🟡  | `card-poros.webp`              | Rask poras                 |
-| 64  | 🟡  | `card-parduotuve.webp`         | Parduotuvė                 |
-| 65  | 🟡  | `card-ka-nupirksi.webp`        | Ką nupirksi?               |
-| 66  | 🟡  | `card-sujunk-taskus.webp`      | Sujunk taškus              |
-| 67  | 🟡  | `card-labirintas.webp`         | Skaičių labirintas         |
-| 68  | 🟡  | `card-idek-tiek.webp`          | Įdėk tiek, kiek reikia     |
-| 69  | 🟡  | `card-kelintas.webp`           | Kelintas eilėje?           |
-| 70  | 🟡  | `card-meskiukai.webp`          | Kam kuris tinka?           |
-| 71  | 🟡  | `card-seselis.webp`            | Kieno šešėlis?             |
-| 72  | 🟡  | `card-uzdaviniai.webp`         | Uždaviniai                 |
-| 73  | 🟡  | `card-kiek-bus.webp`           | Kiek bus?                  |
-| 74  | 🟡  | `card-kur-tieseje.webp`        | Kur skaičius tiesėje?      |
-| 75  | 🟡  | `ill-kuno-dalys.webp`          | Iliustracija: Kūno dalys   |
+| 50  | ⬜  | `card-kur-vardas.webp`         | Kur vardas?                |
+| 51  | ⬜  | `card-simtalente.webp`         | Skaičių lentelė            |
+| 52  | 🟡  | `card-trumpi-sakiniai.webp`    | Trumpi sakiniai            |
+| 53  | 🟡  | `card-kas-turi-kamuoli.webp`   | Kas turi kamuolį?          |
+| 54  | 🟡  | `card-skaityk-paspausk.webp`   | Perskaityk ir paspausk     |
+| 55  | 🟡  | `card-kur-padeti.webp`         | Kur padėti?                |
+| 56  | 🟡  | `card-simetrija.webp`          | Simetrija                  |
+| 57  | 🟡  | `card-delione.webp`            | Dėlionė iš figūrų          |
+| 58  | 🟡  | `card-kur-suklydo.webp`        | Kur suklydo?               |
+| 59  | 🟡  | `card-kas-po-ko.webp`          | Kas po ko?                 |
+| 60  | 🟡  | `card-laikrodis.webp`          | Laikrodis                  |
+| 61  | 🟡  | `card-savaites-dienos.webp`    | Savaitės dienos            |
+| 62  | 🟡  | `card-kas-dingo.webp`          | Kas dingo?                 |
+| 63  | 🟡  | `card-varlyte.webp`            | Varlytė šokinėja           |
+| 64  | 🟡  | `card-poros.webp`              | Rask poras                 |
+| 65  | 🟡  | `card-parduotuve.webp`         | Parduotuvė                 |
+| 66  | 🟡  | `card-ka-nupirksi.webp`        | Ką nupirksi?               |
+| 67  | 🟡  | `card-sujunk-taskus.webp`      | Sujunk taškus              |
+| 68  | 🟡  | `card-labirintas.webp`         | Skaičių labirintas         |
+| 69  | 🟡  | `card-idek-tiek.webp`          | Įdėk tiek, kiek reikia     |
+| 70  | 🟡  | `card-kelintas.webp`           | Kelintas eilėje?           |
+| 71  | 🟡  | `card-meskiukai.webp`          | Kam kuris tinka?           |
+| 72  | 🟡  | `card-seselis.webp`            | Kieno šešėlis?             |
+| 73  | 🟡  | `card-uzdaviniai.webp`         | Uždaviniai                 |
+| 74  | 🟡  | `card-kiek-bus.webp`           | Kiek bus?                  |
+| 75  | 🟡  | `card-kur-tieseje.webp`        | Kur skaičius tiesėje?      |
+| 76  | 🟡  | `ill-kuno-dalys.webp`          | Iliustracija: Kūno dalys   |
 
 ### 2. Užduočių objektai (267)
 
@@ -796,7 +797,15 @@ Failas: `public/sprites/card-du-budai.webp`
 a small red toy car with two neat piles of play money next to it: one big blank green banknote, and two small blank coins with a blank blue banknote. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 50. ⬜ `card-simtalente` — Skaičių lentelė
+### 50. ⬜ `card-kur-vardas` — Kur vardas?
+
+Failas: `public/sprites/card-kur-vardas.webp`
+
+```
+a cute puppy wearing a round blank name tag on its collar, sitting next to a small blank notebook. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+```
+
+### 51. ⬜ `card-simtalente` — Skaičių lentelė
 
 Failas: `public/sprites/card-simtalente.webp`
 
@@ -804,7 +813,7 @@ Failas: `public/sprites/card-simtalente.webp`
 a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 51. 🟡 `card-trumpi-sakiniai` — Trumpi sakiniai
+### 52. 🟡 `card-trumpi-sakiniai` — Trumpi sakiniai
 
 Failas: `public/sprites/card-trumpi-sakiniai.webp`
 
@@ -812,7 +821,7 @@ Failas: `public/sprites/card-trumpi-sakiniai.webp`
 a cute cat sleeping on top of a small wooden bed with a blue blanket. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 52. 🟡 `card-kas-turi-kamuoli` — Kas turi kamuolį?
+### 53. 🟡 `card-kas-turi-kamuoli` — Kas turi kamuolį?
 
 Failas: `public/sprites/card-kas-turi-kamuoli.webp`
 
@@ -820,7 +829,7 @@ Failas: `public/sprites/card-kas-turi-kamuoli.webp`
 a cute cat handing a red ball to a happy puppy. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 53. 🟡 `card-skaityk-paspausk` — Perskaityk ir paspausk
+### 54. 🟡 `card-skaityk-paspausk` — Perskaityk ir paspausk
 
 Failas: `public/sprites/card-skaityk-paspausk.webp`
 
@@ -828,7 +837,7 @@ Failas: `public/sprites/card-skaityk-paspausk.webp`
 a small wooden sign with blank letters next to two cute red mushrooms. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 54. 🟡 `card-kur-padeti` — Kur padėti?
+### 55. 🟡 `card-kur-padeti` — Kur padėti?
 
 Failas: `public/sprites/card-kur-padeti.webp`
 
@@ -836,7 +845,7 @@ Failas: `public/sprites/card-kur-padeti.webp`
 a small wooden chair with a red ball on the seat and a teddy bear under it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 55. 🟡 `card-simetrija` — Simetrija
+### 56. 🟡 `card-simetrija` — Simetrija
 
 Failas: `public/sprites/card-simetrija.webp`
 
@@ -844,7 +853,7 @@ Failas: `public/sprites/card-simetrija.webp`
 a cute butterfly with perfectly matching left and right wings next to two small towers of colorful toy cubes. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 56. 🟡 `card-delione` — Dėlionė iš figūrų
+### 57. 🟡 `card-delione` — Dėlionė iš figūrų
 
 Failas: `public/sprites/card-delione.webp`
 
@@ -852,7 +861,7 @@ Failas: `public/sprites/card-delione.webp`
 a simple toy house built from flat colorful wooden shapes: a red triangle roof on a blue square, a green triangle lying next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 57. 🟡 `card-kur-suklydo` — Kur suklydo?
+### 58. 🟡 `card-kur-suklydo` — Kur suklydo?
 
 Failas: `public/sprites/card-kur-suklydo.webp`
 
@@ -860,7 +869,7 @@ Failas: `public/sprites/card-kur-suklydo.webp`
 a row of colorful toy blocks with a magnifying glass over one odd block. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 58. 🟡 `card-kas-po-ko` — Kas po ko?
+### 59. 🟡 `card-kas-po-ko` — Kas po ko?
 
 Failas: `public/sprites/card-kas-po-ko.webp`
 
@@ -868,7 +877,7 @@ Failas: `public/sprites/card-kas-po-ko.webp`
 three little picture cards in a row: an egg, a hatching chick, a fluffy chick. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 59. 🟡 `card-laikrodis` — Laikrodis
+### 60. 🟡 `card-laikrodis` — Laikrodis
 
 Failas: `public/sprites/card-laikrodis.webp`
 
@@ -876,7 +885,7 @@ Failas: `public/sprites/card-laikrodis.webp`
 a cheerful round red alarm clock with two bells on top. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 60. 🟡 `card-savaites-dienos` — Savaitės dienos
+### 61. 🟡 `card-savaites-dienos` — Savaitės dienos
 
 Failas: `public/sprites/card-savaites-dienos.webp`
 
@@ -884,7 +893,7 @@ Failas: `public/sprites/card-savaites-dienos.webp`
 a cute toy train with seven small wagons in rainbow colors (red, orange, yellow, green, light blue, blue, purple), no numbers or letters. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 61. 🟡 `card-kas-dingo` — Kas dingo?
+### 62. 🟡 `card-kas-dingo` — Kas dingo?
 
 Failas: `public/sprites/card-kas-dingo.webp`
 
@@ -892,7 +901,7 @@ Failas: `public/sprites/card-kas-dingo.webp`
 a cute cat lifting the corner of a blue blanket, peeking at a ball, an apple and a teddy bear underneath. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 62. 🟡 `card-varlyte` — Varlytė šokinėja
+### 63. 🟡 `card-varlyte` — Varlytė šokinėja
 
 Failas: `public/sprites/card-varlyte.webp`
 
@@ -900,7 +909,7 @@ Failas: `public/sprites/card-varlyte.webp`
 a cute green frog jumping in an arc over round stepping stones. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 63. 🟡 `card-poros` — Rask poras
+### 64. 🟡 `card-poros` — Rask poras
 
 Failas: `public/sprites/card-poros.webp`
 
@@ -908,7 +917,7 @@ Failas: `public/sprites/card-poros.webp`
 two playing cards with dots leaning on each other like friends. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 64. 🟡 `card-parduotuve` — Parduotuvė
+### 65. 🟡 `card-parduotuve` — Parduotuvė
 
 Failas: `public/sprites/card-parduotuve.webp`
 
@@ -916,7 +925,7 @@ Failas: `public/sprites/card-parduotuve.webp`
 a small friendly market stall with a striped awning, sweets and a few coins on the counter. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 65. 🟡 `card-ka-nupirksi` — Ką nupirksi?
+### 66. 🟡 `card-ka-nupirksi` — Ką nupirksi?
 
 Failas: `public/sprites/card-ka-nupirksi.webp`
 
@@ -924,7 +933,7 @@ Failas: `public/sprites/card-ka-nupirksi.webp`
 an open red coin purse with a few copper coins and a lollipop next to it. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 66. 🟡 `card-sujunk-taskus` — Sujunk taškus
+### 67. 🟡 `card-sujunk-taskus` — Sujunk taškus
 
 Failas: `public/sprites/card-sujunk-taskus.webp`
 
@@ -932,7 +941,7 @@ Failas: `public/sprites/card-sujunk-taskus.webp`
 a pencil drawing a star by connecting dots, no numbers. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 67. 🟡 `card-labirintas` — Skaičių labirintas
+### 68. 🟡 `card-labirintas` — Skaičių labirintas
 
 Failas: `public/sprites/card-labirintas.webp`
 
@@ -940,7 +949,7 @@ Failas: `public/sprites/card-labirintas.webp`
 a cute ant walking through a simple maze toward a picnic basket. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 68. 🟡 `card-idek-tiek` — Įdėk tiek, kiek reikia
+### 69. 🟡 `card-idek-tiek` — Įdėk tiek, kiek reikia
 
 Failas: `public/sprites/card-idek-tiek.webp`
 
@@ -948,7 +957,7 @@ Failas: `public/sprites/card-idek-tiek.webp`
 a small cute house with apples visible in its open windows. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 69. 🟡 `card-kelintas` — Kelintas eilėje?
+### 70. 🟡 `card-kelintas` — Kelintas eilėje?
 
 Failas: `public/sprites/card-kelintas.webp`
 
@@ -956,7 +965,7 @@ Failas: `public/sprites/card-kelintas.webp`
 a cute toy steam train with three colorful wagons, an animal in each wagon. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 70. 🟡 `card-meskiukai` — Kam kuris tinka?
+### 71. 🟡 `card-meskiukai` — Kam kuris tinka?
 
 Failas: `public/sprites/card-meskiukai.webp`
 
@@ -964,7 +973,7 @@ Failas: `public/sprites/card-meskiukai.webp`
 three teddy bears of clearly different sizes standing in a row: small, medium and big. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 71. 🟡 `card-seselis` — Kieno šešėlis?
+### 72. 🟡 `card-seselis` — Kieno šešėlis?
 
 Failas: `public/sprites/card-seselis.webp`
 
@@ -972,7 +981,7 @@ Failas: `public/sprites/card-seselis.webp`
 a cute cat sitting next to its black silhouette shadow. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 72. 🟡 `card-uzdaviniai` — Uždaviniai
+### 73. 🟡 `card-uzdaviniai` — Uždaviniai
 
 Failas: `public/sprites/card-uzdaviniai.webp`
 
@@ -980,7 +989,7 @@ Failas: `public/sprites/card-uzdaviniai.webp`
 a red toy car and a wrapped gift box. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 73. 🟡 `card-kiek-bus` — Kiek bus?
+### 74. 🟡 `card-kiek-bus` — Kiek bus?
 
 Failas: `public/sprites/card-kiek-bus.webp`
 
@@ -988,7 +997,7 @@ Failas: `public/sprites/card-kiek-bus.webp`
 a hand putting one more apple into a small basket of apples. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 74. 🟡 `card-kur-tieseje` — Kur skaičius tiesėje?
+### 75. 🟡 `card-kur-tieseje` — Kur skaičius tiesėje?
 
 Failas: `public/sprites/card-kur-tieseje.webp`
 
@@ -996,7 +1005,7 @@ Failas: `public/sprites/card-kur-tieseje.webp`
 a cute green frog sitting on a simple ruler-like line with evenly spaced marks, no numbers. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
 ```
 
-### 75. 🟡 `ill-kuno-dalys` — Iliustracija: Kūno dalys
+### 76. 🟡 `ill-kuno-dalys` — Iliustracija: Kūno dalys
 
 Failas: `public/sprites/ill-kuno-dalys.webp`
 
