@@ -50,7 +50,7 @@ function Digits({ n, focus }: { n: number; focus: 'tens' | 'ones' | null }) {
   const at = focus === 'tens' ? (s.length === 2 ? 0 : -1) : focus === 'ones' ? s.length - 1 : -1;
   return (
     <span className="leading-none">
-      {[...s].map((d, i) => (
+      {s.split('').map((d, i) => (
         <span
           key={i}
           className={cn(i === at && 'rounded-lg bg-hint')}
