@@ -15,6 +15,7 @@ import { HundredView } from './HundredView';
 import { ItemGroup } from './ItemGroup';
 import { NumberLine } from './NumberLine';
 import { Sequence } from './Sequence';
+import { SignGap } from './SignGap';
 import { Stack } from './Stack';
 
 /**
@@ -77,6 +78,8 @@ export function VisualView({
       return <ChartView columns={v.columns} />;
     case 'hundred':
       return <HundredView rows={v.rows} />;
+    case 'signGap':
+      return <SignGap v={v} slot={slot} help={help} />;
     case 'equation': {
       const path = help ? hundredPath(task) : undefined;
       const eq = (

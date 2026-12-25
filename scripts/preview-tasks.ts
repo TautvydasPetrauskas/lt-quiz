@@ -75,6 +75,8 @@ const fmtVisual = (v: Visual): string => {
       return `${fmtItem(v.a)} + ${fmtItem(v.b)} = ?`;
     case 'chart':
       return v.columns.map((c) => `${fmtItem(c.item)}×${c.count}`).join(' ');
+    case 'signGap':
+      return `${v.sum ? v.sum.join(' + ') : v.left} □ ${v.right}`;
     case 'hundred':
       return v.rows
         .map((r) => r.map((x) => (x === null ? '·' : x === '' ? '_' : x)).join(' '))

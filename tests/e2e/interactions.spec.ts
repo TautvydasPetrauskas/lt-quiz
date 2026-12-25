@@ -146,6 +146,33 @@ test('iki 100: po 2 klaidų — šimtalentės kelias su „?“ (atsakymas nepar
   await expectGoodLayout(page, { fit: true });
 });
 
+test('daugiau, mažiau ar lygu: po 2 klaidų paryškinami lyginami skaitmenys (spąstai 38 □ 83 — dešimtys)', async ({
+  page,
+}) => {
+  let seed = 1;
+  for (; seed < 500; seed++) {
+    const v = getGenerator('compare-100').generate(seed, 4).visual;
+    if (
+      v.kind === 'signGap' &&
+      String(v.left).split('').toReversed().join('') === String(v.right)
+    ) {
+      break;
+    }
+  }
+  await ready(page, `/dev/task?embed=1&g=compare-100&l=4&s=${seed}`);
+  const sol = getGenerator('compare-100').generate(seed, 4).solution;
+  const wrong = page.locator(
+    `[data-option-state]:not(:has-text("${sol.kind === 'dragToSlot' && sol.optionId === 'gt' ? '>' : '<'}"))`,
+  );
+  const help = page.getByTestId('sign-gap').getByTestId('sign-help');
+  await wrong.first().click();
+  await expect(help).toHaveCount(0);
+  await wrong.first().click();
+  // dešimtys skirtingos — paryškinta po vieną skaitmenį abiejuose skaičiuose
+  await expect(help).toHaveCount(2);
+  await expectGoodLayout(page, { fit: true });
+});
+
 test('sumokėk dviem būdais: tie patys pinigai kita tvarka netinka, kitaip — teisinga', async ({
   page,
 }) => {

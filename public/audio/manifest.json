@@ -49666,5 +49666,41 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-25T11:07:57.821Z",
     "trimmed": true
+  },
+  "lt-11p2o1l": {
+    "text": "Lygu!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:20:12.754Z",
+    "trimmed": true
+  },
+  "lt-12rf5v9": {
+    "text": "Daugiau, mažiau ar lygu?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:20:12.892Z",
+    "trimmed": true
+  },
+  "lt-1tu7xfi": {
+    "text": "Dešimtys vienodos – žiūrėk į vienetus!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:20:13.005Z",
+    "trimmed": true
+  },
+  "lt-17h3ksa": {
+    "text": "Pirma sudėk, tada palygink!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:20:13.159Z",
+    "trimmed": true
+  },
+  "lt-16mch3e": {
+    "text": "Žiūrėk į dešimtis!",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:20:13.728Z",
+    "trimmed": true
+  },
+  "lt-knnbej": {
+    "text": "Įdėk ženklą: daugiau, mažiau ar lygu.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:20:13.978Z",
+    "trimmed": true
   }
 }

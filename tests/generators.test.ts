@@ -1367,3 +1367,28 @@ describe('Laikas (1 kl.)', () => {
     }
   });
 });
+
+describe('Daugiau, mažiau ar lygu? (1 kl.)', () => {
+  it('ženklas teisingas matematiškai; suma = kairė; kiekviename lygyje pasitaiko abu ženklai', () => {
+    const gen = getGenerator('compare-100');
+    for (const level of gen.levels) {
+      const seen = new Set<string>();
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.visual.kind !== 'signGap' || t.solution.kind !== 'dragToSlot') {
+          throw new Error('netikėta');
+        }
+        const { left, right, sum } = t.visual;
+        if (sum) {
+          expect(sum[0] + sum[1]).toBe(left);
+        }
+        expect(t.solution.optionId).toBe(left < right ? 'lt' : left > right ? 'gt' : 'eq');
+        expect(left).toBeGreaterThan(0);
+        expect(Math.max(left, right)).toBeLessThanOrEqual(level === 1 ? 20 : 100);
+        seen.add(t.solution.optionId);
+      }
+      expect(seen.has('lt') && seen.has('gt')).toBe(true);
+      expect(seen.has('eq')).toBe(level > 1);
+    }
+  });
+});

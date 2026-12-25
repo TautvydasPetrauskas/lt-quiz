@@ -125,6 +125,8 @@ export type Visual =
    * null — nepiešiamas.
    */
   | { kind: 'hundred'; rows: (number | '?' | '' | null)[][] }
+  /** „47 □ 74“ — □ ženklui (1 kl.). `sum` — kairė parašyta suma „30 + 5“ (left = jos rezultatas). */
+  | { kind: 'signGap'; left: number; right: number; sum?: [number, number] }
   | { kind: 'none' };
 
 // ─── Kaip atsakom ─────────────────────────────────────────────────────────────

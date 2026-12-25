@@ -4,6 +4,7 @@ import { addition, subtraction } from './arithmetic';
 import { bodyParts } from './body-parts';
 import { chart } from './chart';
 import { clockGen } from './clock';
+import { compare100 } from './compare-100';
 import { compareGroups } from './compare-groups';
 import { compareNumbers } from './compare-numbers';
 import { connectDots } from './connect-dots';
@@ -175,6 +176,7 @@ export const GENERATORS: Generator[] = [
   payTwice,
   findName,
   time24,
+  compare100,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

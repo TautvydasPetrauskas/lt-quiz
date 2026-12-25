@@ -91,6 +91,8 @@ export const CARD_IMAGES: Record<string, string> = {
     'a cute puppy wearing a round blank name tag on its collar, sitting next to a small blank notebook',
   laikas:
     'a round red alarm clock with two bells standing next to a small blank digital clock, a tiny sun and moon above them',
+  zenklai:
+    'a cute crocodile with its mouth wide open facing a big pile of red apples, next to a small pile of two apples',
   simtalente:
     'a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl',
   'trumpi-sakiniai': 'a cute cat sleeping on top of a small wooden bed with a blue blanket',
