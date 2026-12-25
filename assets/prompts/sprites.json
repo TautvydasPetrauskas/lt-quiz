@@ -835,6 +835,23 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-balses.webp",
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with built-in image_gen; exact model/version and seed not exposed. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP.",
+      "prompt": "a cute little bird singing happily with its beak open, sitting next to one red round box and one blue round box. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 transparent PNG with a genuine alpha channel. All pixels outside the clean outlined shapes are fully transparent. No ground plane, shadows, glow, halos, mist, bloom, scenery, background, or decorative marks. Whole cute little bird fully visible, eyes open, cheerful open beak with no teeth. Exactly two simple unmarked round boxes beside it, one distinctly red and one distinctly blue. No letters, text, numbers, musical notes, floating symbols, or marks on either box. Compact simple scene, clear at 64×64 pixels."
+    }
+  },
+  {
+    "id": "card-seka",
+    "kind": "card",
+    "title": "Skaičių seka",
+    "subject": "a cute frog jumping along a row of round lily pads in a pond, each next pad a little further away",
+    "prompt": "a cute frog jumping along a row of round lily pads in a pond, each next pad a little further away. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-seka.webp",
     "status": "todo"
   },
   {

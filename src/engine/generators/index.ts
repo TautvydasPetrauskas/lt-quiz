@@ -58,6 +58,7 @@ import { sentenceEnd } from './sentence-end';
 import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
+import { skipCount } from './skip-count';
 import { snowmanRule } from './snowmen';
 import { solids } from './solids';
 import { tangram } from './tangram';
@@ -183,6 +184,7 @@ export const GENERATORS: Generator[] = [
   buildSentence,
   problem100,
   vowels,
+  skipCount,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

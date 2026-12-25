@@ -18,6 +18,11 @@ Kiekvienas žaidimas — įrašas. Stebėti **ką daro**, ne ką sako. Nepadėti
 
 <!-- įrašai žemiau -->
 
+### 2026-12-25 — dukra (5 m.) ir founderis — localhost
+
+- **Kas patiko:** 🤖 **Nuvesk robotuką** — „labai patiko 5 metų mergaitei“; founderiui patinka tokios **loginės** užduotys.
+- **Išvada:** loginės, kelių žingsnių užduotys (sudėlioti komandas → paleisti → pataisyti) veikia — plėsti šia kryptimi.
+
 ### 2026-12-18 — dukra ir founderis — localhost (naujos kortelės)
 
 - **Kas patiko:** 🙈 Kas dingo?, 🦋 Simetrija, 🧩 Dėlionė.

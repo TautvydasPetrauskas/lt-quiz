@@ -98,6 +98,7 @@ export const CARD_IMAGES: Record<string, string> = {
   uzdavinys: 'a wicker basket full of red apples with a few apples next to it on the ground',
   balses:
     'a cute little bird singing happily with its beak open, sitting next to one red round box and one blue round box',
+  seka: 'a cute frog jumping along a row of round lily pads in a pond, each next pad a little further away',
   simtalente:
     'a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl',
   'trumpi-sakiniai': 'a cute cat sleeping on top of a small wooden bed with a blue blanket',

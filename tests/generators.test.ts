@@ -1472,3 +1472,42 @@ describe('Balsės ir priebalsės (1 kl.)', () => {
     }
   });
 });
+
+describe('Skaičių seka (1 kl.)', () => {
+  it('seka su vienodu žingsniu 1–100; trūkstamas = teisingas; ne abu kaimynai ±1', () => {
+    const gen = getGenerator('skip-count');
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (
+          t.visual.kind !== 'sequence' ||
+          t.interaction.kind !== 'dragToSlot' ||
+          t.solution.kind !== 'dragToSlot'
+        ) {
+          throw new Error('netikėta');
+        }
+        const sol = t.solution;
+        const answer = t.interaction.options.find((o) => o.id === sol.optionId)!.item;
+        const seq = t.visual.items.map((i) =>
+          i === null
+            ? answer.kind === 'number'
+              ? answer.value
+              : -1
+            : i.kind === 'number'
+              ? i.value
+              : -1,
+        );
+        const d = seq[1]! - seq[0]!;
+        expect(d).not.toBe(0);
+        expect(seq.every((v, i) => i === 0 || v - seq[i - 1]! === d)).toBe(true);
+        expect(Math.min(...seq)).toBeGreaterThanOrEqual(1);
+        expect(Math.max(...seq)).toBeLessThanOrEqual(100);
+        const vals = t.interaction.options.map((o) =>
+          o.item.kind === 'number' ? o.item.value : -1,
+        );
+        const a = answer.kind === 'number' ? answer.value : -1;
+        expect(vals.includes(a - 1) && vals.includes(a + 1)).toBe(false);
+      }
+    }
+  });
+});

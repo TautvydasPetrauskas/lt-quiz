@@ -292,6 +292,13 @@ export const SKILLS: Skill[] = [
     title: 'Balsės ir priebalsės',
     order: 11,
   },
+  {
+    id: 'skip-count',
+    track: 'grade1',
+    topicId: 'klase1',
+    title: 'Skaičių seka',
+    order: 12,
+  },
 ];
 
 /**
@@ -302,6 +309,7 @@ export const LEVEL_LABELS: Record<string, readonly [string, string, string, stri
   addition: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 15', 'iki 20'],
   arith100: ['dešimtys', '+ vienetai', '+ dešimtys', 'dviženkliai', 'per dešimtį'],
   'sentence-build': ['3 žodžiai', 'ant, į, po', 'koks?', '5 žodžiai', 'kuris tinka?'],
+  'skip-count': ['po 2, po 10', 'po 5', 'atgal', 'trūksta bet kur', 'po 3, po 4'],
   vowels: ['4 raidės', '6 raidės', 'mažosios', 'trumpas žodis', 'ilgas žodis'],
   problem100: ['iki 20', 'dešimtys', '+ vienetai', 'dviženkliai', 'daugiau, mažiau'],
   compare100: ['iki 20', 'iki 50', 'vienetai', 'spąstai', 'su suma'],
@@ -406,6 +414,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['sudeliok-sakini', 'build-sentence', 'Sudėliok sakinį', '🧱', 'grade1'],
   ['uzdavinys', 'problem-100', 'Uždavinys', '🧺', 'grade1'],
   ['balses', 'vowels', 'Balsės ir priebalsės', '🔴', 'grade1'],
+  ['seka', 'skip-count', 'Skaičių seka', '🔢', 'grade1'],
   // 1–2 kl. kalba D: „Šuo miega.“ ar „Ar šuo miega?“ (2026-12-25)
   ['taskas-klaustukas', 'sentence-end', 'Taškas ar klaustukas?', '❓', 'grade1'],
 ].map(([id, generatorId, title, emoji, track], i) => ({
@@ -574,7 +583,16 @@ export const GRADE1_CATEGORIES = [
     id: 'k1-matematika',
     title: 'Matematika',
     emoji: '💯',
-    cards: ['simtalente', 'zenklai', 'iki-simto', 'uzdavinys', 'du-budai', 'laikas', 'kur-tieseje'],
+    cards: [
+      'simtalente',
+      'seka',
+      'zenklai',
+      'iki-simto',
+      'uzdavinys',
+      'du-budai',
+      'laikas',
+      'kur-tieseje',
+    ],
   },
   {
     id: 'k1-kalba',

@@ -109,6 +109,27 @@ Kiekviena nauja kortelė: atskira, savo skirtuke (`new-tasks-own-cards`), 5 lygi
 garsai iš karto (`pnpm audio:gen`), E2E visuose įrenginiuose, šioje lentelėje — būsena ir data.
 Po kelių kortelių — gyvas bandymas su vaiku.
 
+## Raidės ir garsai · kas dar liko (2026-12-25, founderio klausimas)
+
+Founderis: „ar nereikia mokinti garsų, balsių, dvigarsių, kažkaip juos jungti?… paieškok, kas dar liko iš raidžių“.
+Dabar darželyje yra: raidė pagal garsą (Rask raidę, Raidžių labirintas), pirmas garsas (Kokia raide prasideda?),
+atviri skiemenys MA / LO (Skiemenys), žodis iš skiemenų (Sudėk žodį), skaitymas (Perskaityk, Perskaityk ir paspausk,
+Trumpi sakiniai). 1 klasėje — Balsės ir priebalsės. **Trūksta garsų jungimo ir skaidymo** — tai pagrindinis žingsnis
+nuo raidžių prie skaitymo (programa B1 „kalbiniai žaidimai: garsai, skiemenys“). Kandidatai, siūloma tvarka:
+
+| #   | Kortelė (darbinis pavadinimas)        | Ko moko                  | Mechanika                                                                                                              | Rizika / reikia                                                                                                       |
+| --- | ------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 1   | 👏 **Kiek skiemenų?**                 | skiemenavimas (plojimas) | paveikslėlis, balsas pasako žodį; vaikas paploja — spaudžia būgnelį tiek kartų, kiek skiemenų, tada ✓; ★ 1–2 → ★★★★★ 4 | nieko naujo: žodžiai ir skiemenys jau yra (`READ_WORDS`)                                                              |
+| 2   | 🔗 **Sujunk garsus**                  | garsų sintezė            | balsas taria garsus atskirai: „š… u… o“ → paspausk paveikslėlį; ★ 2–3 garsai (OS, ŠUO) → ★★★★★ 5 (NAMAS)               | **TTS:** pavieniai garsai — iš esamų `sound` („mmm“, „tė“) atskirais failais su pauzėmis; pirma 10 frazių perklausyti |
+| 3   | 🔤 **Sudėk žodį iš raidžių**          | garsų analizė → raidės   | kaip „Sudėk žodį“, tik plytelės — raidės: ŠUO, OS, NAMAS; visada + klaidinanti raidė                                   | nieko naujo (`orderSlots`)                                                                                            |
+| 4   | **Dvibalsiai** ie, uo, ai, au, ei, ui | dvigarsiai skaitant      | **ne nauja kortelė, o lygiai:** Skiemenys ★★★★★ — PIE, DUO, LAI; Sudėk žodį — DUO-NA, PIE-NAS, LAI-VAS                 | balsas turi aiškiai ištarti „ie“, „uo“ — perklausyti                                                                  |
+| 5   | **Dviraidžiai** CH, DZ, DŽ            | raidžių junginiai        | į raidžių sąrašą (DŽ — džemas, DZ — dzūkas, CH — choras) — tik 1 klasėje                                               | retos, žodžių mažai                                                                                                   |
+| 6   | 🎵 **Kas skamba panašiai?** (rimai)   | garsinė klausa           | balsas: „katė“ → kuris rimuojasi: batė / kėdė / pelė                                                                   | trumpų rimų porų su paveikslėliais mažai — sąrašą sudaryti                                                            |
+
+Neįtraukta: garso vieta žodyje („Kur girdi s?“ — ❌ 2026-12-14), vedžiojimas (❌).
+**Laukia founderio:** ar tokia tvarka (1 → 2 → 3, dvibalsiai į esamus lygius); ar darželyje balsas taria garsą „š“, ne
+pavadinimą (taip jau daro „Rask raidę“, founderis 2026-12-18).
+
 ## Padaryta
 
 - **🤖 Nuvesk robotuką** · 2026-12-22 („Claude“). Kortelė skirtuke „Logika ir formos“ (`robot-path`, įgūdis Erdvė).
