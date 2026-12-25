@@ -76,6 +76,18 @@ export function ItemView({ item, className }: { item: Item; className?: string }
           {item.value}
         </span>
       );
+    case 'digital':
+      // skaitmeninis laikrodis — tamsus ekranėlis, skaitmenys šriftu (lygiaplačiai, kad 11:00 ir 18:00 nešokinėtų)
+      return (
+        <span
+          className={cn(
+            'inline-flex items-center justify-center rounded-tile bg-ink px-3 py-1 leading-none font-black text-surface tabular-nums',
+            className,
+          )}
+        >
+          {String(item.hour).padStart(2, '0')}:{String(item.minute).padStart(2, '0')}
+        </span>
+      );
     case 'clock':
       return <ClockFace hour={item.hour} minute={item.minute} className={className} />;
     case 'flag':

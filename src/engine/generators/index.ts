@@ -58,6 +58,7 @@ import { shadowMatch, sizeOrder } from './sizes';
 import { snowmanRule } from './snowmen';
 import { solids } from './solids';
 import { tangram } from './tangram';
+import { time24 } from './time-24';
 import { wasteSort } from './waste';
 import { weekdays } from './weekdays';
 import { whatMissing } from './what-missing';
@@ -173,6 +174,7 @@ export const GENERATORS: Generator[] = [
   arith100,
   payTwice,
   findName,
+  time24,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

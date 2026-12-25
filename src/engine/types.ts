@@ -41,6 +41,8 @@ export type Item =
   | { kind: 'word'; value: string }
   /** Rodyklinis laikrodis (SVG): `hour` 1–12, `minute` 0–55 (kas 5). */
   | { kind: 'clock'; hour: number; minute: number }
+  /** Skaitmeninis laikrodis „15:00“ (1 kl. „Laikas“), hour 0–23. */
+  | { kind: 'digital'; hour: number; minute: number }
   /**
    * Vėliava iš juostų (SVG, „Lietuvos vėliava“): `stripes` iš viršaus (ar iš kairės, kai `vertical`);
    * `null` — tuščia juosta („Kokios spalvos trūksta?“).

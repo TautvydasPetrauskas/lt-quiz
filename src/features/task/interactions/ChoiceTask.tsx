@@ -137,24 +137,26 @@ export function ChoiceTask({ task, ia, phase, hint, mark, wrongTick, onAnswer }:
                   ? 'size-14 md:size-20 short:size-9'
                   : o.item.kind === 'flag'
                     ? 'h-14 w-24 md:h-24 md:w-40 short:h-10 short:w-16'
-                    : o.item.kind === 'clock'
-                      ? 'size-24 md:size-40 short:size-24'
-                      : // kortelė — kad figūros aiškiai matytųsi
-                        o.item.kind === 'card'
-                        ? 'size-20 max-[380px]:size-16 md:size-32 short:size-20'
-                        : // scena („KATĖ ANT LOVOS“): 4 plytelės 2×2 turi tilpti telefone gulsčiai
-                          o.item.kind === 'scene' ||
-                            o.item.kind === 'face' ||
-                            o.item.kind === 'wasteBin' ||
-                            o.item.kind === 'sky'
-                          ? 'size-24 md:size-40 short:size-20'
-                          : // skiemuo („MA“) — mažesnis šriftas, kad tilptų plytelėje
-                            o.item.kind === 'letter' && o.item.value.length > 1
-                            ? 'size-auto px-1 text-5xl md:size-auto md:text-7xl short:size-auto short:text-4xl'
-                            : // žodis („Kur vardas?“) — plati plytelė, žodis vienoje eilutėje
-                              o.item.kind === 'word'
-                              ? 'size-auto px-2 whitespace-nowrap md:size-auto short:size-auto'
-                              : undefined
+                    : o.item.kind === 'digital'
+                      ? 'size-auto text-4xl whitespace-nowrap max-[380px]:text-3xl md:size-auto md:text-6xl short:size-auto short:text-3xl'
+                      : o.item.kind === 'clock'
+                        ? 'size-24 md:size-40 short:size-20'
+                        : // kortelė — kad figūros aiškiai matytųsi
+                          o.item.kind === 'card'
+                          ? 'size-20 max-[380px]:size-16 md:size-32 short:size-20'
+                          : // scena („KATĖ ANT LOVOS“): 4 plytelės 2×2 turi tilpti telefone gulsčiai
+                            o.item.kind === 'scene' ||
+                              o.item.kind === 'face' ||
+                              o.item.kind === 'wasteBin' ||
+                              o.item.kind === 'sky'
+                            ? 'size-24 md:size-40 short:size-20'
+                            : // skiemuo („MA“) — mažesnis šriftas, kad tilptų plytelėje
+                              o.item.kind === 'letter' && o.item.value.length > 1
+                              ? 'size-auto px-1 text-5xl md:size-auto md:text-7xl short:size-auto short:text-4xl'
+                              : // žodis („Kur vardas?“) — plati plytelė, žodis vienoje eilutėje
+                                o.item.kind === 'word'
+                                ? 'size-auto px-2 whitespace-nowrap md:size-auto short:size-auto'
+                                : undefined
             }
           />
         ))}

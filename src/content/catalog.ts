@@ -257,6 +257,13 @@ export const SKILLS: Skill[] = [
     title: 'Didžioji raidė',
     order: 6,
   },
+  {
+    id: 'time24',
+    track: 'grade1',
+    topicId: 'klase1',
+    title: 'Laikas',
+    order: 7,
+  },
 ];
 
 /**
@@ -266,6 +273,7 @@ export const SKILLS: Skill[] = [
 export const LEVEL_LABELS: Record<string, readonly [string, string, string, string, string]> = {
   addition: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 15', 'iki 20'],
   arith100: ['dešimtys', '+ vienetai', '+ dešimtys', 'dviženkliai', 'per dešimtį'],
+  time24: ['iki 12:00', 'po pietų', 'rytas ar vakaras?', 'pusvalandžiai', 'žodžiais'],
   subtraction: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 15', 'iki 20'],
 };
 export const levelLabel = (skillId: string | undefined, level: number): string | undefined =>
@@ -361,6 +369,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['iki-simto', 'arith-100', 'Sudėtis ir atimtis iki 100', '➕', 'grade1'],
   ['du-budai', 'pay-twice', 'Sumokėk dviem būdais', '💶', 'grade1'],
   ['kur-vardas', 'find-name', 'Kur vardas?', '🔠', 'grade1'],
+  ['laikas', 'time-24', 'Laikas', '⏰', 'grade1'],
   // 1–2 kl. kalba D: „Šuo miega.“ ar „Ar šuo miega?“ (2026-12-25)
   ['taskas-klaustukas', 'sentence-end', 'Taškas ar klaustukas?', '❓', 'grade1'],
 ].map(([id, generatorId, title, emoji, track], i) => ({
@@ -529,7 +538,7 @@ export const GRADE1_CATEGORIES = [
     id: 'k1-matematika',
     title: 'Matematika',
     emoji: '💯',
-    cards: ['simtalente', 'iki-simto', 'du-budai', 'kur-tieseje'],
+    cards: ['simtalente', 'iki-simto', 'du-budai', 'laikas', 'kur-tieseje'],
   },
   {
     id: 'k1-kalba',

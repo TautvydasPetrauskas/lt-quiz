@@ -1320,3 +1320,50 @@ describe('Kur vardas?', () => {
     }
   });
 });
+
+describe('Laikas (1 kl.)', () => {
+  it('teisingas laikrodis = skaitmeninis − 12; rytas/vakaras — visada yra 12 val. spąstai; ne abu ±1', () => {
+    const gen = getGenerator('time-24');
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'choice' || t.solution.kind !== 'choice') {
+          throw new Error('netikėta');
+        }
+        const sol = t.solution;
+        const right = t.interaction.options.find((o) => o.id === sol.optionId)!.item;
+        const items = t.interaction.options.map((o) => o.item);
+        if (t.visual.kind === 'group' && t.visual.item.kind === 'digital') {
+          const d = t.visual.item;
+          expect(right).toEqual({
+            kind: 'clock',
+            hour: ((d.hour + 11) % 12) + 1,
+            minute: d.minute,
+          });
+        } else {
+          if (right.kind !== 'digital') {
+            throw new Error('netikėta');
+          }
+          expect(items.map((i) => (i.kind === 'digital' ? `${i.hour}:${i.minute}` : ''))).toContain(
+            `${(right.hour + 12) % 24}:${right.minute}`,
+          );
+          if (t.visual.kind === 'group' && t.visual.item.kind === 'clock') {
+            expect(t.visual.item.hour).toBe(((right.hour + 11) % 12) + 1);
+          }
+        }
+        if (right.kind === 'digital' || right.kind === 'clock') {
+          // ±1 val. (tos pačios minutės) — ne abu kartu, kitaip teisingas visada vidurinis
+          const mod = right.kind === 'clock' ? 12 : 24;
+          const same = items.filter(
+            (i) => (i.kind === 'digital' || i.kind === 'clock') && i.minute === right.minute,
+          );
+          const hours = same.map((i) =>
+            i.kind === 'digital' || i.kind === 'clock' ? i.hour % mod : -1,
+          );
+          const has = (d: number) => hours.includes((((right.hour + d) % mod) + mod) % mod);
+          expect(has(1) && has(-1)).toBe(false);
+        }
+      }
+    }
+  });
+});

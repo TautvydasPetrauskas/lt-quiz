@@ -21,11 +21,11 @@
 
 ## Geometrija ir matavimai
 
-| Tema ir gebėjimas                    | Ką galima išbandyti dabar                                                                                                       | Ko dar trūksta ir kaip tai pastebėti                                                              |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Matavimų skalės ir vienetai · A1, B2 | [Rodyklinis laikrodis](http://localhost:3000/dev/task?g=clock&l=2&s=9)                                                          | Susieja trečią valandą po pietų su 15:00. (Matavimas atmestas 2026-12-14.)                        |
-| Konstravimas, transformacijos · B1   | [Padėtis](http://localhost:3000/dev/task?g=place-item&l=1&s=9), [tinklelis](http://localhost:3000/dev/task?g=copy-grid&l=1&s=9) | Pasukus veikėją, parodo, kur dabar jo dešinė. Pakartoja pasukęs jį kita kryptimi.                 |
-| Figūros · B2                         | [Figūrų paieška](http://localhost:3000/dev/task?g=find-shapes&l=1&s=9)                                                          | Pagal aprašą iš taškų ir atkarpų sukuria brėžinį. Parodo, kuo skiriasi uždara ir neuždara linija. |
+| Tema ir gebėjimas                    | Ką galima išbandyti dabar                                                                                                             | Ko dar trūksta ir kaip tai pastebėti                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Matavimų skalės ir vienetai · A1, B2 | [Rodyklinis laikrodis](http://localhost:3000/dev/task?g=clock&l=2&s=9), ✅ [Laikas](http://localhost:3000/dev/task?g=time-24&l=3&s=9) | Susieja trečią valandą po pietų su 15:00. (Matavimas atmestas 2026-12-14.)                        |
+| Konstravimas, transformacijos · B1   | [Padėtis](http://localhost:3000/dev/task?g=place-item&l=1&s=9), [tinklelis](http://localhost:3000/dev/task?g=copy-grid&l=1&s=9)       | Pasukus veikėją, parodo, kur dabar jo dešinė. Pakartoja pasukęs jį kita kryptimi.                 |
+| Figūros · B2                         | [Figūrų paieška](http://localhost:3000/dev/task?g=find-shapes&l=1&s=9)                                                                | Pagal aprašą iš taškų ir atkarpų sukuria brėžinį. Parodo, kuo skiriasi uždara ir neuždara linija. |
 
 ## Duomenys ir tikimybės
 

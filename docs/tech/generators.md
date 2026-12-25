@@ -96,3 +96,4 @@ Patvirtinti nauji tipai ir esamų įvairinimas — `docs/product/05-task-expansi
   | `arith-100` | Sudėtis ir atimtis iki 100 (1 kl.) | `visual: equation` > 20, dragToSlot; pagalba `hundredPath` | ±10, ±1, pamiršo dešimtį |
   | `pay-twice` | Sumokėk dviem būdais (1 kl.) | `interaction: payTwice` (eurai), `payStep` / `payWay` | antras būdas ≠ pirmas (multiset) |
   | `find-name` | Kur vardas? (1 kl.) | sakinys `visual: word`, choice iš `word` plytelių | sakinio pradžia nerodoma; ★★★★★ rūta / Rūta |
+  | `time-24` | Laikas (1 kl.) | `digital` ↔ `clock`, choice | rytas/vakaras — visada 12 val. spąstai; ne abu ±1 |
