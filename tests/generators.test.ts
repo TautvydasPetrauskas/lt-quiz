@@ -21,7 +21,7 @@ import {
   mirrorStep,
   pairStep,
 } from '@/engine/check';
-import { GENERATORS } from '@/engine/generators';
+import { GENERATORS, getGenerator } from '@/engine/generators';
 import { addExplain, subExplain } from '@/engine/generators/arithmetic';
 import { SEQUENCE_STORIES } from '@/engine/generators/sequence-order';
 import { hourWord, numberToWords } from '@/engine/lt';
@@ -119,6 +119,12 @@ describe.each(GENERATORS.map((g) => [g.id, g] as const))('%s', (_id, gen) => {
         }
         // teisingas atsakymas tikrai teisingas
         expect(checkAnswer(t, answerFromSolution(t)).correct).toBe(true);
+        // užuomina pagal klaidą: tik klaidingiems variantams, žodis yra ekrane, frazė įgarsinta
+        for (const [optionId, h] of Object.entries(t.wrongHints ?? {})) {
+          expect((t.solution as { optionId?: string }).optionId).not.toBe(optionId);
+          expect(phrases.has(h.say.text), `trūksta frazės: "${h.say.text}"`).toBe(true);
+          expect(t.visual.kind === 'word' && t.visual.text.split(' ')).toContain(h.mark);
+        }
 
         if (t.interaction.kind === 'choice' || t.interaction.kind === 'dragToSlot') {
           const ids = t.interaction.options.map((o) => o.id);
@@ -1089,5 +1095,34 @@ describe('katalogas', () => {
       (g) => `${g.id} → ${g.skillId}`,
     );
     expect(missing).toEqual([]);
+  });
+});
+
+describe('Trumpi sakiniai: užuomina pagal klaidą', () => {
+  it('kiekvienas klaidingas variantas paryškina skirtingą žodį; supainiojus ANT ir PO — ANT arba PO', () => {
+    const gen = getGenerator('read-sentence');
+    let relHints = 0;
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'choice' || t.visual.kind !== 'word') {
+          throw new Error('netikėtas tipas');
+        }
+        const sol = t.solution as { optionId: string };
+        const answer = t.interaction.options.find((o) => o.id === sol.optionId)!.item;
+        for (const o of t.interaction.options) {
+          if (o.id === sol.optionId) {
+            continue;
+          }
+          const h = t.wrongHints?.[o.id];
+          expect(h, `${level}/${seed}: be užuominos`).toBeDefined();
+          if (o.item.kind === 'scene' && answer.kind === 'scene' && o.item.rel !== answer.rel) {
+            expect(['ANT', 'PO', 'ant', 'po']).toContain(h!.mark);
+            relHints++;
+          }
+        }
+      }
+    }
+    expect(relHints).toBeGreaterThan(100);
   });
 });

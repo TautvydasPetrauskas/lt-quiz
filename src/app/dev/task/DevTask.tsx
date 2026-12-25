@@ -25,7 +25,8 @@ export function DevTask() {
   const embed = q.get('embed') === '1';
   const task = g.generate(seed, level);
   const key = `${task.id}:${level}`;
-  const fresh = { key, mistakes: 0, misses: 0, correct: false };
+  const fresh: { key: string; mistakes: number; misses: number; correct: boolean; mark?: string } =
+    { key, mistakes: 0, misses: 0, correct: false };
   const [state, setState] = useState(fresh);
   const cur = state.key === key ? state : fresh;
 
@@ -36,9 +37,14 @@ export function DevTask() {
     }
     router.replace(`/dev/task?${next}`);
   };
-  const miss = () => {
+  const miss = (mark?: string) => {
     audio.sfx('wrong');
-    setState({ ...cur, mistakes: cur.mistakes + 1, misses: cur.misses + 1 });
+    setState({
+      ...cur,
+      mistakes: cur.mistakes + 1,
+      misses: cur.misses + 1,
+      mark: mark ?? cur.mark,
+    });
   };
 
   return (
@@ -85,6 +91,7 @@ export function DevTask() {
         task={task}
         phase={cur.correct ? 'correct' : 'task'}
         hint={cur.misses >= HINT_AFTER_MISTAKES}
+        mark={cur.correct ? undefined : cur.mark}
         help={cur.mistakes >= HELP_AFTER_MISTAKES}
         wrongTick={cur.mistakes}
         onAnswer={(a) => {
@@ -93,14 +100,14 @@ export function DevTask() {
             audio.sfx('correct');
             setState({ ...cur, correct: true });
           } else {
-            miss();
+            miss(a.kind === 'choice' ? task.wrongHints?.[a.optionId]?.mark : undefined);
           }
 
           return ok;
         }}
         onStep={(ok) => {
           if (!ok) {
-            miss();
+            miss(undefined);
           } else if (cur.misses > 0) {
             // kaip sesijoje: teisingas žingsnis — pagalba dingsta iki kitų 3 klaidų
             setState({ ...cur, misses: 0 });

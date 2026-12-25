@@ -16,7 +16,7 @@ import { useWrongIds } from './useWrongIds';
 type Props = TaskViewProps & { ia: Extract<Interaction, { kind: 'choice' }> };
 
 /** Vaizdas viršuje, variantai apačioje. Paspaudus — atsakymas. */
-export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
+export function ChoiceTask({ task, ia, phase, hint, mark, wrongTick, onAnswer }: Props) {
   const [wrong, addWrong] = useWrongIds();
   const [chosen, setChosen] = useState<string | null>(null);
   const sol = task.solution;
@@ -111,7 +111,12 @@ export function ChoiceTask({ task, ia, phase, hint, onAnswer }: Props) {
         {task.visual.kind === 'none' ? (
           <AudioButton speech={task.prompt} big beforeSay={() => actions.ensureSoundOn()} />
         ) : (
-          <VisualView task={task} celebrate={phase === 'correct'} />
+          <VisualView
+            task={task}
+            celebrate={phase === 'correct'}
+            mark={mark}
+            markTick={wrongTick}
+          />
         )}
       </div>
       <div className="flex flex-wrap content-center justify-center gap-gutter-sm pb-2 md:gap-gutter short:max-w-[45%] short:pb-0">

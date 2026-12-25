@@ -10,7 +10,7 @@ import { SessionHeader } from './SessionHeader';
 import { useSession } from './useSession';
 
 export function SessionScreen({ topicId }: { topicId: string }) {
-  const { state, hint, help, answer, step, skip, restart } = useSession(topicId);
+  const { state, hint, mark, help, answer, step, skip, restart } = useSession(topicId);
   const manual = useAppState().settings.advance === 'button';
 
   if (!state) {
@@ -41,6 +41,7 @@ export function SessionScreen({ topicId }: { topicId: string }) {
             task={state.task}
             phase={state.phase}
             hint={hint}
+            mark={mark}
             help={help}
             wrongTick={state.wrongTick}
             onAnswer={answer}

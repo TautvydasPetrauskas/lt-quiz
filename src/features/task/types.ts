@@ -12,6 +12,8 @@ export type TaskViewProps = {
    * atsakymas nerodomas, tik vaizdas suskaičiuoti
    */
   help?: boolean;
+  /** užuomina pagal klaidą: paryškinti šį žodį ekrano tekste (`Task.wrongHints`) */
+  mark?: string;
   /** didėja po kiekvienos klaidos (klaidingo varianto „sudrebėjimui“) */
   wrongTick: number;
   /** pilnas atsakymas → true, jei teisingas (checkAnswer sesijoje) */

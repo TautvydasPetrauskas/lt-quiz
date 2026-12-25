@@ -72,6 +72,22 @@ type Scene = { noun: (typeof NOUNS)[number]; rel: Rel; furniture: Furniture };
 export const sentence = (s: Scene) =>
   `${s.noun.word} ${s.rel === 'on' ? `ant ${s.furniture.read.gen}` : `po ${s.furniture.read.ins}`}`;
 export const READ_SENTENCE_PROMPT = 'Perskaityk. Kuris paveikslėlis tinka?';
+/**
+ * Klaida → paryškinamas žodis, kurį vaikas perskaitė ne taip (founderio kortelėje dažniausia — ANT / PO).
+ * Jei klaidingas variantas skiriasi keliais dalykais, pirmiausia ANT / PO, tada daiktas, tada baldas.
+ * Balsas žodžio nepasako (skaitymo užduotis) — tik paprašo perskaityti paryškintą.
+ */
+export const READ_AGAIN = 'Perskaityk paryškintą žodį dar kartą.';
+const markFor = (answer: Scene, wrong: Scene): string =>
+  wrong.rel !== answer.rel
+    ? answer.rel === 'on'
+      ? 'ant'
+      : 'po'
+    : wrong.noun !== answer.noun
+      ? answer.noun.word
+      : answer.rel === 'on'
+        ? answer.furniture.read.gen
+        : answer.furniture.read.ins;
 export const sentenceExplain = (s: Scene) => `${capitalize(sentence(s))}!`;
 
 const toItem = (s: Scene): Item => ({
@@ -113,6 +129,15 @@ export const readSentence: Generator = {
     const picked = rng.shuffle(scenes);
     const options = picked.map((s, i) => ({ id: `o${i}`, item: toItem(s) }));
     const text = sentence(answer);
+    const display = (w: string) => (p.lower ? w : w.toLocaleUpperCase('lt'));
+    const wrongHints = Object.fromEntries(
+      options
+        .filter((_, i) => picked[i] !== answer)
+        .map((o) => [
+          o.id,
+          { say: speak(READ_AGAIN), mark: display(markFor(answer, picked[options.indexOf(o)]!)) },
+        ]),
+    );
     return {
       id: `${ID}:${seed}`,
       generatorId: ID,
@@ -121,14 +146,15 @@ export const readSentence: Generator = {
       seed,
       prompt: speak(READ_SENTENCE_PROMPT),
       variety: text,
-      visual: { kind: 'word', text: p.lower ? text : text.toLocaleUpperCase('lt') },
+      visual: { kind: 'word', text: display(text) },
       interaction: { kind: 'choice', options },
       solution: { kind: 'choice', optionId: options[picked.indexOf(answer)]!.id },
       explain: speak(sentenceExplain(answer)),
+      wrongHints,
     };
   },
   phrases() {
-    const out = [READ_SENTENCE_PROMPT];
+    const out = [READ_SENTENCE_PROMPT, READ_AGAIN];
     for (const noun of NOUNS) {
       for (const rel of ['on', 'under'] as Rel[]) {
         for (const furniture of FURNITURE) {

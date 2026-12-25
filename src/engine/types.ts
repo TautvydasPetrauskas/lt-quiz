@@ -380,7 +380,15 @@ export type Task = {
    * („Radai klaidą!“) arba kai svarbiausias vienas dalykas, o ne visas rinkinys.
    */
   variety?: string;
+  /**
+   * Užuomina pagal klaidą (07 dok. 2 punktas, 2026-12-24): pasirinkus šį klaidingą variantą balsas po „bandyk dar“
+   * pasako `say`, o žodis `mark` ekrano tekste (`visual.kind === 'word'`) paryškinamas. Atsakymo nesako — tik
+   * parodo, kur žiūrėti. Raktas — varianto `id`.
+   */
+  wrongHints?: Record<string, WrongHint>;
 };
+
+export type WrongHint = { say: Speech; mark: string };
 
 export type CheckResult = { correct: boolean; /** daliniam multiSelect / sort */ partial?: number };
 

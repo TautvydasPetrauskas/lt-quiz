@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Coin } from '@/components/Coin';
 import { ItemView } from '@/components/ItemView';
+import { Pop } from '@/components/motion';
 import { tenFrameHelp } from '@/engine/help';
 import type { Task } from '@/engine/types';
 import { cn } from '@/lib/cn';
@@ -26,8 +27,13 @@ export function VisualView({
   slot,
   celebrate = false,
   help = false,
+  mark,
+  markTick = 0,
 }: {
   task: Task;
+  /** užuomina pagal klaidą — paryškinamas šis žodis (`Task.wrongHints`); `markTick` — pulsuoja po kiekvienos klaidos */
+  mark?: string;
+  markTick?: number;
   /** po 2 klaidų — tarpinė pagalba (dešimtukas lygybei, `engine/help.ts`) */
   help?: boolean;
   slot?: ReactNode;
@@ -114,7 +120,7 @@ export function VisualView({
           )}
           data-testid="read-word"
         >
-          {v.text}
+          {mark ? <MarkedText text={v.text} mark={mark} tick={markTick} /> : v.text}
         </span>
       );
     case 'gapWord':
@@ -150,4 +156,28 @@ export function VisualView({
     case 'none':
       return null;
   }
+}
+
+/** Sakinys su paryškintu žodžiu („KATĖ **ANT** LOVOS“): geltonas fonas + trumpas „pop“ po kiekvienos klaidos. */
+function MarkedText({ text, mark, tick }: { text: string; mark: string; tick: number }) {
+  const words = text.split(' ');
+  const at = words.indexOf(mark);
+  if (at < 0) {
+    return text;
+  }
+
+  return words.map((w, i) => (
+    <span key={i}>
+      {i > 0 && ' '}
+      {i === at ? (
+        <Pop key={tick} active className="inline-block">
+          <mark className="rounded-xl bg-hint px-1 text-ink" data-testid="read-mark">
+            {w}
+          </mark>
+        </Pop>
+      ) : (
+        w
+      )}
+    </span>
+  ));
 }

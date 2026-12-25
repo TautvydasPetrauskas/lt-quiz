@@ -7,7 +7,7 @@ import { checkAnswer } from '@/engine/check';
 import { randomSeed } from '@/engine/rng';
 import { nextTask, type SessionPlan } from '@/engine/session';
 import { LEVEL_UP, PRAISE, SESSION_DONE, speak, TRY_AGAIN } from '@/engine/speech';
-import type { Answer, Task } from '@/engine/types';
+import type { Answer, Task, WrongHint } from '@/engine/types';
 import { actions, getAppState } from '@/features/progress/store';
 import { audio } from '@/lib/audio';
 import { preloadTask } from '@/lib/preload';
@@ -52,6 +52,8 @@ export type SessionState = {
   misses: number;
   /** Šioje užduotyje jau buvo paryškintas teisingas (tėvų ataskaitai). */
   hinted: boolean;
+  /** Užuomina pagal klaidą: paryškintas žodis (`Task.wrongHints`), iki kitos užduoties. */
+  mark?: string;
   /** žvaigždutės šioje sesijoje (teisingai iš pirmo karto) */
   stars: number;
   /** kiekvienos išspręstos užduoties įgūdis ir ar iš pirmo karto — lygiams sesijos pabaigoje */
@@ -169,7 +171,16 @@ export function useSession(topicId: string) {
     // ta pati užduotis antrą kartą — ilgo įvado nekartojam (`Task.again`)
     const repeat = history.current.at(-1)?.generatorId === task.generatorId;
     history.current.push(task);
-    commit({ ...cur, index, task, phase: 'task', mistakes: 0, misses: 0, hinted: false });
+    commit({
+      ...cur,
+      index,
+      task,
+      phase: 'task',
+      mistakes: 0,
+      misses: 0,
+      hinted: false,
+      mark: undefined,
+    });
     void preloadTask(task, 400).then(() => {
       if (ref.current?.task === task) {
         void audio.say(repeat && task.again ? task.again : task.prompt);
@@ -178,32 +189,39 @@ export function useSession(topicId: string) {
   }, [commit]);
 
   /** Klaida (pilname atsakyme arba viename multiSelect/sortToBins žingsnyje). */
-  const mistake = useCallback(() => {
-    const cur = ref.current;
-    if (!cur || cur.phase !== 'task') {
-      return;
-    }
-    const mistakes = cur.mistakes + 1;
-    const misses = cur.misses + 1;
-    commit({
-      ...cur,
-      mistakes,
-      misses,
-      hinted: cur.hinted || misses >= HINT_AFTER_MISTAKES,
-      wrongTick: cur.wrongTick + 1,
-    });
-    audio.sfx('wrong');
-    // 2-a klaida: pagalba — užduotis perskaitoma dar kartą, renderis paryškina teisingą
-    void audio.sayAll([
-      say(TRY_AGAIN),
-      misses === HINT_AFTER_MISTAKES
-        ? // „Kas dingo?“ — atidengus klausimas jau kitas („Įsimink…“ nebetinka)
-          cur.task.interaction.kind === 'memory'
-          ? cur.task.interaction.ask
-          : cur.task.prompt
-        : undefined,
-    ]);
-  }, [commit]);
+  const mistake = useCallback(
+    (wrong?: WrongHint) => {
+      const cur = ref.current;
+      if (!cur || cur.phase !== 'task') {
+        return;
+      }
+      const mistakes = cur.mistakes + 1;
+      const misses = cur.misses + 1;
+      commit({
+        ...cur,
+        mistakes,
+        misses,
+        hinted: cur.hinted || misses >= HINT_AFTER_MISTAKES,
+        mark: wrong?.mark ?? cur.mark,
+        wrongTick: cur.wrongTick + 1,
+      });
+      audio.sfx('wrong');
+      // 2-a klaida: pagalba — užduotis perskaitoma dar kartą, renderis paryškina teisingą
+      // užuomina pagal klaidą (`Task.wrongHints`) — vietoj sakinio kartojimo
+      void audio.sayAll([
+        say(TRY_AGAIN),
+        wrong
+          ? wrong.say
+          : misses === HINT_AFTER_MISTAKES
+            ? // „Kas dingo?“ — atidengus klausimas jau kitas („Įsimink…“ nebetinka)
+              cur.task.interaction.kind === 'memory'
+              ? cur.task.interaction.ask
+              : cur.task.prompt
+            : undefined,
+      ]);
+    },
+    [commit],
+  );
 
   /** Pilnas atsakymas (choice / dragToSlot / užbaigtas multiSelect ar sortToBins). */
   const answer = useCallback(
@@ -213,7 +231,7 @@ export function useSession(topicId: string) {
         return false;
       }
       if (!checkAnswer(cur.task, a).correct) {
-        mistake();
+        mistake(a.kind === 'choice' ? cur.task.wrongHints?.[a.optionId] : undefined);
 
         return false;
       }
@@ -272,6 +290,7 @@ export function useSession(topicId: string) {
   return {
     state,
     hint: (state?.misses ?? 0) >= HINT_AFTER_MISTAKES,
+    mark: state?.phase === 'task' ? state.mark : undefined,
     help: (state?.mistakes ?? 0) >= HELP_AFTER_MISTAKES,
     answer,
     step,

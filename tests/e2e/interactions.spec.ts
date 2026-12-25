@@ -53,6 +53,27 @@ test('užduotis: po 3 klaidų — paryškinamas teisingas', async ({ page }) => 
   await expect(page.locator('[data-option-state="hint"]')).toHaveCount(1);
 });
 
+test('trumpi sakiniai: supainiojus — paryškinamas žodis, kurį perskaitė ne taip', async ({
+  page,
+}) => {
+  await ready(page, '/dev/task?embed=1&g=read-sentence&l=2&s=1');
+  const options = page.locator('[data-option-state]');
+  await expect(page.getByTestId('read-mark')).toHaveCount(0);
+  for (let i = 0; i < (await options.count()); i++) {
+    await options.nth(i).click();
+    if ((await options.nth(i).getAttribute('data-option-state')) === 'wrong') {
+      const mark = page.getByTestId('read-mark');
+      await expect(mark).toHaveCount(1);
+      // paryškintas žodis yra sakinyje
+      const word = (await mark.textContent())!;
+      expect((await page.getByTestId('read-word').textContent())!.split(' ')).toContain(word);
+      await expectGoodLayout(page);
+      return;
+    }
+  }
+  throw new Error('nerado klaidingo varianto');
+});
+
 for (const [g, l] of [
   ['addition', 5],
   ['subtraction', 5],

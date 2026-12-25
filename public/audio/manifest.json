@@ -47464,5 +47464,11 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-23T21:01:33.741Z",
     "trimmed": true
+  },
+  "lt-17vruvs": {
+    "text": "Perskaityk paryškintą žodį dar kartą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-24T20:36:19.945Z",
+    "trimmed": true
   }
 }
