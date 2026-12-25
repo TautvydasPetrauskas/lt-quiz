@@ -1414,3 +1414,36 @@ describe('Sudėliok sakinį (1 kl.)', () => {
     }
   });
 });
+
+describe('Uždavinys (1 kl.)', () => {
+  it('teisingas sprendimas atitinka uždavinį; visi variantai be neigiamų ir iki 99', () => {
+    const gen = getGenerator('problem-100');
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (
+          t.interaction.kind !== 'choice' ||
+          t.solution.kind !== 'choice' ||
+          t.visual.kind !== 'story'
+        ) {
+          throw new Error('netikėta');
+        }
+        const sol = t.solution;
+        const text = t.visual.sentences.join(' ');
+        for (const o of t.interaction.options) {
+          const v = o.item.kind === 'word' ? o.item.value : '';
+          const m = /^(\d+) ([+−]) (\d+) = (\d+)$/.exec(v);
+          expect(m).not.toBeNull();
+          const [a, op, b, r] = [Number(m![1]), m![2], Number(m![3]), Number(m![4])];
+          expect(r).toBeLessThanOrEqual(99);
+          const truth = op === '+' ? a + b : a - b;
+          if (o.id === sol.optionId) {
+            expect(r).toBe(truth);
+            // „Kiek liko?“, „mažiau“ ir „Kiek daugiau …?“ — atimtis; kitur sudėtis
+            expect(op).toBe(/liko|mažiau|Kiek daugiau/.test(text) ? '−' : '+');
+          }
+        }
+      }
+    }
+  });
+});

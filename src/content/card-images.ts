@@ -95,6 +95,7 @@ export const CARD_IMAGES: Record<string, string> = {
     'a cute crocodile with its mouth wide open facing a big pile of red apples, next to a small pile of two apples',
   'sudeliok-sakini':
     'a cute little bear stacking a row of colorful blank wooden blocks in a line, like a train of blocks',
+  uzdavinys: 'a wicker basket full of red apples with a few apples next to it on the ground',
   simtalente:
     'a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl',
   'trumpi-sakiniai': 'a cute cat sleeping on top of a small wooden bed with a blue blanket',

@@ -49906,5 +49906,17 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-25T11:39:29.794Z",
     "trimmed": true
+  },
+  "lt-1sb9akk": {
+    "text": "Uždavinys.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T12:02:47.749Z",
+    "trimmed": true
+  },
+  "lt-vi2sfu": {
+    "text": "Perskaityk uždavinį. Kuris sprendimas teisingas?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T12:02:47.816Z",
+    "trimmed": true
   }
 }

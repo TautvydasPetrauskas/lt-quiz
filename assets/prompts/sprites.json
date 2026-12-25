@@ -801,7 +801,30 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-sudeliok-sakini.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with built-in image_gen; exact model/version and seed not exposed. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP.",
+      "prompt": "a cute little bear stacking a row of colorful blank wooden blocks in a line, like a train of blocks. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 transparent PNG with a genuine alpha channel. Every pixel outside the clean outlined shapes is fully transparent. No glow, halo, mist, bloom, ground shadow or background. Full body cute friendly little bear, eyes open, no teeth, entire scene fully visible and not cropped. All wooden blocks are completely blank and are being arranged in one horizontal row, not a tall tower. Simple, readable at 64×64 pixels."
+    }
+  },
+  {
+    "id": "card-uzdavinys",
+    "kind": "card",
+    "title": "Uždavinys",
+    "subject": "a wicker basket full of red apples with a few apples next to it on the ground",
+    "prompt": "a wicker basket full of red apples with a few apples next to it on the ground. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-uzdavinys.webp",
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with built-in image_gen; exact model/version and seed not exposed. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP.",
+      "prompt": "a wicker basket full of red apples with a few apples next to it on the ground. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 transparent PNG with a genuine alpha channel. Every pixel outside the clean outlined shapes is fully transparent. No ground plane, shadows, glow, halo, mist, bloom, scenery, background, or decorative marks. Whole wicker basket and all apples fully visible and not cropped. The few loose apples are clearly beside the basket rather than hidden behind it. Thick clean dark outlines, subtle shading, simple readable silhouettes at 64×64 pixels."
+    }
   },
   {
     "id": "card-simtalente",

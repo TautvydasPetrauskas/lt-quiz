@@ -148,7 +148,7 @@ export function VisualView({
     case 'story':
       return (
         <div
-          className="w-full max-w-2xl rounded-card border-chunky border-line bg-surface px-4 py-3 text-left text-2xl leading-snug font-extrabold text-ink md:px-8 md:py-5 md:text-4xl short:px-3 short:py-2 short:text-xl"
+          className="w-full max-w-2xl rounded-card border-chunky border-line bg-surface px-4 py-3 text-left text-2xl leading-snug font-extrabold text-ink max-[380px]:px-3 max-[380px]:py-2 max-[380px]:text-lg md:px-8 md:py-5 md:text-4xl short:px-3 short:py-2 short:text-xl"
           data-testid="read-story"
         >
           {v.sentences.map((text, i) => (

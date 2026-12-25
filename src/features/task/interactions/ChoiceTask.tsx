@@ -155,7 +155,7 @@ export function ChoiceTask({ task, ia, phase, hint, mark, wrongTick, onAnswer }:
                               ? 'size-auto px-1 text-5xl md:size-auto md:text-7xl short:size-auto short:text-4xl'
                               : // žodis („Kur vardas?“) — plati plytelė, žodis vienoje eilutėje
                                 o.item.kind === 'word'
-                                ? 'size-auto px-2 whitespace-nowrap md:size-auto short:size-auto'
+                                ? 'size-auto px-2 whitespace-nowrap md:size-auto short:size-auto max-[380px]:text-xl'
                                 : undefined
             }
           />

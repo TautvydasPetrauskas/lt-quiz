@@ -99,3 +99,4 @@ Patvirtinti nauji tipai ir esamų įvairinimas — `docs/product/05-task-expansi
   | `time-24` | Laikas (1 kl.) | `digital` ↔ `clock`, choice | rytas/vakaras — visada 12 val. spąstai; ne abu ±1 |
   | `compare-100` | Daugiau, mažiau ar lygu? (1 kl.) | `visual: signGap`, dragToSlot iš >, <, = | pagalba — dešimtys / vienetai / suma |
   | `build-sentence` | Sudėliok sakinį (1 kl.) | orderSlots iš `word` plytelių | viena gera tvarka; ★★★★★ — žodis ne ta forma |
+  | `problem-100` | Uždavinys (1 kl.) | `visual: story`, choice iš sprendimų (`word`) | balsas skaičių nesako; „Kiek daugiau?“ — atimtis |

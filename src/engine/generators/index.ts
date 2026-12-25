@@ -47,6 +47,7 @@ import { patterns } from './patterns';
 import { payTwice } from './pay-twice';
 import { placeItem } from './place-item';
 import { linePlace } from './place-value';
+import { problem100 } from './problem-100';
 import { readCount } from './read-count';
 import { readSentence } from './read-sentence';
 import { readStory } from './read-story';
@@ -179,6 +180,7 @@ export const GENERATORS: Generator[] = [
   time24,
   compare100,
   buildSentence,
+  problem100,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,
