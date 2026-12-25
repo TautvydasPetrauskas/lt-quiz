@@ -183,8 +183,9 @@ export const SKILLS: Skill[] = [
   { id: 'reading', track: 'preschool', topicId: 'raides', title: 'Skaitymas', order: 3 },
   {
     id: 'story-reading',
-    track: 'preschool',
-    topicId: 'raides',
+    // 1–2 kl. lietuvių kalbos programa B1–B2 — 1 klasės temų ekrane (2026-12-25)
+    track: 'grade1',
+    topicId: 'klase1',
     title: 'Skaitymo supratimas',
     order: 4,
   },
@@ -243,7 +244,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['sudek-zodi', 'build-word', 'Sudėk žodį', '🧱'],
   ['perskaityk', 'read-word', 'Perskaityk', '📖'],
   ['trumpi-sakiniai', 'read-sentence', 'Trumpi sakiniai', '🛏️'],
-  ['kas-turi-kamuoli', 'read-story', 'Kas turi kamuolį?', '⚽'],
+  ['kas-turi-kamuoli', 'read-story', 'Kas turi kamuolį?', '⚽', 'grade1'],
   ['skaityk-paspausk', 'read-count', 'Perskaityk ir paspausk', '🍄'],
   // iš pratybų (2026-12-13, founderis: „kaip pratybose“) — pirmos, kad iškart matytųsi
   ['kur-suklydo', 'pattern-error', 'Kur suklydo?', '🔍'],
@@ -341,7 +342,6 @@ export const CATEGORIES = [
       'sujunk-taskus',
       'spalvink',
       'varlyte',
-      'kur-tieseje',
       'poros',
       'iskylautojai',
     ],
@@ -408,7 +408,6 @@ export const CATEGORIES = [
       'sudek-zodi',
       'perskaityk',
       'trumpi-sakiniai',
-      'kas-turi-kamuoli',
       'skaityk-paspausk',
     ],
   },
@@ -458,8 +457,30 @@ export const CATEGORIES = [
     cards: ['piesti', 'misrus', 'kartojimas'],
   },
 ] as const;
-export type CategoryId = (typeof CATEGORIES)[number]['id'];
-export const CATEGORY_PHRASES = CATEGORIES.map((c) => `${c.title}.`);
+
+/**
+ * 1 klasė — atskiras temų ekranas (founderis 2026-12-25: „kada jau pirmai klasei bus užduotys pagal programą?“;
+ * pasirinko: klasė renkama pradžios ekrane, matematika ir lietuvių kalba pakaitomis). Kortelės — pagal
+ * 1 kl. matematikos programą (18 dok.) ir 1–2 kl. lietuvių kalbos programą (`public/kalbos-planas.html`).
+ */
+export const GRADE1_CATEGORIES = [
+  { id: 'k1-matematika', title: 'Matematika', emoji: '💯', cards: ['kur-tieseje'] },
+  { id: 'k1-kalba', title: 'Lietuvių kalba', emoji: '📖', cards: ['kas-turi-kamuoli'] },
+] as const;
+
+export type Grade = 'darzelis' | 'klase1';
+export const GRADES: { id: Grade; title: string; emoji: string; say: string }[] = [
+  { id: 'darzelis', title: 'Darželis', emoji: '🧸', say: 'Darželis.' },
+  { id: 'klase1', title: '1 klasė', emoji: '🎒', say: 'Pirma klasė.' },
+];
+export const ALL_CATEGORIES = [...CATEGORIES, ...GRADE1_CATEGORIES] as const;
+export const categoriesFor = (grade: Grade) =>
+  grade === 'klase1' ? GRADE1_CATEGORIES : CATEGORIES;
+export type CategoryId = (typeof ALL_CATEGORIES)[number]['id'];
+export const CATEGORY_PHRASES = [
+  ...ALL_CATEGORIES.map((c) => `${c.title}.`),
+  ...GRADES.map((g) => g.say),
+];
 
 /** Temos, sudarytos ne iš įgūdžių, o iš konkrečių užduočių tipų (generatorId). */
 /** Kartojimo tema — užduotys parenkamos ne pagal įgūdžius, o pagal tai, kas jau žaista. */

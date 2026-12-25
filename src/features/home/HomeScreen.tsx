@@ -7,11 +7,13 @@ import { Meadow } from '@/components/Meadow';
 import { Pressable } from '@/components/Pressable';
 import { Sprite } from '@/components/Sprite';
 import { StarCount } from '@/components/StarCount';
+import { GRADES } from '@/content/catalog';
 import { GoalsChip } from '@/features/goals/GoalsChip';
 import { ParentGate } from '@/features/parent/ParentGate';
 import { HomeProgramFaq } from '@/features/parent/ProgramFaq';
 import { useAppState } from '@/features/progress/store';
 import { audio } from '@/lib/audio';
+import { setGrade } from '@/lib/grade';
 
 export function HomeScreen() {
   const router = useRouter();
@@ -46,22 +48,28 @@ export function HomeScreen() {
         <p className="-mt-3 rounded-full bg-surface/80 px-4 py-1 text-center text-base font-bold text-ink-soft md:-mt-5 md:text-xl short:hidden">
           Skaičiai, raidės, logika ir piešimas 5–7 metų vaikams
         </p>
-        <Pressable
-          size="hero"
-          tone="primary"
-          className="w-full max-w-sm gap-4 rounded-full md:max-w-md short:py-2"
-          onClick={() => start('/temos')}
-        >
-          <svg viewBox="0 0 40 40" className="size-10" aria-hidden>
-            <path
-              d="M9 6 Q9 2 14 5 L35 18 Q39 20 35 23 L14 36 Q9 39 9 34Z"
-              fill="white"
-              stroke="currentColor"
-              strokeWidth="3"
-            />
-          </svg>
-          Žaisti
-        </Pressable>
+        {/* klasė (founderis 2026-12-25): vaikas renkasi paveikslėliu, temų ekrane balsas pasako „Pirma klasė“; įsimenama — „į temas“ grįžta ten pat */}
+        <div className="grid w-full max-w-xl grid-cols-2 gap-3 md:gap-6 short:max-w-lg">
+          {GRADES.map((g) => (
+            <Pressable
+              key={g.id}
+              size="hero"
+              tone={g.id === 'klase1' ? 'topic-numbers' : 'primary'}
+              data-grade={g.id}
+              aria-label={g.title}
+              className="flex-col gap-1 rounded-card px-2 py-3 text-2xl md:flex-row md:gap-4 md:text-4xl short:flex-row short:py-2 short:text-2xl"
+              onClick={() => {
+                setGrade(g.id);
+                start('/temos');
+              }}
+            >
+              <span aria-hidden className="text-5xl leading-none md:text-6xl short:text-4xl">
+                {g.emoji}
+              </span>
+              <span className="whitespace-nowrap">{g.title}</span>
+            </Pressable>
+          ))}
+        </div>
         <div className="grid w-full max-w-xl grid-cols-[1fr_1.45fr] gap-3 md:gap-6 short:max-w-lg">
           <Pressable
             size="card"

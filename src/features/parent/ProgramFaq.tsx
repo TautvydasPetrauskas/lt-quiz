@@ -2,15 +2,16 @@
 
 import { useEffect, useRef } from 'react';
 
-import { CATEGORIES, getTopic } from '@/content/catalog';
+import { ALL_CATEGORIES, getTopic, GRADE1_CATEGORIES } from '@/content/catalog';
 
-type CardId = (typeof CATEGORIES)[number]['cards'][number];
+type CardId = (typeof ALL_CATEGORIES)[number]['cards'][number];
 
 function Example({ card, children }: { card: CardId; children: React.ReactNode }) {
-  const category = CATEGORIES.find((c) => c.cards.some((id) => id === card));
+  const category = ALL_CATEGORIES.find((c) => c.cards.some((id) => id === card));
   return (
     <div className="rounded-xl bg-paper p-3">
       <p className="mb-1 font-extrabold">
+        {GRADE1_CATEGORIES.some((c) => c.id === category?.id) && '1 klasė · '}
         {category?.title} → {getTopic(card)?.title}
       </p>
       {children}

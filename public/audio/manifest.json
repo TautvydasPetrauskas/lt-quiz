@@ -47650,5 +47650,23 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-25T09:52:51.193Z",
     "trimmed": true
+  },
+  "lt-1ok6w69": {
+    "text": "Matematika.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:58:16.924Z",
+    "trimmed": true
+  },
+  "lt-dx79f1": {
+    "text": "Lietuvių kalba.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:58:16.998Z",
+    "trimmed": true
+  },
+  "lt-1plog3b": {
+    "text": "Darželis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:58:17.443Z",
+    "trimmed": true
   }
 }

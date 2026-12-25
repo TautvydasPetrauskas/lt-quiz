@@ -28,7 +28,7 @@ gyvūnai, medžiai (Lietuvos vėliava ištrinta 2026-12-22 — per lengva); kito
 - Login, paskyros, serveris, DB, progreso sinchronizacija tarp įrenginių → MVP.
 - Mokėjimai.
 - Kiti dalykai (anglų k. ir pan.). **Išimtys:** pasaulio pažinimas (žr. viršuje, 2026-12-20); raidės ir skaitymo pradmenys — founderio patvirtinta 2026-11-28, eiga ir atviri klausimai `docs/product/05-task-expansion.md` (daryti tik po atsakymų į tuos klausimus).
-- Mokyklos programa (pvz. 6 kl.) — architektūra paruošta (`track`, `curriculumRef`). **1 klasė pradėta** (founderis 2026-12-18: „kitus lygius“) — modulis „Iš ko sudėtas skaičius?“; toliau plėsti tik po playtest'o.
+- Mokyklos programa (pvz. 6 kl.) — architektūra paruošta (`track`, `curriculumRef`). **1 klasė pradėta** (founderis 2026-12-18: „kitus lygius“) — modulis „Iš ko sudėtas skaičius?“. **2026-12-25 founderis: „kada jau pirmai klasei bus užduotys pagal programą?“** — 1 klasė atskirta pradžios ekrane („Darželis“ / „1 klasė“), kortelės daromos pagal programą: matematika ir lietuvių kalba pakaitomis (07 dok.).
 - Native app / PWA offline.
 - Maskotas su Rive, gamifikacija (XP, streaks, lygiai su pavadinimais), lyderių lentelės.
 - AI generuojamos užduotys runtime.

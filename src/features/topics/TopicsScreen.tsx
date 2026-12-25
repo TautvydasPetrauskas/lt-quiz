@@ -9,9 +9,12 @@ import { type pressable, Pressable } from '@/components/Pressable';
 import { StarCount } from '@/components/StarCount';
 import {
   ADVENTURES,
-  CATEGORIES,
+  ALL_CATEGORIES,
+  categoriesFor,
   type CategoryId,
   getTopic,
+  type Grade,
+  GRADES,
   TOPIC_GENERATORS,
 } from '@/content/catalog';
 import { speak } from '@/engine/speech';
@@ -19,6 +22,7 @@ import { useAppState } from '@/features/progress/store';
 import { SoundToggle } from '@/features/session/SoundToggle';
 import { audio } from '@/lib/audio';
 import { cn } from '@/lib/cn';
+import { getGrade } from '@/lib/grade';
 
 import { TopicIcon } from './TopicIcon';
 
@@ -45,13 +49,17 @@ const CATEGORY_TONE: Record<CategoryId, Tone> = {
   'as-ir-kiti': 'topic-people',
   gyvunai: 'hint',
   kita: 'topic-draw',
+  'k1-matematika': 'topic-numbers',
+  'k1-kalba': 'primary',
 };
 
 const CHOOSE = speak('Pasirink, ką nori spręsti.');
+const SAY_GRADE1 = speak(GRADES.find((g) => g.id === 'klase1')!.say);
 const SAY_CATEGORY = Object.fromEntries(
-  CATEGORIES.map((c) => [c.id, speak(`${c.title}.`)]),
+  ALL_CATEGORIES.map((c) => [c.id, speak(`${c.title}.`)]),
 ) as Record<CategoryId, ReturnType<typeof speak>>;
-const STORAGE_KEY = 'uzd.topics.category';
+/** Skirtukas įsimenamas atskirai kiekvienai klasei. */
+const storageKey = (grade: Grade) => `uzd.topics.category.${grade}`;
 
 /**
  * Temos — skirtukai pagal kategorijas (founderis 2026-12-13): viršuje 5 dideli skirtukai su paveikslėliu
@@ -61,26 +69,31 @@ const STORAGE_KEY = 'uzd.topics.category';
 export function TopicsScreen() {
   const router = useRouter();
   const { progress, loaded } = useAppState();
+  const [grade, setGradeState] = useState<Grade>('darzelis');
   const [cat, setCat] = useState<CategoryId>('skaiciai');
+  const categories = categoriesFor(grade);
 
   useEffect(() => {
-    const saved = window.sessionStorage.getItem(STORAGE_KEY);
-    if (saved && CATEGORIES.some((c) => c.id === saved)) {
-      // oxlint-disable-next-line react/set-state-in-effect -- sessionStorage pasiekiamas tik kliente
-      setCat(saved as CategoryId);
-    }
+    const g = getGrade();
+    const list = categoriesFor(g);
+    const saved = window.sessionStorage.getItem(storageKey(g));
+    // oxlint-disable-next-line react/set-state-in-effect -- localStorage / sessionStorage pasiekiami tik kliente
+    setGradeState(g);
+    setCat(saved && list.some((c) => c.id === saved) ? (saved as CategoryId) : list[0].id);
     if (audio.unlocked) {
-      void audio.say(CHOOSE);
+      // 1 klasėje — pirma pasako, kur atėjo (vaikas neskaito ženkliuko)
+      void audio.sayAll(g === 'klase1' ? [SAY_GRADE1, CHOOSE] : [CHOOSE]);
     }
   }, []);
 
   const choose = (id: CategoryId) => {
     setCat(id);
-    window.sessionStorage.setItem(STORAGE_KEY, id);
+    window.sessionStorage.setItem(storageKey(grade), id);
     void audio.say(SAY_CATEGORY[id]);
   };
 
-  const category = CATEGORIES.find((c) => c.id === cat) ?? CATEGORIES[0];
+  const category: (typeof ALL_CATEGORIES)[number] =
+    categories.find((c) => c.id === cat) ?? categories[0];
   // daug kortelių (Raidės 10, Logika 8) — telefone po 3 (gulsčiai po 5), kad tilptų be slinkimo
   // (auditas 2026-12-18/19: temų ekraną telefone reikėjo slinkti)
   const many = category.cards.length > 4;
@@ -95,7 +108,18 @@ export function TopicsScreen() {
   return (
     <main className="flex min-h-full flex-col gap-gutter-sm p-3 sm:p-4 md:gap-gutter md:p-8 short:gap-2 short:p-2">
       <header className="flex items-center justify-between">
-        <StarCount value={loaded ? progress.stars : null} />
+        <div className="flex items-center gap-gutter-sm">
+          <StarCount value={loaded ? progress.stars : null} />
+          {/* kuri klasė — tėvams (vaikas renkasi pradžios ekrane paveikslėliu) */}
+          {grade === 'klase1' && (
+            <span
+              data-testid="grade-chip"
+              className="rounded-full bg-surface px-3 py-1 text-sm font-extrabold text-ink-soft md:text-lg"
+            >
+              🎒<span className="max-[380px]:hidden"> 1 klasė</span>
+            </span>
+          )}
+        </div>
         <div className="flex items-center gap-gutter-sm">
           <SoundToggle />
           <HomeButton href="/" />
@@ -106,10 +130,14 @@ export function TopicsScreen() {
       {/* 10 skirtukų (2026-12-23 + „Aš ir kiti“, „Nuotykiai“; planšetėje turi tilpti į vieną eilę): siaurame telefone (< 480 px) — 2 eilės po 5 (320 px: 5 × 56 + 4 × 4 = 296 telpa), kad nebūtų slinkimo į šoną
           (founderis 2026-12-14: 329 px lange skirtukai išlindo) */}
       <nav
-        className="grid grid-cols-5 gap-1 min-[360px]:gap-2 min-[480px]:flex min-[480px]:flex-wrap min-[480px]:justify-center min-[480px]:gap-1 sm:gap-2"
+        className={cn(
+          categories.length > 5
+            ? 'grid grid-cols-5 gap-1 min-[360px]:gap-2 min-[480px]:flex min-[480px]:flex-wrap min-[480px]:justify-center min-[480px]:gap-1 sm:gap-2'
+            : 'flex flex-wrap justify-center gap-2',
+        )}
         aria-label="Kategorijos"
       >
-        {CATEGORIES.map((c) => {
+        {categories.map((c) => {
           const active = c.id === cat;
           return (
             <Pressable

@@ -23,7 +23,7 @@ const SKILL_GROUPS = [
     id: t.id,
     title: t.title,
   })),
-  ...(SKILLS.some((s) => s.topicId === 'klase1') ? [{ id: 'klase1', title: 'Skaičių tiesė' }] : []),
+  ...(SKILLS.some((s) => s.topicId === 'klase1') ? [{ id: 'klase1', title: '1 klasė' }] : []),
 ];
 
 const LEVELS = Array.from(

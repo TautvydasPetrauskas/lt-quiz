@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { ADVENTURES, CATEGORIES, NEW_TOPICS, TOPICS } from '@/content/catalog';
+import {
+  ADVENTURES,
+  ALL_CATEGORIES,
+  GRADE1_CATEGORIES,
+  NEW_TOPICS,
+  TOPICS,
+} from '@/content/catalog';
 import { getGenerator } from '@/engine/generators';
 import type { Item, Level } from '@/engine/types';
 
@@ -81,11 +87,18 @@ describe('Sudėtis ir atimtis: skaičių laiptai (iki 5 → 10 → 10 → 15 →
 
 describe('Kategorijos temų ekrane', () => {
   it('kiekviena kortelė lygiai vienoje kategorijoje', () => {
-    const all = CATEGORIES.flatMap((c) => [...c.cards]);
+    const all = ALL_CATEGORIES.flatMap((c) => [...c.cards]);
     const expected = [...TOPICS, ...NEW_TOPICS]
       .map((t) => t.id)
       .concat('piesti', ...Object.keys(ADVENTURES));
     expect(all.toSorted()).toEqual(expected.toSorted());
+  });
+
+  it('1 klasės ekrane — tik 1 klasės kortelės, darželio ekrane — jokių 1 klasės', () => {
+    const grade1 = new Set<string>(GRADE1_CATEGORIES.flatMap((c) => [...c.cards]));
+    for (const t of [...TOPICS, ...NEW_TOPICS]) {
+      expect(grade1.has(t.id), `${t.id} (${t.track})`).toBe(t.track === 'grade1');
+    }
   });
 });
 

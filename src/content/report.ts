@@ -1,7 +1,7 @@
 import { GENERATORS } from '@/engine/generators';
 import type { ProgressV1, TypeStats } from '@/engine/progress';
 
-import { CATEGORIES, NEW_TOPICS } from './catalog';
+import { ALL_CATEGORIES, NEW_TOPICS } from './catalog';
 
 /**
  * Pažangos ataskaita tėvams (07 dok. 6 punktas, 2026-12-24). Remiasi TIK tuo, kas jau saugoma įrenginyje
@@ -74,7 +74,7 @@ export function progressReport(progress: Pick<ProgressV1, 'types'>): ProgressRep
   };
   const singleCards = (cards: readonly string[]) => cards.filter((c) => byId.has(c));
   // pirmiausia skirtukai, kuriuose jau žaidžia (daugiausia žaistų kortelių), tada kiti — katalogo tvarka
-  const categories = CATEGORIES.map((c, order) => ({
+  const categories = ALL_CATEGORIES.map((c, order) => ({
     c,
     order,
     playedCount: singleCards(c.cards).filter(played).length,
