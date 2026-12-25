@@ -81,6 +81,8 @@ export const CARD_IMAGES: Record<string, string> = {
   skiemenys: 'two colorful wooden toy blocks side by side, joined like train cars',
   'sudek-zodi': 'two colorful puzzle pieces joining together next to a cute cat',
   perskaityk: 'an open colorful picture book with a cute cat on the page',
+  'taskas-klaustukas':
+    'a cute puppy looking curiously at a big friendly question-mark-shaped balloon and a small round dot balloon',
   simtalente:
     'a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl',
   'trumpi-sakiniai': 'a cute cat sleeping on top of a small wooden bed with a blue blanket',

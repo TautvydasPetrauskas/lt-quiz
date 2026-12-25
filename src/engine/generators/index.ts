@@ -48,6 +48,7 @@ import { readStory } from './read-story';
 import { shop, shopAfford } from './real-life';
 import { riddles } from './riddles';
 import { robotPath } from './robot';
+import { sentenceEnd } from './sentence-end';
 import { sequenceOrder } from './sequence-order';
 import { findShapes, sortByCategory, sortByColor, sortByShape } from './shapes';
 import { shadowMatch, sizeOrder } from './sizes';
@@ -165,6 +166,7 @@ export const GENERATORS: Generator[] = [
   readSentence,
   readStory,
   hundredChart,
+  sentenceEnd,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

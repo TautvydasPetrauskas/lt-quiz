@@ -92,3 +92,4 @@ Patvirtinti nauji tipai ir esamų įvairinimas — `docs/product/05-task-expansi
 - Lyginiai/nelyginiai, dvejetais skaičiavimas.
   | `hundred-chart` | Skaičių lentelė (1 kl.) | šimtalentės dalis, `visual: hundred`, choice | ±1 / ±10 / ±9 / ±11 |
   | `read-story` | Kas turi kamuolį? (1 kl.) | istorija `visual: story`, choice / orderSlots | duoda vs rodo, dabar / pradžioje |
+  | `sentence-end` | Taškas ar klaustukas? (1 kl.) | sakinys `visual: word`, choice „.“ / „?“ + `wrongHints` | Kasdien / Arklys — ne klausimai |
