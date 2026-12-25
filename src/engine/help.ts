@@ -39,3 +39,35 @@ export function tenFrameHelp(task: Task): FrameCell[] | undefined {
 
   return out.length > 0 && out.length <= FRAME_MAX ? out : undefined;
 }
+
+/**
+ * Tarpinė pagalba lygybėms iki 100 („Sudėtis ir atimtis iki 100“, 1 kl.) — **šimtalentės kelias** vietoj dešimtuko
+ * (strypelių ir kubelių founderis 2026-12-18 nenorėjo): nuo pirmojo skaičiaus — dešimtys šuoliais (34 → 44),
+ * vienetai — tušti langeliai, paskutinis „?“. Atsakymo nerodo: vaikas suskaičiuoja langelius pats.
+ * Per ilgas kelias (> `PATH_MAX`) — pagalbos nėra (tada po 3 klaidų paryškinamas teisingas, kaip visur).
+ */
+export const PATH_MAX = 6;
+export function hundredPath(task: Task): (number | '' | '?')[] | undefined {
+  const v = task.visual;
+  if (
+    v.kind !== 'equation' ||
+    v.item ||
+    v.hidden !== 'result' ||
+    Math.max(v.left, v.result) <= 20
+  ) {
+    return undefined;
+  }
+  const sign = v.op === '+' ? 1 : -1;
+  const tens = Math.floor(v.right / 10);
+  const ones = v.right % 10;
+  const path: (number | '' | '?')[] = [v.left];
+  for (let i = 1; i <= tens; i++) {
+    path.push(v.left + sign * 10 * i);
+  }
+  for (let i = 1; i <= ones; i++) {
+    path.push('');
+  }
+  // paskutinis žingsnis — „?“ (jei vienetų nėra, paskutinė dešimtis tampa „?“)
+  path[path.length - 1] = '?';
+  return path.length <= PATH_MAX && path.length > 1 ? path : undefined;
+}

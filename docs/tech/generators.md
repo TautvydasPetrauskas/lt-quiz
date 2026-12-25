@@ -93,3 +93,4 @@ Patvirtinti nauji tipai ir esamų įvairinimas — `docs/product/05-task-expansi
   | `hundred-chart` | Skaičių lentelė (1 kl.) | šimtalentės dalis, `visual: hundred`, choice | ±1 / ±10 / ±9 / ±11 |
   | `read-story` | Kas turi kamuolį? (1 kl.) | istorija `visual: story`, choice / orderSlots | duoda vs rodo, dabar / pradžioje |
   | `sentence-end` | Taškas ar klaustukas? (1 kl.) | sakinys `visual: word`, choice „.“ / „?“ + `wrongHints` | Kasdien / Arklys — ne klausimai |
+  | `arith-100` | Sudėtis ir atimtis iki 100 (1 kl.) | `visual: equation` > 20, dragToSlot; pagalba `hundredPath` | ±10, ±1, pamiršo dešimtį |

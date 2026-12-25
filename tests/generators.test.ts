@@ -24,6 +24,7 @@ import {
 import { GENERATORS, getGenerator } from '@/engine/generators';
 import { addExplain, subExplain } from '@/engine/generators/arithmetic';
 import { SEQUENCE_STORIES } from '@/engine/generators/sequence-order';
+import { hundredPath } from '@/engine/help';
 import { hourWord, numberToWords } from '@/engine/lt';
 import { audioKeyFor } from '@/engine/speech';
 import type { Answer, Item, Task } from '@/engine/types';
@@ -1207,5 +1208,54 @@ describe('Skaičių lentelė: „?“ vertė išplaukia iš matomų langelių', 
         expect(ans.value).toBeLessThanOrEqual(100);
       }
     }
+  });
+});
+
+describe('Sudėtis ir atimtis iki 100: lygybė teisinga, lygis atitinka aprašą', () => {
+  it('rezultatas 1–100; ★★–★★★★ be perėjimo per dešimtį, ★★★★★ — visada per dešimtį', () => {
+    const gen = getGenerator('arith-100');
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (
+          t.visual.kind !== 'equation' ||
+          t.solution.kind !== 'dragToSlot' ||
+          t.interaction.kind !== 'dragToSlot'
+        ) {
+          throw new Error('netikėta');
+        }
+        const { left: a, right: b, op, result } = t.visual;
+        expect(result).toBe(op === '+' ? a + b : a - b);
+        expect(result).toBeGreaterThanOrEqual(1);
+        expect(result).toBeLessThanOrEqual(100);
+        const sol = t.solution;
+        const ans = t.interaction.options.find((o) => o.id === sol.optionId)!.item;
+        expect(ans).toEqual({ kind: 'number', value: result });
+        const crosses = op === '+' ? (a % 10) + (b % 10) >= 10 : a % 10 < b % 10;
+        if (level === 1) {
+          expect((a % 10) + (b % 10)).toBe(0);
+        } else {
+          expect(crosses, `${level}: ${a} ${op} ${b}`).toBe(level === 5);
+        }
+      }
+    }
+  });
+
+  it('pagalba — šimtalentės kelias: dešimtys šuoliais, gale „?“, atsakymo nerodo', () => {
+    const gen = getGenerator('arith-100');
+    let shown = 0;
+    for (const seed of SEEDS) {
+      const t = gen.generate(seed, 4);
+      const path = hundredPath(t);
+      if (!path || t.visual.kind !== 'equation') {
+        continue;
+      }
+      shown++;
+      expect(path[0]).toBe(t.visual.left);
+      expect(path.at(-1)).toBe('?');
+      expect(path).not.toContain(t.visual.result);
+      expect(path.length).toBe(1 + Math.floor(t.visual.right / 10) + (t.visual.right % 10));
+    }
+    expect(shown).toBeGreaterThan(20);
   });
 });

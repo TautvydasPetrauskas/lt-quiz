@@ -83,6 +83,8 @@ export const CARD_IMAGES: Record<string, string> = {
   perskaityk: 'an open colorful picture book with a cute cat on the page',
   'taskas-klaustukas':
     'a cute puppy looking curiously at a big friendly question-mark-shaped balloon and a small round dot balloon',
+  'iki-simto':
+    'a cute smiling owl holding a small chalk slate board next to a stack of colorful wooden counting blocks',
   simtalente:
     'a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl',
   'trumpi-sakiniai': 'a cute cat sleeping on top of a small wooden bed with a blue blanket',

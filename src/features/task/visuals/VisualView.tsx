@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Coin } from '@/components/Coin';
 import { ItemView } from '@/components/ItemView';
 import { Pop } from '@/components/motion';
-import { tenFrameHelp } from '@/engine/help';
+import { hundredPath, tenFrameHelp } from '@/engine/help';
 import type { Task } from '@/engine/types';
 import { cn } from '@/lib/cn';
 
@@ -75,8 +75,9 @@ export function VisualView({
       return <ChartView columns={v.columns} />;
     case 'hundred':
       return <HundredView rows={v.rows} />;
-    case 'equation':
-      return (
+    case 'equation': {
+      const path = help ? hundredPath(task) : undefined;
+      const eq = (
         <Equation
           v={v}
           slot={slot}
@@ -84,6 +85,19 @@ export function VisualView({
           help={help ? tenFrameHelp(task) : undefined}
         />
       );
+      // iki 100 — šimtalentės kelias po lygybe (+10 — skaičius, +1 — tuščias langelis, gale „?“)
+      return path ? (
+        <div
+          className="flex flex-col items-center gap-3 md:gap-5 short:gap-1"
+          data-testid="hundred-path"
+        >
+          {eq}
+          <HundredView rows={[path]} />
+        </div>
+      ) : (
+        eq
+      );
+    }
     case 'sequence':
       return <Sequence v={v} slot={slot} />;
     case 'numberLine':

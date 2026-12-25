@@ -12,6 +12,7 @@ import {
 } from '../../src/content/tangram';
 import { mirrorFillCells } from '../../src/engine/check';
 import { getGenerator } from '../../src/engine/generators';
+import { hundredPath } from '../../src/engine/help';
 import { tangramStep } from '../../src/engine/tangram';
 import { expectGoodLayout, ready, settle } from './layout';
 
@@ -114,6 +115,36 @@ for (const [g, l] of [
     await expect(page.locator('[data-option-state="hint"]')).toHaveCount(1);
   });
 }
+
+test('iki 100: po 2 klaidų — šimtalentės kelias su „?“ (atsakymas neparyškintas), telpa ekrane', async ({
+  page,
+}) => {
+  // ilgiausias kelias (6 langeliai) — didžiausias vaizdas
+  let seed = 1;
+  for (; seed < 500; seed++) {
+    const path = hundredPath(getGenerator('arith-100').generate(seed, 5));
+    if (path?.length === 6) {
+      break;
+    }
+  }
+  await ready(page, `/dev/task?embed=1&g=arith-100&l=5&s=${seed}`);
+  const task = getGenerator('arith-100').generate(seed, 5);
+  const sol = task.solution;
+  const ia = task.interaction;
+  const wrongIndex =
+    ia.kind === 'dragToSlot' && sol.kind === 'dragToSlot'
+      ? ia.options.findIndex((o) => o.id !== sol.optionId)
+      : -1;
+  const wrong = page.locator('[data-option-state]').nth(wrongIndex);
+  const help = page.getByTestId('hundred-path');
+  await wrong.click();
+  await expect(help).toHaveCount(0);
+  await wrong.click();
+  await expect(help).toBeVisible();
+  await expect(help.locator('[data-cell="?"]')).toHaveCount(1);
+  await expect(page.locator('[data-option-state="hint"]')).toHaveCount(0);
+  await expectGoodLayout(page, { fit: true });
+});
 
 test('sesija: kortelė → užduotis su garsiakalbiu, 🏠 grąžina', async ({ page }) => {
   await ready(page, '/temos');

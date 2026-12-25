@@ -1,4 +1,5 @@
 import type { Generator } from '../types';
+import { arith100 } from './arith-100';
 import { addition, subtraction } from './arithmetic';
 import { bodyParts } from './body-parts';
 import { chart } from './chart';
@@ -167,6 +168,7 @@ export const GENERATORS: Generator[] = [
   readStory,
   hundredChart,
   sentenceEnd,
+  arith100,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

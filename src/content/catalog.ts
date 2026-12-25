@@ -224,6 +224,19 @@ export const SKILLS: Skill[] = [
     title: 'Sakinys',
     order: 4,
   },
+  {
+    id: 'arith100',
+    track: 'grade1',
+    topicId: 'klase1',
+    title: 'Sudėtis ir atimtis iki 100',
+    order: 3,
+    curriculumRef: {
+      source: 'LT pradinio ugdymo matematikos BP (1–4 kl.)',
+      version: '2025-10 išklotinė',
+      code: '1 kl. — sudėtis ir atimtis iki 100',
+      url: 'https://emokykla.lt/upload/files/2025/10/02/matematikos-bp-1-4-kl-savokos-zymenys-formules.pdf',
+    },
+  },
 ];
 
 /**
@@ -232,6 +245,7 @@ export const SKILLS: Skill[] = [
  */
 export const LEVEL_LABELS: Record<string, readonly [string, string, string, string, string]> = {
   addition: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 15', 'iki 20'],
+  arith100: ['dešimtys', '+ vienetai', '+ dešimtys', 'dviženkliai', 'per dešimtį'],
   subtraction: ['iki 5', 'iki 10', 'iki 10 skaičiais', 'iki 15', 'iki 20'],
 };
 export const levelLabel = (skillId: string | undefined, level: number): string | undefined =>
@@ -324,6 +338,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kur-tieseje', 'line-place', 'Kur skaičius tiesėje?', '📏', 'grade1'],
   // 1 klasė pagal programą (2026-12-25): šimtalentė — ±1 į šoną, ±10 žemyn / aukštyn
   ['simtalente', 'hundred-chart', 'Skaičių lentelė', '💯', 'grade1'],
+  ['iki-simto', 'arith-100', 'Sudėtis ir atimtis iki 100', '➕', 'grade1'],
   // 1–2 kl. kalba D: „Šuo miega.“ ar „Ar šuo miega?“ (2026-12-25)
   ['taskas-klaustukas', 'sentence-end', 'Taškas ar klaustukas?', '❓', 'grade1'],
 ].map(([id, generatorId, title, emoji, track], i) => ({
@@ -488,7 +503,12 @@ export const CATEGORIES = [
  * 1 kl. matematikos programą (18 dok.) ir 1–2 kl. lietuvių kalbos programą (`public/kalbos-planas.html`).
  */
 export const GRADE1_CATEGORIES = [
-  { id: 'k1-matematika', title: 'Matematika', emoji: '💯', cards: ['simtalente', 'kur-tieseje'] },
+  {
+    id: 'k1-matematika',
+    title: 'Matematika',
+    emoji: '💯',
+    cards: ['simtalente', 'iki-simto', 'kur-tieseje'],
+  },
   {
     id: 'k1-kalba',
     title: 'Lietuvių kalba',
