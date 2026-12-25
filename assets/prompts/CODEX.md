@@ -1,66 +1,42 @@
-# Paveikslėliai · 2026-12-23
+# Codex: sugeneruok programėlės paveikslėlius
 
-Šiuo metu generuoti nieko nereikia. Visi aprašymai yra [kataloge](sprites.json).
+> Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
 
-## Sugeneruota (60)
+## Partija 2026-12-23 (1)
 
-- [x] `card-skesta` (Skęsta ar plūduriuoja?) → `public/sprites/card-skesta.webp`
-- [x] `card-kur-ismesti` (Kur išmesti?) → `public/sprites/card-kur-ismesti.webp`
-- [x] `card-kubas-rutulys` (Kubas ar rutulys?) → `public/sprites/card-kubas-rutulys.webp`
-- [x] `card-kas-ka-dirba` (Kas ką dirba?) → `public/sprites/card-kas-ka-dirba.webp`
-- [x] `card-diena-naktis` (Diena ir naktis) → `public/sprites/card-diena-naktis.webp`
-- [x] `card-misles` (Mįslės) → `public/sprites/card-misles.webp`
-- [x] `card-iskylautojai` (Ką rinkosi iškylautojai?) → `public/sprites/card-iskylautojai.webp`
-- [x] `card-sveika` (Sveika ar tik kartais?) → `public/sprites/card-sveika.webp`
-- [x] `card-klausyk` (Klausyk ir atsakyk) → `public/sprites/card-klausyk.webp`
-- [x] `key` (raktas) → `public/sprites/key.webp`
-- [x] `coin` (moneta) → `public/sprites/coin.webp`
-- [x] `spoon` (šaukštas) → `public/sprites/spoon.webp`
-- [x] `anchor` (inkaras) → `public/sprites/anchor.webp`
-- [x] `feather` (plunksna) → `public/sprites/feather.webp`
-- [x] `stick` (pagaliukas) → `public/sprites/stick.webp`
-- [x] `nail` (vinis) → `public/sprites/nail.webp`
-- [x] `paperclip` (sąvaržėlė) → `public/sprites/paperclip.webp`
-- [x] `magnet` (magnetas) → `public/sprites/magnet.webp`
-- [x] `newspaper` (laikraštis) → `public/sprites/newspaper.webp`
-- [x] `cardboard` (kartoninė dėžė) → `public/sprites/cardboard.webp`
-- [x] `notebook` (sąsiuvinis) → `public/sprites/notebook.webp`
-- [x] `plasticbottle` (plastikinis butelis) → `public/sprites/plasticbottle.webp`
-- [x] `yogurt` (jogurto indelis) → `public/sprites/yogurt.webp`
-- [x] `plasticbag` (plastikinis maišelis) → `public/sprites/plasticbag.webp`
-- [x] `glassbottle` (stiklinis butelis) → `public/sprites/glassbottle.webp`
-- [x] `jar` (stiklainis) → `public/sprites/jar.webp`
-- [x] `bananapeel` (banano žievė) → `public/sprites/bananapeel.webp`
-- [x] `applecore` (obuolio graužtukas) → `public/sprites/applecore.webp`
-- [x] `eggshell` (kiaušinio lukštas) → `public/sprites/eggshell.webp`
-- [x] `dice` (kauliukas) → `public/sprites/dice.webp`
-- [x] `toyblock` (kaladėlė) → `public/sprites/toyblock.webp`
-- [x] `giftbox` (dovanų dėžutė) → `public/sprites/giftbox.webp`
-- [x] `orange` (apelsinas) → `public/sprites/orange.webp`
-- [x] `icecube` (ledo kubelis) → `public/sprites/icecube.webp`
-- [x] `snowball` (sniego gniūžtė) → `public/sprites/snowball.webp`
-- [x] `firefighter` (gaisrininkas) → `public/sprites/firefighter.webp`
-- [x] `doctor` (gydytoja) → `public/sprites/doctor.webp`
-- [x] `chef` (virėjas) → `public/sprites/chef.webp`
-- [x] `builder` (statybininkas) → `public/sprites/builder.webp`
-- [x] `gardener` (sodininkė) → `public/sprites/gardener.webp`
-- [x] `police` (policininkas) → `public/sprites/police.webp`
-- [x] `extinguisher` (gesintuvas) → `public/sprites/extinguisher.webp`
-- [x] `firetruck` (gaisrinė mašina) → `public/sprites/firetruck.webp`
-- [x] `stethoscope` (stetoskopas) → `public/sprites/stethoscope.webp`
-- [x] `thermometer` (termometras) → `public/sprites/thermometer.webp`
-- [x] `pot` (puodas) → `public/sprites/pot.webp`
-- [x] `fryingpan` (keptuvė) → `public/sprites/fryingpan.webp`
-- [x] `brick` (plyta) → `public/sprites/brick.webp`
-- [x] `wateringcan` (laistytuvas) → `public/sprites/wateringcan.webp`
-- [x] `shovel` (kastuvas) → `public/sprites/shovel.webp`
-- [x] `policecar` (policijos automobilis) → `public/sprites/policecar.webp`
-- [x] `whistle` (švilpukas) → `public/sprites/whistle.webp`
-- [x] `carrot` (morka) → `public/sprites/carrot.webp`
-- [x] `cucumber` (agurkas) → `public/sprites/cucumber.webp`
-- [x] `donut` (spurga) → `public/sprites/donut.webp`
-- [x] `chocolate` (šokoladas) → `public/sprites/chocolate.webp`
-- [x] `lemonade` (limonadas) → `public/sprites/lemonade.webp`
-- [x] `tap` (čiaupas) → `public/sprites/tap.webp`
-- [x] `soap` (muilas) → `public/sprites/soap.webp`
-- [x] `towel` (rankšluostis) → `public/sprites/towel.webp`
+Šioje partijoje: `card-kas-turi-kamuoli` (Kas turi kamuolį?). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+
+Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **1** paveikslėlių **vieno stiliaus**:
+vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
+
+## Kaip daryti
+
+1. Kiekvienam sąrašo punktui sugeneruok paveikslėlį: **1024×1024, permatomas fonas (PNG su alfa)**, promptas — tiksliai
+   kaip parašyta (stilius jau įrašytas), negative — irgi. Jei įrankis turi `background: transparent` — naudok.
+2. Išsaugok **`assets/raw/<id>.png`** (vardas = id iš sąrašo, mažosiomis, be tarpų).
+3. Po kiekvienų ~10 paleisk:
+   ```
+   pnpm images:import     # apkerpa, centruoja ~80 %, pašalina vientisą foną, → public/sprites/<id>.webp
+   pnpm images:check      # dydis, permatomumas, centras; visi greta → .cache/sprites-sheet.png
+   ```
+   `images:check` klaidą rodo → pergeneruok tą paveikslėlį. Pažiūrėk `.cache/sprites-sheet.png`: ar visi atrodo iš vieno
+   rinkinio (vienodas kontūras, spalvos, šviesa iš viršaus kairės). Kitoks — pergeneruok.
+4. Pažymėk `[x]` šiame faile. **Necommitink** — patikrins Claude ir founderis.
+
+## Taisyklės (svarbu vaikui)
+
+- **Vienas objektas** (kortelėse — maža scena), centre, visas matomas, nenukirptas.
+- **Jokio teksto, raidžių, skaičių** paveikslėlyje.
+- Turi būti **atpažįstamas 64×64 px** — paprastas siluetas, be smulkmenų.
+- Gyvūnai draugiški, akys atviros, be dantų.
+- **Neturi būti panašus į kitą sąrašo objektą** (vaikas painioja): antis ≠ viščiukas (antis — suaugusi, balta,
+  oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
+- Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
+
+## Sąrašas (1)
+
+## Temų kortelės
+
+- [x] `card-kas-turi-kamuoli` (Kas turi kamuolį?) → `assets/raw/card-kas-turi-kamuoli.png`
+  - prompt: a cute cat handing a red ball to a happy puppy. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped

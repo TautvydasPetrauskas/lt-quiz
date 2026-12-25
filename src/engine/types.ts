@@ -102,6 +102,8 @@ export type Visual =
   | { kind: 'coins'; coins: number[] }
   /** Žodis skaitymui („Perskaityk“) — didelėmis raidėmis šriftu */
   | { kind: 'word'; text: string }
+  /** Susiję sakiniai skaitymui; iki atsakymo istorijos balsas neskaito („Kas turi kamuolį?“). */
+  | { kind: 'story'; sentences: string[] }
   /** Žodis su trūkstama raide („Trūkstama raidė“): paveikslėlis, „KA“ □ „Ė“ */
   | { kind: 'gapWord'; picture: Item; before: string; after: string }
   /**

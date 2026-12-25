@@ -82,6 +82,7 @@ export const CARD_IMAGES: Record<string, string> = {
   'sudek-zodi': 'two colorful puzzle pieces joining together next to a cute cat',
   perskaityk: 'an open colorful picture book with a cute cat on the page',
   'trumpi-sakiniai': 'a cute cat sleeping on top of a small wooden bed with a blue blanket',
+  'kas-turi-kamuoli': 'a cute cat handing a red ball to a happy puppy',
   'skaityk-paspausk': 'a small wooden sign with blank letters next to two cute red mushrooms',
   'kur-padeti': 'a small wooden chair with a red ball on the seat and a teddy bear under it',
   simetrija:

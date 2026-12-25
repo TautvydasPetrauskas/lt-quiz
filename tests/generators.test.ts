@@ -1126,3 +1126,45 @@ describe('Trumpi sakiniai: užuomina pagal klaidą', () => {
     expect(relHints).toBeGreaterThan(100);
   });
 });
+
+describe('Kas turi kamuolį?: atsakymas išplaukia iš teksto', () => {
+  it('suvaidinus istoriją pagal tekstą: „duoda“ perduoda, „rodo“ — ne', () => {
+    const gen = getGenerator('read-story');
+    const nom: Record<string, string> = { katė: 'cat', šuo: 'dog', lapė: 'fox', kiškis: 'hare' };
+    const dat: Record<string, string> = {
+      katei: 'cat',
+      šuniui: 'dog',
+      lapei: 'fox',
+      kiškiui: 'hare',
+    };
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.visual.kind !== 'story') {
+          throw new Error('netikėtas vaizdas');
+        }
+        const [start, ...rest] = t.visual.sentences.map((x) =>
+          x.toLocaleLowerCase('lt').replace('.', '').split(' '),
+        );
+        let holder = nom[start![0]!]!;
+        const holders = [holder];
+        for (const w of rest) {
+          if (w[1] === 'duoda') {
+            holder = dat[w.at(-1)!]!;
+            holders.push(holder);
+          } else {
+            expect(w[1]).toBe('rodo');
+          }
+        }
+        const sol = t.solution;
+        if (sol.kind === 'order') {
+          expect(sol.ids).toEqual(holders);
+        } else if (sol.kind === 'choice') {
+          expect(sol.optionId).toBe(t.prompt.text.includes('pradžioje') ? holders[0] : holder);
+        } else {
+          throw new Error('netikėtas sprendimas');
+        }
+      }
+    }
+  });
+});

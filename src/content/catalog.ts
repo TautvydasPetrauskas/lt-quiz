@@ -181,6 +181,13 @@ export const SKILLS: Skill[] = [
   { id: 'letters', track: 'preschool', topicId: 'raides', title: 'Raidės', order: 1 },
   { id: 'syllables', track: 'preschool', topicId: 'raides', title: 'Skiemenys', order: 2 },
   { id: 'reading', track: 'preschool', topicId: 'raides', title: 'Skaitymas', order: 3 },
+  {
+    id: 'story-reading',
+    track: 'preschool',
+    topicId: 'raides',
+    title: 'Skaitymo supratimas',
+    order: 4,
+  },
   // 1 klasė (founderis 2026-12-18: „toliau — kiti lygiai“) — pirmas modulis „Iš ko sudėtas skaičius?“,
   // 13-uzduoteliu-auditas.md „Pirmos klasės pradžia“. Liko „Kur skaičius tiesėje?“ (kitos dvi ištrintos 2026-12-18).
   {
@@ -236,6 +243,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['sudek-zodi', 'build-word', 'Sudėk žodį', '🧱'],
   ['perskaityk', 'read-word', 'Perskaityk', '📖'],
   ['trumpi-sakiniai', 'read-sentence', 'Trumpi sakiniai', '🛏️'],
+  ['kas-turi-kamuoli', 'read-story', 'Kas turi kamuolį?', '⚽'],
   ['skaityk-paspausk', 'read-count', 'Perskaityk ir paspausk', '🍄'],
   // iš pratybų (2026-12-13, founderis: „kaip pratybose“) — pirmos, kad iškart matytųsi
   ['kur-suklydo', 'pattern-error', 'Kur suklydo?', '🔍'],
@@ -400,6 +408,7 @@ export const CATEGORIES = [
       'sudek-zodi',
       'perskaityk',
       'trumpi-sakiniai',
+      'kas-turi-kamuoli',
       'skaityk-paspausk',
     ],
   },

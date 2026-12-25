@@ -43,6 +43,7 @@ import { placeItem } from './place-item';
 import { linePlace } from './place-value';
 import { readCount } from './read-count';
 import { readSentence } from './read-sentence';
+import { readStory } from './read-story';
 import { shop, shopAfford } from './real-life';
 import { riddles } from './riddles';
 import { robotPath } from './robot';
@@ -161,6 +162,7 @@ export const GENERATORS: Generator[] = [
   readWord,
   buildWord,
   readSentence,
+  readStory,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

@@ -61,6 +61,8 @@ const fmtVisual = (v: Visual): string => {
       return `piniginė: ${v.coins.map((c) => `${c}ct`).join(' + ')}`;
     case 'word':
       return `žodis: ${v.text}`;
+    case 'story':
+      return `istorija: ${v.sentences.join(' ')}`;
     case 'gapWord':
       return `žodis: ${v.before}□${v.after}`;
     case 'stack':

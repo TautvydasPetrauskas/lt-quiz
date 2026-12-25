@@ -1,6 +1,6 @@
 # Kas toliau — vienas planas
 
-**Atnaujinta:** 2026-12-24. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
+**Atnaujinta:** 2026-12-25. Šis failas yra vieta, kurioje matosi, **kas padaryta, ką darom toliau ir ko laukiam iš founderio.**
 Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 ## Aktyvūs sprendimai · 2026-12-21
@@ -20,6 +20,8 @@ Smulkmenos — susijusiuose failuose (nuorodos prie kiekvieno punkto).
 
 Visas priešmokyklinio ugdymo programos žemėlapis ir spragų eilė — [20-priesmokyklinio-programa.md](20-priesmokyklinio-programa.md).
 Kitas darbas imamas iš ten eilės tvarka.
+
+- [ ] **„Claude“ · 2026-12-25 · Daroma: 1 klasė** (founderis: „kada jau pirmai klasei bus užduotys pagal programą?“; pasirinko: **klasė renkama pradžios ekrane**, **matematika ir lietuvių kalba pakaitomis**). Eiga: 1) užbaigti „Kas turi kamuolį?“ (perimta iš „Codex“) kaip pirmą 1 kl. kalbos kortelę; 2) pradžios ekrane „Darželis“ / „1 klasė“, 1 kl. — atskiras temų ekranas; 3) 1 kl. kortelės pagal [18 dok.](18-pirma-klase-matematika.md) ir [kalbos planą](http://localhost:3000/kalbos-planas.html). **„Codex“: šių failų kol kas neliesti** — `catalog.ts`, `generators/index.ts`, `HomeScreen.tsx`, `TopicsScreen.tsx`, `read-story.ts`.
 
 - [x] **„Claude“ · 2026-12-22 · #1 🤖 Nuvesk robotuką** (Mat. B2–B3, skaitmeninė kompetencija) — padaryta, „Logika ir formos“ skirtuke. [Kortelės paveikslėlis įkeltas](http://localhost:3000/sprites/card-robotukas.webp). Liko bandymas su vaiku.
 - [x] **„Claude“ · 2026-12-22 · #2 😊 Kaip jaučiasi?** (Sveik. A2) — padaryta, „Aš ir kiti“ skirtuke; veidukai SVG.
@@ -49,7 +51,7 @@ Kitas darbas imamas iš ten eilės tvarka.
 3 ir 4 punktai yra „Codex“ pasiūlymai. 2, 5 ir 6 įgyvendinti (founderis 2026-12-24: „kol išbandysim, vis tiek daryk kitas užduotis pagal docs“).
 
 2. [x] **Pagalba pagal klaidą — padaryta „Trumpuose sakiniuose“ („Claude“, 2026-12-25).** Pasirinkus klaidingą paveikslėlį sakinyje geltonai paryškinamas ir „pašoka“ tas žodis, kurį vaikas perskaitė ne taip: supainiojus ANT ir PO — ANT / PO, kitą daiktą — daiktas, kitą baldą — baldas (jei skiriasi keliais, pirmiausia ANT / PO). Balsas: „Bandyk dar. Perskaityk paryškintą žodį dar kartą.“ — žodžio nepasako, nes tai skaitymo užduotis. Paryškinimas lieka iki atsakymo; po 3 klaidų, kaip visur, paryškinamas teisingas paveikslėlis. Bendras mechanizmas `Task.wrongHints` (varianto id → frazė + žodis) — galima pridėti ir kitoms kortelėms. Testai: kiekvienas klaidingas variantas turi užuominą, žodis yra sakinyje, frazė įgarsinta; E2E 8 įrenginiai. **Su vaiku stebėti:** ar pažiūri į paryškintą žodį ir perskaito iš naujo, ar tiesiog spaudžia kitą paveikslėlį.
-3. **Skaitymo supratimas.** Pagal [„Kas turi kamuolį?“](http://localhost:3000/kalbos-planas.html#istorija) pasiūlyti vaikui perskaityti trumpą istoriją, atsakyti į klausimą ir atkurti įvykių eilę.
+3. [x] **Skaitymo supratimas — „Kas turi kamuolį?“ padaryta (2026-12-25; pradėjo „Codex“, užbaigė „Claude“).** Atskiras įgūdis „Skaitymo supratimas“, istorija iki atsakymo neįgarsinama. ★ du sakiniai DIDŽIOSIOMIS, „duoda“ · ★★ + „rodo“ (kamuolys lieka pas turėtoją) · ★★★ mažosiomis, „dabar“ / „pradžioje“ · ★★★★ trys sakiniai · ★★★★★ sudėk turėtojus iš eilės. Testas „suvaidina“ istoriją pagal tekstą ir tikrina atsakymą; garsai sugeneruoti; E2E 9 įrenginiai. Kol kas „Raidžių“ skirtuke — atskyrus 1 klasę, kortelė persikels ten (1–2 kl. kalbos programa B1–B2).
 4. **Matematika.** [Plane](18-pirma-klase-matematika.md) aprašyta skaičių lentelė iki 100 (balsų diagrama padaryta — „Iškylautojai“). 1 klasę plečiam tik po playtest'o.
 5. **Nuotykiai – padaryta („Claude“, 2026-12-23).** Atskiras skirtukas kelių veiksmų misijoms „Iškyla“ ir „Meškiuko lobis“. Toliau – gyvas bandymas su vaiku.
 6. [x] **Pažangos ataskaita tėvams — padaryta („Claude“, 2026-12-24).** Tėvų zonoje skyrius „Kaip sekasi“ (`content/report.ts`, `features/parent/ProgressReport.tsx`, testas `tests/report.test.ts`). Remiasi tik įrenginio duomenimis, per visą laiką:
@@ -93,6 +95,8 @@ Vartotojas pasirinko **„Nuotykių“ kategoriją** su „Iškyla“ ir „Meš
 [MVP planas](notion/00-mvp.md) · [Ankstesnė „Claude“ peržiūra](notion/01-06b.md) · [Konkurentai](notion/02-konkurentai.md) · [Synthesis, Dino ir animacijos](notion/03-synthesis-dino.md) · [Šeimos misijos](notion/04-misijos.md) · [51 užduoties auditas](notion/05-auditas.md). Tai vienkartinė kopija. Dabartinę eigą atnaujiname čia.
 
 ## Darbų istorija
+
+2026-12-25 · „Codex“ sugeneravo „Kas turi kamuolį?“ kortelės iliustraciją: katė perduoda raudoną kamuolį šuniukui. PNG 1024 × 1024 su alfa, importuotas WebP 512 × 512. Pradinis aprašymo ID `card-kas-turi`; programėlėje naudojamas `card-kas-turi-kamuoli`, atitinkantis aktyvią kortelę. Abu raw vardai išsaugoti. Peržiūrėta 64 × 64; patikra 338/338 be klaidų, paveikslėlio nuoroda grąžina HTTP 200. `pnpm check` praėjo: 1012 testų, liko esami lint perspėjimai. Funkcinė kortelės patikra perduota tolesniam kodo darbui; iliustracijos commitas nekurtas.
 
 2026-12-24 · „Codex“ užbaigė 60 iliustracijų patikrą: visi originalai 1024 × 1024 su alfa, partija peržiūrėta kontaktiniame lape, viso katalogo patikra 337/337 be klaidų. Galerija ir visi 60 WebP grąžina HTTP 200. Sutvarkytas sugeneruotos paveikslėlių lentelės formatavimas; `pnpm check` praėjo, 996 testai, liko esami lint perspėjimai. Plane pašalinti pasenę teiginiai apie dar siūlomą „Nuotykių“ skirtuką ir likusias programos korteles. Toliau – gyvas bandymas su vaiku; naujų patvirtintų paveikslėlių aprašymų nėra.
 

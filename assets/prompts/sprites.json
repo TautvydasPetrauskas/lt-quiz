@@ -705,6 +705,23 @@
     }
   },
   {
+    "id": "card-kas-turi-kamuoli",
+    "kind": "card",
+    "title": "Kas turi kamuolį?",
+    "subject": "a cute cat handing a red ball to a happy puppy",
+    "prompt": "a cute cat handing a red ball to a happy puppy. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-kas-turi-kamuoli.webp",
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with the built-in image_gen tool; seed not exposed. Original requested ID card-kas-turi; integrated as card-kas-turi-kamuoli to match the active topic ID. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP.",
+      "prompt": "a cute cat handing a red ball to a happy puppy. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 PNG, genuinely transparent background with alpha. Both animals are full body, eyes open, friendly, no teeth, fully visible and not cropped. The transfer of the one red ball from cat to puppy is easy to understand at 64×64 pixels."
+    }
+  },
+  {
     "id": "card-skaityk-paspausk",
     "kind": "card",
     "title": "Perskaityk ir paspausk",

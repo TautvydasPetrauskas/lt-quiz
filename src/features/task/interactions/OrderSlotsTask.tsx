@@ -4,6 +4,7 @@ import { useState } from 'react';
 
 import { isStepCorrect } from '@/engine/check';
 import type { Interaction } from '@/engine/types';
+import { cn } from '@/lib/cn';
 
 import type { TaskViewProps } from '../types';
 import { Slot } from '../visuals/Slot';
@@ -59,7 +60,12 @@ export function OrderSlotsTask({ task, ia, phase, hint, onAnswer, onStep }: Prop
 
   return (
     <>
-      <div className="flex flex-1 flex-col items-center justify-center gap-gutter-sm md:gap-gutter short:flex-row">
+      <div
+        className={cn(
+          'flex min-w-0 flex-1 flex-col items-center justify-center gap-gutter-sm md:gap-gutter short:flex-row',
+          task.visual.kind === 'story' && 'short:flex-col',
+        )}
+      >
         {task.visual.kind !== 'none' && <VisualView task={task} />}
         <div
           className="flex items-center justify-center gap-gutter-sm md:gap-gutter"

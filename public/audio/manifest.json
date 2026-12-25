@@ -47470,5 +47470,185 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-24T20:36:19.945Z",
     "trimmed": true
+  },
+  "lt-1d8jnxc": {
+    "text": "Dabar kamuolį turi katė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:42.831Z",
+    "trimmed": true
+  },
+  "lt-13kenwk": {
+    "text": "Dabar kamuolį turi šuo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:42.882Z",
+    "trimmed": true
+  },
+  "lt-giyd7z": {
+    "text": "Dabar kamuolį turi kiškis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:42.947Z",
+    "trimmed": true
+  },
+  "lt-ea8p4d": {
+    "text": "Dabar kamuolį turi lapė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:43.002Z",
+    "trimmed": true
+  },
+  "lt-1utioj": {
+    "text": "Kas turi kamuolį?.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:43.871Z",
+    "trimmed": true
+  },
+  "lt-15rxdrh": {
+    "text": "Katė kamuolį tik parodė šuniui. Kamuolį tebeturi katė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:44.510Z",
+    "trimmed": true
+  },
+  "lt-1s9m2nj": {
+    "text": "Katė kamuolį tik parodė kiškiui. Kamuolį tebeturi katė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:44.576Z",
+    "trimmed": true
+  },
+  "lt-zsw1wl": {
+    "text": "Katė kamuolį tik parodė lapei. Kamuolį tebeturi katė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:44.700Z",
+    "trimmed": true
+  },
+  "lt-6jbbvc": {
+    "text": "Kiškis kamuolį tik parodė katei. Kamuolį tebeturi kiškis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:45.404Z",
+    "trimmed": true
+  },
+  "lt-1ndipmp": {
+    "text": "Kiškis kamuolį tik parodė lapei. Kamuolį tebeturi kiškis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:45.939Z",
+    "trimmed": true
+  },
+  "lt-1k20jl7": {
+    "text": "Lapė kamuolį tik parodė kiškiui. Kamuolį tebeturi lapė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:46.138Z",
+    "trimmed": true
+  },
+  "lt-vj9lsv": {
+    "text": "Lapė kamuolį tik parodė šuniui. Kamuolį tebeturi lapė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:46.205Z",
+    "trimmed": true
+  },
+  "lt-iu65q2": {
+    "text": "Perskaityk. Kas dabar turi kamuolį?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:46.399Z",
+    "trimmed": true
+  },
+  "lt-o6xm0j": {
+    "text": "Perskaityk. Kas turėjo kamuolį pradžioje?",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:46.850Z",
+    "trimmed": true
+  },
+  "lt-1sukxm0": {
+    "text": "Pirma kamuolį turėjo katė, paskui lapė, o pabaigoje kiškis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:47.448Z",
+    "trimmed": true
+  },
+  "lt-a98eao": {
+    "text": "Perskaityk. Kas turėjo kamuolį? Sudėk gyvūnus iš eilės.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:47.612Z",
+    "trimmed": true
+  },
+  "lt-pvj6dz": {
+    "text": "Pirma kamuolį turėjo katė, paskui šuo, o pabaigoje lapė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:47.673Z",
+    "trimmed": true
+  },
+  "lt-78urg9": {
+    "text": "Pirma kamuolį turėjo kiškis, paskui katė, o pabaigoje šuo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:48.188Z",
+    "trimmed": true
+  },
+  "lt-7fznu2": {
+    "text": "Pirma kamuolį turėjo kiškis, paskui lapė, o pabaigoje šuo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:48.668Z",
+    "trimmed": true
+  },
+  "lt-1w4u0pi": {
+    "text": "Pirma kamuolį turėjo lapė, paskui kiškis, o pabaigoje katė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:48.818Z",
+    "trimmed": true
+  },
+  "lt-nywcjn": {
+    "text": "Pirma kamuolį turėjo lapė, paskui šuo, o pabaigoje katė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:48.928Z",
+    "trimmed": true
+  },
+  "lt-xlgzf5": {
+    "text": "Pirma kamuolį turėjo šuo, paskui katė, o pabaigoje kiškis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:49.270Z",
+    "trimmed": true
+  },
+  "lt-g5r9u3": {
+    "text": "Pradžioje kamuolį turėjo katė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:49.610Z",
+    "trimmed": true
+  },
+  "lt-gjmre4": {
+    "text": "Pirma kamuolį turėjo šuo, paskui kiškis, o pabaigoje lapė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:49.695Z",
+    "trimmed": true
+  },
+  "lt-ff10gs": {
+    "text": "Pradžioje kamuolį turėjo kiškis.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:49.746Z",
+    "trimmed": true
+  },
+  "lt-1fr24vm": {
+    "text": "Pradžioje kamuolį turėjo lapė.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:50.005Z",
+    "trimmed": true
+  },
+  "lt-r2cgjl": {
+    "text": "Pradžioje kamuolį turėjo šuo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:50.312Z",
+    "trimmed": true
+  },
+  "lt-y5ywn6": {
+    "text": "Šuo kamuolį tik parodė kiškiui. Kamuolį tebeturi šuo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:50.782Z",
+    "trimmed": true
+  },
+  "lt-1f6wvhb": {
+    "text": "Šuo kamuolį tik parodė katei. Kamuolį tebeturi šuo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:50.845Z",
+    "trimmed": true
+  },
+  "lt-1dfmf74": {
+    "text": "Šuo kamuolį tik parodė lapei. Kamuolį tebeturi šuo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T09:52:51.193Z",
+    "trimmed": true
   }
 }
