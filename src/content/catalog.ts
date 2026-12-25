@@ -204,6 +204,19 @@ export const SKILLS: Skill[] = [
       url: 'https://emokykla.lt/upload/files/2025/10/02/matematikos-bp-1-4-kl-savokos-zymenys-formules.pdf',
     },
   },
+  {
+    id: 'hundred',
+    track: 'grade1',
+    topicId: 'klase1',
+    title: 'Skaičių lentelė',
+    order: 2,
+    curriculumRef: {
+      source: 'LT pradinio ugdymo matematikos BP (1–4 kl.)',
+      version: '2025-10 išklotinė',
+      code: '1 kl. 1.1 — skaičiai iki 100, šimtalentė',
+      url: 'https://emokykla.lt/upload/files/2025/10/02/matematikos-bp-1-4-kl-savokos-zymenys-formules.pdf',
+    },
+  },
 ];
 
 /**
@@ -302,6 +315,8 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   ['kiek-bus', 'tap-result', 'Kiek bus?', '➕'],
   // 1 klasė (2026-12-18) — „Iš ko sudėtas skaičius?“: pagaliukai → strypeliai ir kubeliai → tiesė
   ['kur-tieseje', 'line-place', 'Kur skaičius tiesėje?', '📏', 'grade1'],
+  // 1 klasė pagal programą (2026-12-25): šimtalentė — ±1 į šoną, ±10 žemyn / aukštyn
+  ['simtalente', 'hundred-chart', 'Skaičių lentelė', '💯', 'grade1'],
 ].map(([id, generatorId, title, emoji, track], i) => ({
   id: id!,
   generatorId: generatorId!,
@@ -464,7 +479,7 @@ export const CATEGORIES = [
  * 1 kl. matematikos programą (18 dok.) ir 1–2 kl. lietuvių kalbos programą (`public/kalbos-planas.html`).
  */
 export const GRADE1_CATEGORIES = [
-  { id: 'k1-matematika', title: 'Matematika', emoji: '💯', cards: ['kur-tieseje'] },
+  { id: 'k1-matematika', title: 'Matematika', emoji: '💯', cards: ['simtalente', 'kur-tieseje'] },
   { id: 'k1-kalba', title: 'Lietuvių kalba', emoji: '📖', cards: ['kas-turi-kamuoli'] },
 ] as const;
 

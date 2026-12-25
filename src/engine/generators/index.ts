@@ -12,6 +12,7 @@ import { daytime } from './daytime';
 import { feelings } from './feelings';
 import { findNumber } from './find-number';
 import { healthy } from './healthy';
+import { hundredChart } from './hundred-chart';
 import { jobs } from './jobs';
 import { layers } from './layers';
 import { letterMaze } from './letter-maze';
@@ -163,6 +164,7 @@ export const GENERATORS: Generator[] = [
   buildWord,
   readSentence,
   readStory,
+  hundredChart,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

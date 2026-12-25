@@ -4,7 +4,7 @@
 
 ## Partija 2026-12-23 (1)
 
-Šioje partijoje: `card-kas-turi-kamuoli` (Kas turi kamuolį?). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+Šioje partijoje: `card-simtalente` (Skaičių lentelė). Prompt'ai — skyriuje „Sąrašas“ žemiau.
 
 Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **1** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
@@ -37,6 +37,6 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
 
 ## Temų kortelės
 
-- [x] `card-kas-turi-kamuoli` (Kas turi kamuolį?) → `assets/raw/card-kas-turi-kamuoli.png`
-  - prompt: a cute cat handing a red ball to a happy puppy. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+- [ ] `card-simtalente` (Skaičių lentelė) → `assets/raw/card-simtalente.png`
+  - prompt: a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped

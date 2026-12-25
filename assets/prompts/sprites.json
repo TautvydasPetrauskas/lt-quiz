@@ -690,6 +690,17 @@
     }
   },
   {
+    "id": "card-simtalente",
+    "kind": "card",
+    "title": "Skaičių lentelė",
+    "subject": "a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl",
+    "prompt": "a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-simtalente.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-trumpi-sakiniai",
     "kind": "card",
     "title": "Trumpi sakiniai",

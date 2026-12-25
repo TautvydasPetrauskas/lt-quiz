@@ -116,6 +116,11 @@ export type Visual =
   /** Tik užduoties tekstas/balsas, be papildomo vaizdo (pvz. „Rask skaičių 7“). */
   /** Paveikslėlių diagrama („Ką rinkosi iškylautojai?“): stulpeliai auga nuo bendros linijos, 1 balsas = 1 paveikslėlis. */
   | { kind: 'chart'; columns: { item: Item; count: number }[] }
+  /**
+   * Šimtalentės dalis („Skaičių lentelė“, 1 kl.): skaičius — matosi, '?' — klausiamas, '' — tuščias langelis,
+   * null — nepiešiamas.
+   */
+  | { kind: 'hundred'; rows: (number | '?' | '' | null)[][] }
   | { kind: 'none' };
 
 // ─── Kaip atsakom ─────────────────────────────────────────────────────────────

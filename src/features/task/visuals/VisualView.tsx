@@ -11,6 +11,7 @@ import { ScatterField } from '../interactions/ScatterField';
 import { itemSize } from '../layout';
 import { ChartView } from './ChartView';
 import { Equation } from './Equation';
+import { HundredView } from './HundredView';
 import { ItemGroup } from './ItemGroup';
 import { NumberLine } from './NumberLine';
 import { Sequence } from './Sequence';
@@ -72,6 +73,8 @@ export function VisualView({
       );
     case 'chart':
       return <ChartView columns={v.columns} />;
+    case 'hundred':
+      return <HundredView rows={v.rows} />;
     case 'equation':
       return (
         <Equation

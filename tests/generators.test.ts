@@ -1168,3 +1168,44 @@ describe('Kas turi kamuolį?: atsakymas išplaukia iš teksto', () => {
     }
   });
 });
+
+describe('Skaičių lentelė: „?“ vertė išplaukia iš matomų langelių', () => {
+  it('kiekvienas matomas langelis atitinka šimtalentės dėsnį (žemyn +10, į dešinę +1)', () => {
+    const gen = getGenerator('hundred-chart');
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (
+          t.visual.kind !== 'hundred' ||
+          t.solution.kind !== 'choice' ||
+          t.interaction.kind !== 'choice'
+        ) {
+          throw new Error('netikėta');
+        }
+        const sol = t.solution;
+        const ans = t.interaction.options.find((o) => o.id === sol.optionId)!.item;
+        if (ans.kind !== 'number') {
+          throw new Error('ne skaičius');
+        }
+        const rows = t.visual.rows;
+        const q = rows
+          .flatMap((row, r) => row.map((x, c) => [x, r, c] as const))
+          .find(([x]) => x === '?')!;
+        let shown = 0;
+        rows.forEach((row, r) =>
+          row.forEach((x, c) => {
+            if (typeof x === 'number') {
+              shown++;
+              expect(x, `${level}/${seed}`).toBe(ans.value + (r - q[1]) * 10 + (c - q[2]));
+              // ta pati šimtalentės eilutė — nepersisuka per dešimtį
+              expect(Math.floor((x - 1) / 10) - Math.floor((ans.value - 1) / 10)).toBe(r - q[1]);
+            }
+          }),
+        );
+        expect(shown).toBeGreaterThan(0);
+        expect(ans.value).toBeGreaterThanOrEqual(1);
+        expect(ans.value).toBeLessThanOrEqual(100);
+      }
+    }
+  });
+});
