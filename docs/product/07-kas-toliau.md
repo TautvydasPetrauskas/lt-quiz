@@ -62,7 +62,7 @@ Kitas darbas imamas iš ten eilės tvarka.
 
 ### Dabartinė būklė ir peržiūros
 
-- **[5 pirmos klasės kortelių iliustracijos](http://localhost:3000/temos?klase=1)** · „Codex“ · 2026-12-25 · Sugeneruotos ir importuotos: `simtalente`, `iki-simto`, `taskas-klaustukas`, `du-budai`, `kur-vardas`. PNG 1024 × 1024 su alfa, WebP 512 × 512. Palygintos su esamu stiliumi ir peržiūrėtos 64 × 64; patikra 343/343 be klaidų, `pnpm check` – 1069 testai. Visos penkios paveikslėlių nuorodos ir pirmos klasės puslapis grąžina HTTP 200. Tiesioginės naršyklės prieigos hostas nepasiekiamas, todėl kortelių ekrano vaizdinė patikra palikta „Claude“ ir founderiui. Commitas nekurtas.
+- **[7 pirmos klasės kortelių iliustracijos](http://localhost:3000/temos?klase=1)** · „Codex“ · 2026-12-25 · Sugeneruotos ir importuotos: `simtalente`, `iki-simto`, `taskas-klaustukas`, `du-budai`, `kur-vardas`, `laikas`, `zenklai`. PNG 1024 × 1024 su alfa, WebP 512 × 512. Palygintos su esamu stiliumi ir peržiūrėtos 64 × 64; naujausia patikra 345/345 be klaidų, `pnpm check` – 1101 testas. Paveikslėlių nuorodos ir pirmos klasės puslapis grąžina HTTP 200. Tiesioginės naršyklės prieigos hostas nepasiekiamas, todėl kortelių ekrano vaizdinė patikra palikta „Claude“ ir founderiui. Commitas nekurtas.
 
 - **[9 kortelės ir 51 objektas](http://localhost:3000/uzduotys-60.html)** · „Codex“ · Patikrinta 2026-12-24: visi 60 originalų 1024 × 1024 su alfa, 337/337 importuotų failų be klaidų; galerija ir 60 paveikslėlių grąžina HTTP 200. Toliau su vaiku išbandyti [naujas užduotis](http://localhost:3000/temos). Tirpimas skirtas bandymui namie, sinonimai – pokalbiui; nauji žemėlapiai laukia playtest'o.
 
@@ -97,6 +97,8 @@ Vartotojas pasirinko **„Nuotykių“ kategoriją** su „Iškyla“ ir „Meš
 [MVP planas](notion/00-mvp.md) · [Ankstesnė „Claude“ peržiūra](notion/01-06b.md) · [Konkurentai](notion/02-konkurentai.md) · [Synthesis, Dino ir animacijos](notion/03-synthesis-dino.md) · [Šeimos misijos](notion/04-misijos.md) · [51 užduoties auditas](notion/05-auditas.md). Tai vienkartinė kopija. Dabartinę eigą atnaujiname čia.
 
 ## Darbų istorija
+
+2026-12-25 · „Codex“ sugeneravo ir importavo `card-laikas` ir `card-zenklai`. Laikrodžiai be skaitmenų, skaitmeninio laikrodžio ekranas tuščias; krokodilas be dantų, žiūri į didesnę obuolių krūvą, maža krūvelė – du obuoliai. Abu PNG 1024 × 1024 su alfa, WebP 512 × 512. Palyginta su trimis esamais sprite'ais ir peržiūrėta 64 × 64. Patikra 345/345 be klaidų, abi paveikslėlių nuorodos ir pirmos klasės puslapis grąžina HTTP 200. `pnpm check` praėjo: 1101 testas, liko esami lint perspėjimai. Aprašymai pažymėti `[x]`, generavimo informacija kataloge. Toliau – „Claude“ ir founderio peržiūra; commitų nekurta.
 
 2026-12-25 · „Codex“ užbaigė 5 pirmos klasės kortelių iliustracijas pagal `CODEX.md`: šimtalentė, iki šimto, taškas ar klaustukas, du mokėjimo būdai, vardas. „Sumokėk dviem būdais“ pakoreguota pašalinant spalvotą švytėjimą aplink objektus. Šimtalentėje patikrinta dešimt eilučių ir dešimt stulpelių, vienas kampinis langelis pakeltas. Visi 5 raw PNG ir WebP išsaugoti, aprašymai pažymėti `[x]`, generavimo ir korekcijos aprašymai kataloge. Patikra 343/343 be klaidų; `pnpm check` praėjo (1069 testai), liko esami lint perspėjimai. Toliau – „Claude“ ir founderio peržiūra pirmos klasės kortelėse.
 
