@@ -272,9 +272,9 @@ export function useSession(topicId: string) {
 
   /** Vienas multiSelect / sortToBins žingsnis: klaidingas skaičiuojamas kaip klaida. */
   const step = useCallback(
-    (correct: boolean) => {
+    (correct: boolean, wrong?: WrongHint) => {
       if (!correct) {
-        mistake();
+        mistake(wrong);
 
         return;
       }

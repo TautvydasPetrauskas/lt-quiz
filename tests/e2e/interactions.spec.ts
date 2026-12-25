@@ -10,7 +10,7 @@ import {
   type TanRot,
   type TanShape,
 } from '../../src/content/tangram';
-import { mirrorFillCells } from '../../src/engine/check';
+import { mirrorFillCells, payWay } from '../../src/engine/check';
 import { getGenerator } from '../../src/engine/generators';
 import { hundredPath } from '../../src/engine/help';
 import { tangramStep } from '../../src/engine/tangram';
@@ -143,6 +143,40 @@ test('iki 100: po 2 klaidų — šimtalentės kelias su „?“ (atsakymas nepar
   await expect(help).toBeVisible();
   await expect(help.locator('[data-cell="?"]')).toHaveCount(1);
   await expect(page.locator('[data-option-state="hint"]')).toHaveCount(0);
+  await expectGoodLayout(page, { fit: true });
+});
+
+test('sumokėk dviem būdais: tie patys pinigai kita tvarka netinka, kitaip — teisinga', async ({
+  page,
+}) => {
+  const t = getGenerator('pay-twice').generate(3, 1);
+  if (t.interaction.kind !== 'payTwice') {
+    throw new Error('netikėta');
+  }
+  const { price, money } = t.interaction;
+  const first = payWay(price, money);
+  const second = payWay(price, money, first);
+  await ready(page, '/dev/task?embed=1&g=pay-twice&l=1&s=3');
+  const pay = async (list: number[]) => {
+    for (const m of list) {
+      await page.locator(`[data-money="${m}"]`).click();
+    }
+    await page.getByTestId('select-done').click();
+  };
+  await pay(first);
+  await expect(page.getByTestId('first-way')).toBeVisible();
+  await pay(first.toReversed());
+  // ta pati suma, tas pats būdas — neįskaitoma, pinigai lieka lėkštelėje
+  await expect(page.getByTestId('tray').locator('[data-option-state="selected"]')).toHaveCount(
+    first.length,
+  );
+  await expect(page.getByTestId('tray')).not.toHaveClass(/bg-correct/);
+  // išimam ir mokam kitaip
+  while ((await page.getByTestId('tray').locator('button').count()) > 0) {
+    await page.getByTestId('tray').locator('button').first().click();
+  }
+  await pay(second);
+  await expect(page.getByTestId('tray')).toHaveClass(/bg-correct/);
   await expectGoodLayout(page, { fit: true });
 });
 

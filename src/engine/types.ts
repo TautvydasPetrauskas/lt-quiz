@@ -197,6 +197,11 @@ export type Interaction =
    */
   | { kind: 'pay'; item: Item; price: number; coins: number[] }
   /**
+   * „Sumokėk dviem būdais“ (1 kl., eurai): ta pati kaina sumokama du kartus skirtingais pinigais; tie patys pinigai
+   * kita tvarka — tas pats būdas. `money` — kokius pinigus galima imti (1, 2 € monetos; 5, 10, 20, 50 € banknotai).
+   */
+  | { kind: 'payTwice'; item: Item; price: number; money: number[] }
+  /**
    * „Rask poras“: kortelės (`cards` — vertė ir kaip rodoma: taškai dešimtuke ar skaičius). Paspaudi dvi —
    * jei kartu `target`, pora dingsta. Kortelės be poros (L5) — klaidinančios, jų nereikia.
    */
@@ -314,6 +319,7 @@ export type Answer =
   | { kind: 'path'; cells: number[] }
   /** parduotuvė: sumokėtos monetos (vertės centais) */
   | { kind: 'pay'; coins: number[] }
+  | { kind: 'payTwice'; first: number[]; second: number[] }
   /** rask poras: sujungtų kortelių id poros */
   | { kind: 'pairs'; pairs: [string, string][] }
   /** simetrija: visas tinklelis, kaip nuspalvintas (pavyzdinė pusė + vaiko) */
@@ -341,6 +347,7 @@ export type Solution =
   | { kind: 'path'; cells: number[] }
   /** priimamas bet koks monetų rinkinys, kurio suma = kaina */
   | { kind: 'pay'; price: number }
+  | { kind: 'payTwice'; price: number }
   /** visos poros, kurių suma `target`; `pairs` — kiek jų turi būti (kortelės be poros lieka) */
   | { kind: 'pairs'; target: number; pairs: number }
   | { kind: 'hop'; value: number }

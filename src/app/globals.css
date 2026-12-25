@@ -53,6 +53,11 @@
   --color-wrong-mark: #e5484d; /* atimties ✕ (perbrauktas objektas) */
   --color-coin-copper: #d98a4e; /* 1, 2, 5 ct monetos */
   --color-coin-gold: #f2c94c; /* 10, 20, 50 ct monetos */
+  --color-coin-silver: #cfd6dc; /* 1, 2 € monetų sidabrinė dalis */
+  --color-note-5: #b8c4bc; /* 5 € banknotas — pilkšvai žalias */
+  --color-note-10: #f08a7e; /* 10 € — raudonas */
+  --color-note-20: #7fb3e8; /* 20 € — mėlynas */
+  --color-note-50: #f6b26b; /* 50 € — oranžinis */
 
   /* temų kortelės */
   --color-topic-numbers: #5cb8ff;

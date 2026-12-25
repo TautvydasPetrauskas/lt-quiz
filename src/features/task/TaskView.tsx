@@ -20,6 +20,7 @@ import { MultiSelectTask } from './interactions/MultiSelectTask';
 import { OrderSlotsTask } from './interactions/OrderSlotsTask';
 import { PairsTask } from './interactions/PairsTask';
 import { PayTask } from './interactions/PayTask';
+import { PayTwiceTask } from './interactions/PayTwiceTask';
 import { PlaceTask } from './interactions/PlaceTask';
 import { ProgramTask } from './interactions/ProgramTask';
 import { SelectCountTask } from './interactions/SelectCountTask';
@@ -74,6 +75,8 @@ export function TaskView(props: TaskViewProps) {
           <MakeCountTask {...props} ia={ia} />
         ) : ia.kind === 'gridPath' ? (
           <GridPathTask {...props} ia={ia} />
+        ) : ia.kind === 'payTwice' ? (
+          <PayTwiceTask {...props} ia={ia} onPrompt={setPromptNow} />
         ) : ia.kind === 'pay' ? (
           <PayTask {...props} ia={ia} />
         ) : ia.kind === 'pairs' ? (

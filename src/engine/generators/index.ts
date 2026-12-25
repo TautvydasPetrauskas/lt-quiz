@@ -41,6 +41,7 @@ import { ordinalPosition } from './ordinal-position';
 import { overlayCards } from './overlay';
 import { patternError } from './pattern-error';
 import { patterns } from './patterns';
+import { payTwice } from './pay-twice';
 import { placeItem } from './place-item';
 import { linePlace } from './place-value';
 import { readCount } from './read-count';
@@ -169,6 +170,7 @@ export const GENERATORS: Generator[] = [
   hundredChart,
   sentenceEnd,
   arith100,
+  payTwice,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

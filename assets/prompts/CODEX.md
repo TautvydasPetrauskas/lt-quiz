@@ -2,11 +2,11 @@
 
 > Sugeneruota `pnpm images:prompts` — netaisyti rankomis. Stilius: `style-v1` (`assets/prompts/style.json`).
 
-## Partija 2026-12-23 (3)
+## Partija 2026-12-23 (4)
 
-Šioje partijoje: `card-taskas-klaustukas` (Taškas ar klaustukas?), `card-iki-simto` (Sudėtis ir atimtis iki 100), `card-simtalente` (Skaičių lentelė). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+Šioje partijoje: `card-taskas-klaustukas` (Taškas ar klaustukas?), `card-iki-simto` (Sudėtis ir atimtis iki 100), `card-du-budai` (Sumokėk dviem būdais), `card-simtalente` (Skaičių lentelė). Prompt'ai — skyriuje „Sąrašas“ žemiau.
 
-Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **3** paveikslėlių **vieno stiliaus**:
+Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **4** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
 
 ## Kaip daryti
@@ -33,7 +33,7 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   oranžinis plokščias snapas), višta ≠ viščiukas, mama ≠ mergaitė, sausainis ≠ saldainis.
 - Daiktas, ne veidas: katė, šuo — visas kūnas, ne tik galva.
 
-## Sąrašas (3)
+## Sąrašas (4)
 
 ## Temų kortelės
 
@@ -42,6 +42,9 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 - [ ] `card-iki-simto` (Sudėtis ir atimtis iki 100) → `assets/raw/card-iki-simto.png`
   - prompt: a cute smiling owl holding a small chalk slate board next to a stack of colorful wooden counting blocks. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+  - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
+- [ ] `card-du-budai` (Sumokėk dviem būdais) → `assets/raw/card-du-budai.png`
+  - prompt: a small red toy car with two neat piles of play money next to it: one big blank green banknote, and two small blank coins with a blank blue banknote. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped
 - [ ] `card-simtalente` (Skaičių lentelė) → `assets/raw/card-simtalente.png`
   - prompt: a small colorful square grid board of ten by ten blank tiles with one tile lifted up by a cute smiling owl. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly

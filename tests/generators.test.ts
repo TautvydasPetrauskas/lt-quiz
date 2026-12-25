@@ -20,6 +20,8 @@ import {
   mirrorIndex,
   mirrorStep,
   pairStep,
+  payStep,
+  payWay,
 } from '@/engine/check';
 import { GENERATORS, getGenerator } from '@/engine/generators';
 import { addExplain, subExplain } from '@/engine/generators/arithmetic';
@@ -53,6 +55,11 @@ const answerFromSolution = (t: Task): Answer => {
       return { kind: 'path', cells: s.cells };
     case 'pay':
       return { kind: 'pay', coins: Array.from({ length: s.price }, () => 1) };
+    case 'payTwice': {
+      const money = t.interaction.kind === 'payTwice' ? t.interaction.money : [];
+      const first = payWay(s.price, money);
+      return { kind: 'payTwice', first, second: payWay(s.price, money, first) };
+    }
     case 'pairs': {
       // godžiai sujungiam papildomas poras
       const cards = t.interaction.kind === 'pairs' ? [...t.interaction.cards] : [];
@@ -1257,5 +1264,30 @@ describe('Sudėtis ir atimtis iki 100: lygybė teisinga, lygis atitinka aprašą
       expect(path.length).toBe(1 + Math.floor(t.visual.right / 10) + (t.visual.right % 10));
     }
     expect(shown).toBeGreaterThan(20);
+  });
+});
+
+describe('Sumokėk dviem būdais', () => {
+  it('kaina visada sumokama dviem skirtingais būdais; tie patys pinigai kita tvarka — tas pats būdas', () => {
+    const gen = getGenerator('pay-twice');
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'payTwice') {
+          throw new Error('netikėta');
+        }
+        const { price, money } = t.interaction;
+        const first = payWay(price, money);
+        expect(payStep(price, first)).toBe('ok');
+        expect(payStep(price, payWay(price, money, first), first)).toBe('ok');
+        expect(payStep(price, first.toReversed(), first)).toBe('same');
+        expect(
+          checkAnswer(t, { kind: 'payTwice', first, second: first.toReversed() }).correct,
+        ).toBe(false);
+      }
+    }
+    expect(payStep(7, [5, 1, 1], [5, 2])).toBe('ok');
+    expect(payStep(7, [2, 5], [5, 2])).toBe('same');
+    expect(payStep(7, [5, 1], [5, 2])).toBe('sum');
   });
 });

@@ -105,9 +105,12 @@ export function DevTask() {
 
           return ok;
         }}
-        onStep={(ok) => {
+        onStep={(ok, wrong) => {
           if (!ok) {
-            miss(undefined);
+            if (wrong) {
+              void audio.say(wrong.say);
+            }
+            miss(wrong?.mark || undefined);
           } else if (cur.misses > 0) {
             // kaip sesijoje: teisingas žingsnis — pagalba dingsta iki kitų 3 klaidų
             setState({ ...cur, misses: 0 });

@@ -101,6 +101,13 @@ export function checkAnswer(task: Task, answer: Answer): CheckResult {
       return {
         correct: answer.kind === 'pay' && answer.coins.reduce((a, b) => a + b, 0) === sol.price,
       };
+    case 'payTwice':
+      return {
+        correct:
+          answer.kind === 'payTwice' &&
+          payStep(sol.price, answer.first) === 'ok' &&
+          payStep(sol.price, answer.second, answer.first) === 'ok',
+      };
     case 'path': {
       if (answer.kind !== 'path' || task.interaction.kind !== 'gridPath') {
         return { correct: false };
@@ -256,4 +263,57 @@ export function cubeLanding(
     }
   }
   return -1;
+}
+
+/**
+ * „Sumokėk dviem būdais“ — vienas mokėjimas: suma lygi kainai, o antras — kitais pinigais nei pirmas
+ * (tie patys pinigai kita tvarka — tas pats būdas, BP 1 kl. C2). UI ✓ paspaudus klausia čia, pats netikrina.
+ */
+export function payStep(
+  price: number,
+  coins: readonly number[],
+  first?: readonly number[],
+): 'ok' | 'sum' | 'same' {
+  if (coins.reduce((a, b) => a + b, 0) !== price) {
+    return 'sum';
+  }
+  const key = (c: readonly number[]) => c.toSorted((a, b) => a - b).join(',');
+  return first && key(first) === key(coins) ? 'same' : 'ok';
+}
+
+/**
+ * Pagalba po 3 klaidų: kuriuos pinigus verta dėti. Pirmam būdui — „didžiausi pirma“; antram — kitas būdas:
+ * didžiausią pirmo būdo banknotą / monetą išskaido smulkesniais.
+ */
+export function payWay(
+  price: number,
+  money: readonly number[],
+  first?: readonly number[],
+): number[] {
+  const greedy = (n: number, avail: readonly number[]) => {
+    const out: number[] = [];
+    let left = n;
+    for (const m of avail.toSorted((a, b) => b - a)) {
+      while (m <= left) {
+        out.push(m);
+        left -= m;
+      }
+    }
+    return left === 0 ? out : undefined;
+  };
+  const way1 = greedy(price, money) ?? [];
+  if (!first) {
+    return way1;
+  }
+  // antras: be didžiausio pirmo būdo pinigo vertės (jei taip nesueina — be kitų iš eilės)
+  for (const skip of [...new Set(first)].toSorted((a, b) => b - a)) {
+    const w = greedy(
+      price,
+      money.filter((m) => m < skip),
+    );
+    if (w && payStep(price, w, first) === 'ok') {
+      return w;
+    }
+  }
+  return way1;
 }

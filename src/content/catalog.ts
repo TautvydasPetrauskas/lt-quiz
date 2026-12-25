@@ -237,6 +237,19 @@ export const SKILLS: Skill[] = [
       url: 'https://emokykla.lt/upload/files/2025/10/02/matematikos-bp-1-4-kl-savokos-zymenys-formules.pdf',
     },
   },
+  {
+    id: 'money',
+    track: 'grade1',
+    topicId: 'klase1',
+    title: 'Pinigai',
+    order: 5,
+    curriculumRef: {
+      source: 'LT pradinio ugdymo matematikos BP (1–4 kl.)',
+      version: '2025-10 išklotinė',
+      code: '1 kl. C2 — finansiniai skaičiavimai',
+      url: 'https://emokykla.lt/upload/files/2025/10/02/matematikos-bp-1-4-kl-savokos-zymenys-formules.pdf',
+    },
+  },
 ];
 
 /**
@@ -339,6 +352,7 @@ export const NEW_TOPICS: (Topic & { generatorId: string })[] = [
   // 1 klasė pagal programą (2026-12-25): šimtalentė — ±1 į šoną, ±10 žemyn / aukštyn
   ['simtalente', 'hundred-chart', 'Skaičių lentelė', '💯', 'grade1'],
   ['iki-simto', 'arith-100', 'Sudėtis ir atimtis iki 100', '➕', 'grade1'],
+  ['du-budai', 'pay-twice', 'Sumokėk dviem būdais', '💶', 'grade1'],
   // 1–2 kl. kalba D: „Šuo miega.“ ar „Ar šuo miega?“ (2026-12-25)
   ['taskas-klaustukas', 'sentence-end', 'Taškas ar klaustukas?', '❓', 'grade1'],
 ].map(([id, generatorId, title, emoji, track], i) => ({
@@ -507,7 +521,7 @@ export const GRADE1_CATEGORIES = [
     id: 'k1-matematika',
     title: 'Matematika',
     emoji: '💯',
-    cards: ['simtalente', 'iki-simto', 'kur-tieseje'],
+    cards: ['simtalente', 'iki-simto', 'du-budai', 'kur-tieseje'],
   },
   {
     id: 'k1-kalba',
