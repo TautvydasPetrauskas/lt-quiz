@@ -100,3 +100,4 @@ Patvirtinti nauji tipai ir esamų įvairinimas — `docs/product/05-task-expansi
   | `compare-100` | Daugiau, mažiau ar lygu? (1 kl.) | `visual: signGap`, dragToSlot iš >, <, = | pagalba — dešimtys / vienetai / suma |
   | `build-sentence` | Sudėliok sakinį (1 kl.) | orderSlots iš `word` plytelių | viena gera tvarka; ★★★★★ — žodis ne ta forma |
   | `problem-100` | Uždavinys (1 kl.) | `visual: story`, choice iš sprendimų (`word`) | balsas skaičių nesako; „Kiek daugiau?“ — atimtis |
+  | `vowels` | Balsės ir priebalsės (1 kl.) | sortToBins (raudona / mėlyna), `scatter.read` — žodis | dėžių 2 — telefone platesnės |

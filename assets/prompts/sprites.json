@@ -827,6 +827,17 @@
     }
   },
   {
+    "id": "card-balses",
+    "kind": "card",
+    "title": "Balsės ir priebalsės",
+    "subject": "a cute little bird singing happily with its beak open, sitting next to one red round box and one blue round box",
+    "prompt": "a cute little bird singing happily with its beak open, sitting next to one red round box and one blue round box. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-balses.webp",
+    "status": "todo"
+  },
+  {
     "id": "card-simtalente",
     "kind": "card",
     "title": "Skaičių lentelė",

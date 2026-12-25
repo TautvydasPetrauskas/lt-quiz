@@ -1447,3 +1447,28 @@ describe('Uždavinys (1 kl.)', () => {
     }
   });
 });
+
+describe('Balsės ir priebalsės (1 kl.)', () => {
+  it('kiekviena raidė savo dėžėje; abi dėžės netuščios; žodžio raidės — tik to žodžio', () => {
+    const gen = getGenerator('vowels');
+    const vowelsSet = new Set('aąeęėiįyouųū'.split(''));
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.visual.kind !== 'scatter' || t.solution.kind !== 'sortToBins') {
+          throw new Error('netikėta');
+        }
+        const sol = t.solution;
+        const letters = t.visual.items.map((i) => (i.item.kind === 'letter' ? i.item.value : ''));
+        for (const it of t.visual.items) {
+          const l = it.item.kind === 'letter' ? it.item.value.toLocaleLowerCase('lt') : '';
+          expect(sol.placement[it.id]).toBe(vowelsSet.has(l) ? 'v' : 'c');
+        }
+        expect(new Set(Object.values(sol.placement)).size).toBe(2);
+        if (t.visual.read) {
+          expect(letters.toSorted().join('')).toBe(t.visual.read.split('').toSorted().join(''));
+        }
+      }
+    }
+  });
+});

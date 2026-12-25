@@ -4,7 +4,7 @@
 
 ## Partija 2026-12-23 (1)
 
-Šioje partijoje: `card-uzdavinys` (Uždavinys). Prompt'ai — skyriuje „Sąrašas“ žemiau.
+Šioje partijoje: `card-balses` (Balsės ir priebalsės). Prompt'ai — skyriuje „Sąrašas“ žemiau.
 
 Programėlė 5–7 m. vaikams. Dabar vietoj paveikslėlių rodomi emoji. Reikia **1** paveikslėlių **vieno stiliaus**:
 vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios spalvos.
@@ -37,6 +37,6 @@ vaikiškos knygelės iliustracija, plokščia, stori tamsūs kontūrai, ryškios
 
 ## Temų kortelės
 
-- [x] `card-uzdavinys` (Uždavinys) → `assets/raw/card-uzdavinys.png`
-  - prompt: a wicker basket full of red apples with a few apples next to it on the ground. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
+- [ ] `card-balses` (Balsės ir priebalsės) → `assets/raw/card-balses.png`
+  - prompt: a cute little bird singing happily with its beak open, sitting next to one red round box and one blue round box. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly
   - negative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped

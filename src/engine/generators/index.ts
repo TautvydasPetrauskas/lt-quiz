@@ -62,6 +62,7 @@ import { snowmanRule } from './snowmen';
 import { solids } from './solids';
 import { tangram } from './tangram';
 import { time24 } from './time-24';
+import { vowels } from './vowels';
 import { wasteSort } from './waste';
 import { weekdays } from './weekdays';
 import { whatMissing } from './what-missing';
@@ -181,6 +182,7 @@ export const GENERATORS: Generator[] = [
   compare100,
   buildSentence,
   problem100,
+  vowels,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

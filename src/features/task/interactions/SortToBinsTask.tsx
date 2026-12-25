@@ -9,6 +9,7 @@ import { Pressable } from '@/components/Pressable';
 import { isStepCorrect } from '@/engine/check';
 import type { Interaction, Visual } from '@/engine/types';
 import { audio } from '@/lib/audio';
+import { cn } from '@/lib/cn';
 
 import type { TaskViewProps } from '../types';
 import { useKidSensors } from './dnd';
@@ -86,7 +87,16 @@ export function SortToBinsTask({ task, v, ia, phase, hint, onAnswer, onStep }: P
         }
       }}
     >
-      <div className="flex flex-1 items-center justify-center">
+      <div className="flex flex-1 flex-col items-center justify-center gap-2 max-[380px]:gap-0 short:gap-0">
+        {v.read ? (
+          // „Balsės ir priebalsės“: žodis, kurio raidės rūšiuojamos (pirmokas skaito pats)
+          <span
+            className="rounded-card border-chunky border-line bg-surface px-5 py-1 text-4xl leading-tight font-black tracking-wider text-ink max-[380px]:py-0 max-[380px]:text-3xl md:px-8 md:text-4xl short:py-0 short:text-xl"
+            data-testid="read-word"
+          >
+            {v.read}
+          </span>
+        ) : null}
         <ScatterField
           items={v.items}
           layoutKey={task.id}
@@ -103,7 +113,12 @@ export function SortToBinsTask({ task, v, ia, phase, hint, onAnswer, onStep }: P
                   disabled={done}
                   onClick={() => setSelected((s) => (s === id ? null : id))}
                   // 12+ daiktų ir krepšeliai — planšetėje gulsčiai didesni netelpa
-                  itemClassName="md:size-16"
+                  // raidės — šriftu, mažesnės (kartu su žodžiu viršuje planšetėje gulsčiai turi tilpti)
+                  itemClassName={
+                    item.kind === 'letter'
+                      ? 'size-10 text-4xl md:size-12 md:text-5xl'
+                      : 'md:size-16'
+                  }
                 />
               </Draggable>
             )
@@ -117,6 +132,7 @@ export function SortToBinsTask({ task, v, ia, phase, hint, onAnswer, onStep }: P
             bin={bin}
             items={v.items.filter((e) => placement[e.id] === bin.id)}
             hint={hintItem !== null && want[hintItem] === bin.id}
+            wide={ia.bins.length <= 2}
             disabled={done}
             onClick={() => tapBin(bin)}
           />
@@ -135,12 +151,15 @@ function BinView({
   bin,
   items,
   hint,
+  wide,
   disabled,
   onClick,
 }: {
   bin: Bin;
   items: Props['v']['items'];
   hint: boolean;
+  /** tik 2 dėžės — telefone telpa platesnės (raidės dėžėje — po 3 eilutėje, ne po 2) */
+  wide: boolean;
   disabled: boolean;
   onClick: () => void;
 }) {
@@ -153,13 +172,28 @@ function BinView({
         tone={isOver ? 'primary' : hint ? 'hint' : 'surface'}
         disabled={disabled}
         onClick={onClick}
-        className="min-h-24 w-[4.75rem] flex-col justify-start gap-1 p-1 sm:min-h-32 sm:w-36 sm:gap-2 sm:p-4 md:min-h-40 md:w-48 short:min-h-24 short:w-28 short:p-2"
+        className={cn(
+          'min-h-24 w-[4.75rem] flex-col justify-start gap-1 p-1 sm:min-h-32 sm:w-36 sm:gap-2 sm:p-4 md:min-h-40 md:w-48 short:min-h-24 short:w-28 short:p-2',
+          wide && 'w-32',
+        )}
       >
-        {bin.item ? <ItemView item={bin.item} className="size-10 md:size-16" /> : null}
+        {bin.item ? (
+          <ItemView
+            item={bin.item}
+            className={cn('size-10 md:size-16', wide && 'size-7 sm:size-10')}
+          />
+        ) : null}
         <span className="flex flex-wrap justify-center gap-1">
           {items.map((e) => (
             <StaggerIn key={e.id} index={0} total={1}>
-              <ItemView item={e.item} className="size-7 md:size-11" />
+              <ItemView
+                item={e.item}
+                // raidė („Balsės ir priebalsės“) — šriftas mažesnis, kad dėžėje tilptų 4–5
+                className={cn(
+                  'size-7 md:size-11',
+                  e.item.kind === 'letter' && 'text-2xl leading-none md:text-4xl',
+                )}
+              />
             </StaggerIn>
           ))}
         </span>

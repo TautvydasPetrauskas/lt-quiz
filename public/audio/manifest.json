@@ -49918,5 +49918,41 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-25T12:02:47.816Z",
     "trimmed": true
+  },
+  "lt-15qzmov": {
+    "text": "Balsės.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T20:56:09.877Z",
+    "trimmed": true
+  },
+  "lt-1y4pub5": {
+    "text": "Balsės – į raudoną, priebalsės – į mėlyną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T20:56:09.943Z",
+    "trimmed": true
+  },
+  "lt-1idmj4a": {
+    "text": "Balsės ir priebalsės.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T20:56:10.178Z",
+    "trimmed": true
+  },
+  "lt-xnibkk": {
+    "text": "Perskaityk žodį. Balsės – į raudoną, priebalsės – į mėlyną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T20:56:10.335Z",
+    "trimmed": true
+  },
+  "lt-3bt9rb": {
+    "text": "Priebalsės.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T20:56:11.196Z",
+    "trimmed": true
+  },
+  "lt-1bok2l0": {
+    "text": "Puiku! Balsės raudonos, priebalsės mėlynos.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T20:56:11.341Z",
+    "trimmed": true
   }
 }
