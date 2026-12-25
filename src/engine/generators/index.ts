@@ -2,6 +2,7 @@ import type { Generator } from '../types';
 import { arith100 } from './arith-100';
 import { addition, subtraction } from './arithmetic';
 import { bodyParts } from './body-parts';
+import { buildSentence } from './build-sentence';
 import { chart } from './chart';
 import { clockGen } from './clock';
 import { compare100 } from './compare-100';
@@ -177,6 +178,7 @@ export const GENERATORS: Generator[] = [
   findName,
   time24,
   compare100,
+  buildSentence,
   readCount,
   // 1 klasė — „Iš ko sudėtas skaičius?“ (2026-12-18)
   linePlace,

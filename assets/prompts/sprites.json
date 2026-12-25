@@ -767,7 +767,13 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-laikas.webp",
-    "status": "todo"
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with built-in image_gen; exact model/version and seed not exposed. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP.",
+      "prompt": "a round red alarm clock with two bells standing next to a small blank digital clock, a tiny sun and moon above them. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 transparent PNG with a genuine alpha channel. Every pixel outside the clean outlined shapes is fully transparent. No glow, halo, mist, bloom, ground shadow or background. Entire scene fully visible and not cropped. All animals full body, friendly, eyes open, absolutely no teeth. Clear simple silhouettes at 64×64 pixels. The analog clock has only two simple hands and plain hour ticks, no numerals; the small digital clock display is completely blank."
+    }
   },
   {
     "id": "card-zenklai",
@@ -778,6 +784,23 @@
     "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
     "styleId": "style-v1",
     "file": "public/sprites/card-zenklai.webp",
+    "status": "generated",
+    "generation": {
+      "model": "image_gen (built-in; exact model/version not exposed)",
+      "date": "2026-12-25",
+      "notes": "Generated with built-in image_gen; exact model/version and seed not exposed. PNG normalized to 1024x1024 preserving alpha; imported to transparent 512x512 WebP.",
+      "prompt": "a cute crocodile with its mouth wide open facing a big pile of red apples, next to a small pile of two apples. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly\nNegative: text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped\nOutput: 1024×1024 transparent PNG with a genuine alpha channel. Every pixel outside the clean outlined shapes is fully transparent. No glow, halo, mist, bloom, ground shadow or background. Entire scene fully visible and not cropped. All animals full body, friendly, eyes open, absolutely no teeth. Clear simple silhouettes at 64×64 pixels. Keep the small pile clearly separate and containing exactly two apples. The crocodile's open mouth faces the larger pile of apples; its mouth has smooth toothless gums, with a friendly expression."
+    }
+  },
+  {
+    "id": "card-sudeliok-sakini",
+    "kind": "card",
+    "title": "Sudėliok sakinį",
+    "subject": "a cute little bear stacking a row of colorful blank wooden blocks in a line, like a train of blocks",
+    "prompt": "a cute little bear stacking a row of colorful blank wooden blocks in a line, like a train of blocks. Cute children's picture-book illustration, flat vector style with soft rounded shapes, thick clean dark outlines, bright cheerful saturated colors, simple subtle shading, small simple scene, centered, front view, no text, no letters, no numbers, no background, isolated on transparent background, friendly and simple enough for a 5-year-old to recognize instantly",
+    "negativePrompt": "text, letters, numbers, watermark, signature, background scenery, shadows on ground, photorealistic, 3d render, scary, sharp teeth, gradients heavy, blurry, cropped",
+    "styleId": "style-v1",
+    "file": "public/sprites/card-sudeliok-sakini.webp",
     "status": "todo"
   },
   {

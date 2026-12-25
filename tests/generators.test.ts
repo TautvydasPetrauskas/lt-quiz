@@ -1392,3 +1392,25 @@ describe('Daugiau, mažiau ar lygu? (1 kl.)', () => {
     }
   });
 });
+
+describe('Sudėliok sakinį (1 kl.)', () => {
+  it('sudėliota tvarka = sakinys; pradžia didžiąja, gale taškas; ★★★★★ — vienas žodis kita forma', () => {
+    const gen = getGenerator('build-sentence');
+    for (const level of gen.levels) {
+      for (const seed of SEEDS) {
+        const t = gen.generate(seed, level);
+        if (t.interaction.kind !== 'orderSlots' || t.solution.kind !== 'order') {
+          throw new Error('netikėta');
+        }
+        const byId = new Map(
+          t.interaction.options.map((o) => [o.id, o.item.kind === 'word' ? o.item.value : '']),
+        );
+        const text = t.solution.ids.map((id) => byId.get(id)).join(' ');
+        expect(text).toBe(t.explain!.text);
+        expect(text.charAt(0)).toBe(text.charAt(0).toLocaleUpperCase('lt'));
+        expect(text.endsWith('.')).toBe(true);
+        expect(t.interaction.options.length - t.solution.ids.length).toBe(level === 5 ? 1 : 0);
+      }
+    }
+  });
+});

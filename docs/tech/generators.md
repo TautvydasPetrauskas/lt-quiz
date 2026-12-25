@@ -98,3 +98,4 @@ Patvirtinti nauji tipai ir esamų įvairinimas — `docs/product/05-task-expansi
   | `find-name` | Kur vardas? (1 kl.) | sakinys `visual: word`, choice iš `word` plytelių | sakinio pradžia nerodoma; ★★★★★ rūta / Rūta |
   | `time-24` | Laikas (1 kl.) | `digital` ↔ `clock`, choice | rytas/vakaras — visada 12 val. spąstai; ne abu ±1 |
   | `compare-100` | Daugiau, mažiau ar lygu? (1 kl.) | `visual: signGap`, dragToSlot iš >, <, = | pagalba — dešimtys / vienetai / suma |
+  | `build-sentence` | Sudėliok sakinį (1 kl.) | orderSlots iš `word` plytelių | viena gera tvarka; ★★★★★ — žodis ne ta forma |

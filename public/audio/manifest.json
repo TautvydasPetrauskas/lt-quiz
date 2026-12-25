@@ -49702,5 +49702,209 @@
     "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
     "generatedAt": "2026-12-25T11:20:13.978Z",
     "trimmed": true
+  },
+  "lt-dvt7sl": {
+    "text": "Brolis valgo obuolį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:23.739Z",
+    "trimmed": true
+  },
+  "lt-7gjek9": {
+    "text": "Didelis autobusas važiuoja į miestą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:23.814Z",
+    "trimmed": true
+  },
+  "lt-13rapf2": {
+    "text": "Antis plaukia prie kranto.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:23.886Z",
+    "trimmed": true
+  },
+  "lt-1p0ivvy": {
+    "text": "Balta antis plaukia prie kranto.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:23.942Z",
+    "trimmed": true
+  },
+  "lt-14z6n5": {
+    "text": "Geltona saulė šildo žemę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:24.650Z",
+    "trimmed": true
+  },
+  "lt-1pnsxbl": {
+    "text": "Kamuolys rieda po stalu.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:24.703Z",
+    "trimmed": true
+  },
+  "lt-kex6md": {
+    "text": "Greitas traukinys važiuoja toli.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:24.758Z",
+    "trimmed": true
+  },
+  "lt-1tj2w9a": {
+    "text": "Didelis lėktuvas skrenda aukštai.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:24.814Z",
+    "trimmed": true
+  },
+  "lt-1iblnoz": {
+    "text": "Katė geria pieną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:25.301Z",
+    "trimmed": true
+  },
+  "lt-suipsm": {
+    "text": "Katė miega ant kėdės.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:25.443Z",
+    "trimmed": true
+  },
+  "lt-1mblgrx": {
+    "text": "Linksmi vaikai eina į mokyklą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:25.594Z",
+    "trimmed": true
+  },
+  "lt-11qhx9u": {
+    "text": "Linksmas klounas pučia balioną.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:25.650Z",
+    "trimmed": true
+  },
+  "lt-edguu7": {
+    "text": "Lėktuvas skrenda virš miesto.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:26.037Z",
+    "trimmed": true
+  },
+  "lt-1js0ql4": {
+    "text": "Mama grįžta iš darbo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:26.086Z",
+    "trimmed": true
+  },
+  "lt-2gcqm0": {
+    "text": "Mama kepa pyragą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:26.159Z",
+    "trimmed": true
+  },
+  "lt-1pop1ig": {
+    "text": "Maža katė miega ant kilimo.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:26.608Z",
+    "trimmed": true
+  },
+  "lt-122b32d": {
+    "text": "Mažas brolis valgo košę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:26.824Z",
+    "trimmed": true
+  },
+  "lt-1tbljct": {
+    "text": "Mažas paukštis tupi ant šakos.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:26.927Z",
+    "trimmed": true
+  },
+  "lt-1y97fqh": {
+    "text": "Mažas šuo graužia kaulą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:27.086Z",
+    "trimmed": true
+  },
+  "lt-103jq4m": {
+    "text": "Močiutė mezga kojines.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:27.326Z",
+    "trimmed": true
+  },
+  "lt-1w7nltt": {
+    "text": "Paukštis tupi ant šakos.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:27.505Z",
+    "trimmed": true
+  },
+  "lt-198azss": {
+    "text": "Pelė slepiasi po lova.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:27.663Z",
+    "trimmed": true
+  },
+  "lt-e9n26j": {
+    "text": "Pilka katė gaudo pelę.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:27.765Z",
+    "trimmed": true
+  },
+  "lt-192q4cj": {
+    "text": "Pilka pelė slepiasi po lova.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:28.169Z",
+    "trimmed": true
+  },
+  "lt-ow88ek": {
+    "text": "Raudonas kamuolys rieda po stalu.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:28.267Z",
+    "trimmed": true
+  },
+  "lt-1dlos6s": {
+    "text": "Rudas šuo bėga į mišką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:28.438Z",
+    "trimmed": true
+  },
+  "lt-1ixxtzj": {
+    "text": "Sena močiutė mezga kojines.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:28.653Z",
+    "trimmed": true
+  },
+  "lt-ry3sjo": {
+    "text": "Senelis kasa daržą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:28.810Z",
+    "trimmed": true
+  },
+  "lt-kn3xjy": {
+    "text": "Sudėliok sakinį.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:28.861Z",
+    "trimmed": true
+  },
+  "lt-146bi0l": {
+    "text": "Tėtis skaito knygą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:29.109Z",
+    "trimmed": true
+  },
+  "lt-k3vw0w": {
+    "text": "Vaikai eina į mokyklą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:29.328Z",
+    "trimmed": true
+  },
+  "lt-1xslzmb": {
+    "text": "Vaikai žaidžia kieme.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:29.415Z",
+    "trimmed": true
+  },
+  "lt-r83mic": {
+    "text": "Šuo bėga į mišką.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:29.595Z",
+    "trimmed": true
+  },
+  "lt-ty6tz8": {
+    "text": "Šuo graužia kaulą.",
+    "provider": "azure:de-DE-Seraphina:DragonHDLatestNeural",
+    "generatedAt": "2026-12-25T11:39:29.794Z",
+    "trimmed": true
   }
 }

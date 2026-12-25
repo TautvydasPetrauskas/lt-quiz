@@ -52,11 +52,15 @@ export function OrderSlotsTask({ task, ia, phase, hint, onAnswer, onStep }: Prop
   const stateOf = (id: string): TileState =>
     hint && id === nextId ? 'hint' : wrongAt.get(id) === placed.length ? 'wrong' : 'idle';
   // skiemenys („Sudėk žodį“) — tekstas, plotis pagal skiemenį; kitur — kvadratiniai paveikslėliai
-  const syllables = ia.options.some((o) => o.item.kind === 'letter');
+  // žodžiai („Sudėliok sakinį“, 1 kl.) — kaip skiemenys, tik mažesnis šriftas ir vietos laužiasi į kelias eilutes
+  const words = ia.options.some((o) => o.item.kind === 'word');
+  const syllables = words || ia.options.some((o) => o.item.kind === 'letter');
   // size-auto: plotis pagal skiemenį (KRIAU), ne kvadratas — kitaip raidės išlenda
-  const big = syllables
-    ? 'size-auto px-1 text-4xl md:size-auto md:text-6xl short:size-auto short:text-3xl'
-    : 'size-16 md:size-24 short:size-12';
+  const big = words
+    ? 'size-auto px-1 text-2xl max-[380px]:text-xl md:size-auto md:text-4xl short:size-auto short:text-xl'
+    : syllables
+      ? 'size-auto px-1 text-4xl md:size-auto md:text-6xl short:size-auto short:text-3xl'
+      : 'size-16 md:size-24 short:size-12';
 
   return (
     <>
@@ -68,7 +72,10 @@ export function OrderSlotsTask({ task, ia, phase, hint, onAnswer, onStep }: Prop
       >
         {task.visual.kind !== 'none' && <VisualView task={task} />}
         <div
-          className="flex items-center justify-center gap-gutter-sm md:gap-gutter"
+          className={cn(
+            'flex items-center justify-center gap-gutter-sm md:gap-gutter',
+            words && 'max-w-full flex-wrap gap-2 md:gap-3',
+          )}
           data-testid="slots"
         >
           {order.map((_, i) => {
